@@ -1,90 +1,103 @@
-// ===================================
-// TechAtlas — Courses Library
-// ===================================
 
-const searchInput = document.getElementById("course-search");
+(async () => {
+  "use strict";
 
-const filterButtons = document.querySelectorAll(".filter-btn");
+  const app = window.TechAtlas;
 
-const courseCards = document.querySelectorAll(
-    ".course-library .field-card"
-);
+  const grid = document.getElementById("course-grid");
+  const search = document.getElementById("course-search");
 
-const resultsCount = document.getElementById("results-count");
+  if (!app || !grid || !search) {
+    console.error("Course library elements are missing.");
+    return;
+  }
 
-const noResults = document.getElementById("no-results");
+  function createCourseCard(course) {
+    const card = document.createElement("article");
+    card.className = "panel library-card";
 
-let currentFilter = "all";
+    const tag = document.createElement("span");
+    tag.className = "tag";
+    tag.textContent = course.track || "Academic Course";
 
+    const title = document.createElement("h2");
+    title.textContent = course.title;
 
-// 1. Filter Courses
+    const description = document.createElement("p");
+    description.textContent = course.description;
 
-function filterCourses() {
+    const status = document.createElement("span");
+    status.className = "library-status";
+    status.textContent = course.status || "";
 
-    const searchText = searchInput.value
+    const link = document.createElement("a");
+    link.className = "btn";
+    link.textContent = "افتح المنهج";
+
+    link.href =
+      "../courses/index.html?course=" +
+      encodeURIComponent(course.id);
+
+    card.append(tag, title, description, status, link);
+
+    return card;
+  }
+
+  function showMessage(message) {
+    const p = document.createElement("p");
+    p.className = "panel search-message";
+    p.textContent = message;
+
+    grid.replaceChildren(p);
+  }
+
+  try {
+    const data = await app.loadJSON(
+      "data/courses/catalog.json"
+    );
+
+    if (!Array.isArray(data.courses)) {
+      throw new Error("Invalid course catalog");
+    }
+
+    function renderCourses() {
+      const keyword = search.value
         .trim()
         .toLowerCase();
 
-    let visibleCount = 0;
+      const filtered = data.courses.filter((course) => {
+        const text = [
+          course.title,
+          course.description,
+          course.id
+        ].join(" ").toLowerCase();
 
-    courseCards.forEach(card => {
+        return text.includes(keyword);
+      });
 
-        const courseText = card.textContent.toLowerCase();
+      grid.replaceChildren();
 
-        const category = card.dataset.category;
+      if (filtered.length === 0) {
+        showMessage("مفيش كورسات مطابقة للبحث.");
+        return;
+      }
 
-        const matchesSearch =
-            courseText.includes(searchText);
+      filtered.forEach((course) => {
+        grid.appendChild(createCourseCard(course));
+      });
+    }
 
-        const matchesCategory =
-            currentFilter === "all" ||
-            category === currentFilter;
+    search.addEventListener("input", renderCourses);
 
-        const isVisible =
-            matchesSearch && matchesCategory;
+    renderCourses();
 
-        card.hidden = !isVisible;
+  } catch (error) {
+    console.error("Failed to load courses:", error);
 
-        if (isVisible) {
-            visibleCount++;
-        }
-
-    });
-
-    resultsCount.textContent =
-        `${visibleCount} من الكورسات المتاحة`;
-
-    noResults.hidden = visibleCount !== 0;
-
-}
-
-
-// 2. Search Event
-
-searchInput.addEventListener("input", filterCourses);
-
-
-// 3. Category Events
-
-filterButtons.forEach(button => {
-
-    button.addEventListener("click", () => {
-
-        filterButtons.forEach(btn => {
-            btn.classList.remove("active");
-        });
-
-        button.classList.add("active");
-
-        currentFilter = button.dataset.filter;
-
-        filterCourses();
-
-    });
-
-});
-
-
-// 4. Initial Results
-
-filterCourses();
+    showMessage(
+      "حصلت مشكلة في تحميل المناهج. " +
+      "شغلي الموقع باستخدام Live Server " +
+      "وتأكدي من وجود catalog.json."
+    );
+  }
+})();

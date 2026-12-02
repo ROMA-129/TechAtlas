@@ -1,103 +1,242 @@
 
-// ===================================
-// TechAtlas — Shared JavaScript
-// ===================================
+/* =========================================
+   TechAtlas — Global JavaScript
+   Theme, Logo, Storage, JSON Loader
+   ========================================= */
 
 (() => {
+  "use strict";
 
-    // Assets directory
+  const root = document.body.dataset.root || "";
 
-    const assets = new URL(
-        "../assets/",
-        document.currentScript.src
-    );
+  const themeButton =
+    document.getElementById("theme-toggle");
 
-    // Shared elements
+  const siteLogo =
+    document.getElementById("site-logo");
 
-    const themeButton =
-        document.getElementById("theme-toggle");
+  const heroImage =
+    document.getElementById("hero-city");
 
-    const siteLogo =
-        document.getElementById("site-logo");
+  const storagePrefix = "techatlas-";
 
+  /* =====================================
+     Theme System
+     ===================================== */
 
-    // Apply theme
+  function getSavedTheme() {
+    try {
+      const savedTheme =
+        localStorage.getItem("techatlas-theme");
 
-    function applyTheme(theme) {
-
-        document.documentElement.dataset.theme = theme;
-
-        const isDark = theme === "dark";
-
-
-        // Change theme button
-
-        if (themeButton) {
-            themeButton.textContent =
-                isDark ? "☀️" : "🌙";
-        }
-
-
-        // Change logo
-
-        if (siteLogo) {
-
-            siteLogo.src = new URL(
-                isDark
-                    ? "images/logo-dark1.png"
-                    : "images/logo-light1.png",
-                assets
-            ).href;
-
-        }
-
-
-        // Save theme
-
-        try {
-            localStorage.setItem("theme", theme);
-        } catch (_) {}
-
-
-        // Notify other scripts
-
-        document.dispatchEvent(
-            new Event("techatlas:themechange")
-        );
-
+      if (
+        savedTheme === "dark" ||
+        savedTheme === "light"
+      ) {
+        return savedTheme;
+      }
+    } catch (error) {
+      console.warn(
+        "Could not read saved theme:",
+        error
+      );
     }
 
+    return "light";
+  }
 
-    // Load saved theme
+  function applyTheme(theme) {
 
-    let savedTheme;
+    const selectedTheme =
+      theme === "dark" ? "dark" : "light";
 
-    try {
-        savedTheme = localStorage.getItem("theme");
-    } catch (_) {}
-
-    applyTheme(
-        savedTheme === "dark" ? "dark" : "light"
+    // Change the entire website theme
+    document.documentElement.setAttribute(
+      "data-theme",
+      selectedTheme
     );
 
-
-    // Theme button event
-
+    // Update theme toggle button
     if (themeButton) {
 
-        themeButton.addEventListener("click", () => {
+      themeButton.textContent =
+        selectedTheme === "dark" ? "☀" : "☾";
 
-            const currentTheme =
-                document.documentElement.dataset.theme;
+      themeButton.setAttribute(
+        "aria-label",
+        selectedTheme === "dark"
+          ? "تفعيل الوضع الفاتح"
+          : "تفعيل الوضع الداكن"
+      );
 
-            applyTheme(
-                currentTheme === "dark"
-                    ? "light"
-                    : "dark"
-            );
-
-        });
-
+      themeButton.setAttribute(
+        "aria-pressed",
+        String(selectedTheme === "dark")
+      );
     }
+
+    // Change logo according to theme
+    if (siteLogo) {
+
+      siteLogo.src =
+        root +
+        "assets/images/" +
+        (
+          selectedTheme === "dark"
+            ? "logo-dark1.png"
+            : "logo-light1.png"
+        );
+    }
+
+    // Change homepage city image
+    if (heroImage) {
+
+      heroImage.src =
+        root +
+        "assets/images/" +
+        (
+          selectedTheme === "dark"
+            ? "hero-dark.webp"
+            : "hero-light.webp"
+        );
+    }
+
+    // Notify other components
+    document.dispatchEvent(
+      new CustomEvent(
+        "techatlas:themechange",
+        {
+          detail: {
+            theme: selectedTheme
+          }
+        }
+      )
+    );
+  }
+
+  function saveTheme(theme) {
+    try {
+      localStorage.setItem(
+        "techatlas-theme",
+        theme
+      );
+    } catch (error) {
+      console.warn(
+        "Could not save theme:",
+        error
+      );
+    }
+  }
+
+  function toggleTheme() {
+
+    const currentTheme =
+      document.documentElement.getAttribute(
+        "data-theme"
+      );
+
+    const newTheme =
+      currentTheme === "dark"
+        ? "light"
+        : "dark";
+
+    applyTheme(newTheme);
+    saveTheme(newTheme);
+  }
+
+  /* Initialize theme */
+  applyTheme(getSavedTheme());
+
+  /* Theme button */
+  if (themeButton) {
+    themeButton.addEventListener(
+      "click",
+      toggleTheme
+    );
+  }
+
+  /* =====================================
+     Local Storage Helpers
+     ===================================== */
+
+  function read(key, defaultValue = null) {
+    try {
+      const value = localStorage.getItem(
+        storagePrefix + key
+      );
+
+      if (value === null) {
+        return defaultValue;
+      }
+
+      return JSON.parse(value);
+
+    } catch (error) {
+      console.warn(
+        "Could not read data:",
+        error
+      );
+
+      return defaultValue;
+    }
+  }
+
+  function write(key, value) {
+    try {
+      localStorage.setItem(
+        storagePrefix + key,
+        JSON.stringify(value)
+      );
+
+      return true;
+
+    } catch (error) {
+      console.error(
+        "Could not save data:",
+        error
+      );
+
+      return false;
+    }
+  }
+
+  /* =====================================
+     JSON Loader
+     ===================================== */
+
+  async function loadJSON(relativePath) {
+
+    const response = await fetch(
+      root + relativePath,
+      {
+        cache: "no-cache"
+      }
+    );
+
+    if (!response.ok) {
+      throw new Error(
+        "Failed to load " +
+        relativePath +
+        " (HTTP " +
+        response.status +
+        ")"
+      );
+    }
+
+    return await response.json();
+  }
+
+  /* =====================================
+     Global API
+     ===================================== */
+
+  window.TechAtlas = {
+    root,
+    read,
+    write,
+    loadJSON,
+    applyTheme,
+    toggleTheme
+  };
 
 })();

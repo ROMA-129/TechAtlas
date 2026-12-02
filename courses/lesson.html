@@ -1,0 +1,280 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+  <title>الدرس | TechAtlas</title>
+
+  <meta name="description"
+        content="تعلم التكنولوجيا بالمصري مع TechAtlas.">
+
+  <link rel="icon"
+        href="../assets/icons/favicon.ico">
+
+  <!-- Global CSS -->
+  <link rel="stylesheet"
+        href="../css/global/main.css">
+
+  <!-- Lesson CSS -->
+  <link rel="stylesheet"
+        href="../css/templates/learning.css">
+
+  <!-- Responsive CSS -->
+  <link rel="stylesheet"
+        href="../css/global/responsive.css">
+
+  <!-- Global JavaScript -->
+  <script src="../js/global/main.js" defer></script>
+
+  <!-- Learning JavaScript -->
+  <script src="../js/templates/learning.js" defer></script>
+</head>
+
+<body data-root="../" data-page="lesson">
+
+  <a class="skip-link" href="#main">
+    تخطي إلى المحتوى
+  </a>
+
+  <!-- Header -->
+  <header class="site-header">
+
+    <nav
+      class="navbar wrap"
+      aria-label="التنقل الرئيسي"
+    >
+
+      <a class="brand" href="../index.html">
+        <img
+          id="site-logo"
+          src="../assets/images/logo-light1.png"
+          alt="TechAtlas Logo"
+        >
+      </a>
+
+      <div class="nav-links">
+
+        <a href="../index.html">
+          الرئيسية
+        </a>
+
+        <a class="active"
+           href="../pages/courses.html">
+          المناهج
+        </a>
+
+        <a href="../pages/about.html">
+          عن المشروع
+        </a>
+
+      </div>
+
+      <button
+        id="theme-toggle"
+        class="theme-toggle"
+        type="button"
+        aria-label="تغيير الثيم"
+      >
+        ☾
+      </button>
+
+    </nav>
+
+  </header>
+
+  <!-- Lesson Main -->
+  <main id="main">
+
+    <div class="wrap learning-page">
+
+      <!-- Breadcrumb -->
+      <nav
+        class="breadcrumb"
+        aria-label="مسار الصفحة"
+      >
+
+        <a href="../index.html">
+          الرئيسية
+        </a>
+
+        <span>/</span>
+
+        <a href="../pages/courses.html">
+          المناهج
+        </a>
+
+        <span>/</span>
+
+        <a
+          id="lesson-course-link"
+          href="../pages/courses.html"
+        >
+          الكورس
+        </a>
+
+        <span>/</span>
+
+        <span id="breadcrumb-lesson">
+          الدرس
+        </span>
+
+      </nav>
+
+      <!-- Loading / Error -->
+      <div
+        id="learning-message"
+        class="panel learning-message"
+        role="status"
+        aria-live="polite"
+      >
+        جاري تحميل الدرس...
+      </div>
+
+      <!-- Main Lesson Layout -->
+      <div
+        id="lesson-layout"
+        class="lesson-layout"
+        hidden
+      >
+
+        <!-- Sidebar -->
+        <aside class="panel lesson-sidebar">
+
+          <h2>دروس الكورس</h2>
+
+          <nav
+            id="lesson-sidebar-links"
+            class="sidebar-links"
+            aria-label="دروس المنهج"
+          ></nav>
+
+        </aside>
+
+        <!-- Content -->
+        <article class="panel lesson-content">
+
+          <!-- Lesson Header -->
+          <header class="learning-header">
+
+            <span
+              id="lesson-chapter"
+              class="eyebrow"
+            ></span>
+
+            <h1 id="lesson-title">
+              اسم الدرس
+            </h1>
+
+            <p id="lesson-introduction"></p>
+
+          </header>
+
+          <!-- Dynamic Explanation -->
+          <div id="lesson-body"></div>
+
+          <!-- Quiz -->
+          <section
+            id="lesson-quiz"
+            class="quiz-container"
+            aria-labelledby="quiz-title"
+            hidden
+          >
+
+            <h2 id="quiz-title">
+              اختبر فهمك
+            </h2>
+
+            <p class="muted">
+              جاوب على الأسئلة وشوف
+              الإجابات الصحيحة وشرحها.
+            </p>
+
+            <div id="quiz-questions"></div>
+
+            <button
+              id="check-quiz"
+              class="btn"
+              type="button"
+            >
+              صحح إجاباتي
+            </button>
+
+            <div
+              id="quiz-result"
+              class="quiz-result"
+              role="status"
+              aria-live="polite"
+            ></div>
+
+          </section>
+
+          <!-- Complete Lesson -->
+          <section class="lesson-actions">
+
+            <button
+              id="complete-lesson"
+              class="btn"
+              type="button"
+            >
+              ✓ خلصت الدرس
+            </button>
+
+            <a
+              id="back-to-course"
+              class="btn secondary"
+              href="../pages/courses.html"
+            >
+              الرجوع للمنهج
+            </a>
+
+          </section>
+
+          <p
+            id="completion-message"
+            class="completion-message"
+            role="status"
+            aria-live="polite"
+          ></p>
+
+          <!-- Previous / Next -->
+          <nav
+            id="lesson-navigation"
+            class="lesson-navigation"
+            aria-label="التنقل بين الدروس"
+          ></nav>
+
+        </article>
+
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+
+    <div class="wrap">
+
+      <strong>TechAtlas</strong>
+
+      <p>
+        Founded &amp; Developed by
+        Mariam Said Hanafy
+      </p>
+
+      <small>
+        © 2026 TechAtlas.
+        All Rights Reserved.
+      </small>
+
+    </div>
+
+  </footer>
+
+</body>
+</html>

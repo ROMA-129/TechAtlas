@@ -1,0 +1,78 @@
+
+{
+  "id": "chapter-01",
+  "title": "Computer Networks and the Internet",
+  "lessons": {
+    "network-introduction": {
+      "title": "Introduction to Computer Networks",
+      "introduction": "تعالي نبدأ من الصفر ونفهم يعني إيه Network وإزاي الأجهزة بتتواصل مع بعضها.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "يعني إيه Computer Network؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "الـComputer Network هي مجموعة أجهزة متصلة ببعض، وبتقدر تتبادل البيانات والخدمات. الأجهزة دي ممكن تكون كمبيوترات أو موبايلات أو سيرفرات."
+        },
+        {
+          "type": "note",
+          "title": "افتكري",
+          "text": "الإنترنت مثال ضخم على ربط شبكات كتير ببعض، لكن مش كل Network لازم تكون متصلة بالإنترنت."
+        },
+        {
+          "type": "heading",
+          "text": "Network Components"
+        },
+        {
+          "type": "list",
+          "items": [
+            "End Systems: زي الكمبيوتر والموبايل والسيرفر.",
+            "Links: الوصلات اللي بتنقل البيانات.",
+            "Routers: أجهزة بتساعد في توجيه البيانات بين الشبكات.",
+            "Protocols: قواعد بتنظم التواصل بين الأجهزة."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "مثال بسيط"
+        },
+        {
+          "type": "example",
+          "title": "فتح موقع من المتصفح",
+          "text": "لما تكتبي عنوان موقع، المتصفح بيبدأ عملية تواصل مع السيرفر عبر الشبكة. السيرفر بيرد بالبيانات المطلوبة، والمتصفح بيعرضها ليكي."
+        },
+        {
+          "type": "heading",
+          "text": "ملخص الدرس"
+        },
+        {
+          "type": "paragraph",
+          "text": "الشبكات بتخلي الأجهزة تتواصل وتتبادل البيانات. هنفهم في الدروس الجاية تفاصيل الشبكة وطريقة نقل البيانات والبروتوكولات."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What is a computer network?",
+          "options": [
+            "A collection of connected devices",
+            "A programming language",
+            "A type of monitor",
+            "A single disconnected computer"
+          ],
+          "correctIndex": 0,
+          "explanation": "الـNetwork بتربط أجهزة ببعض عشان تتبادل البيانات والخدمات."
+        },
+        {
+          "question": "Is every computer network connected to the Internet?",
+          "options": [
+            "Yes",
+            "No"
+          ],
+          "correctIndex": 1,
+          "explanation": "ممكن يكون عندنا Local Network بتشتغل من غير اتصال بالإنترنت."
+        }
+      ]
+    }
+  }
+}

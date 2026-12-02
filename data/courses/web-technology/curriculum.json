@@ -1,0 +1,122 @@
+
+{
+  "id": "web-technology",
+  "code": "IS231",
+  "description": "كورس Web Technology بيجمع أساسيات الويب وتطوير الواجهات، بالإضافة إلى Python وDjango لتطوير الـBackend.",
+  "level": "Beginner to Intermediate",
+  "language": "شرح مصري ومصطلحات إنجليزية",
+  "reference": "IS231 Web Technology — محاضرات Dr. Neamat El Tazi وDr. Mohamed Noureldin",
+  "objectives": [
+    "تفهم طريقة عمل الويب والـInternet Protocols.",
+    "تتعلم HTML وCSS وJavaScript وDOM وAJAX.",
+    "تتعرف على أساسيات Python وOOP.",
+    "تفهم Django وتطبيقاته وقواعد البيانات."
+  ],
+  "chapters": [
+    {
+      "id": "frontend-01",
+      "title": "Frontend — Web Fundamentals",
+      "lessons": [
+        {
+          "id": "web-introduction",
+          "title": "Introduction to Web Technology",
+          "available": true
+        },
+        {
+          "id": "internet-protocols",
+          "title": "Internet Protocols",
+          "available": false
+        },
+        {
+          "id": "web-architecture-html",
+          "title": "Web Architecture and HTML",
+          "available": false
+        }
+      ]
+    },
+    {
+      "id": "frontend-02",
+      "title": "Frontend — HTML, CSS and DOM",
+      "lessons": [
+        {
+          "id": "html-dom",
+          "title": "HTML Document Object Model",
+          "available": false
+        },
+        {
+          "id": "css",
+          "title": "Cascading Style Sheets",
+          "available": false
+        }
+      ]
+    },
+    {
+      "id": "frontend-03",
+      "title": "Frontend — JavaScript and AJAX",
+      "lessons": [
+        {
+          "id": "javascript-1",
+          "title": "JavaScript — Part 1",
+          "available": false
+        },
+        {
+          "id": "javascript-2-ajax",
+          "title": "JavaScript — Part 2 and AJAX",
+          "available": false
+        }
+      ]
+    },
+    {
+      "id": "backend-01",
+      "title": "Backend — Python Fundamentals",
+      "lessons": [
+        {
+          "id": "backend-introduction",
+          "title": "Introduction to Backend Development",
+          "available": false
+        },
+        {
+          "id": "python-essentials",
+          "title": "Python Essentials",
+          "available": false
+        },
+        {
+          "id": "python-oop-files",
+          "title": "OOP and File Handling",
+          "available": false
+        },
+        {
+          "id": "http-urls-status",
+          "title": "Web Basics, HTTP, URLs and Status Codes",
+          "available": false
+        }
+      ]
+    },
+    {
+      "id": "backend-02",
+      "title": "Backend — Django",
+      "lessons": [
+        {
+          "id": "django-introduction",
+          "title": "Getting Started with Django",
+          "available": false
+        },
+        {
+          "id": "django-apps-views",
+          "title": "Django Apps, URLs and Views",
+          "available": false
+        },
+        {
+          "id": "django-templates",
+          "title": "Django Templates and Dynamic Pages",
+          "available": false
+        },
+        {
+          "id": "django-models",
+          "title": "Django Models, Database, Migrations and Admin",
+          "available": false
+        }
+      ]
+    }
+  ]
+}

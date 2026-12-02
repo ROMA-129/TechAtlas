@@ -1,58 +1,235 @@
 
-/* ===================================
-   TechAtlas — Shared Responsive Styles
-   =================================== */
+/* =========================================
+   TechAtlas — Responsive Design
+   ========================================= */
 
+/* Tablets and Small Laptops */
+@media (max-width: 992px) {
 
-/* 1. Tablet */
+  .wrap {
+    width: 94%;
+  }
 
-@media (max-width: 1024px) {
+  .navbar {
+    gap: 15px;
+  }
 
-    .fields-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
+  .nav-links {
+    gap: 16px;
+  }
 
-    .nav-links {
-        gap: 15px;
-    }
+  .nav-links a {
+    font-size: 0.95rem;
+  }
+
+  .brand img {
+    width: 115px;
+    height: 60px;
+    object-fit: contain;
+  }
+
+  .grid {
+    grid-template-columns:
+      repeat(auto-fit, minmax(220px, 1fr));
+  }
 }
 
-
-/* 2. Mobile */
-
+/* Tablets and Mobile */
 @media (max-width: 768px) {
 
-    .navbar {
-        flex-wrap: wrap;
-    }
+  .navbar {
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-block: 10px;
+  }
 
-    .nav-links {
-        order: 3;
-        width: 100%;
-        justify-content: center;
-        flex-wrap: wrap;
-    }
+  .brand {
+    gap: 8px;
+    font-size: 1.1rem;
+  }
 
-    .careers-grid,
-    .footer-content {
-        grid-template-columns: 1fr;
-    }
+  .brand img {
+    width: 105px;
+    height: 55px;
+    object-fit: contain;
+  }
 
-    .section-heading h2 {
-        font-size: 26px;
-    }
+  .nav-links {
+    order: 3;
+    width: 100%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 12px 20px;
+    padding-bottom: 8px;
+  }
+
+  .nav-links a {
+    font-size: 0.92rem;
+  }
+
+  .theme-toggle {
+    width: 42px;
+    height: 42px;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+
+  .section {
+    padding-block: 35px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    min-height: auto;
+    padding-block: 35px;
+  }
+
+  .hero h1 {
+    font-size: clamp(1.9rem, 7vw, 2.8rem);
+  }
+
+  .hero p {
+    font-size: 1rem;
+  }
+
+  .hero-visual {
+    width: 100%;
+  }
+
+  .hero-image {
+    width: 100%;
+    max-height: 300px;
+    object-fit: contain;
+  }
+
+  .hero-actions {
+    gap: 10px;
+  }
+
+  .site-footer {
+    margin-top: 35px;
+  }
 }
 
+/* Small Mobile Phones */
+@media (max-width: 420px) {
 
-/* 3. Small Screens */
+  .wrap {
+    width: 92%;
+  }
 
-@media (max-width: 480px) {
+  .navbar {
+    gap: 8px;
+  }
 
-    .fields-grid {
-        grid-template-columns: 1fr;
-    }
+  .brand {
+    font-size: 1rem;
+  }
 
-    .logo img {
-        width: 130px;
-    }
+  .brand img {
+    width: 95px;
+    height: 50px;
+    object-fit: contain;
+  }
+
+  .nav-links {
+    gap: 8px 14px;
+  }
+
+  .nav-links a {
+    font-size: 0.85rem;
+  }
+
+  .theme-toggle {
+    width: 38px;
+    height: 38px;
+    font-size: 18px;
+  }
+
+  h1 {
+    font-size: 1.85rem;
+  }
+
+  h2 {
+    font-size: 1.4rem;
+  }
+
+  .section {
+    padding-block: 28px;
+  }
+
+  .hero {
+    padding-block: 28px;
+  }
+
+  .hero h1 {
+    font-size: 1.9rem;
+  }
+
+  .hero p {
+    font-size: 0.95rem;
+  }
+
+  .hero-image {
+    max-height: 240px;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+  }
+
+  .btn {
+    padding: 10px 14px;
+    font-size: 0.9rem;
+  }
+
+  .feature-card,
+  .course-card,
+  .library-card {
+    padding: 18px;
+  }
+
+  .site-footer {
+    padding: 25px 0;
+  }
+
+  .site-footer p,
+  .site-footer small {
+    font-size: 0.85rem;
+  }
+}
+
+/* Accessibility — Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero-image {
+    animation: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

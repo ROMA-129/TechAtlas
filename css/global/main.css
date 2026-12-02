@@ -1,434 +1,551 @@
 
-/* ===================================
-   TechAtlas — Shared Styles
-   =================================== */
+/* =========================================
+   TechAtlas — Global Styles
+   Founded by Mariam Said Hanafy
+   ========================================= */
 
-@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap');
 
-
-/* 1. Light Mode */
+/* =========================================
+   1. LIGHT THEME
+   ========================================= */
 
 :root {
-    --background: #F0E9FA;
-    --surface: #FFFFFF;
-    --surface-secondary: #EAE4F7;
+  --background: #F0E9FA;
+  --surface: #FFFFFF;
+  --surface-secondary: #EAE4F7;
 
-    --primary: #6845C5;
-    --lavender: #A78BFA;
-    --cyan: #42C9D9;
-    --pink: #F28BA8;
+  --primary: #6845C5;
+  --primary-hover: #5835B5;
+  --primary-contrast: #FFFFFF;
 
-    --text: #211B30;
-    --text-secondary: #625970;
-    --border: #EAE4F7;
+  --text: #211B30;
+  --text-secondary: #625970;
 
-    --shadow: 0 8px 30px rgba(104, 69, 197, 0.08);
+  --border: #DED5EC;
+
+  --shadow: 0 12px 34px rgba(57, 30, 120, 0.09);
+  --button-shadow: 0 6px 20px rgba(104, 69, 197, 0.20);
+
+  --secondary-button-bg: #EAE4F7;
+  --secondary-button-hover: #DED1F3;
+  --secondary-button-text: #5835B5;
+
+  --success: #26845F;
+  --error: #C64B62;
+  --info: #218B9C;
+
+  color-scheme: light;
 }
 
 
-/* 2. Dark Mode */
+/* =========================================
+   2. DARK THEME
+   ========================================= */
 
-[data-theme="dark"] {
-    --background: #100D24;
-    --surface: #1B1729;
-    --surface-secondary: #302747;
+html[data-theme="dark"] {
+  --background: #100D24;
+  --surface: #1B1729;
+  --surface-secondary: #302747;
 
-    --primary: #A78BFA;
+  --primary: #A78BFA;
+  --primary-hover: #C4B5FD;
+  --primary-contrast: #100D24;
 
-    --text: #F5F1FF;
-    --text-secondary: #C0B6D4;
-    --border: #302747;
+  --text: #F5F1FF;
+  --text-secondary: #C0B6D4;
 
-    --shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+  --border: #403555;
+
+  --shadow: 0 12px 38px rgba(0, 0, 0, 0.23);
+  --button-shadow: 0 6px 24px rgba(167, 139, 250, 0.25);
+
+  --secondary-button-bg: #403258;
+  --secondary-button-hover: #59436F;
+  --secondary-button-text: #F5EFFF;
+
+  --success: #69C99B;
+  --error: #F08B9C;
+  --info: #42C9D9;
+
+  color-scheme: dark;
 }
 
 
-/* 3. Global Settings */
+/* =========================================
+   3. GLOBAL RESET
+   ========================================= */
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
 html {
-    scroll-behavior: smooth;
+  scroll-behavior: smooth;
 }
 
 body {
-    font-family: 'Cairo', sans-serif;
-    background: var(--background);
-    color: var(--text);
-    line-height: 1.8;
-    transition: background 0.3s, color 0.3s;
+  margin: 0;
+
+  background: var(--background);
+  color: var(--text);
+
+  font-family: Tahoma, Arial, sans-serif;
+  line-height: 1.8;
+
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
 }
 
-a {
-    text-decoration: none;
-    color: inherit;
-}
-
-ul {
-    list-style: none;
-}
-
-img {
-    max-width: 100%;
-    display: block;
+button,
+input,
+select,
+textarea {
+  font: inherit;
 }
 
 button {
-    font-family: inherit;
-    cursor: pointer;
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--info);
+  outline-offset: 3px;
+}
+
+img {
+  max-width: 100%;
+}
+
+::selection {
+  background: var(--primary);
+  color: var(--primary-contrast);
 }
 
 
-/* 4. Navigation Bar */
+/* =========================================
+   4. LAYOUT
+   ========================================= */
 
-.header {
-    background: var(--surface);
-    border-bottom: 1px solid var(--border);
-    position: sticky;
-    top: 0;
-    z-index: 100;
+.wrap {
+  width: min(1100px, 92%);
+  margin-inline: auto;
+}
+
+main {
+  min-height: 55vh;
+}
+
+.section {
+  padding-block: 55px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(250px, 1fr)
+  );
+  gap: 20px;
+}
+
+
+/* =========================================
+   5. ACCESSIBILITY
+   ========================================= */
+
+.skip-link {
+  position: absolute;
+  top: -100px;
+  inset-inline-start: 12px;
+  z-index: 100;
+
+  padding: 10px 15px;
+
+  background: var(--surface);
+  color: var(--text);
+
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.skip-link:focus {
+  top: 8px;
+}
+
+
+/* =========================================
+   6. HEADER & NAVIGATION
+   ========================================= */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+
+  background: var(--surface);
+
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow);
+
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease;
 }
 
 .navbar {
-    max-width: 1280px;
-    margin: auto;
-    padding: 16px 5%;
+  min-height: 76px;
 
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 25px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
 }
 
-.logo img {
-    width: 165px;
+
+/* =========================================
+   7. BRAND & LOGO
+   ========================================= */
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  color: var(--primary);
+
+  font-size: 1.2rem;
+  font-weight: bold;
+
+  flex-shrink: 0;
 }
+
+.brand img {
+  display: block;
+
+  width: 130px;
+  height: 65px;
+
+  object-fit: contain;
+}
+
+
+/* =========================================
+   8. NAVIGATION LINKS
+   ========================================= */
 
 .nav-links {
-    display: flex;
-    align-items: center;
-    gap: 28px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
 }
 
 .nav-links a {
-    font-size: 14px;
-    font-weight: 600;
-    transition: color 0.3s;
+  font-weight: 600;
+
+  transition:
+    color 0.2s ease,
+    opacity 0.2s ease;
 }
 
-.nav-links a:hover {
-    color: var(--primary);
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--primary);
 }
 
-#theme-toggle {
-    width: 44px;
-    height: 44px;
-    border: 1px solid var(--border);
-    border-radius: 50%;
-    background: var(--surface-secondary);
-    font-size: 18px;
-}
-
-
-/* 5. Shared Buttons */
-
-.btn-primary,
-.btn-secondary {
-    display: inline-block;
-    padding: 12px 28px;
-    border-radius: 12px;
-    font-weight: 700;
-    transition: all 0.3s;
-}
-
-.btn-primary {
-    background: #6845C5;
-    color: #FFFFFF;
-    box-shadow: 0 6px 20px rgba(104, 69, 197, 0.25);
-}
-
-.btn-secondary {
-    border: 1px solid var(--primary);
-    color: var(--primary);
-}
-
-.btn-primary:hover {
-    background: #5635AD;
-    transform: translateY(-3px);
-}
-
-.btn-secondary:hover {
-    background: var(--surface-secondary);
-    transform: translateY(-3px);
+.nav-links a.active {
+  font-weight: 700;
 }
 
 
-/* 6. Shared Sections */
+/* =========================================
+   9. THEME TOGGLE
+   ========================================= */
 
-.fields,
-.careers,
-.about {
-    max-width: 1280px;
-    margin: auto;
-    padding: 65px 5%;
+.theme-toggle {
+  width: 44px;
+  height: 44px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  border: 1px solid var(--border);
+  border-radius: 50%;
+
+  background: var(--surface-secondary);
+  color: var(--text);
+
+  font-size: 22px;
+
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease,
+    border-color 0.2s ease;
 }
 
-.section-heading {
-    text-align: center;
-    margin-bottom: 40px;
-}
-
-.section-heading h2 {
-    font-size: 32px;
-    font-weight: 800;
-    margin-bottom: 12px;
-}
-
-.section-heading p {
-    color: var(--text-secondary);
-    font-size: 16px;
-}
-
-.section-action {
-    text-align: center;
-    margin-top: 35px;
-}
-
-
-/* 7. Learning Field Cards */
-
-.fields-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 22px;
-}
-
-.field-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 24px;
-    padding: 30px 20px;
-
-    position: relative;
-    overflow: hidden;
-
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-
-    text-align: center;
-    box-shadow: var(--shadow);
-
-    transition: transform 0.3s,
-                box-shadow 0.3s,
-                border-color 0.3s;
-}
-
-.field-card img {
-    width: 90px;
-    height: 90px;
-    object-fit: contain;
-    border-radius: 16px;
-    margin-bottom: 20px;
-    transition: transform 0.3s;
-}
-
-.field-card h3 {
-    font-size: 19px;
-    margin-bottom: 4px;
-}
-
-.field-card > span:not(.card-link) {
-    color: var(--primary);
-    font-size: 13px;
-}
-
-.field-card p {
-    font-size: 14px;
-    color: var(--text-secondary);
-    margin: 15px 0 22px;
-}
-
-.card-link {
-    color: var(--primary);
-    font-size: 14px;
-    font-weight: 700;
-    margin-top: auto;
+.theme-toggle:hover {
+  background: var(--secondary-button-hover);
+  color: var(--primary);
+  transform: rotate(12deg);
 }
 
 
-/* Individual Course Colors */
+/* =========================================
+   10. TYPOGRAPHY
+   ========================================= */
 
-.field-card:nth-child(1) {
-    --field-color: #A78BFA;
+h1,
+h2,
+h3 {
+  margin-top: 0;
+  line-height: 1.4;
 }
 
-.field-card:nth-child(2) {
-    --field-color: #42C9D9;
+h1 {
+  font-size: clamp(2rem, 4vw, 3rem);
 }
 
-.field-card:nth-child(3) {
-    --field-color: #C084FC;
+h2 {
+  font-size: clamp(1.4rem, 2.5vw, 2rem);
 }
 
-.field-card:nth-child(4) {
-    --field-color: #818CF8;
+p {
+  margin-top: 0;
 }
 
-
-/* Colored Top Line */
-
-.field-card::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 3px;
-    background: var(--field-color);
+.muted {
+  color: var(--text-secondary);
 }
 
-.field-card:hover img {
-    transform: scale(1.1);
-}
+.eyebrow {
+  display: inline-block;
 
-.field-card:hover {
-    transform: translateY(-8px);
-    border-color: var(--field-color);
-    box-shadow: 0 10px 30px rgba(104, 69, 197, 0.15);
+  color: var(--primary);
+
+  font-weight: 700;
+  letter-spacing: 1px;
 }
 
 
-/* 8. Career Cards */
+/* =========================================
+   11. PRIMARY BUTTONS
+   ========================================= */
 
-.careers-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  padding: 12px 22px;
+
+  border: 1px solid transparent;
+  border-radius: 12px;
+
+  background: var(--primary);
+  color: var(--primary-contrast);
+
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s ease;
 }
 
-.career-card {
-    display: flex;
-    flex-direction: column;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    padding: 28px;
-    box-shadow: var(--shadow);
-    transition: all 0.3s;
+.btn:hover {
+  background: var(--primary-hover);
+  color: var(--primary-contrast);
+
+  transform: translateY(-2px);
+  box-shadow: var(--button-shadow);
 }
 
-.career-card img {
-    width: 65px;
-    height: 65px;
-    object-fit: contain;
-    border-radius: 12px;
-    margin-bottom: 18px;
-}
-
-.career-card h3 {
-    font-size: 20px;
-}
-
-.career-card > span:not(.card-link) {
-    color: var(--primary);
-    font-size: 13px;
-}
-
-.career-card p {
-    color: var(--text-secondary);
-    font-size: 14px;
-    margin: 18px 0;
-}
-
-.skills {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 24px;
-}
-
-.skills span {
-    background: var(--surface-secondary);
-    color: var(--primary);
-    padding: 5px 12px;
-    border-radius: 8px;
-    font-size: 12px;
-}
-
-.career-card:hover {
-    transform: translateY(-8px);
-    border-color: var(--primary);
+.btn:active {
+  transform: translateY(0);
 }
 
 
-/* 9. Footer */
+/* =========================================
+   12. SECONDARY BUTTONS
+   ========================================= */
 
-.footer {
-    background: #100D1D;
-    color: #F5F1FF;
-    margin-top: 60px;
-    padding: 50px 5% 20px;
+.btn.secondary {
+  background: var(--secondary-button-bg);
+  color: var(--secondary-button-text);
+
+  border-color: var(--border);
 }
 
-.footer-content {
-    max-width: 1150px;
-    margin: auto;
+.btn.secondary:hover {
+  background: var(--secondary-button-hover);
+  color: var(--secondary-button-text);
 
-    display: grid;
-    grid-template-columns: 1.5fr 1fr 1fr;
-    gap: 40px;
+  border-color: var(--primary);
+
+  box-shadow: var(--button-shadow);
 }
 
-.footer-brand img {
-    width: 185px;
-    margin-bottom: 15px;
+
+/* =========================================
+   13. DISABLED BUTTONS
+   ========================================= */
+
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: not-allowed;
+
+  transform: none;
+  box-shadow: none;
 }
 
-.footer-brand p {
-    color: #C0B6D4;
-    font-size: 14px;
+
+/* =========================================
+   14. PANELS & CARDS
+   ========================================= */
+
+.panel {
+  background: var(--surface);
+
+  border: 1px solid var(--border);
+  border-radius: 18px;
+
+  box-shadow: var(--shadow);
+
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
 }
 
-.footer-brand .tagline {
-    color: #A78BFA;
-    text-align: right;
-    margin-bottom: 12px;
+.panel:hover {
+  border-color: var(--primary);
 }
 
-.footer-links h3 {
-    margin-bottom: 18px;
-    color: #A78BFA;
+
+/* =========================================
+   15. TAGS
+   ========================================= */
+
+.tag {
+  display: inline-block;
+  width: fit-content;
+
+  padding: 4px 12px;
+
+  border-radius: 30px;
+
+  background: var(--surface-secondary);
+  color: var(--primary);
+
+  font-size: 0.85rem;
 }
 
-.footer-links li {
-    margin-bottom: 10px;
+
+/* =========================================
+   16. NOTICES
+   ========================================= */
+
+.notice {
+  padding: 15px;
+
+  background: var(--surface-secondary);
+  color: var(--text);
+
+  border-inline-start: 4px solid var(--info);
+  border-radius: 10px;
 }
 
-.footer-links a {
-    color: #C0B6D4;
-    font-size: 14px;
-    transition: color 0.3s;
+.notice.error {
+  border-inline-start-color: var(--error);
 }
 
-.footer-links a:hover {
-    color: #42C9D9;
+
+/* =========================================
+   17. COMMON FORM ELEMENTS
+   ========================================= */
+
+input,
+select,
+textarea {
+  color: var(--text);
+  background: var(--surface);
 }
 
-.footer-bottom {
-    border-top: 1px solid #302747;
-    margin-top: 40px;
-    padding-top: 20px;
-    text-align: center;
-    color: #C0B6D4;
-    font-size: 12px;
+input::placeholder,
+textarea::placeholder {
+  color: var(--text-secondary);
+  opacity: 0.85;
 }
 
-[data-theme="dark"] .footer {
-    background: #090711;
-    border-top: 1px solid #302747;
+
+/* =========================================
+   18. FOOTER
+   ========================================= */
+
+.site-footer {
+  margin-top: 60px;
+  padding: 32px 0;
+
+  background: var(--surface);
+  color: var(--text);
+
+  border-top: 1px solid var(--border);
+
+  text-align: center;
+
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.site-footer strong {
+  color: var(--primary);
+  font-size: 1.25rem;
+}
+
+.site-footer p {
+  margin: 8px 0;
+}
+
+.site-footer small {
+  color: var(--text-secondary);
+}
+
+
+/* =========================================
+   19. REDUCED MOTION
+   ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
