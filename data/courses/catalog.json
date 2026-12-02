@@ -10,14 +10,14 @@
     },
     {
       "id": "web-technology",
-      "title": "Web Technology — IS231",
+      "title": "Web Technology",
       "description": "HTML, CSS, JavaScript, AJAX, Python and Django.",
       "status": "المحتوى قيد الإضافة",
       "track": "Academic Course"
     },
     {
       "id": "data-structures",
-      "title": "Data Structures — CS214",
+      "title": "Data Structures",
       "description": "هياكل البيانات والخوارزميات والتعقيد باستخدام C++.",
       "status": "المحتوى قيد الإضافة",
       "track": "Academic Course"

@@ -1,19 +1,11 @@
 
 /* =========================================
-   TechAtlas — Learning Templates
-   Founder: Mariam Said Hanafy
-
-   Used by:
-   - courses/index.html
-   - courses/lesson.html
+   TechAtlas — Shared Learning Styles
    ========================================= */
 
-
-/* =========================================
-   1. SHARED LEARNING LAYOUT
-   ========================================= */
-
-.learning-page {
+/* Wider learning area */
+.learning-page.wrap {
+  width: min(1240px, 94%);
   padding-block: 35px 60px;
 }
 
@@ -30,14 +22,13 @@
   color: var(--text-secondary);
 }
 
+/* Breadcrumb */
 .breadcrumb {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 9px;
-
   margin-bottom: 22px;
-
   color: var(--text-secondary);
   font-size: 0.9rem;
 }
@@ -51,11 +42,7 @@
   text-decoration: underline;
 }
 
-
-/* =========================================
-   2. COURSE OVERVIEW
-   ========================================= */
-
+/* Course overview */
 .course-overview {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 290px;
@@ -67,10 +54,6 @@
 .course-intro,
 .course-info {
   padding: 28px;
-}
-
-.course-intro h1 {
-  color: var(--text);
 }
 
 .course-description {
@@ -110,11 +93,7 @@
   margin-bottom: 8px;
 }
 
-
-/* =========================================
-   3. PROGRESS
-   ========================================= */
-
+/* Progress */
 .progress-card {
   padding: 24px;
 }
@@ -127,7 +106,6 @@
 .progress-number {
   display: block;
   margin-bottom: 12px;
-
   color: var(--primary);
   font-size: 2rem;
   font-weight: 800;
@@ -136,9 +114,7 @@
 .progress-track {
   width: 100%;
   height: 11px;
-
   overflow: hidden;
-
   border-radius: 30px;
   background: var(--surface-secondary);
 }
@@ -146,10 +122,8 @@
 .progress-fill {
   height: 100%;
   width: 0;
-
   border-radius: inherit;
   background: var(--primary);
-
   transition: width 0.35s ease;
 }
 
@@ -160,11 +134,7 @@
   font-size: 0.88rem;
 }
 
-
-/* =========================================
-   4. CURRICULUM / CHAPTERS
-   ========================================= */
-
+/* Curriculum chapters */
 .curriculum-heading {
   margin-bottom: 20px;
 }
@@ -187,7 +157,6 @@
   align-items: center;
   justify-content: space-between;
   gap: 15px;
-
   padding: 20px 24px;
   cursor: pointer;
   list-style: none;
@@ -212,20 +181,24 @@
   display: flex;
   flex-direction: column;
   gap: 4px;
+  min-width: 0;
 }
 
 .chapter-title strong {
   font-size: 1.08rem;
+  overflow-wrap: anywhere;
 }
 
 .chapter-title small {
   color: var(--text-secondary);
 }
 
+.chapter-title bdi {
+  unicode-bidi: isolate;
+}
+
 .lesson-list {
   display: grid;
-  gap: 0;
-
   border-top: 1px solid var(--border);
 }
 
@@ -234,9 +207,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 15px;
-
   padding: 15px 24px;
-
   border-bottom: 1px solid var(--border);
 }
 
@@ -258,6 +229,7 @@
 
 .lesson-item-title strong {
   font-size: 0.95rem;
+  overflow-wrap: anywhere;
 }
 
 .lesson-item a {
@@ -282,51 +254,89 @@
   opacity: 0.65;
 }
 
-.lesson-item.unavailable .lesson-state {
-  color: var(--text-secondary);
-}
-
 .lesson-state {
+  color: var(--text-secondary);
   font-size: 0.85rem;
   white-space: nowrap;
 }
 
-
 /* =========================================
-   5. LESSON PAGE GRID
+   Lesson layout — Wider sidebar
    ========================================= */
 
 .lesson-layout {
   display: grid;
-  grid-template-columns: 260px minmax(0, 1fr);
-  gap: 24px;
+  grid-template-columns: 320px minmax(0, 1fr);
   align-items: start;
+  gap: 28px;
 }
 
 .lesson-sidebar {
-  padding: 20px;
   position: sticky;
-  top: 100px;
-  max-height: calc(100vh - 120px);
+  top: 98px;
+  max-height: calc(100vh - 115px);
+  min-width: 0;
   overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+  padding: 20px;
 }
 
 .lesson-sidebar h2 {
-  font-size: 1.1rem;
-  margin-bottom: 16px;
+  margin: 0 0 14px;
+  font-size: 1rem;
 }
 
-.sidebar-links {
+/* Current chapter */
+.sidebar-current-title {
   display: grid;
   gap: 8px;
+  padding: 15px;
+  margin-bottom: 12px;
+  border-radius: 12px;
+  background: var(--surface-secondary);
+  border: 1px solid var(--border);
+}
+
+.sidebar-eyebrow {
+  color: var(--primary);
+  font-size: 0.79rem;
+  font-weight: 700;
+}
+
+.sidebar-current-title strong {
+  font-size: 0.98rem;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.sidebar-current-title bdi,
+.sidebar-links bdi,
+.sidebar-other-links bdi {
+  unicode-bidi: isolate;
+  overflow-wrap: anywhere;
+}
+
+/* Sidebar lesson links */
+.sidebar-links {
+  display: grid;
+  gap: 6px;
+}
+
+.sidebar-links a,
+.sidebar-links .locked {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 11px 12px;
+  border-radius: 10px;
+  line-height: 1.6;
+  font-size: 0.92rem;
 }
 
 .sidebar-links a {
-  display: block;
-  padding: 10px 12px;
-  border-radius: 9px;
   color: var(--text-secondary);
-  font-size: 0.9rem;
+  border: 1px solid transparent;
 }
 
 .sidebar-links a:hover {
@@ -337,24 +347,94 @@
 .sidebar-links a.active {
   background: var(--surface-secondary);
   color: var(--primary);
+  border-color: var(--primary);
   font-weight: 700;
 }
 
-.sidebar-links .locked {
-  padding: 10px 12px;
-  color: var(--text-secondary);
-  opacity: 0.6;
-  font-size: 0.9rem;
+.sidebar-links a.completed:not(.active) {
+  color: var(--text);
 }
 
+.sidebar-links .locked {
+  opacity: 0.58;
+  flex-wrap: wrap;
+}
+
+.sidebar-links .locked small {
+  font-size: 0.72rem;
+}
+
+.sidebar-check {
+  flex: none;
+  margin-inline-start: auto;
+  color: var(--success);
+  font-weight: bold;
+}
+
+/* Other chapters — collapsed by default */
+.sidebar-other {
+  margin-top: 20px;
+  border-top: 1px solid var(--border);
+  padding-top: 14px;
+}
+
+.sidebar-other summary {
+  cursor: pointer;
+  color: var(--primary);
+  font-weight: 700;
+  padding: 8px 0;
+}
+
+.sidebar-other-links {
+  display: grid;
+  gap: 5px;
+  margin-top: 8px;
+}
+
+.sidebar-other-links a,
+.sidebar-other-links .locked {
+  display: grid;
+  gap: 3px;
+  padding: 10px;
+  border-radius: 9px;
+  overflow-wrap: anywhere;
+  font-size: 0.88rem;
+}
+
+.sidebar-other-links a:hover {
+  color: var(--primary);
+  background: var(--surface-secondary);
+}
+
+.sidebar-other-links .locked {
+  color: var(--text-secondary);
+  opacity: 0.6;
+}
+
+.sidebar-other-links .locked small {
+  font-size: 0.76rem;
+}
+
+.sidebar-back {
+  display: inline-block;
+  margin-top: 18px;
+  padding: 10px 0;
+  color: var(--primary);
+  font-weight: 700;
+  font-size: 0.88rem;
+}
+
+.sidebar-back:hover {
+  text-decoration: underline;
+}
 
 /* =========================================
-   6. LESSON CONTENT
+   Lesson content
    ========================================= */
 
 .lesson-content {
   min-width: 0;
-  padding: 28px;
+  padding: 30px;
 }
 
 .lesson-content h1 {
@@ -363,15 +443,13 @@
 }
 
 .lesson-content h2 {
-  margin-top: 30px;
-  margin-bottom: 15px;
+  margin: 30px 0 15px;
   color: var(--primary);
   font-size: 1.4rem;
 }
 
 .lesson-content h3 {
-  margin-top: 22px;
-  margin-bottom: 10px;
+  margin: 22px 0 10px;
 }
 
 .lesson-content p {
@@ -398,10 +476,8 @@
 .lesson-note {
   padding: 18px;
   margin-block: 20px;
-
   border-inline-start: 4px solid var(--primary);
   border-radius: 10px;
-
   background: var(--surface-secondary);
 }
 
@@ -409,28 +485,17 @@
   border-inline-start-color: var(--error);
 }
 
-
-/* =========================================
-   7. CODE & EXAMPLES
-   ========================================= */
-
+/* Code */
 .code-block {
   direction: ltr;
   text-align: left;
-
   overflow-x: auto;
-
   margin-block: 18px;
   padding: 20px;
-
   border-radius: 12px;
-
   background: #100D24;
   color: #F5F1FF;
-
-  font-family: Consolas, "Courier New", monospace;
-  font-size: 0.9rem;
-  line-height: 1.7;
+  font: 0.9rem/1.7 Consolas, "Courier New", monospace;
   white-space: pre;
   tab-size: 2;
 }
@@ -438,20 +503,17 @@
 .inline-code {
   direction: ltr;
   unicode-bidi: isolate;
-
   padding: 2px 6px;
   border-radius: 5px;
-
   background: var(--surface-secondary);
   color: var(--primary);
-
   font-family: Consolas, monospace;
 }
 
+/* Examples */
 .example-box {
   padding: 22px;
   margin-block: 20px;
-
   background: var(--surface-secondary);
   border: 1px solid var(--border);
   border-radius: 12px;
@@ -462,11 +524,7 @@
   margin-top: 0;
 }
 
-
-/* =========================================
-   8. TABLES
-   ========================================= */
-
+/* Tables */
 .table-wrapper {
   overflow-x: auto;
   margin-block: 20px;
@@ -474,8 +532,8 @@
 
 .lesson-table {
   width: 100%;
-  border-collapse: collapse;
   min-width: 400px;
+  border-collapse: collapse;
 }
 
 .lesson-table th,
@@ -494,9 +552,8 @@
   background: var(--surface-secondary);
 }
 
-
 /* =========================================
-   9. QUIZZES
+   Quizzes
    ========================================= */
 
 .quiz-container {
@@ -534,12 +591,9 @@
   display: flex;
   align-items: center;
   gap: 12px;
-
   padding: 12px 14px;
-
   border: 1px solid var(--border);
   border-radius: 10px;
-
   background: var(--surface);
   cursor: pointer;
 }
@@ -571,19 +625,16 @@
   color: var(--primary);
 }
 
-
 /* =========================================
-   10. COMPLETION & NAVIGATION
+   Completion and navigation
    ========================================= */
 
 .lesson-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-
   margin-top: 32px;
   padding-top: 22px;
-
   border-top: 1px solid var(--border);
 }
 
@@ -598,45 +649,46 @@
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 12px;
-
   margin-top: 25px;
 }
-
-
-/* =========================================
-   11. EMPTY & ERROR STATES
-   ========================================= */
 
 .learning-message {
   padding: 24px;
   margin-block: 20px;
-
   text-align: center;
   color: var(--text-secondary);
 }
 
-
 /* =========================================
-   12. RESPONSIVE LAYOUT
+   Responsive
    ========================================= */
 
-@media (max-width: 900px) {
-  .course-overview {
-    grid-template-columns: 1fr;
+@media (max-width: 980px) {
+  .lesson-layout {
+    grid-template-columns: 275px minmax(0, 1fr);
+    gap: 18px;
   }
 
+  .lesson-sidebar {
+    padding: 16px;
+  }
+}
+
+@media (max-width: 760px) {
+  .course-overview,
   .lesson-layout {
     grid-template-columns: 1fr;
   }
 
   .lesson-sidebar {
     position: static;
-    max-height: none;
+    max-height: 320px;
   }
 }
 
 @media (max-width: 600px) {
-  .learning-page {
+  .learning-page.wrap {
+    width: 92%;
     padding-block: 22px 40px;
   }
 

@@ -1,0 +1,1741 @@
+
+{
+  "id": "chapter-03",
+  "title": "Transport Layer",
+  "reference": "Computer Networking: A Top-Down Approach — Kurose and Ross, 8th Edition, Chapter 3",
+  "lessons": {
+    "transport-intro": {
+      "title": "3.1 — Introduction and Transport-Layer Services",
+      "introduction": "في الفصل اللي فات اتعلمنا إزاي التطبيقات بتتواصل. دلوقتي هنفهم الطبقة اللي بتوصل بيانات التطبيقات لبعض، وإزاي TCP وUDP بيقدموا خدمات مختلفة.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "يعني إيه Transport Layer؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "الـTransport Layer موجودة بين Application Layer وNetwork Layer. مهمتها إنها تقدم Logical Communication بين الـProcesses الموجودة على أجهزة مختلفة. كلمة Logical معناها إن التطبيق بيتعامل كأن فيه قناة اتصال بينه وبين التطبيق التاني، رغم إن البيانات فعليًا بتمر على Routers وLinks كتير."
+        },
+        {
+          "type": "heading",
+          "text": "3.1.1 — Transport Layer vs Network Layer"
+        },
+        {
+          "type": "table",
+          "headers": ["Transport Layer", "Network Layer"],
+          "rows": [
+            ["Process-to-Process Communication", "Host-to-Host Communication"],
+            ["بتستخدم Ports لتوجيه البيانات للتطبيق المناسب.", "بتستخدم IP Addresses لتوجيه البيانات نحو الجهاز المناسب."],
+            ["بتشتغل في الـEnd Systems.", "بتشتغل في الـEnd Systems والـRouters."],
+            ["أمثلة: TCP وUDP.", "مثال: IP."]
+          ]
+        },
+        {
+          "type": "example",
+          "title": "مثال البيت والجوابات",
+          "text": "تخيلي جهاز الكمبيوتر عمارة فيها شقق، وكل شقة تطبيق. الـNetwork Layer توصل الجواب للعمارة الصح، والـTransport Layer تساعد في توصيله للشقة الصح. التشبيه ده بيساعدنا نفرق بين Host-to-Host وProcess-to-Process."
+        },
+        {
+          "type": "heading",
+          "text": "Encapsulation at the Transport Layer"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "الـApplication Process تنتج Message.",
+            "Transport Layer تستقبل البيانات.",
+            "الـTransport Protocol يضيف Header ويكوّن Segment.",
+            "الـNetwork Layer تغلف الـSegment داخل IP Datagram.",
+            "البيانات تنتقل خلال الشبكة.",
+            "عند الاستقبال، Transport Layer تسلم البيانات للـProcess المناسبة."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "3.1.2 — Transport Protocols in the Internet"
+        },
+        {
+          "type": "paragraph",
+          "text": "الإنترنت بيقدم بروتوكولين أساسيين في الـTransport Layer: TCP وUDP. الاتنين بيقدموا Multiplexing وDemultiplexing، لكن الفرق بينهم كبير في الخدمات الإضافية."
+        },
+        {
+          "type": "table",
+          "headers": ["TCP", "UDP"],
+          "rows": [
+            ["Connection-Oriented", "Connectionless"],
+            ["Reliable Data Transfer", "Best-Effort Delivery"],
+            ["In-Order Byte Stream", "Datagram-Based Communication"],
+            ["Flow Control", "مفيهوش Flow Control مدمج زي TCP."],
+            ["Congestion Control", "مفيهوش Congestion Control مدمج زي TCP."],
+            ["Header أكبر نسبيًا.", "Header بسيط حجمه 8 Bytes."]
+          ]
+        },
+        {
+          "type": "note",
+          "title": "خلي بالك",
+          "text": "UDP مش معناها إن البيانات مستحيل توصل صح؛ معناها إن البروتوكول نفسه مش بيضمن الوصول أو الترتيب أو إعادة الإرسال. التطبيق يقدر يضيف الآليات اللي محتاجها لوحده."
+        },
+        {
+          "type": "heading",
+          "text": "ملخص الدرس"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Transport Layer تقدم Logical Process-to-Process Communication.",
+            "Network Layer مسؤولة عن Host-to-Host Delivery.",
+            "Transport Layer بتشتغل داخل الـEnd Systems.",
+            "TCP وUDP بيقدموا خدمات مختلفة للتطبيقات."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "question": "The transport layer provides logical communication between:",
+          "options": [
+            "Application processes",
+            "Only routers",
+            "Physical cables",
+            "Only Ethernet switches"
+          ],
+          "correctIndex": 0,
+          "explanation": "الـTransport Layer بتربط Processes موجودة على أجهزة مختلفة."
+        },
+        {
+          "question": "Which layer provides host-to-host communication?",
+          "options": [
+            "Application",
+            "Network",
+            "Transport",
+            "Physical only"
+          ],
+          "correctIndex": 1,
+          "explanation": "Network Layer بتتعامل مع توصيل الـDatagrams بين الأجهزة."
+        },
+        {
+          "question": "Which transport protocol offers reliable, ordered data delivery?",
+          "options": ["UDP", "IP", "TCP", "DNS"],
+          "correctIndex": 2,
+          "explanation": "TCP بيقدم Reliable, In-Order Byte Stream."
+        },
+        {
+          "question": "Where are Internet transport protocols implemented?",
+          "options": [
+            "Only inside core routers",
+            "In end systems",
+            "Inside passive cables",
+            "Only at DNS root servers"
+          ],
+          "correctIndex": 1,
+          "explanation": "TCP وUDP بيتنفذوا عند الأجهزة الطرفية."
+        }
+      ]
+    },
+    "multiplexing-demultiplexing": {
+      "title": "3.2 — Multiplexing and Demultiplexing",
+      "introduction": "إزاي جهاز واحد يقدر يفتح متصفح، ويشغل لعبة، ويستقبل رسائل في نفس الوقت من غير البيانات ما تتلخبط؟ هنا بييجي دور Multiplexing وDemultiplexing.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "فكرة Multiplexing"
+        },
+        {
+          "type": "paragraph",
+          "text": "على جهازك ممكن يكون فيه Processes كتير بتستخدم الشبكة في نفس اللحظة. الـTransport Layer بتجمع البيانات الخارجة من Sockets مختلفة، وتضيف المعلومات المطلوبة لكل Segment، وبعدها تسلمها للـNetwork Layer. العملية دي اسمها Multiplexing."
+        },
+        {
+          "type": "heading",
+          "text": "Demultiplexing"
+        },
+        {
+          "type": "paragraph",
+          "text": "عند الجهاز المستقبل، البيانات بتوصل من الشبكة، والـTransport Layer بتفحص معلومات الـHeader عشان تحدد الـSocket اللي المفروض تستقبل البيانات. دي عملية Demultiplexing."
+        },
+        {
+          "type": "table",
+          "headers": ["Multiplexing", "Demultiplexing"],
+          "rows": [
+            ["بتحصل عند الإرسال.", "بتحصل عند الاستقبال."],
+            ["بتتعامل مع بيانات من Sockets مختلفة.", "بتوجه الـSegments للـSockets المناسبة."],
+            ["بتضيف معلومات Transport Header.", "بتستخدم معلومات الـHeader لتحديد الوجهة."]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Source Port and Destination Port"
+        },
+        {
+          "type": "paragraph",
+          "text": "الـTransport Header بيحتوي على Source Port Number وDestination Port Number. الـPorts أرقام طولها 16 bits، وبالتالي قيمها من 0 لحد 65535."
+        },
+        {
+          "type": "example",
+          "title": "تواصل مع Web Server",
+          "text": "Client ممكن يستخدم Source Port = 53124، ويبعث إلى Destination Port = 80 على Web Server. لما الـServer يستقبل البيانات، الـDestination Port بتساعده يحدد الخدمة المقصودة."
+        },
+        {
+          "type": "heading",
+          "text": "Connectionless Multiplexing and Demultiplexing"
+        },
+        {
+          "type": "paragraph",
+          "text": "في النموذج التعليمي لـUDP، الـSocket عند الاستقبال بتتحدد أساسًا باستخدام Destination IP Address وDestination Port Number. بالتالي UDP Datagrams جاية من مرسلين مختلفين لنفس الـDestination Socket ممكن تتسلم للـSocket نفسها."
+        },
+        {
+          "type": "example",
+          "title": "UDP Example",
+          "text": "Host A يبعث من Port 5001، وHost B يبعث من Port 6001، والاتنين إلى Server Port 12000. ممكن نفس UDP Socket على السيرفر تستقبل الرسالتين، وrecvfrom() ترجع عنوان المرسل مع كل رسالة."
+        },
+        {
+          "type": "heading",
+          "text": "Connection-Oriented Multiplexing and Demultiplexing"
+        },
+        {
+          "type": "paragraph",
+          "text": "في TCP بنميز اتصال معين باستخدام Four-Tuple مكوّنة من Source IP وSource Port وDestination IP وDestination Port. ده بيسمح للسيرفر يستقبل اتصالات متعددة على نفس Listening Port."
+        },
+        {
+          "type": "table",
+          "headers": ["Field", "Example"],
+          "rows": [
+            ["Source IP", "192.0.2.10"],
+            ["Source Port", "53124"],
+            ["Destination IP", "198.51.100.20"],
+            ["Destination Port", "80"]
+          ]
+        },
+        {
+          "type": "note",
+          "title": "سؤال مهم في الامتحان",
+          "text": "اتصالان TCP ممكن يستخدموا نفس Destination Port، ومع ذلك يفضلوا اتصالين مختلفين؛ لأن الـFour-Tuple مش متطابقة."
+        },
+        {
+          "type": "heading",
+          "text": "ملخص الدرس"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Multiplexing بتحضر بيانات التطبيقات المختلفة للإرسال.",
+            "Demultiplexing بتوصل البيانات للـSocket المناسبة.",
+            "UDP Demultiplexing بيعتمد على عنوان وPort الوجهة في النموذج الأساسي.",
+            "TCP Connection Socket بتميّزها Four-Tuple.",
+            "Ports أرقام 16-bit."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Multiplexing happens primarily at the:",
+          "options": [
+            "Sending host",
+            "Receiving router only",
+            "Physical cable",
+            "DNS root"
+          ],
+          "correctIndex": 0,
+          "explanation": "Multiplexing بتتعامل مع البيانات الخارجة من الـSockets المختلفة."
+        },
+        {
+          "question": "A TCP connection socket is identified by:",
+          "options": [
+            "Destination port only",
+            "Four-tuple of IPs and ports",
+            "Source MAC only",
+            "DNS record only"
+          ],
+          "correctIndex": 1,
+          "explanation": "TCP بتستخدم Source IP وPort وDestination IP وPort."
+        },
+        {
+          "question": "How many bits are used for a TCP or UDP port number?",
+          "options": ["8", "16", "32", "64"],
+          "correctIndex": 1,
+          "explanation": "الـPort Number طولها 16 bits."
+        },
+        {
+          "question": "Two TCP connections can use the same destination port because:",
+          "options": [
+            "TCP ignores ports",
+            "They can differ in source address or port",
+            "Every TCP connection is broadcast",
+            "Routers assign browser tabs"
+          ],
+          "correctIndex": 1,
+          "explanation": "اختلاف أي جزء مناسب من الـFour-Tuple يميز الاتصال."
+        }
+      ]
+    },
+    "udp": {
+      "title": "3.3 — Connectionless Transport: UDP",
+      "introduction": "هندرس UDP بالتفصيل: ليه بعض التطبيقات بتفضله، وإيه شكل الـHeader، وإزاي نحسب Checksum لاكتشاف الأخطاء.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "يعني إيه UDP؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "UDP اختصار User Datagram Protocol. هو بروتوكول Transport بسيط بيبعث Datagrams من غير ما يعمل Connection Establishment بالشكل الموجود في TCP."
+        },
+        {
+          "type": "heading",
+          "text": "Why Use UDP?"
+        },
+        {
+          "type": "list",
+          "items": [
+            "No Connection Establishment: مش محتاج TCP Handshake قبل إرسال Datagram.",
+            "Simple Header: الـHeader صغير نسبيًا.",
+            "No Built-in Congestion Control: التطبيق عنده مرونة أكبر، لكن لازم يراعي الشبكة.",
+            "Datagram Boundaries: كل رسالة UDP ليها حدود واضحة."
+          ]
+        },
+        {
+          "type": "note",
+          "title": "مهم جدًا",
+          "text": "UDP مفيهوش ضمان للتوصيل أو الترتيب أو منع التكرار. كمان مفيهوش آلية مدمجة لإعادة إرسال البيانات المفقودة. لكن التطبيقات تقدر تبني Reliability فوقه."
+        },
+        {
+          "type": "heading",
+          "text": "3.3.1 — UDP Segment Structure"
+        },
+        {
+          "type": "paragraph",
+          "text": "UDP Header طولها 8 Bytes، ومقسمة إلى أربع Fields، وكل Field طولها 16 bits."
+        },
+        {
+          "type": "table",
+          "headers": ["Field", "Size", "Purpose"],
+          "rows": [
+            ["Source Port", "16 bits", "رقم Port المرسل."],
+            ["Destination Port", "16 bits", "رقم Port المستقبل."],
+            ["Length", "16 bits", "الطول الكلي للـUDP Header والـData بالـBytes."],
+            ["Checksum", "16 bits", "اكتشاف بعض أخطاء البيانات أثناء النقل."]
+          ]
+        },
+        {
+          "type": "example",
+          "title": "UDP Length",
+          "text": "لو UDP Payload حجمها 100 Bytes، فالـUDP Length = 100 + 8 = 108 Bytes. خلي بالك إن ده طول UDP Datagram نفسها، مش طول IP Datagram بعد إضافة IP Header."
+        },
+        {
+          "type": "heading",
+          "text": "3.3.2 — UDP Checksum"
+        },
+        {
+          "type": "paragraph",
+          "text": "الـChecksum بتستخدم One's Complement Arithmetic على كلمات طولها 16 bits. المرسل بيجمع الكلمات، ويرجع أي Carry خارج الـ16 bits للنهاية، وبعدها يقلب كل الـBits. المستقبل يستخدم القيمة لاكتشاف الأخطاء المحتملة."
+        },
+        {
+          "type": "heading",
+          "text": "Steps for One's Complement Checksum"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "قسمي البيانات إلى 16-bit Words.",
+            "اجمعي الكلمات باستخدام One's Complement Addition.",
+            "لو فيه Carry خارج 16 bits ارجعي ضيفيه.",
+            "اقلبّي كل الـBits للحصول على Checksum.",
+            "عند الاستقبال، اجمعي الكلمات مع الـChecksum؛ النتيجة المتوقعة بدون خطأ مكتشف هي 16 واحدات."
+          ]
+        },
+        {
+          "type": "example",
+          "title": "Checksum Example — Hexadecimal",
+          "text": "مثال حسابي مبسط بكلمتين: Word 1 = 0x1234 وWord 2 = 0x1111. المجموع = 0x2345. نقلب الـ16 bits: Checksum = 0xDCBA. عند الاستقبال: 0x1234 + 0x1111 + 0xDCBA = 0xFFFF."
+        },
+        {
+          "type": "note",
+          "title": "تبسيط المثال",
+          "text": "حساب UDP Checksum الحقيقي بيشمل UDP Header والـData وPseudoheader من معلومات IP. المثال السابق هدفه نفهم عملية الجمع والقلب، مش حساب Datagram حقيقية كاملة."
+        },
+        {
+          "type": "heading",
+          "text": "Error Detection vs Error Correction"
+        },
+        {
+          "type": "paragraph",
+          "text": "UDP Checksum بتساعد تكتشف أخطاء، لكن مش بتصلح البيانات تلقائيًا ولا بتضمن اكتشاف كل الأخطاء الممكنة. اكتشاف الخطأ وإصلاحه حاجتين مختلفتين."
+        },
+        {
+          "type": "heading",
+          "text": "UDP Applications"
+        },
+        {
+          "type": "paragraph",
+          "text": "من الاستخدامات التقليدية UDP: بعض DNS Queries وتطبيقات الوقت الحقيقي. وبعض البروتوكولات الحديثة زي QUIC بتستخدم UDP كخدمة نقل أساسية وتضيف عليها خدمات أخرى."
+        },
+        {
+          "type": "heading",
+          "text": "ملخص الدرس"
+        },
+        {
+          "type": "list",
+          "items": [
+            "UDP بروتوكول Connectionless.",
+            "Header حجمها 8 Bytes.",
+            "الـLength بتشمل Header وPayload.",
+            "Checksum بتستخدم One's Complement Arithmetic.",
+            "UDP مش بتضمن Reliability أو Ordering بنفسها."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "question": "UDP header size is:",
+          "options": ["4 bytes", "8 bytes", "20 bytes", "32 bytes"],
+          "correctIndex": 1,
+          "explanation": "UDP Header = 4 Fields × 16 bits = 64 bits = 8 Bytes."
+        },
+        {
+          "question": "If UDP payload is 200 bytes, its Length field is:",
+          "options": ["200", "204", "208", "220"],
+          "correctIndex": 2,
+          "explanation": "200 + 8 = 208 Bytes."
+        },
+        {
+          "question": "UDP provides:",
+          "options": [
+            "Guaranteed ordered delivery",
+            "Built-in retransmission",
+            "Best-effort datagram delivery",
+            "Built-in TCP handshake"
+          ],
+          "correctIndex": 2,
+          "explanation": "UDP بتقدم Best-Effort Datagram Service."
+        },
+        {
+          "question": "The one's complement of 0x2345 is:",
+          "options": ["0x2345", "0xDCBA", "0xFFFF", "0x0000"],
+          "correctIndex": 1,
+          "explanation": "بنقلب الـ16 bits، فالقيمة تبقى 0xDCBA."
+        },
+        {
+          "question": "UDP checksum is primarily used for:",
+          "options": [
+            "Encryption",
+            "Error detection",
+            "Congestion avoidance",
+            "Connection setup"
+          ],
+          "correctIndex": 1,
+          "explanation": "Checksum هدفها اكتشاف الأخطاء، مش تشفير البيانات."
+        }
+      ]
+    },
+    "reliable-data-transfer": {
+      "title": "3.4 — Principles of Reliable Data Transfer",
+      "introduction": "ده من أهم دروس الفصل. هنبني فكرة Reliability خطوة بخطوة، وبعدها نقارن Stop-and-Wait وGo-Back-N وSelective Repeat بأمثلة تتبع.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "What Is Reliable Data Transfer?"
+        },
+        {
+          "type": "paragraph",
+          "text": "تخيلي إنك بتبعتي ملف، لكن بعض الـPackets ممكن تتفقد أو توصل فيها أخطاء. إزاي المرسل يتأكد إن المستقبل استلم البيانات صح؟ هنا بنستخدم آليات Reliability."
+        },
+        {
+          "type": "heading",
+          "text": "Core Reliability Mechanisms"
+        },
+        {
+          "type": "table",
+          "headers": ["Mechanism", "وظيفته"],
+          "rows": [
+            ["Checksum", "اكتشاف أخطاء في البيانات."],
+            ["Sequence Number", "تمييز الحزم الجديدة والمكررة وترتيبها."],
+            ["ACK", "تأكيد الاستلام."],
+            ["NAK", "الإبلاغ عن مشكلة في الاستلام في بروتوكولات بتستخدمه."],
+            ["Retransmission", "إعادة إرسال بيانات عند الاشتباه في فقدها أو تلفها."],
+            ["Timer", "تحديد وقت انتظار قبل إعادة الإرسال."]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "3.4.1 — rdt1.0"
+        },
+        {
+          "type": "paragraph",
+          "text": "نبدأ بنموذج قناة مثالية لا بتفقد Packets ولا بتغيّر Bits. هنا المرسل يبعث والمستقبل يستلم، ومش محتاجين آليات تصحيح أو إعادة إرسال."
+        },
+        {
+          "type": "heading",
+          "text": "rdt2.0"
+        },
+        {
+          "type": "paragraph",
+          "text": "دلوقتي نفترض إن الـBits ممكن يحصل فيها Corruption، لكن مفيش Packet Loss. نستخدم Checksum لاكتشاف الخطأ، وACK أو NAK عشان المستقبل يبلغ المرسل."
+        },
+        {
+          "type": "note",
+          "title": "مشكلة rdt2.0",
+          "text": "طب لو ACK أو NAK نفسها حصل فيها Corruption؟ المرسل مش هيعرف هل المستقبل استلم البيانات ولا لأ. محتاجين آلية تمنع تسليم البيانات المكررة للتطبيق."
+        },
+        {
+          "type": "heading",
+          "text": "rdt2.1 and Sequence Numbers"
+        },
+        {
+          "type": "paragraph",
+          "text": "بنضيف Sequence Number، وفي Stop-and-Wait يكفي أحيانًا استخدام 0 و1 بالتبادل. لو Packet اتكررت بسبب إعادة إرسال، المستقبل يقدر يعرف إنها Duplicate."
+        },
+        {
+          "type": "heading",
+          "text": "rdt2.2"
+        },
+        {
+          "type": "paragraph",
+          "text": "نسخة بتستغنى عن NAK الصريحة، وتعتمد على ACKs مرقمة. لو المستقبل استلم حاجة غير اللي كان مستنيها، ممكن يعيد ACK لآخر Packet صحيحة."
+        },
+        {
+          "type": "heading",
+          "text": "rdt3.0"
+        },
+        {
+          "type": "paragraph",
+          "text": "نضيف احتمال Packet Loss وACK Loss. المرسل يستخدم Timer؛ لو خلصت المهلة من غير تأكيد مناسب، يعيد إرسال الـPacket. الـSequence Numbers بتساعد المستقبل يكتشف التكرار."
+        },
+        {
+          "type": "example",
+          "title": "Stop-and-Wait Trace",
+          "text": "Sender يبعث Packet 0 → Receiver يستلم ويرسل ACK0 → Sender يستلم ACK0 ويبعت Packet 1 → ACK1 تتفقد → Timer يخلص → Sender يعيد Packet 1 → Receiver يعرف إنها Duplicate، فيتجنب تسليمها مرتين ويرجع ACK مناسب."
+        },
+        {
+          "type": "heading",
+          "text": "3.4.2 — Stop-and-Wait Performance"
+        },
+        {
+          "type": "paragraph",
+          "text": "لو المرسل يبعث Packet وبعدين يستنى ACK قبل اللي بعدها، الأداء ممكن يبقى ضعيف جدًا خصوصًا لو RTT كبير مقارنة بزمن إرسال الـPacket."
+        },
+        {
+          "type": "note",
+          "title": "Stop-and-Wait Utilization",
+          "text": "U_sender ≈ (L/R) / (RTT + L/R). النموذج ده بيفترض عدم الفقد، وACK Transmission Time وباقي التأخيرات مهملة."
+        },
+        {
+          "type": "example",
+          "title": "Utilization Example",
+          "text": "L/R = 1 ms، وRTT = 99 ms. إذن U = 1 / (99 + 1) = 0.01 = 1%. يعني المرسل مشغول بالإرسال حوالي 1% فقط من الوقت."
+        },
+        {
+          "type": "heading",
+          "text": "Pipelining"
+        },
+        {
+          "type": "paragraph",
+          "text": "بدل إرسال Packet واحدة والانتظار، نخلي المرسل يبعت عدة Packets قبل وصول ACKs. ده اسمه Pipelining، وبيساعد نستغل الـLink بصورة أفضل."
+        },
+        {
+          "type": "heading",
+          "text": "3.4.3 — Go-Back-N (GBN)"
+        },
+        {
+          "type": "paragraph",
+          "text": "في GBN المرسل عنده Sliding Window حجمها N، ويقدر يبعث لحد N Packets غير مؤكدة. الـReceiver في النموذج الأساسي بتقبل البيانات بالترتيب، ولو Packet ناقصة ترجع ACK تراكمي لآخر جزء وصل بالترتيب."
+        },
+        {
+          "type": "example",
+          "title": "GBN Trace — Packet Loss",
+          "text": "نفترض المرسل بعت Packets 0 و1 و2 و3. المستقبل استلم 0 و1، لكن Packet 2 ضاعت. Packet 3 وصلت خارج الترتيب، فيتم تجاهلها في GBN التقليدي، ويرجع ACK تراكمي حتى 1. لما Timer الخاص بأقدم Packet غير مؤكدة ينتهي، المرسل يعيد Packet 2 وكل الـPackets المرسلة بعدها واللي لسه غير مؤكدة، ومنها Packet 3."
+        },
+        {
+          "type": "note",
+          "title": "GBN — Cumulative ACK",
+          "text": "ACK تراكمي معناه إن التأكيد بيفيد إن كل Packets حتى رقم معين اتستلمت بالترتيب. في GBN المرسل بيستخدم Timer واحد عادة لأقدم Packet لسه غير مؤكدة."
+        },
+        {
+          "type": "heading",
+          "text": "3.4.4 — Selective Repeat (SR)"
+        },
+        {
+          "type": "paragraph",
+          "text": "في Selective Repeat، المستقبل يقدر يستقبل Packets خارج الترتيب ويخزنها في Buffer، ويرسل ACK لكل Packet سليمة. المرسل يعيد الحزم المفقودة أو التالفة حسب الحاجة، بدل ما يعيد كل اللي بعدها."
+        },
+        {
+          "type": "example",
+          "title": "Selective Repeat Trace",
+          "text": "المرسل بعت 0 و1 و2 و3. Packet 2 ضاعت، لكن 3 وصلت. المستقبل يخزن Packet 3 ويبعت ACK3. بعد Timeout لـPacket 2، المرسل يعيد 2 فقط. لما 2 توصل، المستقبل يقدر يسلم 2 و3 بالترتيب للتطبيق."
+        },
+        {
+          "type": "table",
+          "headers": ["Go-Back-N", "Selective Repeat"],
+          "rows": [
+            ["ACKs تراكمية.", "ACK لكل Packet في النموذج الأساسي."],
+            ["Receiver يتجاهل Out-of-Order Packets.", "Receiver يخزن Out-of-Order Packets."],
+            ["يعيد الأقدم المفقودة وما بعدها من غير المؤكد.", "يعيد الـPackets المفقودة أو المشكوك فيها."],
+            ["Receiver Buffer أبسط.", "Receiver Buffer أعقد نسبيًا."],
+            ["غالبًا Timer لأقدم Packet معلقة.", "Logical Timer لكل Packet معلقة."]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Sequence Number Space"
+        },
+        {
+          "type": "paragraph",
+          "text": "لو Sequence Number Field فيها k bits، فعدد القيم الممكنة = 2^k. مع إعادة استخدام الأرقام دوريًا، لازم نختار Window Size مناسبة عشان ما نخلطش بين Packet قديمة وPacket جديدة بنفس الرقم."
+        },
+        {
+          "type": "note",
+          "title": "Selective Repeat Window Rule",
+          "text": "في النموذج القياسي لـSelective Repeat، لازم Window Size ≤ 2^(k-1) عشان نتجنب الالتباس بين الحزم الجديدة والمكررة عند استخدام Sequence Numbers دائرية."
+        },
+        {
+          "type": "example",
+          "title": "SR Window Size Problem",
+          "text": "لو k = 3 bits، فـSequence Number Space = 2^3 = 8 أرقام من 0 إلى 7. إذن أكبر Window Size مسموح بها في SR القياسي = 8 / 2 = 4."
+        },
+        {
+          "type": "heading",
+          "text": "ملخص الدرس"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Reliability بتستخدم Checksum وACKs وSequence Numbers وTimers.",
+            "rdt3.0 بتتعامل مع Corruption وLoss.",
+            "Stop-and-Wait سهل لكن أداؤه ممكن يكون ضعيفًا.",
+            "Pipelining بتحسن الاستفادة من الوصلة.",
+            "GBN ممكن تعيد مجموعة Packets.",
+            "SR تعيد Packet محددة وتخزن Out-of-Order Packets."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which mechanism helps distinguish new packets from duplicates?",
+          "options": [
+            "Sequence number",
+            "Screen resolution",
+            "DNS hostname",
+            "File extension"
+          ],
+          "correctIndex": 0,
+          "explanation": "Sequence Numbers بتساعد نميز بين الحزم الجديدة والمكررة."
+        },
+        {
+          "question": "What does rdt3.0 add to handle packet loss?",
+          "options": [
+            "A timer and retransmission mechanism",
+            "A web browser",
+            "A DNS cache",
+            "A new physical cable"
+          ],
+          "correctIndex": 0,
+          "explanation": "الـTimer بيساعد المرسل يقرر إمتى يعيد الإرسال."
+        },
+        {
+          "question": "Which protocol buffers out-of-order packets?",
+          "options": [
+            "Traditional Go-Back-N receiver",
+            "Selective Repeat receiver",
+            "Stop-and-Wait only",
+            "IP addressing"
+          ],
+          "correctIndex": 1,
+          "explanation": "SR Receiver بتخزن Out-of-Order Packets."
+        },
+        {
+          "question": "In GBN, when packet 2 is lost and 3 was sent, a timeout for 2 can cause:",
+          "options": [
+            "Retransmission of 2 and later unacknowledged packets",
+            "No retransmission",
+            "Only a DNS lookup",
+            "A new Ethernet address"
+          ],
+          "correctIndex": 0,
+          "explanation": "GBN بتعيد من أقدم Packet غير مؤكدة وما بعدها مما أُرسل ولم يتأكد."
+        },
+        {
+          "question": "With a 3-bit sequence number, the maximum standard SR window size is:",
+          "options": ["2", "4", "8", "16"],
+          "correctIndex": 1,
+          "explanation": "2^3 = 8، ونصفها = 4."
+        },
+        {
+          "question": "If L/R = 1 ms and RTT = 99 ms, stop-and-wait utilization is approximately:",
+          "options": ["1%", "10%", "50%", "99%"],
+          "correctIndex": 0,
+          "explanation": "1 / (99 + 1) = 0.01 = 1%."
+        }
+      ]
+    },
+    "tcp": {
+      "title": "3.5 — Connection-Oriented Transport: TCP",
+      "introduction": "هنا هنطبق المبادئ اللي اتعلمناها على TCP: الـSegments، والـSequence Numbers، والـACKs، وحساب RTT، وFlow Control، وThree-Way Handshake.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "3.5.1 — The TCP Connection"
+        },
+        {
+          "type": "paragraph",
+          "text": "TCP بروتوكول Connection-Oriented. قبل تبادل بيانات التطبيق بصورة عادية، طرفا الاتصال بيعملوا Connection Establishment. TCP بتقدم Full-Duplex Communication، يعني كل طرف يقدر يبعث ويستقبل بيانات."
+        },
+        {
+          "type": "heading",
+          "text": "TCP Byte Stream"
+        },
+        {
+          "type": "paragraph",
+          "text": "TCP بتتعامل مع البيانات كسلسلة مرتبة من Bytes. بعكس UDP، مش بتحافظ على حدود الرسائل اللي التطبيق اختارها. لو التطبيق بعت رسالتين، المستقبل مش مضمون يستقبلهما في عمليتي recv منفصلتين."
+        },
+        {
+          "type": "heading",
+          "text": "MSS — Maximum Segment Size"
+        },
+        {
+          "type": "paragraph",
+          "text": "TCP بتقسم الـByte Stream إلى Segments. MSS بتحدد الحد الأقصى المعتاد لحجم TCP Payload داخل Segment، من غير حساب TCP Header. أما MTU فبتخص حجم الـPacket على الـLink."
+        },
+        {
+          "type": "example",
+          "title": "MSS Example",
+          "text": "لو Ethernet MTU = 1500 Bytes، وIPv4 Header = 20 Bytes، وTCP Header = 20 Bytes، فـMSS المعتادة في السيناريو ده = 1500 - 20 - 20 = 1460 Bytes، بافتراض عدم وجود Options إضافية."
+        },
+        {
+          "type": "heading",
+          "text": "3.5.2 — TCP Segment Structure"
+        },
+        {
+          "type": "table",
+          "headers": ["Field", "Purpose"],
+          "rows": [
+            ["Source and Destination Ports", "تحديد أطراف الاتصال على مستوى التطبيقات."],
+            ["Sequence Number", "رقم أول Data Byte داخل الـSegment."],
+            ["Acknowledgment Number", "رقم الـByte التالية المتوقعة."],
+            ["Header Length", "طول TCP Header."],
+            ["Flags", "زي SYN وACK وFIN وRST."],
+            ["Receive Window", "معلومات Flow Control."],
+            ["Checksum", "اكتشاف أخطاء في الـSegment."],
+            ["Options", "إعدادات إضافية مثل MSS وWindow Scaling."]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "TCP Sequence Numbers"
+        },
+        {
+          "type": "paragraph",
+          "text": "في TCP الـSequence Numbers بترقم Bytes، مش Packets. رقم الـSequence Number في Segment هو رقم أول Byte من بياناتها ضمن الـByte Stream."
+        },
+        {
+          "type": "example",
+          "title": "Sequence Number Example",
+          "text": "لو Segment أول Data Byte فيها رقمه 1000، وحملت 500 Bytes، فالـSequence Number = 1000، وأرقام البيانات من 1000 إلى 1499. الـSegment التالية ممكن تبدأ بـSequence Number = 1500."
+        },
+        {
+          "type": "heading",
+          "text": "TCP Acknowledgment Number"
+        },
+        {
+          "type": "paragraph",
+          "text": "الـAcknowledgment Number في TCP بيمثل رقم الـByte التالية اللي المستقبل منتظرها. لو استلم كل البيانات بالترتيب لحد Byte 1499، هيبعت ACK Number = 1500."
+        },
+        {
+          "type": "note",
+          "title": "Cumulative Acknowledgments",
+          "text": "في TCP، ACK Number = 1500 معناها إن كل الـBytes قبل 1500 وصلت بالترتيب. مش معناها إن المستقبل استلم Byte رقم 1500 نفسها."
+        },
+        {
+          "type": "heading",
+          "text": "3.5.3 — Round-Trip Time Estimation"
+        },
+        {
+          "type": "paragraph",
+          "text": "SampleRTT هو الزمن من إرسال Segment لحد وصول ACK مناسبة. ولأن القياسات بتتغير، TCP بتستخدم EstimatedRTT عشان تعمل متوسط موزون يعتمد على القياسات الجديدة والقديمة."
+        },
+        {
+          "type": "note",
+          "title": "EstimatedRTT Formula",
+          "text": "EstimatedRTT = (1 - α) × PreviousEstimatedRTT + α × SampleRTT. القيمة المستخدمة في الكتاب α = 0.125."
+        },
+        {
+          "type": "example",
+          "title": "EstimatedRTT Problem",
+          "text": "لو PreviousEstimatedRTT = 100 ms وSampleRTT = 140 ms، إذن NewEstimatedRTT = 0.875 × 100 + 0.125 × 140 = 87.5 + 17.5 = 105 ms."
+        },
+        {
+          "type": "heading",
+          "text": "DevRTT and TimeoutInterval"
+        },
+        {
+          "type": "note",
+          "title": "RTT Variation Formulas",
+          "text": "DevRTT = (1 - β) × PreviousDevRTT + β × |SampleRTT - EstimatedRTT|، حيث β = 0.25. والصيغة الأساسية للـTimeoutInterval = EstimatedRTT + 4 × DevRTT، مع مراعاة حدود وإجراءات إضافية في التنفيذ الفعلي."
+        },
+        {
+          "type": "example",
+          "title": "Complete RTT Problem",
+          "text": "PreviousDevRTT = 20 ms، وSampleRTT = 140 ms، وNewEstimatedRTT = 105 ms. إذن NewDevRTT = 0.75 × 20 + 0.25 × |140 - 105| = 15 + 8.75 = 23.75 ms. TimeoutInterval = 105 + 4 × 23.75 = 200 ms."
+        },
+        {
+          "type": "heading",
+          "text": "3.5.4 — Reliable Data Transfer in TCP"
+        },
+        {
+          "type": "paragraph",
+          "text": "TCP بتستخدم ACKs وTimers وSequence Numbers وRetransmissions. لو Segment اتفقدت، المرسل ممكن يعيدها بعد Timeout، أو باستخدام Fast Retransmit في حالات معينة."
+        },
+        {
+          "type": "heading",
+          "text": "Fast Retransmit"
+        },
+        {
+          "type": "paragraph",
+          "text": "في نموذج TCP الكلاسيكي اللي الكتاب بيشرحه، وصول 3 Duplicate ACKs لنفس الـACK Number ممكن يخلي المرسل يعيد الـSegment المفقودة قبل انتهاء الـTimer."
+        },
+        {
+          "type": "example",
+          "title": "Fast Retransmit Trace",
+          "text": "لو المستقبل منتظر Byte 1000، لكن وصلت بيانات بعده وفيه فجوة، ممكن يكرر ACK1000. لما المرسل يستقبل 3 Duplicate ACKs، يقدر يستنتج إن بيانات البداية مفقودة غالبًا ويعيد إرسالها."
+        },
+        {
+          "type": "heading",
+          "text": "3.5.5 — Flow Control"
+        },
+        {
+          "type": "paragraph",
+          "text": "لو المرسل سريع والمستقبل بطيء في قراءة البيانات من Receive Buffer، ممكن الـBuffer تتملي. Flow Control بتساعد المرسل ما يبعثش كمية بيانات أكبر من قدرة المستقبل المتاحة."
+        },
+        {
+          "type": "note",
+          "title": "Receive Window Formula",
+          "text": "rwnd = RcvBuffer - (LastByteRcvd - LastByteRead). دي مساحة الـBuffer المتاحة حسب النموذج المذكور في الكتاب."
+        },
+        {
+          "type": "example",
+          "title": "Flow Control Problem",
+          "text": "RcvBuffer = 8000 Bytes، وLastByteRcvd = 5500، وLastByteRead = 3500. البيانات المخزنة = 5500 - 3500 = 2000 Bytes. إذن rwnd = 8000 - 2000 = 6000 Bytes."
+        },
+        {
+          "type": "heading",
+          "text": "Flow Control vs Congestion Control"
+        },
+        {
+          "type": "table",
+          "headers": ["Flow Control", "Congestion Control"],
+          "rows": [
+            ["حماية Receive Buffer عند المستقبل.", "حماية الشبكة من الازدحام الشديد."],
+            ["بيعتمد على rwnd.", "بيعتمد على cwnd وآليات أخرى."],
+            ["مرتبط بقدرة المستقبل.", "مرتبط بحالة مسار الشبكة."]
+          ]
+        },
+        {
+          "type": "note",
+          "title": "Combined Window Limit",
+          "text": "في النموذج الأساسي: Outstanding Unacknowledged Data ≤ min(cwnd, rwnd). يعني لازم نراعي مساحة المستقبل وحالة الازدحام معًا."
+        },
+        {
+          "type": "heading",
+          "text": "3.5.6 — TCP Connection Management"
+        },
+        {
+          "type": "paragraph",
+          "text": "TCP بتبدأ الاتصال باستخدام Three-Way Handshake. التبادل ده بيساعد الطرفين يتفقوا على إنشاء الاتصال وأرقام البداية."
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "Client → Server: SYN، ومعاه Client Initial Sequence Number.",
+            "Server → Client: SYN + ACK، وAcknowledgment لرقم العميل زائد 1.",
+            "Client → Server: ACK، وAcknowledgment لرقم السيرفر زائد 1.",
+            "بعد اكتمال الـHandshake، الاتصال جاهز لتبادل بيانات التطبيق."
+          ]
+        },
+        {
+          "type": "example",
+          "title": "Three-Way Handshake Numbers",
+          "text": "Client يرسل SYN Seq=100. Server يرد SYN-ACK Seq=500 وAck=101. Client يرسل ACK Seq=101 وAck=501. لاحظي إن SYN بتستهلك Sequence Number واحدة."
+        },
+        {
+          "type": "heading",
+          "text": "Closing a TCP Connection"
+        },
+        {
+          "type": "paragraph",
+          "text": "إغلاق TCP الطبيعي بيستخدم FIN وACK، وممكن كل اتجاه من اتجاهي الاتصال يتقفل بصورة مستقلة. وفي بعض حالات الإغلاق أو الأخطاء بيُستخدم RST."
+        },
+        {
+          "type": "heading",
+          "text": "ملخص TCP"
+        },
+        {
+          "type": "list",
+          "items": [
+            "TCP بروتوكول Connection-Oriented وFull-Duplex.",
+            "Sequence Numbers بترقم Bytes.",
+            "ACK بتحدد الـByte التالية المتوقعة.",
+            "RTT Estimation بتساعد في تحديد Timeout.",
+            "Flow Control بتستخدم Receive Window.",
+            "Three-Way Handshake بتنشئ الاتصال.",
+            "Timeout وFast Retransmit بيساعدوا في الاسترداد من الفقد."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "question": "TCP sequence numbers count:",
+          "options": ["Packets", "Bytes", "Routers", "Connections"],
+          "correctIndex": 1,
+          "explanation": "TCP Sequence Numbers بتحدد مواقع الـBytes في الـByte Stream."
+        },
+        {
+          "question": "If a segment starts at sequence number 1000 and carries 500 bytes, the next expected byte is:",
+          "options": ["1001", "1499", "1500", "2000"],
+          "correctIndex": 2,
+          "explanation": "الـBytes من 1000 إلى 1499، فالتالية 1500."
+        },
+        {
+          "question": "Previous EstimatedRTT is 100 ms, SampleRTT is 140 ms and alpha is 0.125. New EstimatedRTT is:",
+          "options": ["100 ms", "105 ms", "120 ms", "140 ms"],
+          "correctIndex": 1,
+          "explanation": "0.875 × 100 + 0.125 × 140 = 105 ms."
+        },
+        {
+          "question": "Flow control is primarily intended to:",
+          "options": [
+            "Protect receiver buffer capacity",
+            "Choose DNS names",
+            "Compress videos",
+            "Replace IP routing"
+          ],
+          "correctIndex": 0,
+          "explanation": "Flow Control بتحمي Receive Buffer من وصول بيانات أكثر من المتاح."
+        },
+        {
+          "question": "TCP establishes a connection using:",
+          "options": [
+            "One-way message",
+            "Two unrelated DNS queries",
+            "Three-way handshake",
+            "Four UDP datagrams"
+          ],
+          "correctIndex": 2,
+          "explanation": "SYN ثم SYN-ACK ثم ACK."
+        },
+        {
+          "question": "Fast Retransmit in the classic TCP model may occur after:",
+          "options": [
+            "One HTTP request",
+            "Three duplicate ACKs",
+            "One DNS response",
+            "Two FIN flags"
+          ],
+          "correctIndex": 1,
+          "explanation": "3 Duplicate ACKs ممكن تحفز إعادة الإرسال قبل الـTimeout."
+        }
+      ]
+    },
+    "congestion-principles": {
+      "title": "3.6 — Principles of Congestion Control",
+      "introduction": "هنفهم ليه الشبكة ممكن تزحم، وإيه اللي بيحصل لما أجهزة كتير تبعت أسرع من قدرة الـRouters والـLinks.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "What Is Network Congestion?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Congestion بتحصل لما الضغط على موارد الشبكة يزيد بشكل يخلي الـQueues تكبر، والتأخير يزيد، وممكن يحصل Packet Loss. مش معنى إننا بنبعت أكتر إن البيانات المفيدة هتوصل أسرع دائمًا."
+        },
+        {
+          "type": "heading",
+          "text": "3.6.1 — Causes and Costs of Congestion"
+        },
+        {
+          "type": "paragraph",
+          "text": "لو الـPackets بتوصل إلى Router أسرع من قدرتها على الخروج من الـOutgoing Link لفترة طويلة، هتتراكم في الـBuffer. ولو الـBuffer محدود ووصل لأقصى سعته، Packets ممكن تتفقد."
+        },
+        {
+          "type": "heading",
+          "text": "Scenario 1 — Increasing Queuing Delay"
+        },
+        {
+          "type": "paragraph",
+          "text": "في نموذج Router عنده Buffer كبيرة، زيادة الحمل بالقرب من قدرة الرابط بتخلي متوسط Queuing Delay يكبر جدًا. حتى لو مفيش Loss في النموذج، المستخدم ممكن يلاحظ بطئًا شديدًا."
+        },
+        {
+          "type": "heading",
+          "text": "Scenario 2 — Retransmissions"
+        },
+        {
+          "type": "paragraph",
+          "text": "لما Packets تتفقد بسبب ازدحام، المرسل ممكن يعيد إرسالها. إعادة الإرسال مفيدة لتعويض الفقد، لكنها كمان بتستهلك Bandwidth إضافية. ولو Timer قصير زيادة ممكن نعيد Packet كانت متأخرة فقط، مش مفقودة."
+        },
+        {
+          "type": "heading",
+          "text": "Scenario 3 — Multihop Congestion"
+        },
+        {
+          "type": "paragraph",
+          "text": "لو Packet عبرت عدة Links وبعدين اتفقدت عند Router متأخر في المسار، الموارد اللي استهلكتها على الـLinks السابقة ضاعت من غير ما توصل بيانات مفيدة للتطبيق."
+        },
+        {
+          "type": "table",
+          "headers": ["Cost", "Explanation"],
+          "rows": [
+            ["Long Queues", "زيادة Queuing Delay."],
+            ["Packet Loss", "ضياع Packets عند امتلاء الـBuffers."],
+            ["Retransmission Overhead", "استهلاك سعة في إعادة إرسال البيانات."],
+            ["Wasted Upstream Resources", "استهلاك موارد لنقل Packets تُفقد لاحقًا."],
+            ["Congestion Collapse", "حالة شديدة يقل فيها معدل توصيل البيانات المفيدة رغم زيادة الحمل."]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "3.6.2 — Congestion Control Approaches"
+        },
+        {
+          "type": "table",
+          "headers": ["End-to-End", "Network-Assisted"],
+          "rows": [
+            ["الـEndpoints تستنتج الازدحام من Loss أو Delay أو مؤشرات أخرى.", "الشبكة بتقدم Feedback عن وجود ازدحام."],
+            ["مثال: Classic TCP Loss-Based Control.", "مثال: Explicit Congestion Notification — ECN."]
+          ]
+        },
+        {
+          "type": "note",
+          "title": "الفرق عن Flow Control",
+          "text": "Flow Control بتحمي المستقبل، لكن Congestion Control بتحاول تحمي مسار الشبكة. الاتنين ممكن يقللوا إرسال البيانات، لكن لأسباب مختلفة."
+        },
+        {
+          "type": "example",
+          "title": "Example",
+          "text": "لو Link بتقدر تنقل 10 Mbps، والمرسلون مجتمعون بيعرضوا 20 Mbps باستمرار، مش معنى كده إن الرابط هينقل 20 Mbps. ممكن يحصل انتظار وفقد وإعادة إرسال، ومعدل البيانات المفيدة يبقى أقل من السعة النظرية."
+        },
+        {
+          "type": "heading",
+          "text": "ملخص الدرس"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Congestion بتحصل عند الضغط على موارد الشبكة.",
+            "Queues الكبيرة بتزود Delay.",
+            "Buffer Overflow ممكن يسبب Packet Loss.",
+            "Retransmissions غير الضرورية بتستهلك Bandwidth.",
+            "Congestion Control ممكن تكون End-to-End أو Network-Assisted."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "question": "A common symptom of congestion is:",
+          "options": [
+            "Increasing queuing delay",
+            "Unlimited bandwidth",
+            "Guaranteed zero loss",
+            "Smaller physical distance"
+          ],
+          "correctIndex": 0,
+          "explanation": "مع زيادة الحمل على الرابط، الـQueue ممكن تكبر والتأخير يزيد."
+        },
+        {
+          "question": "When a router buffer is full, new packets may be:",
+          "options": [
+            "Dropped",
+            "Automatically encrypted",
+            "Converted to DNS records",
+            "Stored forever"
+          ],
+          "correctIndex": 0,
+          "explanation": "Buffer Overflow ممكن يؤدي إلى Packet Loss."
+        },
+        {
+          "question": "Unnecessary retransmissions can:",
+          "options": [
+            "Consume additional network capacity",
+            "Guarantee no congestion",
+            "Remove all queues",
+            "Increase the physical link rate"
+          ],
+          "correctIndex": 0,
+          "explanation": "النسخ المكررة بتستهلك Bandwidth بدون زيادة مماثلة في البيانات المفيدة."
+        },
+        {
+          "question": "ECN is an example of:",
+          "options": [
+            "Network-assisted congestion notification",
+            "Video encoding",
+            "DNS caching",
+            "Mail retrieval"
+          ],
+          "correctIndex": 0,
+          "explanation": "ECN بتسمح للشبكة تشير لوجود ازدحام."
+        }
+      ]
+    },
+    "tcp-congestion-control": {
+      "title": "3.7 — TCP Congestion Control",
+      "introduction": "هنفهم إزاي TCP بتحدد كمية البيانات المسموح إرسالها، وإيه اللي بيحصل في Slow Start وCongestion Avoidance وFast Recovery.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Congestion Window — cwnd"
+        },
+        {
+          "type": "paragraph",
+          "text": "الـTCP Sender بتحتفظ بمتغير اسمه Congestion Window أو cwnd. ده بيحدد جزءًا من الحد الأقصى للبيانات اللي ممكن تكون مرسلة ولسه مستنين ACK ليها."
+        },
+        {
+          "type": "note",
+          "title": "Important Window Formula",
+          "text": "LastByteSent - LastByteAcked ≤ min(cwnd, rwnd). في نموذج مبسط ومع توفر بيانات كفاية، Sending Rate ≈ cwnd / RTT."
+        },
+        {
+          "type": "example",
+          "title": "Sending Rate Example",
+          "text": "لو cwnd = 12000 Bytes وRTT = 0.1 second، فالمعدل التقريبي = 12000 / 0.1 = 120000 Bytes/s = 960000 bits/s = 0.96 Mbps، مع إهمال عوامل الأداء الأخرى."
+        },
+        {
+          "type": "heading",
+          "text": "3.7.1 — Classic TCP Congestion Control"
+        },
+        {
+          "type": "paragraph",
+          "text": "TCP الكلاسيكية بتستخدم فكرة إن المرسل يزود المعدل تدريجيًا لما الشبكة بتنجح في توصيل البيانات، ويقلله لما تظهر علامات ازدحام. من الآليات المهمة Slow Start وCongestion Avoidance وFast Recovery."
+        },
+        {
+          "type": "heading",
+          "text": "Slow Start"
+        },
+        {
+          "type": "paragraph",
+          "text": "في النموذج التعليمي للكتاب، TCP ممكن تبدأ بـcwnd = 1 MSS. كل ACK جديدة بتزود cwnd بمقدار MSS، وبالتالي حجم الـWindow ممكن يتضاعف تقريبًا كل RTT."
+        },
+        {
+          "type": "example",
+          "title": "Slow Start Growth",
+          "text": "لو بدأنا cwnd = 1 MSS، ومع افتراض ACK لكل Segment وعدم وجود Loss، يبقى بعد RTT تقريبًا 2 MSS، وبعدها 4 MSS، وبعدها 8 MSS. النمو أُسّي تقريبًا."
+        },
+        {
+          "type": "heading",
+          "text": "ssthresh"
+        },
+        {
+          "type": "paragraph",
+          "text": "ssthresh اختصار Slow Start Threshold. لما cwnd توصل للـThreshold، TCP تسيب النمو الأُسّي وتدخل Congestion Avoidance في النموذج الكلاسيكي."
+        },
+        {
+          "type": "heading",
+          "text": "Congestion Avoidance"
+        },
+        {
+          "type": "paragraph",
+          "text": "في Congestion Avoidance الزيادة بتبقى أبطأ: تقريبًا MSS واحدة لكل RTT، بدل التضاعف. ده اسمه Additive Increase."
+        },
+        {
+          "type": "example",
+          "title": "Congestion Avoidance Growth",
+          "text": "لو cwnd = 8 MSS وبدأنا Congestion Avoidance، فممكن تكون 9 MSS بعد RTT، ثم 10 MSS، ثم 11 MSS، بافتراض ظروف مستقرة."
+        },
+        {
+          "type": "heading",
+          "text": "AIMD"
+        },
+        {
+          "type": "paragraph",
+          "text": "AIMD اختصار Additive Increase, Multiplicative Decrease. يعني نزوّد الـWindow تدريجيًا، وعند اكتشاف ازدحام نقللها بنسبة كبيرة، غالبًا للنصف في المثال الكلاسيكي المناسب."
+        },
+        {
+          "type": "heading",
+          "text": "Timeout Event"
+        },
+        {
+          "type": "paragraph",
+          "text": "لو حصل Timeout في نموذج TCP Reno الكلاسيكي، بنحدث ssthresh إلى نصف cwnd السابقة تقريبًا، ونرجّع cwnd إلى 1 MSS، ثم نبدأ Slow Start من جديد."
+        },
+        {
+          "type": "example",
+          "title": "Timeout Problem",
+          "text": "لو cwnd قبل الـTimeout كانت 16 MSS، يبقى ssthresh = 8 MSS، وcwnd ترجع إلى 1 MSS. بعد كده Slow Start تنمو لحد الـThreshold."
+        },
+        {
+          "type": "heading",
+          "text": "Three Duplicate ACKs and Fast Recovery"
+        },
+        {
+          "type": "paragraph",
+          "text": "في TCP Reno الكلاسيكية، لو وصلت 3 Duplicate ACKs، المرسل يعمل Fast Retransmit، ويضبط ssthresh لنصف cwnd السابقة، ويدخل Fast Recovery. أثناء Fast Recovery بيحصل Window Inflation مؤقتة، وبعد ACK مناسبة يرجع لـCongestion Avoidance."
+        },
+        {
+          "type": "example",
+          "title": "Fast Recovery Example",
+          "text": "لو cwnd = 16 MSS عند وصول 3 Duplicate ACKs، يبقى ssthresh = 8 MSS، وتصبح cwnd مؤقتًا 8 + 3 = 11 MSS في نموذج Reno الموضح بالكتاب. بعد وصول ACK مناسبة للبيانات المعاد إرسالها، يمكن الرجوع إلى cwnd = 8 MSS والدخول إلى Congestion Avoidance."
+        },
+        {
+          "type": "table",
+          "headers": ["Event", "Typical Classic TCP Reno Action"],
+          "rows": [
+            ["New ACK in Slow Start", "cwnd تزيد بسرعة؛ تقريبًا تتضاعف كل RTT."],
+            ["New ACK in Congestion Avoidance", "cwnd تزيد تقريبًا MSS لكل RTT."],
+            ["Timeout", "ssthresh تصبح تقريبًا نصف القيمة السابقة وcwnd ترجع 1 MSS."],
+            ["3 Duplicate ACKs", "Fast Retransmit وFast Recovery بدل انتظار Timeout."]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "3.7.2 — ECN and Delay-Based Congestion Control"
+        },
+        {
+          "type": "paragraph",
+          "text": "مش كل Congestion Control لازم تستنى Packet Loss. في ECN، أجهزة الشبكة القادرة على دعمها ممكن تشير إلى وجود ازدحام، والمستقبل ينقل المعلومة للمرسل. وفي Delay-Based Algorithms، زيادة RTT عن القيمة المعتادة ممكن تشير إلى نمو الـQueues."
+        },
+        {
+          "type": "heading",
+          "text": "TCP Vegas and BBR"
+        },
+        {
+          "type": "paragraph",
+          "text": "الكتاب بيعرض TCP Vegas كمثال على استخدام Delay Signals، وبيشرح BBR كاتجاه بيحاول يقدّر خصائص المسار زي Bottleneck Bandwidth وRTT بدل الاعتماد فقط على Loss."
+        },
+        {
+          "type": "heading",
+          "text": "3.7.3 — Fairness"
+        },
+        {
+          "type": "paragraph",
+          "text": "لو عدة TCP Connections بتشارك Bottleneck Link واحدة، الهدف من Fairness إنها تاخد حصصًا متقاربة في سيناريو مناسب. لكن عوامل زي اختلاف RTT، وعدد الاتصالات، وأنواع Congestion Control ممكن تخلي التقسيم الحقيقي غير متساوٍ."
+        },
+        {
+          "type": "example",
+          "title": "Fairness Example",
+          "text": "لو Link سعتها 12 Mbps وفيه 3 TCP Connections متشابهة تمامًا وبتشاركها بعدالة في نموذج مثالي، كل واحدة ممكن تحصل على متوسط يقارب 12 / 3 = 4 Mbps."
+        },
+        {
+          "type": "note",
+          "title": "فرق مهم",
+          "text": "Classic TCP Reno مجرد نموذج من نماذج Congestion Control. مش كل TCP Implementation الحديثة بتستخدم نفس تفاصيل Slow Start وFast Recovery."
+        },
+        {
+          "type": "heading",
+          "text": "ملخص الدرس"
+        },
+        {
+          "type": "list",
+          "items": [
+            "cwnd بتقيد كمية البيانات غير المؤكدة.",
+            "Slow Start بتنمو بسرعة تقريبًا بصورة أُسّية.",
+            "Congestion Avoidance نموها تدريجي.",
+            "Timeout غالبًا بتؤدي لتخفيض أكبر في النموذج الكلاسيكي.",
+            "3 Duplicate ACKs ممكن تشغل Fast Recovery.",
+            "ECN وDelay-Based Methods بدائل أو إضافات لإشارات الـLoss.",
+            "Fairness بتدرس مشاركة السعة بين الاتصالات."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What does cwnd represent?",
+          "options": [
+            "Congestion window",
+            "DNS cache size",
+            "Application filename",
+            "Router IP address"
+          ],
+          "correctIndex": 0,
+          "explanation": "cwnd هي Congestion Window."
+        },
+        {
+          "question": "Classic slow start grows approximately:",
+          "options": [
+            "Exponentially per RTT",
+            "At a fixed one byte per hour",
+            "Only after a timeout",
+            "Without any acknowledgments"
+          ],
+          "correctIndex": 0,
+          "explanation": "Slow Start ممكن تضاعف cwnd تقريبًا كل RTT."
+        },
+        {
+          "question": "Classic congestion avoidance increases cwnd approximately by:",
+          "options": [
+            "One MSS per RTT",
+            "Doubling every RTT",
+            "Ten times every RTT",
+            "Zero always"
+          ],
+          "correctIndex": 0,
+          "explanation": "Congestion Avoidance بتستخدم Additive Increase."
+        },
+        {
+          "question": "If cwnd = 16 MSS before a timeout, the classic Reno model sets ssthresh approximately to:",
+          "options": ["1 MSS", "8 MSS", "16 MSS", "32 MSS"],
+          "correctIndex": 1,
+          "explanation": "ssthresh تساوي تقريبًا نصف cwnd السابقة."
+        },
+        {
+          "question": "What does AIMD stand for?",
+          "options": [
+            "Automatic Internet Message Delivery",
+            "Additive Increase, Multiplicative Decrease",
+            "Addressing Internet Multiple Devices",
+            "Application Interface Message Data"
+          ],
+          "correctIndex": 1,
+          "explanation": "ده مبدأ زيادة تدريجية وتخفيض نسبي."
+        },
+        {
+          "question": "ECN can provide:",
+          "options": [
+            "An explicit congestion signal",
+            "A video format",
+            "An email address",
+            "A physical cable"
+          ],
+          "correctIndex": 0,
+          "explanation": "ECN بتسمح بنقل معلومات عن الازدحام."
+        },
+        {
+          "question": "Three equal TCP flows share an ideal 12 Mbps bottleneck fairly. Each gets approximately:",
+          "options": [
+            "2 Mbps",
+            "3 Mbps",
+            "4 Mbps",
+            "12 Mbps"
+          ],
+          "correctIndex": 2,
+          "explanation": "12 / 3 = 4 Mbps."
+        }
+      ]
+    },
+    "transport-evolution": {
+      "title": "3.8 — Evolution of Transport-Layer Functionality",
+      "introduction": "هنشوف إزاي خدمات النقل تطورت بعد TCP وUDP، وليه ظهرت أفكار زي QUIC وHTTP/3.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "ليه Transport Protocols بتتطور؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "التطبيقات والشبكات بتتغير مع الوقت. بعض التطبيقات محتاجة اتصال آمن وسريع، وبعضها محتاج Streams متعددة، وبعضها محتاج تحكمًا مختلفًا في التأخير والازدحام. عشان كده ظهرت تطويرات مستمرة في TCP وبروتوكولات جديدة."
+        },
+        {
+          "type": "heading",
+          "text": "Different TCP Variants"
+        },
+        {
+          "type": "paragraph",
+          "text": "الكتاب بيعرض أمثلة لتطور Congestion Control زي TCP Reno وCUBIC وBBR، وكلها بتستخدم أفكار مختلفة لتحديد المعدل المناسب للإرسال."
+        },
+        {
+          "type": "heading",
+          "text": "QUIC"
+        },
+        {
+          "type": "paragraph",
+          "text": "QUIC بروتوكول بيشتغل فوق UDP، وبيقدم خدمات إضافية زي Reliable Data Transfer وCongestion Control وConnection Management وSecurity. الكتاب بيستخدمه عشان يوضح إن الخدمات دي ممكن تتبني فوق UDP بدل الاعتماد على TCP فقط."
+        },
+        {
+          "type": "heading",
+          "text": "QUIC and HTTP/3"
+        },
+        {
+          "type": "paragraph",
+          "text": "الكتاب بيعرض QUIC في سياق تطور بروتوكولات الويب، وارتباطه بـHTTP/3. في التصميم ده، HTTP/3 بيعتمد على خدمات QUIC فوق UDP."
+        },
+        {
+          "type": "table",
+          "headers": ["Traditional Secure HTTP over TCP", "HTTP/3 over QUIC"],
+          "rows": [
+            ["HTTP + TLS + TCP + IP", "HTTP/3 + QUIC + UDP + IP"],
+            ["TCP بتوفر Byte Stream واحدة مرتبة لكل اتصال.", "QUIC بتقدم Streams متعددة داخل الاتصال."],
+            ["فقد البيانات في TCP Stream ممكن يوقف تسليم بيانات لاحقة.", "QUIC بتفصل التسليم المرتب على مستوى كل Stream."],
+            ["إدارة النقل والتشفير في طبقات منفصلة.", "QUIC بتدمج إنشاء الاتصال الآمن وخدمات النقل."]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Multiplexed Streams"
+        },
+        {
+          "type": "paragraph",
+          "text": "QUIC بتسمح بتعدد Streams مستقلة داخل اتصال واحد. لو فيه فقد في Stream معينة، مش لازم يوقف تسليم البيانات المرتبة في Streams الأخرى بنفس طريقة TCP Stream الواحدة."
+        },
+        {
+          "type": "heading",
+          "text": "Head-of-Line Blocking"
+        },
+        {
+          "type": "paragraph",
+          "text": "في TCP، لو Byte قديمة ناقصة، التطبيق مش بيستلم Bytes بعدها بالترتيب إلا لما الفجوة تتحل. في QUIC يمكن فصل تأثير فقد البيانات على الـStream المتأثرة، وده من أسباب فائدتها مع HTTP/3."
+        },
+        {
+          "type": "note",
+          "title": "إطار المرجع",
+          "text": "الشرح هنا بيتبع سياق الطبعة الثامنة من الكتاب، اللي عرضت QUIC ضمن تطور Transport Functionality فوق UDP. تفاصيل المعايير والتطبيقات الحديثة ممكن تتغير عن الأمثلة التاريخية المذكورة في الكتاب."
+        },
+        {
+          "type": "heading",
+          "text": "ملخص الدرس"
+        },
+        {
+          "type": "list",
+          "items": [
+            "خدمات النقل بتتطور مع احتياجات التطبيقات.",
+            "TCP ليها Variants متعددة للتحكم في الازدحام.",
+            "QUIC بتستخدم UDP وتضيف خدمات نقل وأمان.",
+            "HTTP/3 بتستخدم QUIC.",
+            "Multiple Streams بتساعد في تقليل تأثير Head-of-Line Blocking بين الـStreams."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "question": "QUIC commonly uses which underlying transport protocol?",
+          "options": ["TCP", "UDP", "SMTP", "ARP"],
+          "correctIndex": 1,
+          "explanation": "QUIC بتشتغل فوق UDP."
+        },
+        {
+          "question": "HTTP/3 uses:",
+          "options": [
+            "QUIC",
+            "Only raw Ethernet frames",
+            "SMTP",
+            "DNS as its transport protocol"
+          ],
+          "correctIndex": 0,
+          "explanation": "HTTP/3 بتعتمد على QUIC."
+        },
+        {
+          "question": "A major feature of QUIC is:",
+          "options": [
+            "Multiple streams in one connection",
+            "No connection management",
+            "No reliability features",
+            "No encryption"
+          ],
+          "correctIndex": 0,
+          "explanation": "QUIC بتدعم Multiple Streams داخل الاتصال."
+        },
+        {
+          "question": "Head-of-line blocking refers to:",
+          "options": [
+            "Waiting caused by earlier missing data before later data can be delivered in order",
+            "The screen freezing permanently",
+            "A DNS server deleting a hostname",
+            "A router changing cable color"
+          ],
+          "correctIndex": 0,
+          "explanation": "البيانات اللاحقة ممكن تستنى لحد معالجة فقد بيانات سابقة."
+        }
+      ]
+    },
+    "transport-review": {
+      "title": "3.9 — Summary and Chapter Review",
+      "introduction": "هنراجع Chapter 3 كله، ونحل مسائل على UDP Checksum وWindow Size وTCP Sequence Numbers وRTT وCongestion Control.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Chapter 3 — Big Picture"
+        },
+        {
+          "type": "paragraph",
+          "text": "الـTransport Layer بتقدم اتصالًا منطقيًا بين Application Processes. في الإنترنت عندنا TCP وUDP، وكل واحد بيقدم خدمات مختلفة، ومعاهم مبادئ أساسية زي Multiplexing وReliable Data Transfer وFlow Control وCongestion Control."
+        },
+        {
+          "type": "heading",
+          "text": "TCP vs UDP — Final Comparison"
+        },
+        {
+          "type": "table",
+          "headers": ["Feature", "TCP", "UDP"],
+          "rows": [
+            ["Connection", "Connection-Oriented", "Connectionless"],
+            ["Reliability", "Reliable Byte Stream", "No built-in delivery guarantee"],
+            ["Ordering", "Ordered delivery", "No built-in ordering"],
+            ["Data model", "Byte Stream", "Datagrams"],
+            ["Flow Control", "Yes", "No TCP-like built-in mechanism"],
+            ["Congestion Control", "Yes", "Not built in"],
+            ["Basic Header", "20 Bytes", "8 Bytes"]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Important Formulas"
+        },
+        {
+          "type": "table",
+          "headers": ["Topic", "Formula"],
+          "rows": [
+            ["Stop-and-Wait Utilization", "(L/R) / (RTT + L/R)"],
+            ["Sequence Number Space", "2^k"],
+            ["Maximum SR Window", "2^(k-1)"],
+            ["EstimatedRTT", "0.875 × PreviousEstimatedRTT + 0.125 × SampleRTT"],
+            ["DevRTT", "0.75 × PreviousDevRTT + 0.25 × |SampleRTT - EstimatedRTT|"],
+            ["TimeoutInterval", "EstimatedRTT + 4 × DevRTT"],
+            ["Receive Window", "RcvBuffer - (LastByteRcvd - LastByteRead)"],
+            ["Outstanding Data Limit", "min(cwnd, rwnd)"],
+            ["Approximate TCP Sending Rate", "cwnd / RTT"],
+            ["Ideal Equal Fair Share", "R / K"]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Solved Problem 1 — UDP Length"
+        },
+        {
+          "type": "example",
+          "title": "UDP Datagram",
+          "text": "Payload = 500 Bytes. UDP Header = 8 Bytes. إذن UDP Length = 500 + 8 = 508 Bytes."
+        },
+        {
+          "type": "heading",
+          "text": "Solved Problem 2 — SR Window"
+        },
+        {
+          "type": "example",
+          "title": "Sequence Number Space",
+          "text": "k = 4 bits. Sequence Number Space = 2^4 = 16. أقصى SR Window = 16 / 2 = 8."
+        },
+        {
+          "type": "heading",
+          "text": "Solved Problem 3 — Stop-and-Wait Utilization"
+        },
+        {
+          "type": "example",
+          "title": "Utilization",
+          "text": "Transmission Time = 2 ms، وRTT = 98 ms. إذن U = 2 / (98 + 2) = 0.02 = 2%."
+        },
+        {
+          "type": "heading",
+          "text": "Solved Problem 4 — TCP Sequence and ACK"
+        },
+        {
+          "type": "example",
+          "title": "Sequence Numbers",
+          "text": "Segment تبدأ بـSeq=2000 وتحمل 300 Bytes. البيانات من 2000 إلى 2299. لو كلها وصلت بالترتيب، المستقبل يقدر يرجع ACK=2300."
+        },
+        {
+          "type": "heading",
+          "text": "Solved Problem 5 — EstimatedRTT"
+        },
+        {
+          "type": "example",
+          "title": "RTT Average",
+          "text": "PreviousEstimatedRTT = 80 ms، وSampleRTT = 120 ms. إذن EstimatedRTT = 0.875 × 80 + 0.125 × 120 = 70 + 15 = 85 ms."
+        },
+        {
+          "type": "heading",
+          "text": "Solved Problem 6 — Receive Window"
+        },
+        {
+          "type": "example",
+          "title": "Flow Control",
+          "text": "RcvBuffer = 10000 Bytes، وLastByteRcvd = 9000، وLastByteRead = 6000. البيانات الموجودة = 3000 Bytes. إذن rwnd = 10000 - 3000 = 7000 Bytes."
+        },
+        {
+          "type": "heading",
+          "text": "Solved Problem 7 — Congestion Window"
+        },
+        {
+          "type": "example",
+          "title": "Window Limit",
+          "text": "cwnd = 9000 Bytes وrwnd = 7000 Bytes. أقصى Outstanding Data في النموذج = min(9000,7000) = 7000 Bytes."
+        },
+        {
+          "type": "heading",
+          "text": "Solved Problem 8 — TCP Timeout"
+        },
+        {
+          "type": "example",
+          "title": "Classic TCP Reno",
+          "text": "cwnd قبل Timeout = 20 MSS. في النموذج الكلاسيكي: ssthresh ≈ 10 MSS، وcwnd ترجع 1 MSS، وبعدها Slow Start."
+        },
+        {
+          "type": "heading",
+          "text": "Solved Problem 9 — UDP Checksum"
+        },
+        {
+          "type": "example",
+          "title": "One's Complement",
+          "text": "لو مجموع كلمتين 16-bit = 0x0F0F، فالـOne's Complement = 0xF0F0. ده مثال على قلب الـBits بعد الجمع."
+        },
+        {
+          "type": "heading",
+          "text": "Important Comparisons"
+        },
+        {
+          "type": "table",
+          "headers": ["Comparison", "Key Difference"],
+          "rows": [
+            ["Multiplexing vs Demultiplexing", "الأولى عند الإرسال، والثانية عند الاستقبال."],
+            ["GBN vs SR", "GBN تعيد عدة Packets، وSR تقدر تعيد Packet محددة."],
+            ["Flow vs Congestion Control", "الأولى للمستقبل، والثانية للشبكة."],
+            ["Sequence vs ACK Number", "الأول يحدد بداية البيانات، والثاني الـByte التالية المتوقعة."],
+            ["Slow Start vs Congestion Avoidance", "نمو أسرع تقريبًا أُسّي مقابل نمو تدريجي."],
+            ["TCP vs QUIC", "TCP تقدم Byte Stream، وQUIC تقدم خدمات Streams متعددة فوق UDP."]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Common Exam Mistakes"
+        },
+        {
+          "type": "list",
+          "items": [
+            "نسيان إن TCP Sequence Numbers بتعد Bytes مش Packets.",
+            "نسيان إن TCP ACK Number هي رقم الـByte التالية المتوقعة.",
+            "الخلط بين Source Port وDestination Port.",
+            "اعتبار UDP Reliable لمجرد وجود Checksum.",
+            "الخلط بين GBN وSelective Repeat في التعامل مع Out-of-Order Packets.",
+            "نسيان فرق Flow Control عن Congestion Control.",
+            "الخلط بين cwnd وrwnd.",
+            "افتراض إن Slow Start دائمًا بتبدأ بقيم تنفيذ واحدة في كل أنظمة TCP الحديثة.",
+            "نسيان تحويل Bytes وBits أو milliseconds وseconds."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Chapter Practice"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "Explain the transport-layer relationship with the network layer.",
+            "Compare UDP and TCP demultiplexing.",
+            "Draw the UDP header and explain each field.",
+            "Explain rdt1.0, rdt2.0, rdt2.1, rdt2.2 and rdt3.0.",
+            "Trace Go-Back-N when Packet 2 is lost.",
+            "Trace Selective Repeat when Packet 2 is lost.",
+            "Calculate maximum SR window for k = 5.",
+            "Calculate TCP ACK after receiving 800 bytes from Sequence 5000.",
+            "Calculate EstimatedRTT and TimeoutInterval.",
+            "Explain TCP Three-Way Handshake.",
+            "Calculate rwnd from Receive Buffer values.",
+            "Trace Slow Start and Congestion Avoidance.",
+            "Compare Timeout and Three Duplicate ACK behavior.",
+            "Explain ECN, AIMD and Fairness.",
+            "Explain the role of QUIC in HTTP/3."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Extra Answers"
+        },
+        {
+          "type": "note",
+          "title": "Problem 7",
+          "text": "لو k = 5، فـSequence Number Space = 2^5 = 32، وأقصى SR Window = 32/2 = 16."
+        },
+        {
+          "type": "note",
+          "title": "Problem 8",
+          "text": "لو Sequence Number = 5000 وحجم البيانات = 800 Bytes، والبيانات وصلت كلها بالترتيب، فالـACK Number = 5800."
+        },
+        {
+          "type": "heading",
+          "text": "Chapter 3 — Final Summary"
+        },
+        {
+          "type": "paragraph",
+          "text": "خلصنا أساسيات Transport Layer، وفهمنا Multiplexing وUDP وReliable Data Transfer وTCP، وبعدين Flow Control وCongestion Control، وختّمنا بتطور خدمات النقل وQUIC. الفصل ده أساس مهم لفهم أداء الشبكات والاتصالات الحديثة."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Transport Layer provides communication between:",
+          "options": [
+            "Processes",
+            "Only physical cables",
+            "Only routers",
+            "Only switches"
+          ],
+          "correctIndex": 0,
+          "explanation": "Transport Layer بتقدم Process-to-Process Communication."
+        },
+        {
+          "question": "Which protocol has an 8-byte header?",
+          "options": ["TCP", "UDP", "HTTP", "IP"],
+          "correctIndex": 1,
+          "explanation": "UDP Header حجمها 8 Bytes."
+        },
+        {
+          "question": "Selective Repeat differs from GBN because it:",
+          "options": [
+            "Buffers out-of-order packets and selectively retransmits",
+            "Has no sequence numbers",
+            "Requires every router to store files",
+            "Cannot acknowledge packets"
+          ],
+          "correctIndex": 0,
+          "explanation": "SR بتخزن Out-of-Order Packets وتعيد حسب الحاجة."
+        },
+        {
+          "question": "For k = 4 bits, maximum standard SR window size is:",
+          "options": ["2", "4", "8", "16"],
+          "correctIndex": 2,
+          "explanation": "2^4 = 16، والنصف = 8."
+        },
+        {
+          "question": "TCP ACK number identifies:",
+          "options": [
+            "The next byte expected",
+            "The total number of routers",
+            "The destination DNS domain",
+            "The packet's physical size only"
+          ],
+          "correctIndex": 0,
+          "explanation": "TCP ACK بتحدد الـByte التالية المتوقعة."
+        },
+        {
+          "question": "If cwnd = 9000 bytes and rwnd = 7000 bytes, the outstanding data limit is:",
+          "options": ["16000", "9000", "7000", "2000"],
+          "correctIndex": 2,
+          "explanation": "min(9000,7000) = 7000 Bytes."
+        },
+        {
+          "question": "Slow Start typically grows:",
+          "options": [
+            "Approximately exponentially per RTT",
+            "Only one byte per hour",
+            "Without ACKs",
+            "Only after connection closure"
+          ],
+          "correctIndex": 0,
+          "explanation": "في النموذج الكلاسيكي بتتضاعف الـWindow تقريبًا كل RTT."
+        },
+        {
+          "question": "AIMD means:",
+          "options": [
+            "Additive Increase, Multiplicative Decrease",
+            "Application Interface Message Data",
+            "Automatic Internet Mail Delivery",
+            "Addressing IP Multiple Devices"
+          ],
+          "correctIndex": 0,
+          "explanation": "زيادة تدريجية وتخفيض نسبي عند اكتشاف الازدحام."
+        },
+        {
+          "question": "QUIC typically runs over:",
+          "options": ["UDP", "SMTP", "ARP", "DNS"],
+          "correctIndex": 0,
+          "explanation": "QUIC بتستخدم UDP كطبقة نقل أساسية."
+        },
+        {
+          "question": "Which problem does flow control address?",
+          "options": [
+            "Receiver buffer overflow",
+            "DNS record expiry",
+            "Router hostname selection",
+            "HTTP status codes"
+          ],
+          "correctIndex": 0,
+          "explanation": "Flow Control بتحمي Receive Buffer."
+        }
+      ]
+    }
+  }
+}
+    

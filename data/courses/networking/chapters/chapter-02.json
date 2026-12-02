@@ -1,0 +1,1603 @@
+
+{
+  "id": "chapter-02",
+  "title": "Application Layer",
+  "reference": "Computer Networking: A Top-Down Approach — Kurose and Ross, 8th Edition, Chapter 2, pages 81–180",
+  "lessons": {
+    "application-layer-intro": {
+      "title": "2.1 — Principles of Network Applications",
+      "introduction": "هنفهم إزاي بنبني تطبيق بيتواصل مع أجهزة تانية عبر الشبكة، وإيه الفرق بين Client-Server وP2P، وإزاي الـProcesses بتتبادل الرسائل.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "يعني إيه Network Application؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "تخيلي إنك بتفتحي موقع أو بتبعتي رسالة على تطبيق. فيه برنامج شغال عندك، وبرنامج تاني ممكن يكون شغال على جهاز بعيد. البرامج دي بتتبادل Messages عبر الشبكة. ده أساس فكرة Network Application."
+        },
+        {
+          "type": "paragraph",
+          "text": "الـApplication Layer موجودة عند الـEnd Systems. مش محتاجين نحط برنامج المتصفح داخل كل Router؛ الـRouters بتنقل البيانات، لكن التطبيق نفسه بيشتغل على الأجهزة الطرفية."
+        },
+        {
+          "type": "heading",
+          "text": "2.1.1 — Network Application Architectures"
+        },
+        {
+          "type": "paragraph",
+          "text": "قبل ما نكتب تطبيق شبكة، بنقرر بنيته: مين هيقدم الخدمة؟ ومين هيطلبها؟ وهل فيه سيرفر مركزي، ولا الأجهزة هتساعد بعضها مباشرة؟"
+        },
+        {
+          "type": "table",
+          "headers": ["Client-Server", "Peer-to-Peer — P2P"],
+          "rows": [
+            ["فيه Server بيقدم الخدمة للعملاء.", "الأجهزة Peers ممكن تتواصل مباشرة."],
+            ["الـServer غالبًا متاح باستمرار وله عنوان معروف.", "الـPeers ممكن تدخل وتخرج من الشبكة."],
+            ["إدارة الخدمة مركزية بدرجة كبيرة.", "توزيع الموارد بيكون لا مركزي بدرجة أكبر."],
+            ["مثال: Web Browser مع Web Server.", "مثال: BitTorrent File Sharing."],
+            ["التوسع قد يحتاج موارد Servers إضافية.", "زيادة المشاركين ممكن تزود موارد المشاركة."]
+          ]
+        },
+        {
+          "type": "note",
+          "title": "Self-Scalability",
+          "text": "ميزة مهمة في P2P إن المستخدم الجديد مش بس بيطلب بيانات، لكنه ممكن يساهم برفع أجزاء منها لغيره. لكن ده مش معناه إن P2P دائمًا أسرع؛ الأداء والأمان والإدارة ليهم تحديات."
+        },
+        {
+          "type": "heading",
+          "text": "2.1.2 — Processes Communicating"
+        },
+        {
+          "type": "paragraph",
+          "text": "الـProcess هو برنامج شغال حاليًا. لو Process على جهاز عايزة تتواصل مع Process على جهاز تاني، بيحصل تبادل Messages خلال الشبكة. أما الاتصال بين Processes على نفس الجهاز فده موضوع أوسع اسمه Inter-Process Communication."
+        },
+        {
+          "type": "heading",
+          "text": "Client Process and Server Process"
+        },
+        {
+          "type": "paragraph",
+          "text": "بشكل مبسط، الـClient Process هي اللي بتبدأ التواصل، والـServer Process بتنتظر طلب الاتصال. في تطبيقات P2P ممكن نفس الجهاز يؤدي دور Client في اتصال ودور Server في اتصال تاني."
+        },
+        {
+          "type": "heading",
+          "text": "Sockets"
+        },
+        {
+          "type": "paragraph",
+          "text": "الـSocket هي واجهة بيستخدمها التطبيق عشان يبعت ويستقبل بيانات من خلال خدمات الـTransport Layer. تخيلي الـProcess أوضة والـSocket بابها: التطبيق بيحط البيانات عند الباب، وباقي الشبكة بتتولى النقل."
+        },
+        {
+          "type": "note",
+          "title": "IP Address + Port Number",
+          "text": "عشان نوصل لعملية معينة على جهاز بعيد، بنحتاج نحدد عنوان الجهاز، وكمان الـPort اللي بيساعد النظام يوصل البيانات للتطبيق أو الـSocket المطلوبة."
+        },
+        {
+          "type": "example",
+          "title": "مثال على عنوان خدمة",
+          "text": "لو سيرفر موجود على العنوان 192.0.2.10 وبيستقبل اتصال TCP على Port 8080، فالتطبيق العميل يقدر يحاول التواصل مع 192.0.2.10:8080، بشرط إن الخدمة شغالة والاتصال مسموح. العنوان هنا مخصص للأمثلة التوضيحية."
+        },
+        {
+          "type": "heading",
+          "text": "2.1.3 — Transport Services Required by Applications"
+        },
+        {
+          "type": "paragraph",
+          "text": "مش كل التطبيقات محتاجة نفس نوع خدمة النقل. برنامج بينقل ملف مهم يحتاج سلامة البيانات، بينما مكالمة صوتية مباشرة بتهتم جدًا بتأخير وصول البيانات."
+        },
+        {
+          "type": "table",
+          "headers": ["Requirement", "المقصود"],
+          "rows": [
+            ["Reliable Data Transfer", "التطبيق محتاج البيانات توصل صحيحة وكاملة."],
+            ["Throughput", "التطبيق محتاج معدل نقل مناسب."],
+            ["Timing", "التطبيق حساس لتأخير وصول البيانات أو تذبذبه."],
+            ["Security", "التطبيق محتاج حماية زي السرية أو سلامة البيانات."]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "2.1.4 — Transport Services Provided by the Internet"
+        },
+        {
+          "type": "table",
+          "headers": ["TCP", "UDP"],
+          "rows": [
+            ["Connection-Oriented", "Connectionless"],
+            ["بيوفر Reliable, In-Order Byte Stream.", "مش بيضمن التوصيل أو الترتيب."],
+            ["فيه Flow Control وCongestion Control.", "مش بيقدم الخدمات دي بنفس طريقة TCP."],
+            ["مناسب لتطبيقات كتير محتاجة نقل موثوق.", "مفيد لتطبيقات تفضل تحكمًا أكبر في الإرسال أو تستفيد من قلة الـOverhead."]
+          ]
+        },
+        {
+          "type": "note",
+          "title": "TCP مش بيوفر كل حاجة لوحده",
+          "text": "TCP بيوفر نقلًا موثوقًا ومرتبًا للـBytes، لكنه مش بيضمن حدًا أقصى ثابتًا للتأخير أو Minimum Throughput، والتشفير مش جزءًا من TCP نفسه."
+        },
+        {
+          "type": "heading",
+          "text": "2.1.5 — Application-Layer Protocols"
+        },
+        {
+          "type": "paragraph",
+          "text": "بروتوكول التطبيق بيحدد نوع الرسائل المتبادلة، وصياغتها، وترتيبها، ومعاني الحقول، والتصرف عند وصول رسالة معينة. مثال: HTTP بيحدد شكل طلبات واستجابات الويب."
+        },
+        {
+          "type": "heading",
+          "text": "2.1.6 — Applications Covered in This Chapter"
+        },
+        {
+          "type": "list",
+          "items": [
+            "The Web and HTTP.",
+            "Electronic Mail and SMTP.",
+            "Domain Name System — DNS.",
+            "Peer-to-Peer File Distribution.",
+            "Video Streaming and CDNs.",
+            "Socket Programming with UDP and TCP."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "ملخص الدرس"
+        },
+        {
+          "type": "paragraph",
+          "text": "الـNetwork Applications عبارة عن Processes بتتواصل خلال الشبكة باستخدام Sockets. بنختار Architecture مناسبة، ونحدد احتياجات التطبيق من خدمات النقل، وبعدها نستخدم Application Protocol ينظم الرسائل."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "In a client-server architecture, clients typically:",
+          "options": [
+            "Request services from a server",
+            "Replace all routers",
+            "Always communicate through broadcasting",
+            "Never use sockets"
+          ],
+          "correctIndex": 0,
+          "explanation": "الـClients بتطلب خدمات من السيرفر."
+        },
+        {
+          "question": "Which architecture allows peers to help distribute files?",
+          "options": [
+            "Client-Server only",
+            "Peer-to-Peer",
+            "Circuit Switching only",
+            "Physical Layer"
+          ],
+          "correctIndex": 1,
+          "explanation": "في P2P المشاركون ممكن يرفعوا البيانات لبعض."
+        },
+        {
+          "question": "A socket is primarily:",
+          "options": [
+            "A monitor",
+            "An interface between an application process and transport services",
+            "A physical cable",
+            "A DNS record"
+          ],
+          "correctIndex": 1,
+          "explanation": "الـSocket واجهة الاتصال اللي بيستخدمها التطبيق."
+        },
+        {
+          "question": "Which transport protocol provides a reliable, ordered byte stream?",
+          "options": ["UDP", "IP", "TCP", "DNS"],
+          "correctIndex": 2,
+          "explanation": "TCP بيوفر Reliable Ordered Byte Stream."
+        },
+        {
+          "question": "Which requirement matters especially for interactive voice calls?",
+          "options": [
+            "Low delay",
+            "Printer color",
+            "File extension",
+            "Screen size"
+          ],
+          "correctIndex": 0,
+          "explanation": "التطبيقات الصوتية التفاعلية حساسة جدًا للتأخير."
+        }
+      ]
+    },
+    "http": {
+      "title": "2.2 — The Web and HTTP",
+      "introduction": "هنفهم إزاي المتصفح بيطلب صفحات الويب، وإيه الفرق بين HTTP وHTTPS، وإزاي الـConnections والـCookies والـCaching بتأثر على الأداء.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "يعني إيه World Wide Web؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "الـWeb خدمة مبنية فوق الإنترنت. صفحة الويب ممكن تكون فيها HTML وCSS وصور وفيديو وموارد تانية. المتصفح بيطلب الموارد دي من Web Servers باستخدام HTTP أو HTTPS."
+        },
+        {
+          "type": "heading",
+          "text": "Web Objects and URLs"
+        },
+        {
+          "type": "paragraph",
+          "text": "الـWeb Page ممكن تتكوّن من أكتر من Object. مثلًا ملف HTML رئيسي وصورتين وملف CSS. كل Resource بيكون ليه عنوان URL يحدد مكانه وطريقة الوصول إليه."
+        },
+        {
+          "type": "example",
+          "title": "تفكيك URL",
+          "text": "العنوان https://example.com:443/lessons/intro.html بيحتوي على Scheme وهو https، وHostname وهو example.com، وPort اختياري هنا 443، وPath وهو /lessons/intro.html. المثال للتوضيح فقط."
+        },
+        {
+          "type": "heading",
+          "text": "2.2.1 — Overview of HTTP"
+        },
+        {
+          "type": "paragraph",
+          "text": "HTTP اختصار Hypertext Transfer Protocol. هو بروتوكول Application Layer، وبيستخدم نموذج Request–Response. المتصفح يرسل HTTP Request والسيرفر يرجع HTTP Response. في نموذج HTTP/1.1 اللي الكتاب بيشرحه، الاتصال بيتم باستخدام TCP."
+        },
+        {
+          "type": "note",
+          "title": "HTTP vs HTTPS",
+          "text": "HTTP التقليدي غالبًا بيستخدم Port 80. أما HTTPS فبيستخدم HTTP مع حماية TLS، وغالبًا Port 443. ده فرق مهم بين بروتوكول التطبيق وبين تأمين الاتصال."
+        },
+        {
+          "type": "heading",
+          "text": "HTTP Is Stateless"
+        },
+        {
+          "type": "paragraph",
+          "text": "الـStateless معناها إن البروتوكول نفسه مش بيشترط إن السيرفر يفتكر حالة الطلبات السابقة لكل عميل. لو محتاجين Session أو Login مثلًا، التطبيق ممكن يبني إدارة للحالة باستخدام Cookies أو وسائل أخرى."
+        },
+        {
+          "type": "heading",
+          "text": "2.2.2 — Non-Persistent Connections"
+        },
+        {
+          "type": "paragraph",
+          "text": "في Non-Persistent HTTP Connections، الاتصال بيتفتح عشان ننقل Object، وبعدها بيتقفل. لو الصفحة فيها Objects كتير، ممكن نحتاج اتصالات متعددة لجلبها."
+        },
+        {
+          "type": "note",
+          "title": "RTT Formula — Simplified Model",
+          "text": "في مثال HTTP غير المستمر، ومع تجاهل DNS وQueuing وProcessing: Response Time ≈ 2 × RTT + Object Transmission Time. RTT واحد لإنشاء TCP، وRTT تاني لطلب الـObject ووصول بداية الاستجابة."
+        },
+        {
+          "type": "example",
+          "title": "مسألة Non-Persistent HTTP",
+          "text": "لو RTT = 50 ms وزمن إرسال الـObject = 10 ms، فالوقت التقريبي لجلب Object واحد = 2 × 50 + 10 = 110 ms. ده نموذج مبسط بدون DNS أو تأخيرات أخرى."
+        },
+        {
+          "type": "heading",
+          "text": "Persistent Connections"
+        },
+        {
+          "type": "paragraph",
+          "text": "في Persistent HTTP، ممكن نفس TCP Connection تتستخدم لطلبات واستجابات متعددة. كده بنقلل تكلفة فتح اتصال جديد لكل Object. تفاصيل المكاسب بتعتمد على الإصدار وطريقة إرسال الطلبات."
+        },
+        {
+          "type": "table",
+          "headers": ["Non-Persistent", "Persistent"],
+          "rows": [
+            ["اتصال جديد لكل Object في النموذج الأساسي.", "ممكن إعادة استخدام نفس الاتصال."],
+            ["تكلفة إنشاء اتصالات أكتر.", "تكلفة إنشاء اتصالات أقل."],
+            ["زمن إضافي عند جلب Objects متعددة.", "يساعد في تحسين الأداء عند تكرار الطلبات."]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "2.2.3 — HTTP Request Message"
+        },
+        {
+          "type": "paragraph",
+          "text": "طلب HTTP/1.1 النصي بيبدأ بـRequest Line فيها Method وPath وHTTP Version، وبعدها Headers، ثم سطر فاضي، وبعد كده Body لو الطلب محتاجها."
+        },
+        {
+          "type": "code",
+          "code": "GET /index.html HTTP/1.1\nHost: example.com\nConnection: keep-alive\n\n"
+        },
+        {
+          "type": "heading",
+          "text": "Common HTTP Methods"
+        },
+        {
+          "type": "table",
+          "headers": ["Method", "الغرض"],
+          "rows": [
+            ["GET", "طلب تمثيل Resource."],
+            ["HEAD", "طلب Headers مشابهة للـGET بدون Response Body."],
+            ["POST", "إرسال بيانات لمعالجتها بواسطة Resource معينة."],
+            ["PUT", "إنشاء أو استبدال تمثيل Resource مستهدفة."],
+            ["DELETE", "طلب حذف Resource محددة."]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "HTTP Response Message"
+        },
+        {
+          "type": "code",
+          "code": "HTTP/1.1 200 OK\nContent-Type: text/html; charset=utf-8\nContent-Length: 31\n\n<html><body>Hi</body></html>"
+        },
+        {
+          "type": "paragraph",
+          "text": "الـResponse بتبدأ بـStatus Line، وبعدها Headers، وبعدها Body لو فيه محتوى. الرقم 200 بيعني إن الطلب نجح. المثال السابق توضيحي لشكل الاستجابة؛ قيم الهيدر الفعلية لازم تطابق الـBody المرسلة."
+        },
+        {
+          "type": "heading",
+          "text": "Important HTTP Status Codes"
+        },
+        {
+          "type": "table",
+          "headers": ["Code", "Meaning"],
+          "rows": [
+            ["200 OK", "الطلب نجح."],
+            ["301 Moved Permanently", "تحويل دائم لعنوان جديد."],
+            ["400 Bad Request", "الطلب غير صالح."],
+            ["404 Not Found", "المورد المطلوب غير موجود."],
+            ["505 HTTP Version Not Supported", "إصدار HTTP غير مدعوم بواسطة السيرفر."]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "2.2.4 — Cookies"
+        },
+        {
+          "type": "paragraph",
+          "text": "الـCookies بتساعد المواقع تحتفظ بمعرّف أو معلومات مرتبطة بزيارة المستخدم. السيرفر ممكن يبعت Set-Cookie، والمتصفح يخزنها ويرسل Cookie في طلبات لاحقة وفق القواعد الخاصة بيها."
+        },
+        {
+          "type": "code",
+          "code": "HTTP/1.1 200 OK\nSet-Cookie: session_id=abc123; HttpOnly; Secure\n\n"
+        },
+        {
+          "type": "note",
+          "title": "Privacy",
+          "text": "الـCookies ممكن تستخدم لإدارة الجلسات والتفضيلات، وممكن تُستخدم للتتبع. لازم نفرق بين استخداماتها ونراعي الخصوصية وإعدادات الحماية."
+        },
+        {
+          "type": "heading",
+          "text": "2.2.5 — Web Caching"
+        },
+        {
+          "type": "paragraph",
+          "text": "الـWeb Cache بتحفظ نسخًا من Resources عشان نقدر نستخدمها تاني عند الحاجة بدل ما نرجع للـOrigin Server في كل مرة، وفق قواعد التخزين. ده ممكن يقلل التأخير وحركة البيانات."
+        },
+        {
+          "type": "heading",
+          "text": "Conditional GET"
+        },
+        {
+          "type": "paragraph",
+          "text": "لو فيه نسخة مخزنة، الـClient أو Cache ممكن يتحقق إذا كانت اتغيرت. في المثال الموجود في المرجع، بيتم استخدام If-Modified-Since، ولو المورد متغيرش ممكن السيرفر يرجع 304 Not Modified بدل ما يبعت جسم المورد من جديد."
+        },
+        {
+          "type": "code",
+          "code": "GET /style.css HTTP/1.1\nHost: example.com\nIf-Modified-Since: Wed, 21 Oct 2015 07:28:00 GMT\n\n"
+        },
+        {
+          "type": "note",
+          "title": "Caching Benefit",
+          "text": "تقليل عدد الطلبات اللي بتوصل للسيرفر الأصلي ممكن يحسن سرعة الاستجابة ويقلل استهلاك الـBandwidth. لكن لازم نراعي تحديث المحتوى وعدم استخدام نسخة قديمة بشكل غير صحيح."
+        },
+        {
+          "type": "heading",
+          "text": "2.2.6 — HTTP/2"
+        },
+        {
+          "type": "paragraph",
+          "text": "HTTP/2 قدم Binary Framing وMultiplexing عشان يسمح بتبادل Streams متعددة على نفس اتصال TCP، بدل الاعتماد على نقل الطلبات بالشكل الأبسط في HTTP/1.1. الهدف تحسين كفاءة استخدام الاتصال وتقليل بعض مشاكل الانتظار."
+        },
+        {
+          "type": "note",
+          "title": "فرق مهم",
+          "text": "HTTP/2 في شرح الكتاب بيستخدم TCP. وهو مش نفس HTTP/3، اللي يعتبر تطورًا أحدث خارج نطاق تفاصيل القسم ده في المرجع."
+        },
+        {
+          "type": "heading",
+          "text": "ملخص HTTP"
+        },
+        {
+          "type": "list",
+          "items": [
+            "HTTP بروتوكول Application Layer.",
+            "الـBrowser بيرسل Requests والسيرفر بيرجع Responses.",
+            "HTTP نفسه Stateless.",
+            "Persistent Connections بتسمح بإعادة استخدام الاتصال.",
+            "Cookies بتساعد في إدارة حالة التطبيق.",
+            "Web Caching بتقلل وقت الاستجابة وحركة الشبكة.",
+            "HTTP/2 بيستخدم Multiplexing للـStreams."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "question": "HTTP is an example of:",
+          "options": [
+            "Application-layer protocol",
+            "Physical-layer medium",
+            "Routing algorithm",
+            "Memory allocator"
+          ],
+          "correctIndex": 0,
+          "explanation": "HTTP هو بروتوكول Application Layer."
+        },
+        {
+          "question": "HTTP is described as stateless because:",
+          "options": [
+            "It cannot send images",
+            "It does not inherently maintain client request state",
+            "It requires no servers",
+            "It cannot use cookies"
+          ],
+          "correctIndex": 1,
+          "explanation": "البروتوكول نفسه مش بيشترط الاحتفاظ بحالة الطلبات السابقة."
+        },
+        {
+          "question": "If RTT = 40 ms and transmission time = 20 ms, approximately how long is one non-persistent HTTP object retrieval in the simplified model?",
+          "options": ["20 ms", "40 ms", "100 ms", "200 ms"],
+          "correctIndex": 2,
+          "explanation": "2 × RTT + Transmission = 80 + 20 = 100 ms."
+        },
+        {
+          "question": "Which HTTP status code means Not Found?",
+          "options": ["200", "301", "404", "505"],
+          "correctIndex": 2,
+          "explanation": "404 Not Found."
+        },
+        {
+          "question": "What does HTTP 304 indicate?",
+          "options": [
+            "Not Modified",
+            "Bad Request",
+            "Server unavailable forever",
+            "Successful resource creation"
+          ],
+          "correctIndex": 0,
+          "explanation": "304 بتستخدم في Conditional Requests لما المورد متغيرش حسب شرط التحقق."
+        },
+        {
+          "question": "One important HTTP/2 feature is:",
+          "options": [
+            "Replacing IP addresses",
+            "Multiplexing multiple streams",
+            "Removing application protocols",
+            "Eliminating all network delays"
+          ],
+          "correctIndex": 1,
+          "explanation": "HTTP/2 بيسمح بوجود Streams متعددة عبر نفس الاتصال."
+        }
+      ]
+    },
+    "electronic-mail": {
+      "title": "2.3 — Electronic Mail in the Internet",
+      "introduction": "هنفهم رحلة الإيميل من لحظة ما تضغطي Send لحد ما يوصل لصندوق البريد، والفرق بين SMTP وIMAP وPOP3.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "مكونات نظام البريد الإلكتروني"
+        },
+        {
+          "type": "table",
+          "headers": ["Component", "وظيفته"],
+          "rows": [
+            ["User Agent", "برنامج كتابة وقراءة رسائل البريد."],
+            ["Mail Server", "بيخزن الرسائل في Mailboxes ويدير إرسالها واستقبالها."],
+            ["SMTP", "بروتوكول أساسي لنقل الرسائل بين Mail Servers."],
+            ["Mail Access Protocol", "وسيلة للوصول إلى الرسائل الموجودة على السيرفر."]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "رحلة رسالة Email"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "Alice تكتب الرسالة في الـUser Agent.",
+            "الرسالة تتسلم إلى خدمة البريد المرسلة.",
+            "Mail Server الخاص بالمرسل ينقلها للسيرفر المناسب باستخدام SMTP.",
+            "Mail Server الخاص بالمستقبل يحفظ الرسالة في Mailbox.",
+            "Bob يستخدم برنامج بريد أو Webmail لقراءة الرسالة."
+          ]
+        },
+        {
+          "type": "note",
+          "title": "SMTP مش بروتوكول قراءة البريد",
+          "text": "SMTP دوره الرئيسي إرسال ونقل البريد. القراءة أو المزامنة غالبًا تتم باستخدام IMAP أو POP3 أو Webmail عبر HTTP/HTTPS."
+        },
+        {
+          "type": "heading",
+          "text": "2.3.1 — SMTP"
+        },
+        {
+          "type": "paragraph",
+          "text": "SMTP اختصار Simple Mail Transfer Protocol. بيستخدم TCP لنقل الرسائل بصورة موثوقة بين الأنظمة البريدية. في تبادل البريد بين Mail Servers، Port 25 معروف بشكل أساسي."
+        },
+        {
+          "type": "heading",
+          "text": "Push vs Pull"
+        },
+        {
+          "type": "paragraph",
+          "text": "SMTP غالبًا بنوصفه إنه Push Protocol لأن المرسل بيدفع الرسالة إلى خادم البريد المستقبل. أما HTTP في الاستخدام التقليدي لجلب صفحات الويب، فالعميل بيطلب المورد من السيرفر."
+        },
+        {
+          "type": "heading",
+          "text": "SMTP Conversation"
+        },
+        {
+          "type": "code",
+          "code": "S: 220 mail.example.test Ready\nC: EHLO client.example.test\nS: 250 Hello\nC: MAIL FROM:<alice@example.test>\nS: 250 OK\nC: RCPT TO:<bob@example.test>\nS: 250 OK\nC: DATA\nS: 354 Start mail input\nC: Subject: Hello\nC:\nC: Hi Bob!\nC: .\nS: 250 Message accepted\nC: QUIT\nS: 221 Bye"
+        },
+        {
+          "type": "paragraph",
+          "text": "ده مثال تعليمي مبسط للـSMTP Commands والردود. السيرفرات الحقيقية ممكن تحتاج Authentication وTLS وسياسات إضافية؛ مش مطلوب حفظ المحادثة دي حرفيًا."
+        },
+        {
+          "type": "heading",
+          "text": "2.3.2 — Mail Message Format"
+        },
+        {
+          "type": "paragraph",
+          "text": "رسالة البريد فيها Headers زي From وTo وSubject وDate، وبعدها سطر فاضي، ثم Body. مهم تفرقي بين Headers الرسالة نفسها وبين أوامر بروتوكول SMTP اللي بتنقل الرسالة."
+        },
+        {
+          "type": "code",
+          "code": "From: Alice <alice@example.test>\nTo: Bob <bob@example.test>\nSubject: Study Notes\n\nHere are my networking notes."
+        },
+        {
+          "type": "heading",
+          "text": "2.3.3 — Mail Access Protocols"
+        },
+        {
+          "type": "table",
+          "headers": ["Protocol", "الغرض"],
+          "rows": [
+            ["POP3", "استرجاع الرسائل من Mail Server، وغالبًا بأسلوب أبسط."],
+            ["IMAP", "الوصول للرسائل ومزامنة المجلدات وحالة البريد بين الأجهزة."],
+            ["HTTP/HTTPS", "الوصول للبريد من واجهة Webmail في المتصفح."]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "MIME and Attachments"
+        },
+        {
+          "type": "paragraph",
+          "text": "الرسائل مش لازم تكون نص عادي فقط. MIME بيساعد في تمثيل محتوى متعدد الأنواع، زي HTML والملفات المرفقة، باستخدام Headers وحدود أجزاء الرسالة."
+        },
+        {
+          "type": "heading",
+          "text": "ملخص الدرس"
+        },
+        {
+          "type": "list",
+          "items": [
+            "User Agent بيخلي المستخدم يكتب ويقرأ الإيميلات.",
+            "Mail Servers بتخزن وتنقل الرسائل.",
+            "SMTP بيستخدم في إرسال البريد.",
+            "IMAP وPOP3 بيُستخدموا للوصول للبريد.",
+            "Webmail ممكن يستخدم HTTPS.",
+            "Email Headers مختلفة عن SMTP Commands."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which protocol is primarily used to transfer email between mail servers?",
+          "options": ["DNS", "SMTP", "HTTP/2", "ARP"],
+          "correctIndex": 1,
+          "explanation": "SMTP هو البروتوكول الأساسي لنقل البريد بين السيرفرات."
+        },
+        {
+          "question": "Which protocol is commonly used to synchronize mailboxes across devices?",
+          "options": ["IMAP", "ICMP", "ARP", "DHCP"],
+          "correctIndex": 0,
+          "explanation": "IMAP بيساعد في إدارة ومزامنة البريد على السيرفر."
+        },
+        {
+          "question": "Which component stores incoming email for recipients?",
+          "options": [
+            "Physical cable",
+            "Mail server",
+            "Ethernet switch only",
+            "DNS root only"
+          ],
+          "correctIndex": 1,
+          "explanation": "Mail Server بيحفظ الرسائل في Mailboxes."
+        },
+        {
+          "question": "Which statement is correct?",
+          "options": [
+            "SMTP and IMAP have identical roles",
+            "SMTP is mainly for sending, IMAP for accessing mail",
+            "SMTP is a physical-layer protocol",
+            "Email messages cannot have headers"
+          ],
+          "correctIndex": 1,
+          "explanation": "الإرسال والوصول للبريد وظيفتان مختلفتان."
+        }
+      ]
+    },
+    "dns": {
+      "title": "2.4 — DNS: The Internet's Directory Service",
+      "introduction": "هنفهم إزاي اسم موقع زي example.com بيتحول لعنوان IP، وإزاي DNS Servers بتتعاون عشان تجيب الإجابة.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "يعني إيه DNS؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "DNS اختصار Domain Name System. البشر بيفضلوا أسماء زي example.com، لكن الشبكات محتاجة عناوين IP للتواصل مع الأجهزة. DNS بيساعد التطبيقات تحول Hostnames إلى بيانات مناسبة زي عناوين IP."
+        },
+        {
+          "type": "example",
+          "title": "Hostname Resolution",
+          "text": "المستخدم يكتب عنوان موقع. المتصفح أو نظام التشغيل يبحث عن عنوان IP المناسب، وممكن يستخدم Cache أولًا. لو الإجابة مش موجودة محليًا، بيبدأ استعلام DNS عبر Resolver."
+        },
+        {
+          "type": "heading",
+          "text": "2.4.1 — Services Provided by DNS"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Hostname-to-IP Address Translation.",
+            "Host Aliasing باستخدام أسماء بديلة.",
+            "Mail Server Aliasing باستخدام MX Records.",
+            "المساعدة في توزيع الحركة عبر إجابات DNS مختلفة."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "ليه DNS مش Centralized بالكامل؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "لو حطينا كل أسماء الإنترنت في سيرفر واحد، هيبقى نقطة فشل ضخمة، وصعب يدير العدد الهائل من الأسماء والطلبات. عشان كده DNS معمول بنظام Distributed وHierarchical."
+        },
+        {
+          "type": "heading",
+          "text": "2.4.2 — DNS Hierarchy"
+        },
+        {
+          "type": "table",
+          "headers": ["DNS Level", "وظيفته"],
+          "rows": [
+            ["Root DNS Servers", "بتساعد في الوصول لمعلومات الـTLD المناسبة."],
+            ["TLD Servers", "بتساعد في الوصول للـAuthoritative Servers الخاصة بالدومينات."],
+            ["Authoritative DNS Servers", "بتقدم بيانات DNS المعتمدة للدومينات اللي مسؤولة عنها."],
+            ["Local DNS Resolver", "بيستقبل طلبات الأجهزة وبيحاول يجيب الإجابة، مع الاستفادة من الـCache."]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Iterative vs Recursive DNS Queries"
+        },
+        {
+          "type": "paragraph",
+          "text": "في Recursive Query، الطرف المطلوب منه الحل بيحاول يرجّع الإجابة النهائية أو نتيجة مناسبة. في Iterative Query، السيرفر ممكن يرد بإحالة للسيرفر اللي يُسأل بعده. في الممارسة، الـResolver ممكن يستخدم الطريقتين في مراحل مختلفة."
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "الجهاز يطلب من الـLocal Resolver عنوان hostname.",
+            "لو الإجابة في الـCache ومدة صلاحيتها سارية، ممكن يرجعها فورًا.",
+            "غير كده الـResolver يستعلم من مستويات DNS المناسبة.",
+            "الـRoot يدل على TLD المناسبة عند الحاجة.",
+            "الـTLD يدل على الـAuthoritative Server.",
+            "الـAuthoritative Server يوفر البيانات المطلوبة.",
+            "الـResolver يرجع الإجابة للعميل ويقدر يخزنها مؤقتًا."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "DNS Caching"
+        },
+        {
+          "type": "paragraph",
+          "text": "نتائج DNS ممكن تتخزن مؤقتًا لتقليل عدد الاستعلامات والانتظار. كل Record ليها TTL — Time To Live — بتساعد تحدد المدة اللي النتيجة تفضل صالحة في الـCache."
+        },
+        {
+          "type": "note",
+          "title": "TTL",
+          "text": "TTL = 300 seconds معناها إن الـRecord ممكن تتخزن لمدة تصل إلى 5 دقائق بحسب سياسات الـCache. بعد انتهاء الصلاحية، قد يلزم تحديث الإجابة."
+        },
+        {
+          "type": "heading",
+          "text": "2.4.3 — DNS Resource Records"
+        },
+        {
+          "type": "paragraph",
+          "text": "DNS بتعتمد على Resource Records، ومن مكوناتها Name وValue وType وTTL. نوع الـRecord بيحدد معنى الـValue."
+        },
+        {
+          "type": "table",
+          "headers": ["Record", "المعنى"],
+          "rows": [
+            ["A", "ربط Hostname بعنوان IPv4."],
+            ["AAAA", "ربط Hostname بعنوان IPv6."],
+            ["NS", "بيحدد Name Server مسؤولًا عن نطاق معين."],
+            ["CNAME", "اسم بديل يشير إلى اسم Canonical آخر."],
+            ["MX", "بيحدد Mail Exchange Server لنطاق البريد."]
+          ]
+        },
+        {
+          "type": "example",
+          "title": "مثال DNS Records",
+          "text": "A Record مثل www.example.test → 192.0.2.20. وMX Record ممكن يحدد mail.example.test كخادم بريد. الأمثلة تستخدم نطاقًا وعناوين مخصصة للتوثيق."
+        },
+        {
+          "type": "heading",
+          "text": "DNS Messages and Ports"
+        },
+        {
+          "type": "paragraph",
+          "text": "DNS Query وResponse فيهم Header وأقسام مثل Question وAnswer وAuthority وAdditional. DNS بيستخدم غالبًا Port 53 مع UDP، ويقدر يستخدم TCP في مواقف مناسبة."
+        },
+        {
+          "type": "heading",
+          "text": "ملخص الدرس"
+        },
+        {
+          "type": "list",
+          "items": [
+            "DNS بيحول Hostnames إلى معلومات زي IP Addresses.",
+            "DNS نظام موزع وهرمي.",
+            "Root وTLD وAuthoritative Servers ليهم أدوار مختلفة.",
+            "Resolvers بتستخدم Caching لتقليل الوقت.",
+            "A وAAAA وNS وCNAME وMX من أشهر أنواع Records.",
+            "DNS بيستخدم عادة UDP أو TCP على Port 53."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What is the main DNS function?",
+          "options": [
+            "Translate hostnames to IP addresses",
+            "Encrypt all web pages",
+            "Store users' passwords",
+            "Replace TCP"
+          ],
+          "correctIndex": 0,
+          "explanation": "DNS بيقدم خدمة ترجمة الأسماء إلى عناوين."
+        },
+        {
+          "question": "Which DNS record maps a hostname to an IPv4 address?",
+          "options": ["MX", "CNAME", "A", "NS"],
+          "correctIndex": 2,
+          "explanation": "A Record بتربط الاسم بعنوان IPv4."
+        },
+        {
+          "question": "What is an MX record used for?",
+          "options": [
+            "Mail server information",
+            "Video resolution",
+            "Packet size",
+            "TCP sequence numbers"
+          ],
+          "correctIndex": 0,
+          "explanation": "MX بتحدد خوادم استقبال البريد للدومين."
+        },
+        {
+          "question": "What does TTL control in DNS caching?",
+          "options": [
+            "Screen brightness",
+            "How long cached records may remain valid",
+            "Number of router ports",
+            "Encryption key length"
+          ],
+          "correctIndex": 1,
+          "explanation": "TTL بتساعد تحدد مدة صلاحية البيانات المخزنة."
+        },
+        {
+          "question": "Which DNS server provides authoritative information for a domain?",
+          "options": [
+            "A random Ethernet switch",
+            "Authoritative DNS server",
+            "A web browser only",
+            "A Wi-Fi antenna"
+          ],
+          "correctIndex": 1,
+          "explanation": "Authoritative Server بيقدم البيانات المعتمدة للنطاق المسؤول عنه."
+        }
+      ]
+    },
+    "peer-to-peer": {
+      "title": "2.5 — Peer-to-Peer File Distribution",
+      "introduction": "هنفهم ليه توزيع الملفات على عدد كبير من المستخدمين باستخدام P2P ممكن يكون فعال، وهنحل مسائل المقارنة بينه وبين Client-Server.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "فكرة Peer-to-Peer"
+        },
+        {
+          "type": "paragraph",
+          "text": "في Client-Server، السيرفر مسؤول عن إرسال نسخة من الملف لكل عميل. في P2P، كل Peer يستقبل جزءًا من الملف ويقدر يشارك الأجزاء اللي عنده مع Peers تانيين."
+        },
+        {
+          "type": "heading",
+          "text": "يعني إيه Self-Scalability؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "مع زيادة عدد المستخدمين، عدد الناس اللي محتاجة الملف بيزيد. لكن في P2P عدد الأجهزة القادرة على المساعدة في الإرسال بيزيد كمان، وده ممكن يحسن توزيع الملف."
+        },
+        {
+          "type": "heading",
+          "text": "Symbols Used in Distribution-Time Problems"
+        },
+        {
+          "type": "table",
+          "headers": ["Symbol", "Meaning"],
+          "rows": [
+            ["F", "حجم الملف بالـbits."],
+            ["N", "عدد الـPeers المطلوب توصيل الملف لكل واحد منهم."],
+            ["u_s", "Upload Rate الخاصة بالسيرفر بالـbps."],
+            ["u_i", "Upload Rate الخاصة بالـPeer رقم i."],
+            ["d_i", "Download Rate الخاصة بالـPeer رقم i."],
+            ["d_min", "أصغر Download Rate بين جميع الـPeers."]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Client-Server Distribution Time"
+        },
+        {
+          "type": "paragraph",
+          "text": "في Client-Server لازم السيرفر يرفع N نسخ من الملف، فده محتاج على الأقل NF/u_s ثانية. وكمان أبطأ Peer محتاج على الأقل F/d_min ثانية عشان يستقبل النسخة."
+        },
+        {
+          "type": "note",
+          "title": "Client-Server Formula",
+          "text": "D_CS = max(N × F / u_s, F / d_min)"
+        },
+        {
+          "type": "heading",
+          "text": "P2P Distribution Time"
+        },
+        {
+          "type": "paragraph",
+          "text": "في P2P السيرفر لازم يرفع الملف مرة على الأقل، وأبطأ Peer لازم يستقبل الملف، وإجمالي النظام محتاج يرفع N نسخ. لكن الـPeers نفسها بتشارك في الـUpload Capacity."
+        },
+        {
+          "type": "note",
+          "title": "P2P Formula — Idealized Model",
+          "text": "D_P2P ≈ max(F/u_s, F/d_min, N × F / (u_s + Σu_i)). الرمز Σu_i هو مجموع Upload Rates لكل الـPeers. الصيغة تفترض نموذجًا مثاليًا لتوزيع البيانات؛ الزمن الفعلي ممكن يزيد."
+        },
+        {
+          "type": "example",
+          "title": "مسألة مقارنة Client-Server وP2P",
+          "text": "المعطيات: F = 100 Mbits، N = 10، u_s = 10 Mbps، d_min = 10 Mbps، وكل Peer عنده Upload Rate = 1 Mbps. أولًا Client-Server: NF/u_s = 10 × 100 / 10 = 100 seconds، وF/d_min = 100 / 10 = 10 seconds. إذن D_CS = max(100,10) = 100 seconds."
+        },
+        {
+          "type": "example",
+          "title": "حل نفس المسألة باستخدام P2P",
+          "text": "مجموع Upload Rates للـPeers = 10 × 1 = 10 Mbps. الحد الأول F/u_s = 10 seconds. الحد الثاني F/d_min = 10 seconds. الحد الثالث NF/(u_s+Σu_i) = 1000/(10+10) = 50 seconds. إذن D_P2P ≈ max(10,10,50) = 50 seconds في النموذج المثالي."
+        },
+        {
+          "type": "note",
+          "title": "خلي بالك من الوحدات",
+          "text": "لو F بالـMbits والسرعات بالـMbps، الناتج بيكون Seconds مباشرة. لكن لازم تتأكدي إن وحدات كل القيم متوافقة."
+        },
+        {
+          "type": "heading",
+          "text": "BitTorrent"
+        },
+        {
+          "type": "paragraph",
+          "text": "BitTorrent مثال معروف على توزيع الملفات باستخدام P2P. الملف بيتقسم إلى Pieces، وكل Peer يقدر ينزّل Pieces من أجهزة مختلفة ويرفع Pieces موجودة عنده لمستخدمين آخرين."
+        },
+        {
+          "type": "heading",
+          "text": "Rarest First"
+        },
+        {
+          "type": "paragraph",
+          "text": "في BitTorrent، استراتيجية Rarest First بتفضل تحميل القطع الأقل انتشارًا بين الـPeers المتصلين. ده بيساعد في الحفاظ على تنوع القطع المتاحة في الشبكة."
+        },
+        {
+          "type": "heading",
+          "text": "Tit-for-Tat and Choking"
+        },
+        {
+          "type": "paragraph",
+          "text": "النظام بيحاول يشجع مشاركة البيانات بين المشاركين باستخدام آليات زي Choking وUnchoking. وفيه Optimistic Unchoking بيسمح بتجربة مشاركة مع Peer جديدة."
+        },
+        {
+          "type": "heading",
+          "text": "Advantages and Challenges"
+        },
+        {
+          "type": "table",
+          "headers": ["Advantages", "Challenges"],
+          "rows": [
+            ["مشاركة Upload Capacity.", "تغيّر عدد الـPeers واتصالهم."],
+            ["قابلية توسع جيدة في سيناريوهات مناسبة.", "إدارة الأداء والعدالة في المشاركة."],
+            ["تقليل الاعتماد على سيرفر واحد للتوزيع.", "الحاجة للتحقق من المحتوى والهوية والأمان."]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "ملخص الدرس"
+        },
+        {
+          "type": "list",
+          "items": [
+            "في Client-Server السيرفر يرسل نسخة لكل مستخدم.",
+            "في P2P الـPeers بتساعد في توزيع الملف.",
+            "D_CS بيعتمد على NF/u_s وF/d_min.",
+            "D_P2P بيعتمد على Upload Capacity للسيرفر والـPeers.",
+            "BitTorrent بيستخدم Pieces واستراتيجيات لتبادل البيانات."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "question": "In P2P distribution, peers can:",
+          "options": [
+            "Only download data",
+            "Upload pieces to other peers",
+            "Never communicate directly",
+            "Replace all IP protocols"
+          ],
+          "correctIndex": 1,
+          "explanation": "كل Peer ممكن يساهم برفع الأجزاء اللي عنده."
+        },
+        {
+          "question": "In the simplified client-server model, D_CS is:",
+          "options": [
+            "F × N × u_s",
+            "max(NF/u_s, F/d_min)",
+            "F + N",
+            "u_s / F"
+          ],
+          "correctIndex": 1,
+          "explanation": "لازم نحسب قيود قدرة السيرفر وأبطأ Download Rate."
+        },
+        {
+          "question": "If N = 10, F = 100 Mbits and u_s = 10 Mbps, what is NF/u_s?",
+          "options": [
+            "1 second",
+            "10 seconds",
+            "100 seconds",
+            "1000 seconds"
+          ],
+          "correctIndex": 2,
+          "explanation": "10 × 100 / 10 = 100 seconds."
+        },
+        {
+          "question": "Rarest First in BitTorrent prefers:",
+          "options": [
+            "The most common piece",
+            "The smallest IP address",
+            "The least available piece among peers",
+            "The oldest computer"
+          ],
+          "correctIndex": 2,
+          "explanation": "الهدف الحفاظ على تنوع القطع المتاحة."
+        },
+        {
+          "question": "Self-scalability means that joining peers may:",
+          "options": [
+            "Increase available sharing capacity",
+            "Eliminate the network",
+            "Guarantee zero delay",
+            "Disable uploading"
+          ],
+          "correctIndex": 0,
+          "explanation": "المشارك الجديد ممكن يضيف قدرة رفع للشبكة."
+        }
+      ]
+    },
+    "video-streaming": {
+      "title": "2.6 — Video Streaming and Content Distribution Networks",
+      "introduction": "هنفهم إزاي فيديو بيتشغل أثناء التحميل، وإيه دور DASH وCDNs في تقليل الانتظار وتحسين تجربة المشاهدة.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "يعني إيه Video Streaming؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "Streaming معناها إن المستخدم يقدر يبدأ مشاهدة الفيديو أثناء وصول بياناته، بدل ما يستنى تحميل الملف بالكامل. التطبيق عادة بيخزن كمية من البيانات في Buffer عشان يعرضها بشكل مستمر."
+        },
+        {
+          "type": "heading",
+          "text": "2.6.1 — Internet Video"
+        },
+        {
+          "type": "paragraph",
+          "text": "الفيديو بيتكون من Frames، وكل Frame بتمثل صورة في لحظة زمنية. عشان نقلل حجم الفيديو بنستخدم Video Compression. جودة الفيديو ومعدل الـBitrate بيأثروا على كمية البيانات المطلوبة."
+        },
+        {
+          "type": "heading",
+          "text": "Bitrate and Video Quality"
+        },
+        {
+          "type": "paragraph",
+          "text": "لو الفيديو بيحتاج Bitrate أعلى من الـThroughput اللي الشبكة قادرة توفره لفترة طويلة، الـPlayback Buffer ممكن يفضى، ويحصل توقف أو Rebuffering."
+        },
+        {
+          "type": "example",
+          "title": "Bitrate Example",
+          "text": "لو فيديو مدته 60 ثانية ومعدل البث الثابت 2 Mbps، فالحجم التقريبي للبيانات = 60 × 2 = 120 Mbits = 15 MB بالوحدات العشرية، بدون حساب الـOverhead."
+        },
+        {
+          "type": "heading",
+          "text": "2.6.2 — HTTP Streaming"
+        },
+        {
+          "type": "paragraph",
+          "text": "بدل ما نعتمد على بروتوكول مختلف بالكامل لكل فيديو، ممكن ننقل الفيديو باستخدام HTTP. العميل يطلب الأجزاء المطلوبة من السيرفر، ويشغلها أثناء وصولها."
+        },
+        {
+          "type": "heading",
+          "text": "DASH — Dynamic Adaptive Streaming over HTTP"
+        },
+        {
+          "type": "paragraph",
+          "text": "في DASH، الفيديو بيتقسم إلى Segments، وبيكون متاح بجودات أو Bitrates مختلفة. الـClient بيختار النسخة المناسبة لكل Segment حسب ظروف الشبكة والـBuffer."
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "السيرفر يوفر الفيديو في Segments بمعدلات جودة مختلفة.",
+            "العميل يحصل على Manifest يصف الملفات المتاحة.",
+            "الـClient يقدّر حالة الشبكة والـBuffer.",
+            "يطلب Segment بجودة مناسبة.",
+            "لو الظروف اتغيرت، يقدر يغيّر الجودة للـSegments التالية."
+          ]
+        },
+        {
+          "type": "note",
+          "title": "Adaptive Bitrate",
+          "text": "لو الشبكة بقت أبطأ، التطبيق ممكن يطلب جودة أقل عشان يقلل احتمالات توقف الفيديو. ولو الظروف اتحسنت، يقدر يرجع لجودة أعلى."
+        },
+        {
+          "type": "heading",
+          "text": "2.6.3 — Content Distribution Networks"
+        },
+        {
+          "type": "paragraph",
+          "text": "الـCDN عبارة عن بنية لتوزيع نسخ من المحتوى على Servers في أماكن مختلفة. بدل ما كل المستخدمين يطلبوا الفيديو من سيرفر واحد بعيد، ممكن يتحولوا إلى موقع توزيع مناسب أقرب لهم أو أفضل من ناحية الشبكة."
+        },
+        {
+          "type": "heading",
+          "text": "Why CDNs?"
+        },
+        {
+          "type": "list",
+          "items": [
+            "تقليل المسافة الشبكية أو بعض التأخيرات للمستخدم.",
+            "تقليل الحمل على Origin Servers.",
+            "تحسين توفر المحتوى عند توزيع الأحمال.",
+            "مساعدة الخدمات الكبيرة في توصيل الفيديو لعدد كبير من المستخدمين."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Enter Deep vs Bring Home"
+        },
+        {
+          "type": "table",
+          "headers": ["Strategy", "الفكرة"],
+          "rows": [
+            ["Enter Deep", "نشر خوادم Cache في أماكن كثيرة وقريبة من شبكات الوصول."],
+            ["Bring Home", "استخدام عدد أقل من مراكز التوزيع الأكبر في مواقع مناسبة."]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "2.6.4 — Case Studies: Netflix and YouTube"
+        },
+        {
+          "type": "paragraph",
+          "text": "المرجع بيستخدم Netflix وYouTube كأمثلة لشرح كيف تتعامل خدمات الفيديو الكبيرة مع توزيع المحتوى والتخزين المؤقت وتوجيه المستخدمين إلى خوادم مناسبة."
+        },
+        {
+          "type": "heading",
+          "text": "ملخص الدرس"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Streaming بيسمح بتشغيل المحتوى أثناء وصوله.",
+            "الـPlayback Buffer بيساعد في امتصاص تغيرات سرعة وصول البيانات.",
+            "DASH بيستخدم Segments بجودات متعددة.",
+            "Adaptive Bitrate بيختار الجودة حسب ظروف التشغيل.",
+            "CDNs بتوزع المحتوى على Servers متعددة."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What does DASH stand for?",
+          "options": [
+            "Dynamic Adaptive Streaming over HTTP",
+            "Data Access System Hosting",
+            "Digital Address Sharing Hub",
+            "Direct Application Server Hardware"
+          ],
+          "correctIndex": 0,
+          "explanation": "DASH اختصار Dynamic Adaptive Streaming over HTTP."
+        },
+        {
+          "question": "Why does a streaming application use a playback buffer?",
+          "options": [
+            "To store DNS passwords",
+            "To handle variations in data arrival",
+            "To change IP addresses",
+            "To remove all compression"
+          ],
+          "correctIndex": 1,
+          "explanation": "الـBuffer بيساعد الفيديو يكمل تشغيل رغم تغير معدل وصول البيانات."
+        },
+        {
+          "question": "What is the main purpose of a CDN?",
+          "options": [
+            "Distribute content across multiple servers",
+            "Replace HTML syntax",
+            "Disable network routing",
+            "Make every video uncompressed"
+          ],
+          "correctIndex": 0,
+          "explanation": "CDN بتوزع نسخ المحتوى لتقليل الحمل وتحسين التوصيل."
+        },
+        {
+          "question": "A video streams at 2 Mbps for 60 seconds. Approximately how much data is that?",
+          "options": [
+            "2 Mbits",
+            "60 Mbits",
+            "120 Mbits",
+            "1200 Mbits"
+          ],
+          "correctIndex": 2,
+          "explanation": "2 × 60 = 120 Mbits."
+        }
+      ]
+    },
+    "socket-programming": {
+      "title": "2.7 — Socket Programming: Creating Network Applications",
+      "introduction": "ده الجزء العملي من الفصل: هنكتب Python Programs بسيطة تتبادل البيانات باستخدام UDP وTCP، وهنفهم كل خطوة.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "يعني إيه Socket Programming؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "Socket Programming يعني إننا نكتب كود يسمح لعمليتين بالتواصل عبر الشبكة. في Python بنستخدم مكتبة socket القياسية عشان ننشئ Sockets ونبعت ونستقبل بيانات."
+        },
+        {
+          "type": "heading",
+          "text": "الفرق العملي بين UDP وTCP"
+        },
+        {
+          "type": "table",
+          "headers": ["UDP", "TCP"],
+          "rows": [
+            ["Connectionless", "Connection-Oriented"],
+            ["بيحافظ على حدود الـDatagrams.", "بيقدم Byte Stream بدون Message Boundaries مضمونة."],
+            ["مش بيضمن وصول البيانات أو ترتيبها.", "بيوفر Reliable Ordered Byte Stream."],
+            ["sendto() وrecvfrom() شائعتان في الأمثلة.", "connect() وaccept() وsendall() وrecv() من العمليات المهمة."]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "2.7.1 — Socket Programming with UDP"
+        },
+        {
+          "type": "paragraph",
+          "text": "في مثال UDP هنكتب Server يستقبل جملة ويحّولها لـUppercase، وبعدين يرجعها للـClient. هنا كل طرف هيستخدم UDP Socket."
+        },
+        {
+          "type": "heading",
+          "text": "UDP Server — Python"
+        },
+        {
+          "type": "code",
+          "code": "import socket\n\nserver = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)\nserver.bind(('127.0.0.1', 12000))\n\nprint('UDP server is ready')\n\ntry:\n    while True:\n        data, client_address = server.recvfrom(2048)\n        message = data.decode('utf-8')\n        response = message.upper().encode('utf-8')\n        server.sendto(response, client_address)\nfinally:\n    server.close()"
+        },
+        {
+          "type": "heading",
+          "text": "UDP Client — Python"
+        },
+        {
+          "type": "code",
+          "code": "import socket\n\nclient = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)\nclient.settimeout(5)\n\ntry:\n    message = input('Enter message: ')\n    client.sendto(message.encode('utf-8'), ('127.0.0.1', 12000))\n    data, server_address = client.recvfrom(2048)\n    print('From server:', data.decode('utf-8'))\nexcept socket.timeout:\n    print('No response received')\nfinally:\n    client.close()"
+        },
+        {
+          "type": "heading",
+          "text": "شرح أهم أوامر UDP"
+        },
+        {
+          "type": "table",
+          "headers": ["Code", "Meaning"],
+          "rows": [
+            ["socket.AF_INET", "استخدام IPv4."],
+            ["socket.SOCK_DGRAM", "إنشاء UDP Socket."],
+            ["bind()", "ربط الـSocket بعنوان محلي وPort."],
+            ["sendto()", "إرسال Datagram إلى عنوان محدد."],
+            ["recvfrom()", "استقبال Datagram ومعرفة عنوان المرسل."],
+            ["encode()", "تحويل النص إلى Bytes."],
+            ["decode()", "تحويل الـBytes إلى نص."]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "UDP Execution Trace"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "شغّلي ملف UDP Server الأول.",
+            "الـServer يعمل Bind على 127.0.0.1:12000.",
+            "الـClient ينشئ UDP Socket.",
+            "المستخدم يكتب hello.",
+            "الـClient يرسل hello باستخدام sendto().",
+            "الـServer يستقبل الرسالة باستخدام recvfrom().",
+            "الـServer يحولها إلى HELLO ويرسلها.",
+            "الـClient يعرض HELLO."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "2.7.2 — Socket Programming with TCP"
+        },
+        {
+          "type": "paragraph",
+          "text": "في TCP، السيرفر بيبدأ Listening على Port، والـClient يعمل Connect. بعد إنشاء الاتصال بنقدر نتبادل بيانات باستخدام Socket متصلة."
+        },
+        {
+          "type": "heading",
+          "text": "TCP Server — Python"
+        },
+        {
+          "type": "code",
+          "code": "import socket\n\nserver = socket.socket(socket.AF_INET, socket.SOCK_STREAM)\nserver.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)\nserver.bind(('127.0.0.1', 12001))\nserver.listen(1)\n\nprint('TCP server is ready')\n\ntry:\n    connection, client_address = server.accept()\n    with connection:\n        data = connection.recv(2048)\n        if data:\n            response = data.decode('utf-8').upper()\n            connection.sendall(response.encode('utf-8'))\nfinally:\n    server.close()"
+        },
+        {
+          "type": "heading",
+          "text": "TCP Client — Python"
+        },
+        {
+          "type": "code",
+          "code": "import socket\n\nwith socket.socket(socket.AF_INET, socket.SOCK_STREAM) as client:\n    client.connect(('127.0.0.1', 12001))\n    message = input('Enter message: ')\n    client.sendall(message.encode('utf-8'))\n    client.shutdown(socket.SHUT_WR)\n\n    chunks = []\n    while True:\n        data = client.recv(2048)\n        if not data:\n            break\n        chunks.append(data)\n\n    print('From server:', b''.join(chunks).decode('utf-8'))"
+        },
+        {
+          "type": "heading",
+          "text": "شرح أهم أوامر TCP"
+        },
+        {
+          "type": "table",
+          "headers": ["Code", "Meaning"],
+          "rows": [
+            ["socket.SOCK_STREAM", "إنشاء TCP Socket."],
+            ["listen()", "الاستعداد لقبول اتصالات واردة."],
+            ["accept()", "قبول Connection وإرجاع Socket متصلة."],
+            ["connect()", "بدء الاتصال بالسيرفر."],
+            ["sendall()", "محاولة إرسال كل الـBytes المطلوبة."],
+            ["recv()", "قراءة عدد متاح من الـBytes من الاتصال."],
+            ["close()", "إغلاق الـSocket."]
+          ]
+        },
+        {
+          "type": "note",
+          "title": "TCP Is a Byte Stream",
+          "text": "مهم جدًا: recv(2048) مش معناها إننا هنستقبل بالضرورة 2048 Bytes، ولا إن كل sendall() تقابل recv() واحدة. أمثلة الإنتاج الحقيقية لازم تحدد حدود الرسائل باستخدام Length Prefix أو Delimiter أو بروتوكول مناسب. مثالنا محدود ورسالة واحدة قصيرة."
+        },
+        {
+          "type": "heading",
+          "text": "IP Address and Port"
+        },
+        {
+          "type": "paragraph",
+          "text": "في الأمثلة استخدمنا 127.0.0.1، وده Loopback Address بيخلي التواصل يتم داخل نفس الجهاز. والـPorts 12000 و12001 مخصصة هنا للتجربة فقط."
+        },
+        {
+          "type": "note",
+          "title": "طريقة التشغيل",
+          "text": "احفظي كل برنامج في ملف Python مستقل، وشغّلي الـServer الأول وبعده الـClient من Terminal تانية. دي برامج تعليمية محلية خارج موقع TechAtlas، ومش معناها إننا أضفنا Backend للموقع."
+        },
+        {
+          "type": "heading",
+          "text": "Practice Tasks"
+        },
+        {
+          "type": "list",
+          "items": [
+            "عدلي UDP Server عشان يرجع طول الرسالة بدل Uppercase.",
+            "جربي تشغيل TCP Client قبل تشغيل Server وشوفي نوع الخطأ.",
+            "غيري رقم الـPort عند طرف واحد وفكري ليه الاتصال يفشل.",
+            "عدلي TCP Server عشان يقبل أكثر من اتصال بشكل متتابع.",
+            "قارني بين نتيجة recvfrom() في UDP وrecv() في TCP."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "ملخص الدرس"
+        },
+        {
+          "type": "paragraph",
+          "text": "UDP بيستخدم Datagrams من غير إنشاء اتصال TCP مسبق، أما TCP بيحتاج Connection ويوفر Reliable Ordered Byte Stream. الـSocket هي واجهة التطبيق للتواصل مع خدمات النقل."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which Python socket type is used for UDP?",
+          "options": [
+            "SOCK_STREAM",
+            "SOCK_DGRAM",
+            "SOCK_HTTP",
+            "SOCK_FILE"
+          ],
+          "correctIndex": 1,
+          "explanation": "UDP بيستخدم SOCK_DGRAM."
+        },
+        {
+          "question": "Which function is used by a TCP server to accept an incoming connection?",
+          "options": [
+            "sendto()",
+            "recvfrom()",
+            "accept()",
+            "encode()"
+          ],
+          "correctIndex": 2,
+          "explanation": "accept() بتقبل اتصال وارد."
+        },
+        {
+          "question": "What does 127.0.0.1 represent?",
+          "options": [
+            "Public DNS root server",
+            "Local loopback address",
+            "Broadcast address for all Internet devices",
+            "An Ethernet MAC address"
+          ],
+          "correctIndex": 1,
+          "explanation": "127.0.0.1 عنوان Loopback بيوجه الاتصال للجهاز المحلي."
+        },
+        {
+          "question": "Which statement about TCP recv() is correct?",
+          "options": [
+            "One recv always returns one complete application message",
+            "recv can return fewer bytes than requested",
+            "recv only supports UDP",
+            "recv automatically converts text to JSON"
+          ],
+          "correctIndex": 1,
+          "explanation": "TCP عبارة عن Byte Stream، والـrecv() ممكن ترجع أي عدد متاح من الـBytes ضمن الحد المطلوب."
+        },
+        {
+          "question": "Which function is commonly used to send a UDP datagram?",
+          "options": ["sendto()", "listen()", "accept()", "bind_all()"],
+          "correctIndex": 0,
+          "explanation": "sendto() بتحدد البيانات وعنوان المستقبِل."
+        }
+      ]
+    },
+    "application-layer-review": {
+      "title": "2.8 — Summary and Chapter Review",
+      "introduction": "وصلنا لنهاية Application Layer. هنربط المواضيع ببعض، ونراجع البروتوكولات والقوانين، وبعدها اختبار شامل على الفصل.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "الصورة الكبيرة — Application Layer"
+        },
+        {
+          "type": "paragraph",
+          "text": "أي Network Application محتاجة Processes تتواصل. بنختار Client-Server أو P2P، وبنحدد خدمات Transport المناسبة، وبعدها Application Protocol ينظم الرسائل."
+        },
+        {
+          "type": "heading",
+          "text": "Protocol Comparison"
+        },
+        {
+          "type": "table",
+          "headers": ["Protocol", "Main Function", "Common Transport / Port"],
+          "rows": [
+            ["HTTP", "Web Requests and Responses", "TCP / 80 في النموذج الكلاسيكي"],
+            ["HTTPS", "Encrypted Web Communication", "TLS مع HTTP over TCP / 443 في السياق التقليدي"],
+            ["SMTP", "Email Transfer", "TCP / 25 بين Mail Servers غالبًا"],
+            ["DNS", "Hostname Resolution", "UDP أو TCP / 53"],
+            ["IMAP", "Mail Access and Synchronization", "TCP"],
+            ["POP3", "Mail Retrieval", "TCP"]
+          ]
+        },
+        {
+          "type": "note",
+          "title": "أرقام الـPorts",
+          "text": "الجدول بيوضح الاستخدامات التقليدية اللي بندرسها. بعض الخدمات ليها Ports وإصدارات وطرق نقل وتأمين إضافية؛ الأرقام هنا مش قانونًا لكل حالة على الإنترنت."
+        },
+        {
+          "type": "heading",
+          "text": "HTTP vs SMTP"
+        },
+        {
+          "type": "table",
+          "headers": ["HTTP", "SMTP"],
+          "rows": [
+            ["غالبًا Request/Response لجلب موارد.", "بروتوكول Push لنقل البريد."],
+            ["كل Resource ممكن تُطلب بعنوان URL.", "الرسائل بتنتقل بين Mail Servers."],
+            ["في HTTP التقليدي يستخدم TCP.", "يستخدم TCP."],
+            ["يخدم Web Browsing وغيرها.", "يخدم نقل البريد الإلكتروني."]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "DNS vs HTTP"
+        },
+        {
+          "type": "paragraph",
+          "text": "DNS بيساعد في معرفة العنوان المناسب للمضيف، أما HTTP فهو البروتوكول اللي بيتبادل بيه المتصفح والسيرفر طلبات واستجابات الويب. غالبًا مرحلة DNS بتحصل قبل بدء الاتصال بالموقع، لكن ممكن الإجابة تكون موجودة في Cache."
+        },
+        {
+          "type": "heading",
+          "text": "Centralized vs Distributed Systems"
+        },
+        {
+          "type": "paragraph",
+          "text": "Client-Server بيعتمد على خوادم تقدم الخدمة. P2P بيسمح بمشاركة موارد المشاركين. DNS مثال على نظام أسماء موزع وهرمي. CDNs بتستخدم خوادم موزعة لتحسين تقديم المحتوى."
+        },
+        {
+          "type": "heading",
+          "text": "Important Formulas"
+        },
+        {
+          "type": "table",
+          "headers": ["Topic", "Formula"],
+          "rows": [
+            ["Non-Persistent HTTP — Simplified", "2 × RTT + Object Transmission Time"],
+            ["Client-Server File Distribution", "max(NF/u_s, F/d_min)"],
+            ["P2P File Distribution — Idealized", "max(F/u_s, F/d_min, NF/(u_s + Σu_i))"],
+            ["Streaming Data Size — Fixed Bitrate", "Bitrate × Duration"]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Solved Review — HTTP"
+        },
+        {
+          "type": "example",
+          "title": "HTTP Object Retrieval",
+          "text": "RTT = 60 ms، وObject Transmission Time = 20 ms. في نموذج Non-Persistent HTTP المبسط: Time = 2 × 60 + 20 = 140 ms."
+        },
+        {
+          "type": "heading",
+          "text": "Solved Review — P2P"
+        },
+        {
+          "type": "example",
+          "title": "Client-Server Distribution",
+          "text": "F = 200 Mbits، N = 5، u_s = 10 Mbps، d_min = 20 Mbps. نحسب NF/u_s = 5 × 200 / 10 = 100 seconds، ونحسب F/d_min = 200/20 = 10 seconds. إذن D_CS = 100 seconds."
+        },
+        {
+          "type": "heading",
+          "text": "Common Mistakes"
+        },
+        {
+          "type": "list",
+          "items": [
+            "الخلط بين Web وInternet.",
+            "الاعتقاد إن DNS بينقل صفحة الويب نفسها.",
+            "الخلط بين SMTP وIMAP.",
+            "الاعتقاد إن TCP بيحافظ على حدود الرسائل.",
+            "نسيان حساب أبطأ Peer في مسائل توزيع الملفات.",
+            "الخلط بين Cached Content والمحتوى الموجود على Origin Server.",
+            "الاعتقاد إن الـCDN مجرد Server واحد.",
+            "نسيان تحويل MB إلى Mbits عند حساب الأحجام."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Chapter 2 — Practice Questions"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "Compare Client-Server and P2P architectures.",
+            "Explain the role of sockets in network applications.",
+            "Compare TCP and UDP services.",
+            "Describe the HTTP request and response formats.",
+            "Calculate non-persistent HTTP response time.",
+            "Explain how cookies and web caching work.",
+            "Describe how email travels using SMTP.",
+            "Explain DNS hierarchy and caching.",
+            "Compare Client-Server and P2P distribution times.",
+            "Explain DASH and the role of CDNs.",
+            "Describe the execution flow of UDP and TCP socket programs."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Suggested Practical Activities"
+        },
+        {
+          "type": "list",
+          "items": [
+            "استخدمي Browser DevTools لمشاهدة HTTP Requests على موقع تجريبي.",
+            "راجعي DNS Queries باستخدام أدوات نظام التشغيل أو بيئة تعليمية.",
+            "جربي UDP وTCP Socket Examples على 127.0.0.1.",
+            "قارني أوقات توزيع ملف باستخدام القوانين السابقة.",
+            "استخدمي Wireshark فقط على حركة مرور عندك إذن بفحصها."
+          ]
+        },
+        {
+          "type": "note",
+          "title": "مرجع المراجعة",
+          "text": "Kurose and Ross, Computer Networking: A Top-Down Approach, 8th Edition — Chapter 2. الأسئلة والأمثلة الموجودة هنا تعليمية أصلية، وليست نسخًا حرفية من أسئلة الكتاب."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which application-layer protocol resolves hostnames?",
+          "options": ["HTTP", "DNS", "TCP", "Ethernet"],
+          "correctIndex": 1,
+          "explanation": "DNS مسؤولة عن خدمات ترجمة الأسماء."
+        },
+        {
+          "question": "Which protocol is used to transfer email between mail servers?",
+          "options": ["SMTP", "IMAP", "DNS", "ARP"],
+          "correctIndex": 0,
+          "explanation": "SMTP بتستخدم لنقل البريد."
+        },
+        {
+          "question": "Which HTTP code means that a cached object has not changed?",
+          "options": ["404", "200", "304", "500"],
+          "correctIndex": 2,
+          "explanation": "304 Not Modified."
+        },
+        {
+          "question": "Which architecture can use peers' upload capacity to distribute files?",
+          "options": [
+            "P2P",
+            "Client-Server only",
+            "Circuit Switching only",
+            "None"
+          ],
+          "correctIndex": 0,
+          "explanation": "P2P بتستفيد من Upload Capacity للمشاركين."
+        },
+        {
+          "question": "In the simplified HTTP model, RTT = 60 ms and transmission time = 20 ms. Total time is:",
+          "options": ["60 ms", "80 ms", "120 ms", "140 ms"],
+          "correctIndex": 3,
+          "explanation": "2 × 60 + 20 = 140 ms."
+        },
+        {
+          "question": "Which feature allows DASH to adapt to changing network conditions?",
+          "options": [
+            "Choosing segments at different bitrates",
+            "Removing transport protocols",
+            "Disabling video compression",
+            "Using only one video quality"
+          ],
+          "correctIndex": 0,
+          "explanation": "الـClient يقدر يختار Segments بجودات مختلفة."
+        },
+        {
+          "question": "Which statement about TCP sockets is correct?",
+          "options": [
+            "TCP provides a reliable byte stream",
+            "Each recv returns exactly one send message",
+            "TCP never requires a connection",
+            "TCP and UDP are identical"
+          ],
+          "correctIndex": 0,
+          "explanation": "TCP بيوفر Reliable Ordered Byte Stream، لكنه مش بيحافظ على حدود رسائل التطبيق."
+        },
+        {
+          "question": "Which DNS record identifies a mail exchanger?",
+          "options": ["A", "MX", "CNAME", "NS"],
+          "correctIndex": 1,
+          "explanation": "MX Record بتحدد Mail Exchange Server."
+        }
+      ]
+    }
+  }
+}

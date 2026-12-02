@@ -1,0 +1,497 @@
+
+/* =============================
+   TECHATLAS — LEARN MORE PAGE
+   ============================= */
+
+/* Hero */
+
+.learn-hero {
+  background:
+    radial-gradient(circle at 75% 30%,
+      rgba(136, 94, 228, 0.12),
+      transparent 40%),
+    var(--background);
+}
+
+.learn-hero-grid {
+  min-height: 490px;
+  display: grid;
+  grid-template-columns: 1fr 0.92fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.learn-hero-copy h1 {
+  font-size: clamp(2.2rem, 5vw, 4rem);
+  line-height: 1.45;
+  margin: 18px 0 25px;
+}
+
+.learn-hero-copy h1 span {
+  display: block;
+  color: var(--primary);
+}
+
+.learn-hero-copy > p {
+  color: var(--text-secondary);
+  font-size: 1.08rem;
+  line-height: 2;
+}
+
+.learn-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 28px;
+}
+
+/* Journey visual */
+
+.journey-preview {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 25px;
+  box-shadow: var(--shadow);
+}
+
+.journey-preview-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--border);
+}
+
+.preview-indicator {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--primary);
+  box-shadow: 0 0 0 5px var(--surface-secondary);
+  margin-inline-end: 5px;
+}
+
+.journey-preview-head strong {
+  color: var(--text);
+}
+
+.preview-small {
+  margin-inline-start: auto;
+  color: var(--primary);
+  font-size: 0.8rem;
+}
+
+.preview-path {
+  padding-top: 22px;
+}
+
+.preview-node {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px;
+  background: var(--surface-secondary);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+.preview-number {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  background: var(--primary);
+  color: #fff;
+  border-radius: 12px;
+  font-weight: bold;
+}
+
+html[data-theme="dark"] .preview-number {
+  color: #100d24;
+}
+
+.preview-node strong {
+  display: block;
+  direction: ltr;
+  text-align: right;
+  font-size: 0.95rem;
+}
+
+.preview-node small {
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+}
+
+.preview-connector {
+  width: 2px;
+  height: 19px;
+  background: var(--primary);
+  opacity: 0.5;
+  margin-inline-start: 33px;
+}
+
+/* General headings */
+
+.learn-section-head {
+  max-width: 720px;
+  margin: 0 auto 38px;
+  text-align: center;
+}
+
+.learn-section-head h2 {
+  margin: 12px 0;
+}
+
+.learn-section-head p {
+  margin-bottom: 0;
+}
+
+/* Steps */
+
+.learn-steps-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 17px;
+}
+
+.learn-step {
+  padding: 25px 20px;
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.learn-step:hover {
+  transform: translateY(-5px);
+  border-color: var(--primary);
+}
+
+.learn-step-num {
+  display: block;
+  font-size: 2.15rem;
+  font-weight: 800;
+  color: var(--primary);
+  margin-bottom: 14px;
+  line-height: 1.2;
+}
+
+.learn-step h3 {
+  margin-bottom: 10px;
+}
+
+.learn-step p {
+  color: var(--text-secondary);
+  font-size: 0.94rem;
+  margin-bottom: 0;
+}
+
+/* Features */
+
+.learn-features {
+  background: var(--surface-secondary);
+}
+
+.learn-features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.learn-feature {
+  padding: 27px;
+}
+
+.learn-feature-icon {
+  width: 54px;
+  height: 54px;
+  display: grid;
+  place-items: center;
+  background: var(--surface-secondary);
+  color: var(--primary);
+  border-radius: 16px;
+  font-size: 1.7rem;
+  font-weight: bold;
+  margin-bottom: 17px;
+}
+
+.learn-feature h3 {
+  margin-bottom: 10px;
+}
+
+.learn-feature p {
+  color: var(--text-secondary);
+  margin-bottom: 0;
+}
+
+/* Real course example */
+
+.learn-example-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 45px;
+  align-items: center;
+}
+
+.learn-example-text h2 {
+  margin-top: 12px;
+}
+
+.learn-example-text .btn {
+  margin-top: 15px;
+}
+
+.course-example-card {
+  padding: 28px;
+}
+
+.course-example-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.course-example-symbol {
+  color: var(--primary);
+  font-size: 2rem;
+}
+
+.course-example-card h3 {
+  margin-bottom: 20px;
+}
+
+.example-chapters {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.example-chapters li {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+
+.example-chapters li:last-child {
+  border-bottom: 0;
+}
+
+.example-chapters li span {
+  flex-shrink: 0;
+  width: 31px;
+  height: 31px;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  color: var(--primary);
+  background: var(--surface-secondary);
+  font-size: 0.76rem;
+  font-weight: bold;
+}
+
+/* Privacy */
+
+.learn-privacy {
+  padding-block: 20px;
+}
+
+.privacy-panel {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  padding: 35px;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  background: var(--surface);
+}
+
+.privacy-icon {
+  width: 80px;
+  height: 80px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 22px;
+  background: var(--surface-secondary);
+  color: var(--primary);
+  font-size: 3rem;
+}
+
+.privacy-panel h2 {
+  margin: 8px 0 15px;
+}
+
+.privacy-panel p:last-child {
+  margin-bottom: 0;
+}
+
+/* FAQ */
+
+.faq-list {
+  width: min(820px, 100%);
+  margin-inline: auto;
+  display: grid;
+  gap: 13px;
+}
+
+.faq-item {
+  padding: 0 22px;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  background: var(--surface);
+}
+
+.faq-item[open] {
+  border-color: var(--primary);
+}
+
+.faq-item summary {
+  position: relative;
+  padding: 19px 0;
+  padding-inline-end: 30px;
+  cursor: pointer;
+  font-weight: 700;
+  list-style: none;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary::after {
+  content: "+";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--primary);
+  font-size: 1.4rem;
+  font-weight: 400;
+}
+
+.faq-item[open] summary::after {
+  content: "−";
+}
+
+.faq-item p {
+  padding-bottom: 20px;
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+.faq-item p a {
+  color: var(--primary);
+  font-weight: bold;
+  overflow-wrap: anywhere;
+}
+
+/* Final CTA */
+
+.learn-final {
+  padding-top: 20px;
+}
+
+.learn-final-content {
+  padding: 55px 25px;
+  text-align: center;
+  background:
+    radial-gradient(circle at 50% 0%,
+      rgba(136, 94, 228, 0.13),
+      transparent 65%),
+    var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 25px;
+}
+
+.learn-final-content h2 {
+  margin: 14px 0;
+}
+
+.learn-final-content p {
+  color: var(--text-secondary);
+  margin-bottom: 25px;
+}
+
+/* Dark theme */
+
+html[data-theme="dark"] .learn-hero {
+  background:
+    radial-gradient(circle at 75% 30%,
+      rgba(167, 139, 250, 0.11),
+      transparent 40%),
+    var(--background);
+}
+
+/* Responsive */
+
+@media (max-width: 950px) {
+  .learn-steps-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .learn-features-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .learn-hero-grid,
+  .learn-example-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .learn-hero-grid {
+    gap: 35px;
+  }
+
+  .learn-hero-copy {
+    text-align: center;
+  }
+
+  .learn-actions {
+    justify-content: center;
+  }
+
+  .journey-preview {
+    max-width: 480px;
+    width: 100%;
+    margin-inline: auto;
+  }
+
+  .privacy-panel {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .learn-steps-grid,
+  .learn-features-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .learn-step,
+  .learn-feature,
+  .course-example-card {
+    padding: 22px;
+  }
+
+  .privacy-panel {
+    padding: 25px 20px;
+  }
+
+  .faq-item {
+    padding-inline: 16px;
+  }
+
+  .learn-final-content {
+    padding: 35px 18px;
+  }
+}

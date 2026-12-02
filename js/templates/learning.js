@@ -1,6 +1,6 @@
 
 /* =========================================
-   TechAtlas — Learning System
+   TechAtlas — Shared Learning System
    Founder: Mariam Said Hanafy
    ========================================= */
 
@@ -14,22 +14,36 @@
   const courseId = params.get("course");
   const lessonId = params.get("lesson");
 
-  const messageBox = document.getElementById("learning-message");
+  const messageBox =
+    document.getElementById("learning-message");
 
   if (!app || !messageBox) {
-    console.error("TechAtlas Learning: missing dependencies.");
+    console.error(
+      "TechAtlas: global script or learning elements missing."
+    );
     return;
   }
 
-  /* =====================================
-     1. GENERAL HELPERS
-     ===================================== */
+  /* =========================================
+     1. General helpers
+     ========================================= */
 
-  function byId(id) {
-    return document.getElementById(id);
-  }
+  const byId = (id) => document.getElementById(id);
 
-  function element(tag, text = "", className = "") {
+  const validId = (id) =>
+    typeof id === "string" &&
+    /^[a-z0-9-]+$/.test(id);
+
+  const courseURL = (id) =>
+    "index.html?course=" + encodeURIComponent(id);
+
+  const lessonURL = (course, lesson) =>
+    "lesson.html?course=" +
+    encodeURIComponent(course) +
+    "&lesson=" +
+    encodeURIComponent(lesson);
+
+  function make(tag, text = "", className = "") {
     const node = document.createElement(tag);
 
     if (text !== "") {
@@ -43,6 +57,16 @@
     return node;
   }
 
+  function labeledText(text) {
+    const bdi = make("bdi", text);
+
+    bdi.dir = /[A-Za-z]/.test(text)
+      ? "ltr"
+      : "auto";
+
+    return bdi;
+  }
+
   function showError(text) {
     messageBox.hidden = false;
     messageBox.classList.add("error");
@@ -53,76 +77,54 @@
     messageBox.hidden = true;
   }
 
-  function validId(value) {
-    return typeof value === "string" &&
-      /^[a-z0-9-]+$/.test(value);
-  }
+  /* =========================================
+     2. Progress system
+     ========================================= */
 
-  function courseURL(id) {
-    return "index.html?course=" +
-      encodeURIComponent(id);
-  }
+  function getCompleted(id) {
+    const data = app.read("progress-" + id, []);
 
-  function lessonURL(course, lesson) {
-    return (
-      "lesson.html?course=" +
-      encodeURIComponent(course) +
-      "&lesson=" +
-      encodeURIComponent(lesson)
-    );
-  }
-
-
-  /* =====================================
-     2. PROGRESS SYSTEM
-     ===================================== */
-
-  function getCompletedLessons(id) {
-    const saved = app.read("progress-" + id, []);
-
-    return Array.isArray(saved)
-      ? saved.filter(validId)
+    return Array.isArray(data)
+      ? data.filter(validId)
       : [];
   }
 
   function isCompleted(id, lesson) {
-    return getCompletedLessons(id).includes(lesson);
+    return getCompleted(id).includes(lesson);
   }
 
   function completeLesson(id, lesson) {
-    const completed = new Set(
-      getCompletedLessons(id)
-    );
+    const list = new Set(getCompleted(id));
 
-    completed.add(lesson);
+    list.add(lesson);
 
     return app.write(
       "progress-" + id,
-      [...completed]
+      [...list]
     );
   }
 
-  function getAllLessons(curriculum) {
-    return curriculum.chapters.flatMap((chapter) =>
-      chapter.lessons.map((lesson) => ({
-        ...lesson,
-        chapterTitle: chapter.title,
-        chapterId: chapter.id,
-        chapterFile: chapter.file
-      }))
+  function allLessons(curriculum) {
+    return curriculum.chapters.flatMap(
+      (chapter) =>
+        chapter.lessons.map((lesson) => ({
+          ...lesson,
+          chapterId: chapter.id,
+          chapterTitle: chapter.title,
+          chapterFile: chapter.file
+        }))
     );
   }
 
-  function getAvailableLessons(curriculum) {
-    return getAllLessons(curriculum).filter(
+  function availableLessons(curriculum) {
+    return allLessons(curriculum).filter(
       (lesson) => lesson.available === true
     );
   }
 
-
-  /* =====================================
-     3. LOAD COURSE DATA
-     ===================================== */
+  /* =========================================
+     3. Load course
+     ========================================= */
 
   async function loadCourse() {
     if (!validId(courseId)) {
@@ -134,7 +136,7 @@
     );
 
     if (!Array.isArray(catalog.courses)) {
-      throw new Error("Invalid course catalog");
+      throw new Error("Invalid catalog");
     }
 
     const course = catalog.courses.find(
@@ -152,14 +154,14 @@
       base + "curriculum.json"
     );
 
-    if (!Array.isArray(curriculum.chapters)) {
-      throw new Error("Invalid curriculum data");
-    }
-
-    for (const chapter of curriculum.chapters) {
-      if (!Array.isArray(chapter.lessons)) {
-        throw new Error("Invalid chapter lessons");
-      }
+    if (
+      !Array.isArray(curriculum.chapters) ||
+      curriculum.chapters.some(
+        (chapter) =>
+          !Array.isArray(chapter.lessons)
+      )
+    ) {
+      throw new Error("Invalid curriculum");
     }
 
     return {
@@ -169,90 +171,68 @@
     };
   }
 
-
-  /* =====================================
-     4. LOAD CHAPTER AND LESSON
-     ===================================== */
+  /* =========================================
+     4. Load selected lesson
+     ========================================= */
 
   async function loadLesson(curriculum, base) {
     if (!validId(lessonId)) {
       throw new Error("Invalid lesson ID");
     }
 
-    const lessonMeta = getAllLessons(curriculum).find(
-      (item) =>
-        item.id === lessonId &&
-        item.available === true
+    const meta = allLessons(curriculum).find(
+      (lesson) =>
+        lesson.id === lessonId &&
+        lesson.available === true
     );
 
-    if (!lessonMeta) {
-      throw new Error("Lesson not available");
+    if (!meta) {
+      throw new Error("Lesson is unavailable");
     }
 
-    let chapterData;
+    let data;
 
-    // New chapter-based system
-    if (lessonMeta.chapterFile) {
-
-      const chapterFile = lessonMeta.chapterFile;
-
+    if (meta.chapterFile) {
       if (
-        typeof chapterFile !== "string" ||
-        !/^chapters\/[a-zA-Z0-9_-]+\.json$/.test(chapterFile)
+        typeof meta.chapterFile !== "string" ||
+        !/^chapters\/[a-zA-Z0-9_-]+\.json$/.test(
+          meta.chapterFile
+        )
       ) {
-        throw new Error("Invalid chapter file path");
+        throw new Error("Invalid chapter file");
       }
 
-      chapterData = await app.loadJSON(
-        base + chapterFile
+      data = await app.loadJSON(
+        base + meta.chapterFile
       );
-
     } else {
-
-      // Temporary support for old courses
-      chapterData = await app.loadJSON(
+      // Support old courses temporarily
+      data = await app.loadJSON(
         base + "lessons.json"
       );
-
     }
 
-    let lesson;
-
-    if (Array.isArray(chapterData.lessons)) {
-
-      lesson = chapterData.lessons.find(
-        (item) => item.id === lessonId
-      );
-
-    } else if (
-      chapterData.lessons &&
-      typeof chapterData.lessons === "object"
-    ) {
-
-      lesson = chapterData.lessons[lessonId];
-
-    }
+    const lesson = Array.isArray(data.lessons)
+      ? data.lessons.find(
+          (item) => item.id === lessonId
+        )
+      : data.lessons?.[lessonId];
 
     if (!lesson || typeof lesson !== "object") {
-      throw new Error("Lesson content not found");
+      throw new Error("Lesson content missing");
     }
 
     return {
       lesson,
-      lessonMeta
+      meta
     };
   }
 
-
-  /* =====================================
-     5. CURRICULUM PAGE
-     ===================================== */
+  /* =========================================
+     5. Curriculum page
+     ========================================= */
 
   function renderCurriculum(course, curriculum) {
-
-    const content = byId("curriculum-content");
-    const chapterList = byId("chapter-list");
-
     byId("breadcrumb-course").textContent =
       course.title;
 
@@ -267,78 +247,62 @@
     document.title =
       course.title + " | TechAtlas";
 
-
-    /* Course metadata */
-
     const metaBox = byId("course-meta");
-
     metaBox.replaceChildren();
 
     [
       curriculum.level,
       curriculum.language,
-      curriculum.code,
       course.track
     ]
       .filter(Boolean)
-      .forEach((value) => {
+      .forEach((item) => {
         metaBox.appendChild(
-          element("span", value)
+          make("span", item)
         );
       });
 
+    const objectives =
+      byId("course-objectives");
 
-    /* Objectives */
-
-    const objectivesBox = byId("course-objectives");
-
-    objectivesBox.replaceChildren();
+    objectives.replaceChildren();
 
     (curriculum.objectives || []).forEach(
-      (objective) => {
-        objectivesBox.appendChild(
-          element("li", objective)
+      (item) => {
+        objectives.appendChild(
+          make("li", item)
         );
       }
     );
 
+    const reference =
+      byId("course-reference");
 
-    /* Reference */
+    reference.hidden =
+      !curriculum.reference;
 
-    const referenceBox = byId("course-reference");
+    reference.textContent =
+      curriculum.reference
+        ? "المرجع: " + curriculum.reference
+        : "";
 
-    if (curriculum.reference) {
+    /* Progress */
 
-      referenceBox.hidden = false;
+    const total = allLessons(curriculum);
 
-      referenceBox.textContent =
-        "المرجع: " + curriculum.reference;
-
-    } else {
-
-      referenceBox.hidden = true;
-
-    }
-
-
-    /* Course progress */
-
-    const allLessons = getAllLessons(curriculum);
-
-    const availableLessons =
-      getAvailableLessons(curriculum);
+    const published =
+      availableLessons(curriculum);
 
     const completed =
-      getCompletedLessons(courseId);
+      getCompleted(courseId);
 
-    const completedCount =
-      availableLessons.filter(
-        (lesson) => completed.includes(lesson.id)
-      ).length;
+    const count = published.filter(
+      (item) => completed.includes(item.id)
+    ).length;
 
-    const percent = allLessons.length
+    const percent = total.length
       ? Math.round(
-          completedCount / allLessons.length * 100
+          (100 * count) / total.length
         )
       : 0;
 
@@ -354,21 +318,20 @@
     );
 
     byId("course-progress-caption").textContent =
-      completedCount +
+      count +
       " من " +
-      allLessons.length +
-      " دروس مكتملة — المتاح حاليًا: " +
-      availableLessons.length;
-
+      total.length +
+      " دروس مكتملة — المتاح الآن: " +
+      published.length;
 
     /* Chapters */
 
-    chapterList.replaceChildren();
+    const chapters = byId("chapter-list");
+    chapters.replaceChildren();
 
     curriculum.chapters.forEach(
       (chapter, chapterIndex) => {
-
-        const details = element(
+        const details = make(
           "details",
           "",
           "panel chapter"
@@ -378,29 +341,32 @@
           details.open = true;
         }
 
-        const summary = element("summary");
+        const summary = make("summary");
 
-        const titleBox = element(
+        const title = make(
           "div",
           "",
           "chapter-title"
         );
 
-        titleBox.appendChild(
-          element("strong", chapter.title)
+        const name = make("strong");
+
+        name.appendChild(
+          labeledText(chapter.title)
         );
 
-        titleBox.appendChild(
-          element(
+        title.append(
+          name,
+          make(
             "small",
             chapter.lessons.length + " دروس"
           )
         );
 
-        summary.appendChild(titleBox);
+        summary.appendChild(title);
         details.appendChild(summary);
 
-        const lessonList = element(
+        const list = make(
           "div",
           "",
           "lesson-list"
@@ -408,15 +374,14 @@
 
         chapter.lessons.forEach(
           (lesson, index) => {
-
-            const available =
+            const published =
               lesson.available === true;
 
             const finished =
-              available &&
+              published &&
               completed.includes(lesson.id);
 
-            const item = element(
+            const item = make(
               "div",
               "",
               "lesson-item"
@@ -426,32 +391,37 @@
               item.classList.add("completed");
             }
 
-            if (!available) {
+            if (!published) {
               item.classList.add("unavailable");
             }
 
-            const title = element(
+            const label = make(
               "div",
               "",
               "lesson-item-title"
             );
 
-            title.appendChild(
-              element(
+            label.appendChild(
+              make(
                 "span",
-                String(index + 1).padStart(2, "0")
+                String(index + 1).padStart(
+                  2,
+                  "0"
+                )
               )
             );
 
-            title.appendChild(
-              element("strong", lesson.title)
+            const strong = make("strong");
+
+            strong.appendChild(
+              labeledText(lesson.title)
             );
 
-            item.appendChild(title);
+            label.appendChild(strong);
+            item.appendChild(label);
 
-            if (available) {
-
-              const link = element(
+            if (published) {
+              const link = make(
                 "a",
                 finished
                   ? "✓ راجع الدرس"
@@ -464,389 +434,319 @@
               );
 
               item.appendChild(link);
-
             } else {
-
               item.appendChild(
-                element(
+                make(
                   "span",
                   "قريبًا",
                   "lesson-state"
                 )
               );
-
             }
 
-            lessonList.appendChild(item);
-
+            list.appendChild(item);
           }
         );
 
-        details.appendChild(lessonList);
-        chapterList.appendChild(details);
-
+        details.appendChild(list);
+        chapters.appendChild(details);
       }
     );
 
-    content.hidden = false;
+    byId("curriculum-content").hidden = false;
 
     hideMessage();
   }
 
-
-  /* =====================================
-     6. LESSON CONTENT RENDERER
-     ===================================== */
+  /* =========================================
+     6. Lesson content renderer
+     ========================================= */
 
   function renderBlock(block) {
-
-    if (!block || typeof block !== "object") {
+    if (
+      !block ||
+      typeof block !== "object"
+    ) {
       return null;
     }
 
-    const section = element(
+    const section = make(
       "section",
       "",
       "lesson-section"
     );
 
     switch (block.type) {
-
-      /* Heading */
-
-      case "heading": {
-
+      case "heading":
         section.appendChild(
-          element("h2", block.text || "")
+          make("h2", block.text || "")
         );
-
         break;
-      }
 
-
-      /* Paragraph */
-
-      case "paragraph": {
-
+      case "paragraph":
         section.appendChild(
-          element("p", block.text || "")
+          make("p", block.text || "")
         );
-
         break;
-      }
-
-
-      /* Lists */
 
       case "list": {
-
-        const list = element(
+        const list = make(
           block.ordered ? "ol" : "ul"
         );
 
-        (block.items || []).forEach((item) => {
-
-          list.appendChild(
-            element("li", item)
-          );
-
-        });
+        (block.items || []).forEach(
+          (item) => {
+            list.appendChild(
+              make("li", item)
+            );
+          }
+        );
 
         section.appendChild(list);
-
         break;
       }
 
-
-      /* Notes */
-
       case "note": {
-
-        const note = element(
+        const note = make(
           "div",
           "",
           "lesson-note" +
-          (block.warning ? " warning" : "")
+            (block.warning
+              ? " warning"
+              : "")
         );
 
         if (block.title) {
-
           note.appendChild(
-            element("strong", block.title)
+            make("strong", block.title)
           );
-
         }
 
         note.appendChild(
-          element("p", block.text || "")
+          make("p", block.text || "")
         );
 
         section.appendChild(note);
-
         break;
       }
 
-
-      /* Code */
-
       case "code": {
-
-        const pre = element(
+        const pre = make(
           "pre",
           "",
           "code-block"
         );
 
-        const code = element(
-          "code",
-          block.code || ""
+        pre.appendChild(
+          make("code", block.code || "")
         );
 
-        pre.appendChild(code);
         section.appendChild(pre);
-
         break;
       }
 
-
-      /* Examples */
-
       case "example": {
-
-        const box = element(
+        const box = make(
           "div",
           "",
           "example-box"
         );
 
-        box.appendChild(
-          element(
+        box.append(
+          make(
             "h3",
             block.title || "مثال"
+          ),
+          make(
+            "p",
+            block.text || ""
           )
         );
 
-        box.appendChild(
-          element("p", block.text || "")
-        );
-
         if (block.code) {
-
-          const pre = element(
+          const pre = make(
             "pre",
             "",
             "code-block"
           );
 
           pre.appendChild(
-            element("code", block.code)
+            make("code", block.code)
           );
 
           box.appendChild(pre);
-
         }
 
         section.appendChild(box);
-
         break;
       }
 
-
-      /* Tables */
-
       case "table": {
-
-        const wrapper = element(
+        const wrapper = make(
           "div",
           "",
           "table-wrapper"
         );
 
-        const table = element(
+        const table = make(
           "table",
           "",
           "lesson-table"
         );
 
-        const thead = element("thead");
-        const headerRow = element("tr");
+        const head = make("thead");
+        const headerRow = make("tr");
 
         (block.headers || []).forEach(
-          (header) => {
-
-            const th = element("th", header);
-
+          (text) => {
+            const th = make("th", text);
             th.scope = "col";
-
             headerRow.appendChild(th);
-
           }
         );
 
-        thead.appendChild(headerRow);
+        head.appendChild(headerRow);
 
-        const tbody = element("tbody");
+        const body = make("tbody");
 
-        (block.rows || []).forEach((row) => {
+        (block.rows || []).forEach(
+          (values) => {
+            const row = make("tr");
 
-          const tr = element("tr");
+            values.forEach((text) => {
+              row.appendChild(
+                make("td", text)
+              );
+            });
 
-          row.forEach((value) => {
+            body.appendChild(row);
+          }
+        );
 
-            tr.appendChild(
-              element("td", value)
-            );
-
-          });
-
-          tbody.appendChild(tr);
-
-        });
-
-        table.append(thead, tbody);
-
+        table.append(head, body);
         wrapper.appendChild(table);
         section.appendChild(wrapper);
 
         break;
       }
 
-
       default:
         return null;
-
     }
 
     return section;
   }
 
-
-  /* =====================================
-     7. QUIZ SYSTEM
-     ===================================== */
+  /* =========================================
+     7. Quiz system
+     ========================================= */
 
   function renderQuiz(quiz) {
-
     const container = byId("lesson-quiz");
-    const questionsBox = byId("quiz-questions");
-    const checkButton = byId("check-quiz");
-    const resultBox = byId("quiz-result");
+    const questionsBox =
+      byId("quiz-questions");
 
-    if (!Array.isArray(quiz) || quiz.length === 0) {
+    const result = byId("quiz-result");
+    const check = byId("check-quiz");
 
-      container.hidden = true;
+    container.hidden =
+      !Array.isArray(quiz) ||
+      quiz.length === 0;
 
+    questionsBox.replaceChildren();
+    result.textContent = "";
+
+    if (container.hidden) {
       return;
     }
 
-    container.hidden = false;
-
-    questionsBox.replaceChildren();
-
-    resultBox.textContent = "";
-
-    quiz.forEach((question, questionIndex) => {
-
-      const questionBox = element(
+    quiz.forEach((question, index) => {
+      const box = make(
         "div",
         "",
         "quiz-question"
       );
 
-      questionBox.appendChild(
-        element(
+      box.appendChild(
+        make(
           "h3",
-          (questionIndex + 1) +
-          ". " +
-          question.question
+          (index + 1) +
+            ". " +
+            question.question
         )
       );
 
-      const optionsBox = element(
+      const options = make(
         "div",
         "",
         "quiz-options"
       );
 
-      question.options.forEach(
-        (option, optionIndex) => {
-
-          const label = element(
+      (question.options || []).forEach(
+        (answer, answerIndex) => {
+          const label = make(
             "label",
             "",
             "quiz-option"
           );
 
-          const input =
-            document.createElement("input");
-
+          const input = make("input");
           input.type = "radio";
 
           input.name =
-            "question-" + questionIndex;
+            "question-" + index;
 
           input.value =
-            String(optionIndex);
+            String(answerIndex);
 
           label.append(
             input,
-            element("span", option)
+            make("span", answer)
           );
 
-          optionsBox.appendChild(label);
-
+          options.appendChild(label);
         }
       );
 
-      const feedback = element(
+      const feedback = make(
         "p",
         "",
         "quiz-feedback"
       );
 
       feedback.id =
-        "feedback-" + questionIndex;
+        "feedback-" + index;
 
       feedback.setAttribute(
         "aria-live",
         "polite"
       );
 
-      questionBox.append(
-        optionsBox,
-        feedback
-      );
-
-      questionsBox.appendChild(questionBox);
-
+      box.append(options, feedback);
+      questionsBox.appendChild(box);
     });
 
-
-    /* Check answers */
-
-    checkButton.onclick = () => {
-
+    check.onclick = () => {
       let score = 0;
       let unanswered = 0;
 
       quiz.forEach(
-        (question, questionIndex) => {
-
-          const selected =
+        (question, index) => {
+          const input =
             questionsBox.querySelector(
               'input[name="question-' +
-              questionIndex +
-              '"]:checked'
+                index +
+                '"]:checked'
             );
 
           const feedback = byId(
-            "feedback-" + questionIndex
+            "feedback-" + index
           );
 
-          feedback.className = "quiz-feedback";
+          feedback.className =
+            "quiz-feedback";
 
-          if (!selected) {
-
+          if (!input) {
             unanswered++;
 
             feedback.textContent =
@@ -855,53 +755,49 @@
             return;
           }
 
-          const correct =
-            Number(selected.value) ===
-            question.correctIndex;
-
-          if (correct) {
-
+          if (
+            Number(input.value) ===
+            question.correctIndex
+          ) {
             score++;
 
-            feedback.classList.add("correct");
+            feedback.classList.add(
+              "correct"
+            );
 
             feedback.textContent =
-              "✓ إجابة صحيحة. " +
+              "✓ صح! " +
               (question.explanation || "");
-
           } else {
-
-            feedback.classList.add("incorrect");
+            feedback.classList.add(
+              "incorrect"
+            );
 
             feedback.textContent =
-              "✗ إجابة غير صحيحة. " +
-              "الإجابة الصحيحة: " +
+              "✗ الإجابة الصحيحة: " +
               question.options[
                 question.correctIndex
               ] +
               ". " +
               (question.explanation || "");
-
           }
-
         }
       );
 
-      if (unanswered > 0) {
-
-        resultBox.textContent =
-          "لسه فيه " +
+      if (unanswered) {
+        result.textContent =
+          "فاضل " +
           unanswered +
-          " سؤال محتاج إجابة.";
+          " سؤال من غير إجابة.";
 
         return;
       }
 
       const percent = Math.round(
-        score / quiz.length * 100
+        (100 * score) / quiz.length
       );
 
-      resultBox.textContent =
+      result.textContent =
         "نتيجتك: " +
         score +
         " / " +
@@ -911,131 +807,287 @@
         "%)";
 
       const saved = app.write(
-        "quiz-" + courseId + "-" + lessonId,
+        "quiz-" +
+          courseId +
+          "-" +
+          lessonId,
         {
           score,
           total: quiz.length,
           percent,
-          completedAt: new Date().toISOString()
+          completedAt:
+            new Date().toISOString()
         }
       );
 
       if (!saved) {
-        resultBox.textContent +=
+        result.textContent +=
           " — تعذر حفظ النتيجة.";
       }
-
     };
   }
 
-
-  /* =====================================
-     8. LESSON SIDEBAR
-     ===================================== */
+  /* =========================================
+     8. Contextual sidebar
+     ========================================= */
 
   function renderSidebar(curriculum) {
+    const sidebar = byId(
+      "lesson-sidebar-links"
+    );
 
-    const sidebar = byId("lesson-sidebar-links");
+    /* Find current chapter */
+    const chapter =
+      curriculum.chapters.find(
+        (item) =>
+          item.lessons.some(
+            (lesson) =>
+              lesson.id === lessonId
+          )
+      );
+
+    if (!chapter) {
+      return;
+    }
 
     sidebar.replaceChildren();
 
-    curriculum.chapters.forEach((chapter) => {
+    const asideTitle =
+      sidebar
+        .closest("aside")
+        ?.querySelector("h2");
 
-      sidebar.appendChild(
-        element("strong", chapter.title)
+    if (asideTitle) {
+      asideTitle.textContent =
+        "دروس الفصل الحالي";
+    }
+
+    /* Current chapter title */
+    const current = make(
+      "div",
+      "",
+      "sidebar-current"
+    );
+
+    const currentTitle = make(
+      "div",
+      "",
+      "sidebar-current-title"
+    );
+
+    currentTitle.appendChild(
+      make(
+        "span",
+        "بتذاكري دلوقتي",
+        "sidebar-eyebrow"
+      )
+    );
+
+    const heading = make("strong");
+
+    heading.appendChild(
+      labeledText(chapter.title)
+    );
+
+    currentTitle.appendChild(heading);
+    current.appendChild(currentTitle);
+
+    /* Only lessons of current chapter */
+    const links = make(
+      "div",
+      "",
+      "sidebar-links"
+    );
+
+    chapter.lessons.forEach((lesson) => {
+      if (lesson.available !== true) {
+        const locked = make(
+          "span",
+          "",
+          "locked"
+        );
+
+        locked.append(
+          labeledText(lesson.title),
+          make("small", "قريبًا")
+        );
+
+        links.appendChild(locked);
+        return;
+      }
+
+      const link = make(
+        "a",
+        "",
+        "sidebar-lesson-link"
       );
 
-      chapter.lessons.forEach((lesson) => {
+      link.href = lessonURL(
+        courseId,
+        lesson.id
+      );
 
-        if (lesson.available === true) {
+      link.appendChild(
+        labeledText(lesson.title)
+      );
 
-          const finished = isCompleted(
-            courseId,
-            lesson.id
+      if (
+        isCompleted(
+          courseId,
+          lesson.id
+        )
+      ) {
+        link.classList.add(
+          "completed"
+        );
+
+        const mark = make(
+          "span",
+          "✓",
+          "sidebar-check"
+        );
+
+        mark.setAttribute(
+          "aria-label",
+          "مكتمل"
+        );
+
+        link.appendChild(mark);
+      }
+
+      if (lesson.id === lessonId) {
+        link.classList.add("active");
+
+        link.setAttribute(
+          "aria-current",
+          "page"
+        );
+      }
+
+      links.appendChild(link);
+    });
+
+    current.appendChild(links);
+    sidebar.appendChild(current);
+
+    /* Other chapters */
+    const others =
+      curriculum.chapters.filter(
+        (item) =>
+          item.id !== chapter.id
+      );
+
+    if (others.length) {
+      const details = make(
+        "details",
+        "",
+        "sidebar-other"
+      );
+
+      details.appendChild(
+        make(
+          "summary",
+          "الانتقال لفصل آخر"
+        )
+      );
+
+      const list = make(
+        "div",
+        "",
+        "sidebar-other-links"
+      );
+
+      others.forEach((other) => {
+        const first =
+          other.lessons.find(
+            (lesson) =>
+              lesson.available === true
           );
 
-          const link = element(
-            "a",
-            (finished ? "✓ " : "") +
-            lesson.title
-          );
+        if (first) {
+          const link = make("a");
 
           link.href = lessonURL(
             courseId,
-            lesson.id
+            first.id
           );
 
-          if (lesson.id === lessonId) {
+          link.appendChild(
+            labeledText(other.title)
+          );
 
-            link.classList.add("active");
-
-            link.setAttribute(
-              "aria-current",
-              "page"
-            );
-
-          }
-
-          sidebar.appendChild(link);
-
+          list.appendChild(link);
         } else {
-
-          sidebar.appendChild(
-            element(
-              "span",
-              lesson.title + " — قريبًا",
-              "locked"
-            )
+          const locked = make(
+            "span",
+            "",
+            "locked"
           );
 
-        }
+          locked.append(
+            labeledText(other.title),
+            make("small", "قريبًا")
+          );
 
+          list.appendChild(locked);
+        }
       });
 
-    });
-  }
+      details.appendChild(list);
+      sidebar.appendChild(details);
+    }
 
-
-  /* =====================================
-     9. LESSON NAVIGATION
-     ===================================== */
-
-  function renderNavigation(curriculum) {
-
-    const navigation = byId("lesson-navigation");
-
-    navigation.replaceChildren();
-
-    const lessons =
-      getAvailableLessons(curriculum);
-
-    const index = lessons.findIndex(
-      (item) => item.id === lessonId
+    /* Back to curriculum */
+    const back = make(
+      "a",
+      "← الرجوع لفهرس المنهج",
+      "sidebar-back"
     );
 
-    if (index > 0) {
+    back.href = courseURL(courseId);
 
-      const previous = element(
+    sidebar.appendChild(back);
+  }
+
+  /* =========================================
+     9. Previous / Next lesson
+     ========================================= */
+
+  function renderNavigation(curriculum) {
+    const container = byId(
+      "lesson-navigation"
+    );
+
+    const lessons =
+      availableLessons(curriculum);
+
+    const index = lessons.findIndex(
+      (item) =>
+        item.id === lessonId
+    );
+
+    container.replaceChildren();
+
+    if (index > 0) {
+      const prev = make(
         "a",
         "→ الدرس السابق",
         "btn secondary"
       );
 
-      previous.href = lessonURL(
+      prev.href = lessonURL(
         courseId,
         lessons[index - 1].id
       );
 
-      navigation.appendChild(previous);
-
+      container.appendChild(prev);
     }
 
     if (
       index >= 0 &&
       index < lessons.length - 1
     ) {
-
-      const next = element(
+      const next = make(
         "a",
         "الدرس التالي ←",
         "btn"
@@ -1046,38 +1098,40 @@
         lessons[index + 1].id
       );
 
-      navigation.appendChild(next);
-
+      container.appendChild(next);
     }
   }
 
-
-  /* =====================================
-     10. LESSON PAGE
-     ===================================== */
+  /* =========================================
+     10. Lesson page
+     ========================================= */
 
   async function renderLesson(
     course,
     curriculum,
     base
   ) {
-
-    const {
-      lesson,
-      lessonMeta
-    } = await loadLesson(curriculum, base);
+    const { lesson, meta } =
+      await loadLesson(
+        curriculum,
+        base
+      );
 
     const title =
-      lesson.title || lessonMeta.title;
+      lesson.title || meta.title;
 
     document.title =
       title + " | TechAtlas";
 
-    const courseLink = byId("lesson-course-link");
+    const courseLink = byId(
+      "lesson-course-link"
+    );
 
-    courseLink.textContent = course.title;
+    courseLink.textContent =
+      course.title;
 
-    courseLink.href = courseURL(courseId);
+    courseLink.href =
+      courseURL(courseId);
 
     byId("breadcrumb-lesson").textContent =
       title;
@@ -1086,81 +1140,68 @@
       title;
 
     byId("lesson-chapter").textContent =
-      lessonMeta.chapterTitle;
+      meta.chapterTitle;
 
     byId("lesson-introduction").textContent =
       lesson.introduction || "";
 
+    /* Explanation */
+    const lessonBody =
+      byId("lesson-body");
 
-    /* Render explanation */
+    lessonBody.replaceChildren();
 
-    const body = byId("lesson-body");
+    (lesson.blocks || []).forEach(
+      (block) => {
+        const node = renderBlock(block);
 
-    body.replaceChildren();
-
-    (lesson.blocks || []).forEach((block) => {
-
-      const node = renderBlock(block);
-
-      if (node) {
-        body.appendChild(node);
+        if (node) {
+          lessonBody.appendChild(node);
+        }
       }
-
-    });
-
-
-    /* Render other components */
+    );
 
     renderSidebar(curriculum);
-
     renderNavigation(curriculum);
-
     renderQuiz(lesson.quiz || []);
 
+    /* Completion */
+    const completeButton = byId(
+      "complete-lesson"
+    );
 
-    /* Lesson completion */
-
-    const completeButton =
-      byId("complete-lesson");
-
-    const completionMessage =
-      byId("completion-message");
+    const completionMessage = byId(
+      "completion-message"
+    );
 
     function updateCompletion() {
+      const done = isCompleted(
+        courseId,
+        lessonId
+      );
 
-      if (isCompleted(courseId, lessonId)) {
+      completeButton.textContent =
+        done
+          ? "✓ الدرس مكتمل"
+          : "✓ خلصت الدرس";
 
-        completeButton.textContent =
-          "✓ الدرس مكتمل";
+      completeButton.disabled = done;
 
-        completeButton.disabled = true;
-
-        completionMessage.textContent =
-          "أحسنت! الدرس محفوظ ضمن الدروس المكتملة.";
-
-      } else {
-
-        completeButton.textContent =
-          "✓ خلصت الدرس";
-
-        completeButton.disabled = false;
-
-        completionMessage.textContent = "";
-
-      }
+      completionMessage.textContent =
+        done
+          ? "أحسنت! الدرس محفوظ ضمن الدروس المكتملة."
+          : "";
     }
 
     completeButton.addEventListener(
       "click",
       () => {
-
         const saved = completeLesson(
           courseId,
           lessonId
         );
 
         if (!saved) {
-
           completionMessage.textContent =
             "تعذر حفظ التقدم على الجهاز.";
 
@@ -1168,9 +1209,7 @@
         }
 
         updateCompletion();
-
         renderSidebar(curriculum);
-
       }
     );
 
@@ -1184,13 +1223,11 @@
     hideMessage();
   }
 
-
-  /* =====================================
-     11. INITIALIZATION
-     ===================================== */
+  /* =========================================
+     11. Initialize
+     ========================================= */
 
   try {
-
     const {
       course,
       curriculum,
@@ -1198,7 +1235,6 @@
     } = await loadCourse();
 
     if (page === "curriculum") {
-
       renderCurriculum(
         course,
         curriculum
@@ -1215,23 +1251,18 @@
           }
         }
       );
-
     } else if (page === "lesson") {
-
       await renderLesson(
         course,
         curriculum,
         base
       );
-
     } else {
-
-      throw new Error("Unknown learning page");
-
+      throw new Error(
+        "Unknown page type"
+      );
     }
-
   } catch (error) {
-
     console.error(
       "TechAtlas Learning Error:",
       error
@@ -1239,10 +1270,7 @@
 
     showError(
       "حصلت مشكلة في تحميل المحتوى. " +
-      "اتأكدي من رابط الكورس وملفات JSON، " +
-      "وشغلي الموقع باستخدام Live Server."
+      "راجعي مسارات JSON وشغلي Live Server."
     );
-
   }
-
 })();
