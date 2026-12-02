@@ -1,0 +1,2456 @@
+
+{
+  "id": "chapter-01",
+  "title": "How the Web Works",
+  "lessons": {
+    "web-first-request": {
+      "title": "1.1 — إيه اللي بيحصل لما تفتح موقع؟",
+      "introduction": "تخيل إنك فتحت المتصفح، كتبت عنوان موقع، وضغطت Enter. بعد ثواني ظهرت صور وألوان وأزرار وكلام. كل ده وصل إزاي؟ ومين المسؤول عن عرض الصفحة بالشكل ده؟",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "خلينا نبدأ بتجربة"
+        },
+        {
+          "type": "paragraph",
+          "text": "افتح أي موقع من المتصفح. أنت شايف الصفحة جاهزة، لكن الحقيقة إن المتصفح بيشتغل ورا الكواليس: بيطلب ملفات وبيستقبل بيانات وبيحولها لحاجة تقدر تشوفها وتتفاعل معاها."
+        },
+        {
+          "type": "heading",
+          "text": "Browser وServer"
+        },
+        {
+          "type": "paragraph",
+          "text": "الـBrowser هو البرنامج اللي بتستخدمه لفتح المواقع، زي Chrome أو Firefox. أما الـServer فهو جهاز أو برنامج بيقدم الموارد المطلوبة، زي صفحات HTML وملفات CSS والصور."
+        },
+        {
+          "type": "code",
+          "code": "Browser\n   |\n   |  1. HTTP Request\n   v\nWeb Server\n   |\n   |  2. HTTP Response\n   v\nBrowser displays the result"
+        },
+        {
+          "type": "example",
+          "title": "زي طلب الأكل بالظبط",
+          "text": "أنت العميل اللي طلب وجبة، والمطعم هو السيرفر. بتطلب حاجة محددة، والمطعم بيجهزها ويردهالك. في الويب، الطلب اسمه Request والرد اسمه Response. الفرق إننا هنا بنتبادل بيانات."
+        },
+        {
+          "type": "heading",
+          "text": "طيب المتصفح بيحوّل الملفات لصفحة إزاي؟"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Technology",
+            "بتعمل إيه؟"
+          ],
+          "rows": [
+            [
+              "HTML",
+              "بتحدد محتوى الصفحة وهيكلها: عنوان، فقرة، صورة، زرار."
+            ],
+            [
+              "CSS",
+              "بتحدد شكل العناصر: اللون، الحجم، المسافات، والتخطيط."
+            ],
+            [
+              "JavaScript",
+              "بتضيف سلوك وتفاعل، زي فتح قائمة أو تحديث نتيجة بحث."
+            ]
+          ]
+        },
+        {
+          "type": "example",
+          "title": "مثال من TechAtlas",
+          "text": "لما تفتح صفحة المناهج، HTML بتحدد مكان كروت المواد، وCSS بتخليها منظمة وبألوان بنفسجية، وJavaScript بتقرأ بيانات المناهج وتعرض الكروت ونتائج البحث."
+        },
+        {
+          "type": "heading",
+          "text": "شوف الطلبات بعينك"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "افتح موقع TechAtlas باستخدام Live Server.",
+            "اضغط F12، أو افتح Developer Tools من قائمة المتصفح.",
+            "اختار تبويب Network.",
+            "اعمل Refresh للصفحة.",
+            "هتلاقي طلبات لملفات HTML وCSS وJavaScript والصور.",
+            "اضغط على أي طلب وشوف تبويب Headers."
+          ]
+        },
+        {
+          "type": "note",
+          "title": "ركز على 3 حاجات",
+          "text": "في Network هتلاقي غالبًا اسم المورد، ونوعه، وحالة الاستجابة Status. مش مطلوب تحفظ أي حاجة دلوقتي؛ المطلوب تلاحظ إن الصفحة مش صورة واحدة، لكنها مجموعة موارد."
+        },
+        {
+          "type": "heading",
+          "text": "الإنترنت مش هو الويب"
+        },
+        {
+          "type": "paragraph",
+          "text": "Internet هي شبكة ضخمة بتربط شبكات وأجهزة ببعض. أما World Wide Web فهي طريقة للوصول إلى صفحات وموارد مترابطة عبر الإنترنت. يعني الويب خدمة مبنية على الإنترنت، مش اسم تاني لنفس الحاجة."
+        },
+        {
+          "type": "heading",
+          "text": "الويب بدأ إزاي؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "سنة 1989، Tim Berners-Lee اقترح في CERN طريقة تخلي الباحثين يشاركوا المستندات ويربطوها ببعض باستخدام Hyperlinks. الفكرة دي ساعدت في ظهور World Wide Web اللي نعرفه النهارده."
+        },
+        {
+          "type": "heading",
+          "text": "إيه اللي اتعلمناه؟"
+        },
+        {
+          "type": "list",
+          "items": [
+            "المتصفح بيطلب موارد، والسيرفر بيرد.",
+            "Request هي الطلب وResponse هي الاستجابة.",
+            "HTML للمحتوى، CSS للشكل، وJavaScript للتفاعل.",
+            "الصفحة غالبًا بتحتاج موارد متعددة.",
+            "World Wide Web خدمة مبنية على الإنترنت.",
+            "تقدر تشوف طلبات المتصفح من Developer Tools."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "question": "لما المتصفح يطلب ملف HTML من السيرفر، الرسالة دي اسمها إيه؟",
+          "options": [
+            "Response",
+            "Request",
+            "Stylesheet",
+            "Database"
+          ],
+          "correctIndex": 1,
+          "explanation": "Request هي الرسالة اللي المتصفح بيبعتها للسيرفر لطلب مورد."
+        },
+        {
+          "question": "أنهي تقنية مسؤولة عن ألوان الصفحة وتنسيقها؟",
+          "options": [
+            "HTML",
+            "HTTP",
+            "CSS",
+            "IP"
+          ],
+          "correctIndex": 2,
+          "explanation": "CSS بتتحكم في الشكل والتخطيط."
+        },
+        {
+          "question": "إزاي تشوف الطلبات اللي المتصفح بيبعتها؟",
+          "options": [
+            "من تبويب Network في Developer Tools",
+            "من إعدادات الصوت",
+            "من ملف الصور فقط",
+            "من زرار Print"
+          ],
+          "correctIndex": 0,
+          "explanation": "Network Tab بتعرض الطلبات والاستجابات الخاصة بتحميل الموارد."
+        },
+        {
+          "question": "إيه العلاقة الصحيحة بين الإنترنت والويب؟",
+          "options": [
+            "الاتنين نفس الحاجة تمامًا",
+            "الإنترنت خدمة داخل الويب",
+            "الويب مبني على الإنترنت",
+            "الويب موجود من غير أي شبكات"
+          ],
+          "correctIndex": 2,
+          "explanation": "الإنترنت هي البنية الشبكية، والويب واحدة من الخدمات المبنية عليها."
+        }
+      ]
+    },
+    "websites-and-apps": {
+      "title": "1.2 — Web Pages, Websites and Web Apps",
+      "introduction": "لو عندك صفحة واحدة فيها صورتك واسمك، هل كده عملت Website؟ ولو ضفت زرار بيتفاعل مع المستخدم، هل بقت Web Application؟ تعال نفرق بينهم.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "أولًا: Web Page"
+        },
+        {
+          "type": "paragraph",
+          "text": "Web Page هي صفحة واحدة يقدر المتصفح يعرضها. ممكن تحتوي على كلام وصور وروابط وفيديو وعناصر تفاعلية."
+        },
+        {
+          "type": "example",
+          "title": "مثال",
+          "text": "صفحة about.html فيها تعريف بمشروعك وصور وروابط للتواصل. دي Web Page."
+        },
+        {
+          "type": "heading",
+          "text": "ثانيًا: Website"
+        },
+        {
+          "type": "paragraph",
+          "text": "Website هي مجموعة صفحات وموارد مرتبطة ببعض وبتخدم هدفًا واحدًا أو هوية مشتركة. عشان يبقى موقع منظم، محتاج محتوى مترابط وشكل موحد وطريقة تنقل واضحة."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "الجزء",
+            "ليه مهم؟"
+          ],
+          "rows": [
+            [
+              "Content",
+              "الصفحات لازم تكون ليها فكرة أو موضوع مترابط."
+            ],
+            [
+              "Look & Feel",
+              "الألوان والخطوط والتصميم يبقوا متناسقين."
+            ],
+            [
+              "Architecture",
+              "تنظيم الصفحات والروابط يخلي المستخدم يعرف يوصل للي محتاجه."
+            ]
+          ]
+        },
+        {
+          "type": "example",
+          "title": "TechAtlas موقع كامل",
+          "text": "الصفحة الرئيسية وصفحة المناهج وصفحة عن المشروع كلها مرتبطة ببعض، وبنفس اللوجو والألوان. كده عندنا Website منظمة، مش مجرد ملفات HTML منفصلة."
+        },
+        {
+          "type": "heading",
+          "text": "ثالثًا: Web Application"
+        },
+        {
+          "type": "paragraph",
+          "text": "Web Application بتقدم للمستخدم وظيفة يقدر يتفاعل معاها، زي البحث أو الحجز أو إدارة حساب. كثير من Web Applications بتستخدم Browser كـClient وServer لمعالجة الطلبات والبيانات."
+        },
+        {
+          "type": "heading",
+          "text": "Static vs Dynamic"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Static",
+            "Dynamic"
+          ],
+          "rows": [
+            [
+              "المحتوى بيظهر بشكل ثابت نسبيًا.",
+              "المحتوى أو العرض ممكن يتغير حسب البيانات أو تفاعل المستخدم."
+            ],
+            [
+              "مثال: صفحة تعريفية بسيطة.",
+              "مثال: قائمة بتتغير حسب البحث."
+            ],
+            [
+              "مش محتاج Backend بالضرورة.",
+              "ممكن يتنفذ باستخدام JavaScript وحدها أو بالاشتراك مع Backend."
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "title": "متخلطش بين Dynamic وBackend",
+          "text": "لو JavaScript غيّرت نتيجة البحث داخل الصفحة، فده تفاعل ديناميكي حتى لو مفيش Server بيعالج البحث. لكن إدارة حسابات المستخدمين على أجهزة مختلفة غالبًا تحتاج Backend وتخزين بيانات مركزي."
+        },
+        {
+          "type": "heading",
+          "text": "تجربة صغيرة"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "افتح الصفحة الرئيسية لـTechAtlas.",
+            "انتقل إلى صفحة المناهج.",
+            "لاحظ إن اللوجو والألوان وأزرار التنقل متشابهة.",
+            "استخدم البحث عن مادة.",
+            "لاحظ إن كروت المواد بتتغير من غير ما تعيد تحميل الصفحة كلها."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "إيه اللي اتعلمناه؟"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Web Page صفحة واحدة.",
+            "Website مجموعة صفحات وموارد بهوية مشتركة.",
+            "Web Application بتقدم وظائف وتفاعل.",
+            "Content وLook & Feel وArchitecture مهمين لتنظيم الموقع.",
+            "التفاعل مش شرط يحتاج Backend."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "question": "مجموعة صفحات بنفس الهوية والتصميم وروابط التنقل تعتبر إيه؟",
+          "options": [
+            "Web Page واحدة",
+            "Website",
+            "IP Address",
+            "HTTP Header"
+          ],
+          "correctIndex": 1,
+          "explanation": "Website بتجمع صفحات وموارد مترابطة تحت هوية واحدة."
+        },
+        {
+          "question": "تنظيم الروابط بين صفحات الموقع جزء من إيه؟",
+          "options": [
+            "Architecture",
+            "Encryption",
+            "TCP",
+            "Cookies"
+          ],
+          "correctIndex": 0,
+          "explanation": "Architecture بتنظم الصفحات وطريقة الانتقال بينها."
+        },
+        {
+          "question": "هل كل تفاعل باستخدام JavaScript محتاج Backend؟",
+          "options": [
+            "أيوه دائمًا",
+            "لأ، فيه تفاعل يشتغل في المتصفح وحده",
+            "مفيش تفاعل من غير Python",
+            "التفاعل مش ممكن على الويب"
+          ],
+          "correctIndex": 1,
+          "explanation": "JavaScript ممكن تنفذ وظائف تفاعلية في المتصفح مباشرة."
+        }
+      ]
+    },
+    "tcp-ip-protocols": {
+      "title": "1.3 — Internet Protocols: TCP, IP and HTTP",
+      "introduction": "تخيل إنك عايز تبعت طرد لصاحبك. محتاج عنوان يوصل له، وطريقة تنقل الطرد، واتفاق على شكل الحاجة اللي جواه. الإنترنت بيستخدم بروتوكولات مختلفة لتحقيق أدوار شبيهة.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "يعني إيه Protocol؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "Protocol هي مجموعة قواعد الأجهزة والبرامج بتتفق عليها عشان تتواصل. كل Protocol بتحدد نوعًا معينًا من الرسائل أو السلوك، ومش لازم بروتوكول واحد يعمل كل حاجة."
+        },
+        {
+          "type": "heading",
+          "text": "البروتوكولات بتشتغل مع بعض"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Protocol",
+            "وظيفته",
+            "مكانه"
+          ],
+          "rows": [
+            [
+              "HTTP",
+              "تبادل طلبات وموارد الويب.",
+              "Application Layer"
+            ],
+            [
+              "TCP",
+              "توفير نقل بيانات مرتب وموثوق للتطبيقات اللي تستخدمه.",
+              "Transport Layer"
+            ],
+            [
+              "IP",
+              "العنونة والتوجيه بين الشبكات.",
+              "Internet / Network Layer"
+            ],
+            [
+              "Ethernet",
+              "نقل Frames عبر وصلة شبكة محلية.",
+              "Link Layer"
+            ],
+            [
+              "SMTP",
+              "نقل رسائل البريد الإلكتروني.",
+              "Application Layer"
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "HTTP بتعمل إيه؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "HTTP بتحدد إزاي المتصفح يطلب مورد من Web Server، وإزاي السيرفر ترد عليه. يعني بتفهم معنى GET وResponse وStatus Code."
+        },
+        {
+          "type": "heading",
+          "text": "TCP بتعمل إيه؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "TCP بتقدم خدمة نقل بيانات مرتبة وموثوقة بين طرفين. لو بيانات ضاعت أثناء النقل، TCP عندها آليات لاكتشاف المشكلة وإعادة الإرسال حسب حالة الاتصال."
+        },
+        {
+          "type": "heading",
+          "text": "IP بتعمل إيه؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "IP بتحدد عناوين الأجهزة والشبكات وبتساعد الـRouters توجّه البيانات نحو الوجهة المطلوبة. لكن IP نفسها مش بتضمن وصول كل Packet."
+        },
+        {
+          "type": "heading",
+          "text": "رحلة طلب ويب"
+        },
+        {
+          "type": "code",
+          "code": "Web Browser\n     |\n     v\nHTTP Request\n     |\n     v\nTCP Segment\n     |\n     v\nIP Datagram\n     |\n     v\nLink-Layer Frame\n     |\n     v\nNetwork -> Server"
+        },
+        {
+          "type": "example",
+          "title": "مين المسؤول عن إيه؟",
+          "text": "لو المتصفح طلب /courses، HTTP بتحدد الطلب نفسه. TCP بتساعد البيانات توصل بالترتيب في الاتصال التقليدي، وIP بتساهم في توجيهها عبر الشبكات. كل طبقة ليها وظيفة مختلفة."
+        },
+        {
+          "type": "heading",
+          "text": "SMTP فين وسط كل ده؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "مش كل خدمة على الإنترنت عبارة عن Web Page. إرسال البريد الإلكتروني مثلًا بيستخدم SMTP. وده مثال إن الإنترنت بتخدم تطبيقات كتير، والويب واحد منها."
+        },
+        {
+          "type": "note",
+          "title": "توضيح",
+          "text": "الأمثلة هنا بتشرح HTTP التقليدية فوق TCP. بعض تقنيات الويب الحديثة زي HTTP/3 تستخدم QUIC فوق UDP، لكن فهم TCP/IP الأول بيساعدك تفهم الفكرة الأساسية."
+        },
+        {
+          "type": "heading",
+          "text": "إيه اللي اتعلمناه؟"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Protocol مجموعة قواعد للتواصل.",
+            "HTTP مسؤولة عن طلبات واستجابات الويب.",
+            "TCP بتقدم نقلًا مرتبًا وموثوقًا.",
+            "IP بتساهم في العنونة والتوجيه.",
+            "SMTP مرتبطة بالبريد الإلكتروني.",
+            "طبقات الشبكة بتتعاون بدل ما تعمل كلها الوظيفة نفسها."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "question": "أنهي بروتوكول بيحدد معنى GET Request؟",
+          "options": [
+            "IP",
+            "HTTP",
+            "Ethernet",
+            "SMTP"
+          ],
+          "correctIndex": 1,
+          "explanation": "GET هي HTTP Method."
+        },
+        {
+          "question": "أنهي بروتوكول مسؤول عن العنونة والتوجيه بين الشبكات؟",
+          "options": [
+            "CSS",
+            "HTML",
+            "IP",
+            "SMTP"
+          ],
+          "correctIndex": 2,
+          "explanation": "IP بتستخدم للعناوين والتوجيه."
+        },
+        {
+          "question": "الوظيفة الأساسية لـTCP إيه؟",
+          "options": [
+            "تنسيق ألوان الصفحة",
+            "تقديم خدمة نقل بيانات مرتبة وموثوقة",
+            "تحديد أسماء المواقع",
+            "عرض الصور"
+          ],
+          "correctIndex": 1,
+          "explanation": "TCP بتقدم خدمة نقل بيانات بين أطراف الاتصال."
+        },
+        {
+          "question": "SMTP مرتبطة بأنهي خدمة؟",
+          "options": [
+            "تعديل الصور",
+            "البريد الإلكتروني",
+            "CSS",
+            "HTML"
+          ],
+          "correctIndex": 1,
+          "explanation": "SMTP بتستخدم في نقل رسائل البريد الإلكتروني."
+        }
+      ]
+    },
+    "http-url": {
+      "title": "1.4 — افهم أي URL بتشوفه",
+      "introduction": "إحنا بننسخ روابط طول اليوم، لكن هل تعرف تقرأ الرابط وتفهم كل جزء فيه؟ في الدرس ده هنفك URL حقيقية لقطع صغيرة.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "يعني إيه URL؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "URL اختصار Uniform Resource Locator. ببساطة هي عنوان بيحدد مورد وطريقة الوصول إليه. المورد ممكن يكون صفحة أو صورة أو نتيجة بحث أو ملف JSON."
+        },
+        {
+          "type": "heading",
+          "text": "شكل الرابط"
+        },
+        {
+          "type": "code",
+          "code": "scheme://host:port/path?query#fragment"
+        },
+        {
+          "type": "heading",
+          "text": "نفك رابط مع بعض"
+        },
+        {
+          "type": "code",
+          "code": "https://example.com:443/courses?name=web#lesson2"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Part",
+            "Value",
+            "معناها"
+          ],
+          "rows": [
+            [
+              "Scheme",
+              "https",
+              "طريقة الوصول المستخدمة."
+            ],
+            [
+              "Host",
+              "example.com",
+              "اسم الموقع أو المضيف."
+            ],
+            [
+              "Port",
+              "443",
+              "منفذ الخدمة."
+            ],
+            [
+              "Path",
+              "/courses",
+              "مسار المورد."
+            ],
+            [
+              "Query",
+              "name=web",
+              "بيانات إضافية مرتبطة بالطلب."
+            ],
+            [
+              "Fragment",
+              "lesson2",
+              "مكان أو جزء داخل المورد."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "HTTP وHTTPS Ports"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Scheme",
+            "Default Port"
+          ],
+          "rows": [
+            [
+              "http",
+              "80"
+            ],
+            [
+              "https",
+              "443"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "لو المنفذ هو الـDefault Port المناسب للـScheme، مش لازم تكتبه في الرابط. مثلًا https://example.com غالبًا تستخدم Port 443 من غير ما تظهر في العنوان."
+        },
+        {
+          "type": "heading",
+          "text": "Query Parameters"
+        },
+        {
+          "type": "code",
+          "code": "https://example.com/search?q=html&page=2"
+        },
+        {
+          "type": "example",
+          "title": "اقرأ الرابط",
+          "text": "q=html معناها إن قيمة Parameter اسمها q هي html. وpage=2 معناها إن قيمة Parameter اسمها page هي 2. علامة & بتفصل الـParameters عن بعضها."
+        },
+        {
+          "type": "heading",
+          "text": "Fragment"
+        },
+        {
+          "type": "paragraph",
+          "text": "الجزء اللي بعد # ممكن يستخدمه المتصفح للانتقال إلى مكان داخل الصفحة. في HTTP المعتادة الـFragment مش بتتبعت للسيرفر ضمن Request Target."
+        },
+        {
+          "type": "heading",
+          "text": "جرب في TechAtlas"
+        },
+        {
+          "type": "code",
+          "code": "courses/index.html?course=networking"
+        },
+        {
+          "type": "example",
+          "title": "رابط حقيقي من المشروع",
+          "text": "في الرابط ده Path هي courses/index.html، والـQuery Parameter اسمها course وقيمتها networking. JavaScript تقدر تقرأ القيمة وتحدد المنهج المطلوب. هنا الرابط Relative URL، يعني بيتفسر بالنسبة إلى عنوان الصفحة الحالية."
+        },
+        {
+          "type": "note",
+          "title": "جرب بنفسك",
+          "text": "افتح أي رابط فيه ? و& و#. حاول تحدد Path وQuery وFragment لوحدك، وبعدها راجع الجدول."
+        },
+        {
+          "type": "heading",
+          "text": "إيه اللي اتعلمناه؟"
+        },
+        {
+          "type": "list",
+          "items": [
+            "URL بتحدد عنوان مورد.",
+            "Scheme بتحدد طريقة الوصول.",
+            "Host وPort بيحددوا وجهة الاتصال.",
+            "Path بتحدد المورد.",
+            "Query بتحتوي Parameters.",
+            "Fragment بتشير إلى جزء من المورد."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "question": "في https://example.com/products، إيه الـHost؟",
+          "options": [
+            "https",
+            "products",
+            "example.com",
+            "443"
+          ],
+          "correctIndex": 2,
+          "explanation": "example.com هي الـHost."
+        },
+        {
+          "question": "الـDefault Port لـHTTPS كام؟",
+          "options": [
+            "21",
+            "80",
+            "25",
+            "443"
+          ],
+          "correctIndex": 3,
+          "explanation": "HTTPS بتستخدم 443 افتراضيًا."
+        },
+        {
+          "question": "في ?q=python&page=3، قيمة q إيه؟",
+          "options": [
+            "python",
+            "page",
+            "3",
+            "q"
+          ],
+          "correctIndex": 0,
+          "explanation": "اسم الـParameter هو q وقيمتها python."
+        },
+        {
+          "question": "أنهي جزء غالبًا مش بيتبعت للسيرفر في HTTP Request؟",
+          "options": [
+            "Path",
+            "Query",
+            "Fragment",
+            "Host"
+          ],
+          "correctIndex": 2,
+          "explanation": "Fragment بيستخدمه المتصفح غالبًا لتحديد جزء داخل المورد."
+        }
+      ]
+    },
+    "http-request": {
+      "title": "1.5 — HTTP Requests and Methods",
+      "introduction": "افرض إنك ضغطت على زرار بحث في موقع. المتصفح لازم تقول للسيرفر إنها عايزة إيه بالظبط. الرسالة اللي بتوصل للسيرفر اسمها HTTP Request.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Request بتتكوّن من إيه؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "في HTTP/1.1، الرسالة النصية بتبدأ بـRequest Line فيها Method والمورد المطلوب ونسخة البروتوكول، وبعدها Headers، وممكن يكون فيه Body."
+        },
+        {
+          "type": "code",
+          "code": "METHOD /path HTTP/1.1\nHost: example.com\nOther-Header: value\n\nOptional Body"
+        },
+        {
+          "type": "heading",
+          "text": "مثال GET"
+        },
+        {
+          "type": "code",
+          "code": "GET /courses?name=web HTTP/1.1\nHost: example.com\nAccept: text/html\nAccept-Language: ar"
+        },
+        {
+          "type": "example",
+          "title": "نفهم الطلب",
+          "text": "GET هي العملية المطلوبة. /courses هو الـPath. name=web هي Query. وAccept: text/html معناها إن المتصفح تقدر تستقبل HTML. وAccept-Language: ar معناها إنها تفضل العربي."
+        },
+        {
+          "type": "heading",
+          "text": "أهم HTTP Methods"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Method",
+            "استخدامها المعتاد"
+          ],
+          "rows": [
+            [
+              "GET",
+              "استرجاع بيانات أو مورد."
+            ],
+            [
+              "POST",
+              "إرسال بيانات للمعالجة أو إنشاء مورد حسب تصميم الخدمة."
+            ],
+            [
+              "PUT",
+              "إنشاء أو استبدال تمثيل مورد في عنوان محدد."
+            ],
+            [
+              "PATCH",
+              "تعديل جزء من بيانات مورد."
+            ],
+            [
+              "DELETE",
+              "طلب حذف مورد."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "مثال POST"
+        },
+        {
+          "type": "code",
+          "code": "POST /feedback HTTP/1.1\nHost: example.com\nContent-Type: application/x-www-form-urlencoded\nContent-Length: 11\n\nrating=good"
+        },
+        {
+          "type": "paragraph",
+          "text": "المرة دي البيانات موجودة في Body. Content-Type بتوضح شكل البيانات، وContent-Length بتحدد طول الـBody بالـBytes. النص rating=good طوله 11 Bytes باستخدام ASCII."
+        },
+        {
+          "type": "heading",
+          "text": "Headers مهمة"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Header",
+            "بتقول إيه؟"
+          ],
+          "rows": [
+            [
+              "Host",
+              "المضيف اللي بنطلب منه المورد."
+            ],
+            [
+              "User-Agent",
+              "معلومات عن البرنامج اللي بيبعت الطلب."
+            ],
+            [
+              "Accept",
+              "أنواع المحتوى المقبولة."
+            ],
+            [
+              "Accept-Language",
+              "اللغات المفضلة."
+            ],
+            [
+              "Referer",
+              "معلومات عن الصفحة اللي الطلب جه منها عند السماح بإرسالها."
+            ],
+            [
+              "Cookie",
+              "بيانات Cookies المناسبة للطلب."
+            ],
+            [
+              "If-Modified-Since",
+              "تاريخ بيستخدم في طلب مشروط للتحقق من تغيير المورد."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "شوف Request حقيقية"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "افتح Developer Tools.",
+            "اختار Network.",
+            "اعمل Refresh.",
+            "اضغط على أول طلب Document.",
+            "افتح Headers.",
+            "حدد Request URL وRequest Method وRequest Headers.",
+            "لو فيه Payload، افتحها وشوف البيانات المرسلة."
+          ]
+        },
+        {
+          "type": "note",
+          "title": "مهم جدًا",
+          "text": "POST مش معناها إن البيانات مشفرة. وGET مش معناها إن الطلب آمن أو غير آمن لوحدها. حماية البيانات أثناء النقل بتعتمد على HTTPS، أما سلامة العمليات فبتعتمد كمان على تصميم السيرفر والصلاحيات."
+        },
+        {
+          "type": "heading",
+          "text": "إيه اللي اتعلمناه؟"
+        },
+        {
+          "type": "list",
+          "items": [
+            "HTTP Request بتحدد العملية والمورد.",
+            "Method بتحدد نوع الطلب.",
+            "Headers بتقدم معلومات إضافية.",
+            "Body بتحتوي بيانات عند الحاجة.",
+            "GET وPOST ليهم استخدامات مختلفة.",
+            "Network Tab بتعرض Requests الحقيقية."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "question": "أنهي Method بنستخدمها عادة لاسترجاع بيانات؟",
+          "options": [
+            "DELETE",
+            "GET",
+            "PATCH",
+            "PUT"
+          ],
+          "correctIndex": 1,
+          "explanation": "GET بتُستخدم لاسترجاع Resource."
+        },
+        {
+          "question": "أنهي Header بتحدد نوع البيانات اللي المتصفح تقدر تستقبلها؟",
+          "options": [
+            "Accept",
+            "Content-Length",
+            "Date",
+            "Location"
+          ],
+          "correctIndex": 0,
+          "explanation": "Accept بتحدد أنواع المحتوى المقبولة."
+        },
+        {
+          "question": "في مثال POST، فين موجودة rating=good؟",
+          "options": [
+            "في اسم الـHost",
+            "في الـStatus Code",
+            "في الـBody",
+            "في الـHTTP Version"
+          ],
+          "correctIndex": 2,
+          "explanation": "Body هي الجزء اللي بيحمل البيانات المرسلة في المثال."
+        },
+        {
+          "question": "هل POST لوحدها بتشفر بيانات المستخدم؟",
+          "options": [
+            "أيوه",
+            "لأ",
+            "بس لو اسم المستخدم قصير",
+            "بس مع HTML"
+          ],
+          "correctIndex": 1,
+          "explanation": "POST مش آلية تشفير. HTTPS هي اللي بتحمي الاتصال."
+        }
+      ]
+    },
+    "http-response": {
+      "title": "1.6 — HTTP Responses and Status Codes",
+      "introduction": "ضغطت على رابط، فالمتصفح رجعتلك 404. أو بعتت Form وظهر نجاح. الأرقام دي مش عشوائية؛ السيرفر بتستخدم Status Codes عشان توضح نتيجة الطلب.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "السيرفر بترد بإيه؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "HTTP Response هي رد السيرفر على Request. في HTTP/1.1 بتحتوي Status Line وHeaders، وممكن تحتوي Body فيها البيانات المطلوبة."
+        },
+        {
+          "type": "code",
+          "code": "HTTP/1.1 200 OK\nContent-Type: text/html; charset=utf-8\n\n<h1>Welcome!</h1>"
+        },
+        {
+          "type": "example",
+          "title": "اقرأ الـResponse",
+          "text": "HTTP/1.1 هي نسخة البروتوكول في الرسالة. 200 هو Status Code. OK وصف مختصر. Content-Type بتقول إن المحتوى HTML، وبعد السطر الفاضي موجود الـBody."
+        },
+        {
+          "type": "heading",
+          "text": "مجموعات Status Codes"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Range",
+            "معناها"
+          ],
+          "rows": [
+            [
+              "1xx",
+              "Informational — معلومات عن تقدم معالجة الطلب."
+            ],
+            [
+              "2xx",
+              "Success — العملية نجحت."
+            ],
+            [
+              "3xx",
+              "Redirection — تحويل أو معالجة مرتبطة بنسخة محفوظة."
+            ],
+            [
+              "4xx",
+              "Client Error — مشكلة في الطلب أو السماح بتنفيذه."
+            ],
+            [
+              "5xx",
+              "Server Error — السيرفر واجهت مشكلة أثناء المعالجة."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "أهم الأكواد"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Code",
+            "المعنى",
+            "مثال"
+          ],
+          "rows": [
+            [
+              "100 Continue",
+              "العميل ممكن يكمل إرسال الطلب.",
+              "استكمال إرسال Body بعد موافقة أولية."
+            ],
+            [
+              "200 OK",
+              "نجاح.",
+              "المورد اتجاب بنجاح."
+            ],
+            [
+              "201 Created",
+              "تم إنشاء مورد.",
+              "إنشاء سجل جديد."
+            ],
+            [
+              "204 No Content",
+              "نجاح من غير محتوى في الرد.",
+              "عملية تعديل نجحت ومفيش Body."
+            ],
+            [
+              "301 Moved Permanently",
+              "تحويل دائم.",
+              "الموقع نقل صفحة لعنوان جديد."
+            ],
+            [
+              "304 Not Modified",
+              "النسخة المخزنة ما زالت مناسبة.",
+              "Cache Validation."
+            ],
+            [
+              "400 Bad Request",
+              "مشكلة في صياغة الطلب أو بياناته.",
+              "طلب غير صالح."
+            ],
+            [
+              "401 Unauthorized",
+              "مطلوب Authentication صالحة.",
+              "لازم تقدم بيانات اعتماد."
+            ],
+            [
+              "403 Forbidden",
+              "السيرفر ترفض تنفيذ الطلب.",
+              "مستخدم مش مسموح له بدخول الإدارة."
+            ],
+            [
+              "404 Not Found",
+              "المورد غير موجود.",
+              "عنوان صفحة مش موجودة."
+            ],
+            [
+              "500 Internal Server Error",
+              "خطأ داخلي في السيرفر.",
+              "مشكلة أثناء تشغيل الكود."
+            ],
+            [
+              "503 Service Unavailable",
+              "الخدمة مش متاحة حاليًا.",
+              "السيرفر مش قادرة تخدم الطلب مؤقتًا."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "401 ولا 403 ولا 404؟"
+        },
+        {
+          "type": "example",
+          "title": "3 مواقف",
+          "text": "مستخدم محتاج يسجل الدخول قبل فتح مورد محمي: 401. مستخدم معروف لكن ممنوع من صفحة معينة: 403. المستخدم طلب عنوان مش موجود: 404."
+        },
+        {
+          "type": "heading",
+          "text": "Response Headers"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Header",
+            "وظيفتها"
+          ],
+          "rows": [
+            [
+              "Content-Type",
+              "نوع المحتوى."
+            ],
+            [
+              "Content-Length",
+              "حجم الـBody بالـBytes."
+            ],
+            [
+              "Content-Encoding",
+              "طريقة ترميز أو ضغط المحتوى."
+            ],
+            [
+              "Date",
+              "تاريخ ووقت الرسالة."
+            ],
+            [
+              "Expires",
+              "وقت انتهاء صلاحية النسخة المخزنة."
+            ],
+            [
+              "Location",
+              "عنوان تحويل أو مورد جديد."
+            ],
+            [
+              "Server",
+              "معلومات قد تعلنها السيرفر عن برنامجها."
+            ],
+            [
+              "Connection",
+              "إرشادات لإدارة الاتصال في HTTP/1.1."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "جرب بنفسك"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "افتح Network في Developer Tools.",
+            "اعمل Refresh.",
+            "رتّب الطلبات حسب Status.",
+            "اختار أي طلب واستعرض Response Headers.",
+            "لاحظ Content-Type وStatus Code.",
+            "لو فتحت مسار غير موجود على السيرفر، لاحظ حالة الاستجابة."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "إيه اللي اتعلمناه؟"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Response هي رد السيرفر.",
+            "Status Code بتوضح نتيجة الطلب.",
+            "2xx نجاح و4xx مشكلة في الطلب و5xx مشكلة في السيرفر.",
+            "201 Created هي الحالة القياسية لإنشاء مورد.",
+            "401 و403 و404 مش نفس المعنى.",
+            "Response Headers بتوصف المحتوى وطريقة التعامل معاه."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "question": "طلبت صفحة موجودة والسيرفر رجعتها بنجاح. أنهي Status متوقعة؟",
+          "options": [
+            "404",
+            "503",
+            "200",
+            "403"
+          ],
+          "correctIndex": 2,
+          "explanation": "200 OK هي حالة نجاح شائعة."
+        },
+        {
+          "question": "تم إنشاء Resource جديدة. أنهي Status مناسبة؟",
+          "options": [
+            "201",
+            "401",
+            "404",
+            "500"
+          ],
+          "correctIndex": 0,
+          "explanation": "201 Created معناها إنشاء مورد بنجاح."
+        },
+        {
+          "question": "مستخدم مسجل دخول لكنه مش مسموح له بصفحة الإدارة. أنهي كود مناسب؟",
+          "options": [
+            "200",
+            "301",
+            "403",
+            "100"
+          ],
+          "correctIndex": 2,
+          "explanation": "403 Forbidden تعبر عن رفض تنفيذ الطلب."
+        },
+        {
+          "question": "Content-Type موجودة في Response عشان توضح إيه؟",
+          "options": [
+            "نوع المحتوى",
+            "عدد الأجهزة في الشبكة",
+            "اسم المستخدم فقط",
+            "عدد زيارات الموقع"
+          ],
+          "correctIndex": 0,
+          "explanation": "Content-Type بتحدد Media Type الخاصة بالمحتوى."
+        }
+      ]
+    },
+    "media-types": {
+      "title": "1.7 — Media Types and Content Negotiation",
+      "introduction": "السيرفر ممكن تبعت صفحة HTML أو صورة أو JSON. لكن المتصفح بتعرف منين إن البيانات اللي وصلتلها صورة مش صفحة؟",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "الفكرة ببساطة"
+        },
+        {
+          "type": "paragraph",
+          "text": "Media Type هي وصف لنوع البيانات اللي بتتنقل. السيرفر بتستخدمها عشان تقول للمتصفح إزاي تتعامل مع المحتوى."
+        },
+        {
+          "type": "heading",
+          "text": "أمثلة شائعة"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Media Type",
+            "المحتوى"
+          ],
+          "rows": [
+            [
+              "text/html",
+              "صفحة HTML."
+            ],
+            [
+              "text/css",
+              "ملف CSS."
+            ],
+            [
+              "application/javascript",
+              "كود JavaScript."
+            ],
+            [
+              "application/json",
+              "بيانات JSON."
+            ],
+            [
+              "image/jpeg",
+              "صورة JPEG."
+            ],
+            [
+              "image/png",
+              "صورة PNG."
+            ],
+            [
+              "text/xml",
+              "مستند XML نصي."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "يعني إيه MIME؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "MIME اختصار Multipurpose Internet Mail Extensions. الاسم أصله من البريد الإلكتروني، لكن نظام Media Types مستخدم كمان في HTTP."
+        },
+        {
+          "type": "heading",
+          "text": "Content-Type"
+        },
+        {
+          "type": "code",
+          "code": "HTTP/1.1 200 OK\nContent-Type: application/json\n\n{\"course\":\"Web Technology\"}"
+        },
+        {
+          "type": "paragraph",
+          "text": "الـResponse دي بتقول إن البيانات اللي وصلتلنا JSON. وبالتالي البرنامج يقدر يفسرها باعتبارها JSON بدل HTML."
+        },
+        {
+          "type": "heading",
+          "text": "Accept vs Content-Type"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Accept",
+            "Content-Type"
+          ],
+          "rows": [
+            [
+              "المتصفح بتقول إنها تفضل تستقبل إيه.",
+              "المرسل بيحدد نوع البيانات اللي بيبعتها."
+            ],
+            [
+              "غالبًا تظهر في Request.",
+              "ممكن تظهر في Request أو Response عند وجود Body."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Content Negotiation"
+        },
+        {
+          "type": "code",
+          "code": "GET /course HTTP/1.1\nHost: example.com\nAccept: text/html, application/json"
+        },
+        {
+          "type": "example",
+          "title": "السيرفر تختار",
+          "text": "الـClient بتقول إنها تقدر تتعامل مع HTML أو JSON. لو السيرفر بتدعم أكتر من Representation لنفس المورد، ممكن تختار واحدة مناسبة حسب Accept والإعدادات."
+        },
+        {
+          "type": "heading",
+          "text": "تجربة عملية"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "افتح TechAtlas من Live Server.",
+            "ادخل على صفحة مناهج بتحمل JSON.",
+            "افتح Network.",
+            "اختار Fetch/XHR أو All.",
+            "افتح طلب ملف JSON.",
+            "اقرأ Content-Type في Response Headers.",
+            "قارنها مع طلب HTML أو صورة."
+          ]
+        },
+        {
+          "type": "note",
+          "title": "ليه ده مهم في البرمجة؟",
+          "text": "لو برنامجك منتظر JSON واستقبل HTML بدلها، ممكن يحصل Parsing Error. عشان كده معرفة نوع المحتوى مش مجرد معلومة نظرية."
+        },
+        {
+          "type": "heading",
+          "text": "إيه اللي اتعلمناه؟"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Media Types بتحدد أنواع المحتوى.",
+            "MIME نظام لتسمية أنواع البيانات.",
+            "Content-Type بتوصف المحتوى المُرسل.",
+            "Accept بتوضح الأنواع اللي الـClient تقبلها.",
+            "Content Negotiation بتساعد في اختيار نوع مناسب."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "question": "أنهي Media Type مناسبة لملف JSON؟",
+          "options": [
+            "text/css",
+            "application/json",
+            "image/jpeg",
+            "text/html"
+          ],
+          "correctIndex": 1,
+          "explanation": "application/json هي Media Type القياسية لـJSON."
+        },
+        {
+          "question": "لو المتصفح بتقول إنها عايزة HTML، تستخدم أنهي Header؟",
+          "options": [
+            "Date",
+            "Accept",
+            "Location",
+            "Server"
+          ],
+          "correctIndex": 1,
+          "explanation": "Accept بتوضح أنواع المحتوى المطلوبة أو المقبولة."
+        },
+        {
+          "question": "لو السيرفر بتبعت صورة JPEG، أنهي Content-Type مناسبة؟",
+          "options": [
+            "image/jpeg",
+            "text/html",
+            "application/json",
+            "text/plain"
+          ],
+          "correctIndex": 0,
+          "explanation": "image/jpeg بتوصف صورة JPEG."
+        }
+      ]
+    },
+    "caching": {
+      "title": "1.8 — HTTP Caching",
+      "introduction": "ليه الموقع ممكن يفتح أسرع لما تزوره تاني؟ وليه أحيانًا بتعدل CSS لكن المتصفح تفضل تعرض التصميم القديم؟ الموضوع غالبًا له علاقة بالـCaching.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "يعني إيه Cache؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "Cache هي مكان أو آلية للاحتفاظ بنسخة من بيانات سبق تحميلها. بدل ما المتصفح تطلب نفس الملف بالكامل كل مرة، ممكن تستخدم النسخة المحفوظة لو شروط التخزين تسمح."
+        },
+        {
+          "type": "heading",
+          "text": "ليه بنستخدم Caching؟"
+        },
+        {
+          "type": "list",
+          "items": [
+            "تقليل وقت تحميل الموارد.",
+            "تقليل كمية البيانات المنقولة.",
+            "تخفيف الضغط على السيرفر.",
+            "تحسين أداء المواقع."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Time-Based Caching"
+        },
+        {
+          "type": "code",
+          "code": "HTTP/1.1 200 OK\nContent-Type: text/css\nCache-Control: public, max-age=3600"
+        },
+        {
+          "type": "example",
+          "title": "احسبها",
+          "text": "max-age=3600 معناها مدة Freshness مقدارها 3600 ثانية، أي 60 دقيقة. خلال المدة دي ممكن استخدام النسخة المخزنة حسب شروط الـCache."
+        },
+        {
+          "type": "heading",
+          "text": "طيب لو الملف اتغير؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "هنا بيظهر دور Cache Validation. بدل تحميل الملف كله، المتصفح ممكن تسأل السيرفر هل النسخة اللي عندها ما زالت مناسبة؟"
+        },
+        {
+          "type": "heading",
+          "text": "ETag"
+        },
+        {
+          "type": "code",
+          "code": "HTTP/1.1 200 OK\nETag: \"version-2\"\nContent-Type: text/css"
+        },
+        {
+          "type": "paragraph",
+          "text": "ETag هي Validator مرتبطة بنسخة المورد. المتصفح ممكن تستخدمها بعدين للتحقق من كون النسخة تغيرت."
+        },
+        {
+          "type": "heading",
+          "text": "Conditional Request"
+        },
+        {
+          "type": "code",
+          "code": "GET /style.css HTTP/1.1\nHost: example.com\nIf-None-Match: \"version-2\""
+        },
+        {
+          "type": "heading",
+          "text": "304 Not Modified"
+        },
+        {
+          "type": "code",
+          "code": "HTTP/1.1 304 Not Modified\nETag: \"version-2\""
+        },
+        {
+          "type": "paragraph",
+          "text": "لو النسخة ما اتغيرتش وفق الطلب المشروط، السيرفر ممكن ترجع 304 بدل ما تعيد إرسال الملف كله. المتصفح تقدر تستخدم النسخة المخزنة."
+        },
+        {
+          "type": "heading",
+          "text": "Last-Modified"
+        },
+        {
+          "type": "paragraph",
+          "text": "طريقة تانية للتحقق هي استخدام Last-Modified وIf-Modified-Since. الفكرة إن المتصفح بتسأل لو المورد اتغير بعد وقت معين."
+        },
+        {
+          "type": "heading",
+          "text": "جرب بنفسك"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "افتح Network في Developer Tools.",
+            "اعمل Refresh للصفحة مرتين.",
+            "راقب Size وStatus للموارد.",
+            "لو ظهر from disk cache أو from memory cache، لاحظ إن المورد اتجاب من Cache المتصفح.",
+            "لو ظهر 304، افتح Headers وشوف Conditional Request.",
+            "جرّب خيار Disable cache داخل Developer Tools وقارن النتيجة."
+          ]
+        },
+        {
+          "type": "note",
+          "title": "مهم",
+          "text": "Disable cache داخل Developer Tools بيأثر على سلوك التخزين أثناء عمل أدوات المطور، بحسب المتصفح. ومش كل ملف لازم يظهر معاه 304؛ ده بيعتمد على إعدادات السيرفر والـCache."
+        },
+        {
+          "type": "heading",
+          "text": "إيه اللي اتعلمناه؟"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Caching بتقلل إعادة تحميل الملفات.",
+            "max-age بتحدد Freshness Duration.",
+            "ETag وLast-Modified من Validators.",
+            "Conditional Requests بتسمح بالتحقق من النسخة.",
+            "304 Not Modified بتساعد على إعادة استخدام محتوى مخزن."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "question": "max-age=120 معناها إيه؟",
+          "options": [
+            "120 يوم",
+            "120 ثانية",
+            "120 ميجابايت",
+            "120 طلب"
+          ],
+          "correctIndex": 1,
+          "explanation": "max-age بتقاس بالثواني، و120 ثانية تساوي دقيقتين."
+        },
+        {
+          "question": "أنهي Header بتستخدم للتحقق من ETag؟",
+          "options": [
+            "If-None-Match",
+            "User-Agent",
+            "Accept-Language",
+            "Content-Type"
+          ],
+          "correctIndex": 0,
+          "explanation": "If-None-Match بتستخدم ETag Validator."
+        },
+        {
+          "question": "أنهي Status ممكن تظهر لما الملف المخزن ما اتغيرش؟",
+          "options": [
+            "500",
+            "401",
+            "304",
+            "404"
+          ],
+          "correctIndex": 2,
+          "explanation": "304 Not Modified مرتبطة بالـConditional Requests."
+        },
+        {
+          "question": "الميزة الأساسية للـCaching إيه؟",
+          "options": [
+            "تغيير الـIP",
+            "تقليل تحميل نفس البيانات مرارًا",
+            "حذف السيرفر",
+            "منع كل الأخطاء البرمجية"
+          ],
+          "correctIndex": 1,
+          "explanation": "Caching بتحسن الأداء وتقلل النقل المتكرر."
+        }
+      ]
+    },
+    "cookies": {
+      "title": "1.9 — Cookies and Sessions",
+      "introduction": "سجلت دخول في موقع، وقفلت الصفحة، ولما رجعت لقيته لسه فاكر حسابك. إزاي الموقع عرف إنك نفس الشخص؟ هنا هنفهم Cookies وSessions.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "HTTP في الأصل Stateless"
+        },
+        {
+          "type": "paragraph",
+          "text": "HTTP مش بتحتفظ تلقائيًا بتاريخ كل مستخدم بين الطلبات. عشان الموقع يربط طلبات مختلفة بنفس الجلسة، بيحتاج آلية إضافية."
+        },
+        {
+          "type": "heading",
+          "text": "يعني إيه Cookie؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "Cookie هي بيانات صغيرة المتصفح بتحتفظ بيها ضمن قواعد معينة، وممكن تبعتها مع طلبات لاحقة لنفس النطاق المناسب."
+        },
+        {
+          "type": "heading",
+          "text": "إزاي بتتكوّن؟"
+        },
+        {
+          "type": "code",
+          "code": "HTTP/1.1 200 OK\nSet-Cookie: sessionId=abc123; Path=/; HttpOnly; Secure"
+        },
+        {
+          "type": "paragraph",
+          "text": "السيرفر بتبعت Set-Cookie. المتصفح بتحتفظ بالـCookie لو مستوفية الشروط. في طلبات لاحقة مناسبة، ممكن تبعتها تاني."
+        },
+        {
+          "type": "heading",
+          "text": "الطلب التالي"
+        },
+        {
+          "type": "code",
+          "code": "GET /profile HTTP/1.1\nHost: example.com\nCookie: sessionId=abc123"
+        },
+        {
+          "type": "example",
+          "title": "سيناريو تسجيل الدخول",
+          "text": "المستخدم يسجل الدخول، السيرفر تتحقق من حسابه وتنشئ Session، وترجع Session Identifier داخل Cookie. بعد كده المتصفح تبعت المعرّف مع الطلبات المناسبة، والسيرفر تستخدمه للتعرف على الجلسة."
+        },
+        {
+          "type": "heading",
+          "text": "Cookie Attributes"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Attribute",
+            "وظيفتها"
+          ],
+          "rows": [
+            [
+              "Expires",
+              "وقت انتهاء صلاحية الـCookie."
+            ],
+            [
+              "Max-Age",
+              "مدة صلاحيتها بالثواني."
+            ],
+            [
+              "Domain",
+              "نطاق المضيفين المسموح إرسالها لهم."
+            ],
+            [
+              "Path",
+              "المسارات التي تنطبق عليها."
+            ],
+            [
+              "HttpOnly",
+              "تمنع JavaScript من قراءتها باستخدام document.cookie."
+            ],
+            [
+              "Secure",
+              "تقيّد إرسالها باتصالات آمنة بحسب قواعد المتصفح."
+            ],
+            [
+              "SameSite",
+              "بتساعد على التحكم في إرسالها مع الطلبات بين المواقع."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Cookies vs Local Storage"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Cookies",
+            "Local Storage"
+          ],
+          "rows": [
+            [
+              "ممكن تُرسل تلقائيًا للسيرفر مع الطلبات المناسبة.",
+              "مش بتتبعت تلقائيًا في HTTP Requests."
+            ],
+            [
+              "ممكن تستخدم لإدارة Sessions.",
+              "مناسبة لحفظ تفضيلات محلية أو تقدم مستخدم على الجهاز."
+            ],
+            [
+              "لها Attributes زي Secure وHttpOnly.",
+              "يمكن الوصول لها من JavaScript في نفس الـOrigin ضمن الضوابط."
+            ]
+          ]
+        },
+        {
+          "type": "example",
+          "title": "TechAtlas بتستخدم أنهي واحدة؟",
+          "text": "في النسخة الحالية من TechAtlas، تقدم الدروس بيتحفظ محليًا باستخدام Local Storage. ده مختلف عن Session Cookie المستخدمة في موقع فيه حسابات على السيرفر."
+        },
+        {
+          "type": "heading",
+          "text": "جرب بنفسك"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "افتح Developer Tools.",
+            "اختار Application أو Storage حسب المتصفح.",
+            "ابحث عن Cookies.",
+            "شوف أسماء Cookies الموجودة للموقع.",
+            "قارنها مع Local Storage.",
+            "متعدلش Cookies تخص جلساتك الحقيقية وإنت بتتعلم."
+          ]
+        },
+        {
+          "type": "note",
+          "title": "معلومة أمنية",
+          "text": "الأفضل عدم تخزين كلمات المرور كنص واضح داخل Cookies. Session Identifiers لازم تكون صعبة التخمين وتُدار بطريقة آمنة على السيرفر."
+        },
+        {
+          "type": "heading",
+          "text": "إيه اللي اتعلمناه؟"
+        },
+        {
+          "type": "list",
+          "items": [
+            "HTTP Stateless بطبيعتها.",
+            "Cookies بتساعد في ربط الطلبات بحالة أو Session.",
+            "Set-Cookie من السيرفر وCookie مع طلبات العميل.",
+            "Attributes بتحدد نطاق الاستخدام والحماية.",
+            "Cookies مختلفة عن Local Storage."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "question": "أنهي Header بتستخدمها السيرفر لتعيين Cookie؟",
+          "options": [
+            "Set-Cookie",
+            "Accept",
+            "Location",
+            "Content-Length"
+          ],
+          "correctIndex": 0,
+          "explanation": "Set-Cookie بتطلب من المتصفح تخزين Cookie."
+        },
+        {
+          "question": "أنهي Header ممكن تحمل Cookie مع Request؟",
+          "options": [
+            "Server",
+            "Date",
+            "Cookie",
+            "ETag"
+          ],
+          "correctIndex": 2,
+          "explanation": "Cookie Header بتُرسل من العميل للـServer حسب الشروط."
+        },
+        {
+          "question": "HttpOnly بتساعد في إيه؟",
+          "options": [
+            "تغيير ألوان الصفحة",
+            "منع قراءة الـCookie عبر document.cookie",
+            "زيادة سرعة الـWiFi",
+            "حذف كل الـHeaders"
+          ],
+          "correctIndex": 1,
+          "explanation": "HttpOnly بتمنع الوصول للـCookie من document.cookie."
+        },
+        {
+          "question": "أنهي اختيار صحيح عن Local Storage؟",
+          "options": [
+            "بتتبعت تلقائيًا مع كل HTTP Request",
+            "هي نفسها الـSession Cookie",
+            "مش بتتبعت تلقائيًا للسيرفر",
+            "لا يمكن لـJavaScript استخدامها"
+          ],
+          "correctIndex": 2,
+          "explanation": "Local Storage تخزين محلي، ومش بتدخل تلقائيًا ضمن HTTP Requests."
+        }
+      ]
+    },
+    "connection": {
+      "title": "1.10 — How HTTP Connections Work",
+      "introduction": "المتصفح ممكن تحتاج تحمل HTML وCSS وصور وJavaScript. هل لازم تفتح اتصال جديد لكل ملف؟ وإزاي البيانات بتعدي من المتصفح للسيرفر؟",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "HTTP مش بتشتغل لوحدها"
+        },
+        {
+          "type": "paragraph",
+          "text": "HTTP بتحدد شكل الطلب والاستجابة، لكنها بتعتمد على طبقات نقل واتصال تحتها. في النموذج التقليدي، HTTP بتشتغل فوق TCP."
+        },
+        {
+          "type": "heading",
+          "text": "الاتصال التقليدي"
+        },
+        {
+          "type": "code",
+          "code": "Browser                  Server\n\nHTTP Request ----------> HTTP\nTCP Data --------------> TCP\nIP Packets ------------> IP\nLink Frames -----------> Network"
+        },
+        {
+          "type": "heading",
+          "text": "يعني إيه TCP Connection؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "TCP Connection هي حالة اتصال بتتأسس بين طرفين عشان يتم تبادل البيانات بشكل مرتب وموثوق. ده غير HTTP Request نفسها؛ ممكن اتصال TCP واحد يحمل أكتر من HTTP Request في بعض الإصدارات."
+        },
+        {
+          "type": "heading",
+          "text": "Non-Persistent Connections"
+        },
+        {
+          "type": "paragraph",
+          "text": "في النموذج البسيط، ممكن إنشاء اتصال لنقل طلب واستجابة، وبعدها يتقفل. لو الصفحة فيها موارد كثيرة، تكرار فتح الاتصالات ممكن يضيف تكلفة زمنية."
+        },
+        {
+          "type": "heading",
+          "text": "Persistent Connections"
+        },
+        {
+          "type": "paragraph",
+          "text": "HTTP/1.1 بتدعم إعادة استخدام الاتصال لطلبات متعددة بدل فتح اتصال جديد لكل مورد. ده ممكن يحسن الكفاءة، خصوصًا لو الموارد من نفس الـServer."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Non-Persistent",
+            "Persistent"
+          ],
+          "rows": [
+            [
+              "اتصال ممكن يقفل بعد طلب واستجابة.",
+              "الاتصال ممكن يفضل متاحًا لطلبات أخرى."
+            ],
+            [
+              "تكلفة إنشاء اتصالات متكررة.",
+              "تقليل تكرار إنشاء الاتصالات."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Ports"
+        },
+        {
+          "type": "paragraph",
+          "text": "Port Number بتساعد النظام يميز الخدمات والاتصالات. HTTP عادة بتستخدم Port 80، وHTTPS عادة بتستخدم Port 443، لكن الخدمات ممكن تُضبط على منافذ أخرى."
+        },
+        {
+          "type": "heading",
+          "text": "تخيل تحميل صفحة"
+        },
+        {
+          "type": "example",
+          "title": "صفحة فيها 4 موارد",
+          "text": "المتصفح محتاجة HTML وCSS وJavaScript وصورة. كل مورد غالبًا ليه طلب HTTP. لكن ده مش معناه بالضرورة إن كل طلب محتاج TCP Connection مستقلة."
+        },
+        {
+          "type": "heading",
+          "text": "جرب بنفسك"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "افتح Network في المتصفح.",
+            "اعمل Refresh.",
+            "شوف عدد Requests الخاصة بالصفحة.",
+            "فعّل عرض Protocol أو Connection ID لو المتصفح بتدعم الأعمدة دي.",
+            "لاحظ إن Requests متعددة ممكن تشترك في Connection."
+          ]
+        },
+        {
+          "type": "note",
+          "title": "مش كل إصدار HTTP بيشتغل بنفس الطريقة",
+          "text": "HTTP/1.1 بتدعم Connection Reuse. HTTP/2 عندها Multiplexing لطلبات متعددة على اتصال واحد. HTTP/3 بتستخدم QUIC فوق UDP بدل TCP. المهم تفهم الفرق بين HTTP Request وبين Transport Connection."
+        },
+        {
+          "type": "heading",
+          "text": "إيه اللي اتعلمناه؟"
+        },
+        {
+          "type": "list",
+          "items": [
+            "HTTP بتعتمد على طبقات نقل واتصال.",
+            "TCP Connection مختلفة عن HTTP Request.",
+            "Persistent Connections بتساعد على إعادة الاستخدام.",
+            "Port Numbers بتميز الخدمات والاتصالات.",
+            "نسخ HTTP المختلفة بتستخدم آليات إدارة اتصال مختلفة."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "question": "هل HTTP Request هي نفسها TCP Connection؟",
+          "options": [
+            "أيوه",
+            "لأ",
+            "بس مع الصور",
+            "بس في CSS"
+          ],
+          "correctIndex": 1,
+          "explanation": "Request رسالة تطبيق، أما TCP Connection فهي اتصال نقل بيانات."
+        },
+        {
+          "question": "Persistent Connection بتسمح بإيه؟",
+          "options": [
+            "إعادة استخدام الاتصال لطلبات متعددة",
+            "منع استخدام HTTP",
+            "حذف الـHeaders",
+            "تغيير الـIP تلقائيًا"
+          ],
+          "correctIndex": 0,
+          "explanation": "Persistent Connections بتقلل الحاجة لإنشاء اتصال جديد لكل طلب."
+        },
+        {
+          "question": "أنهي Port شائعة مع HTTP؟",
+          "options": [
+            "22",
+            "25",
+            "80",
+            "110"
+          ],
+          "correctIndex": 2,
+          "explanation": "Port 80 هي Default Port لـHTTP."
+        }
+      ]
+    },
+    "authentication": {
+      "title": "1.11 — Authentication: إنت مين؟",
+      "introduction": "تخيل إنك بتحاول تدخل حسابك، والسيرفر بتطلب منك تثبت إن الحساب ده بتاعك. دي Authentication. بس فيه طرق مختلفة، ومش كلها بنفس درجة الأمان.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Authentication معناها إيه؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "Authentication هي التحقق من هوية المستخدم أو الجهاز. السؤال الأساسي هنا: إنت مين، وإيه الدليل إنك صاحب الهوية دي؟"
+        },
+        {
+          "type": "heading",
+          "text": "مثال بسيط"
+        },
+        {
+          "type": "example",
+          "title": "تسجيل الدخول",
+          "text": "المستخدم بتدخل Email وPassword. السيرفر بتتحقق من بيانات الاعتماد، ولو صحيحة ممكن تنشئ Session تسمح للمستخدم يكمل استخدام حسابه."
+        },
+        {
+          "type": "heading",
+          "text": "HTTP Authentication"
+        },
+        {
+          "type": "paragraph",
+          "text": "HTTP بتدعم آليات للمصادقة باستخدام Challenge من السيرفر ورد من العميل. من الأمثلة Basic وDigest Authentication."
+        },
+        {
+          "type": "heading",
+          "text": "Basic Authentication"
+        },
+        {
+          "type": "code",
+          "code": "HTTP/1.1 401 Unauthorized\nWWW-Authenticate: Basic realm=\"Members\""
+        },
+        {
+          "type": "paragraph",
+          "text": "السيرفر بتقول إن المورد محتاج Authentication. وWWW-Authenticate بتحدد Scheme المطلوبة."
+        },
+        {
+          "type": "heading",
+          "text": "Base64 مش Encryption"
+        },
+        {
+          "type": "paragraph",
+          "text": "في Basic Authentication، اسم المستخدم وكلمة المرور بيتحوّلوا إلى Base64. لكن Base64 مجرد Encoding سهل فكّه؛ عشان كده Basic محتاجة اتصال HTTPS لحماية بيانات الاعتماد أثناء النقل."
+        },
+        {
+          "type": "heading",
+          "text": "Digest Authentication"
+        },
+        {
+          "type": "paragraph",
+          "text": "Digest Authentication بتستخدم Hash Calculations وNonce عشان متبعتش كلمة المرور واضحة بنفس طريقة Basic. لكنها طريقة تاريخية ليها محدوديات أمنية، ومش بديلًا عامًا عن HTTPS."
+        },
+        {
+          "type": "heading",
+          "text": "Windows Authentication"
+        },
+        {
+          "type": "paragraph",
+          "text": "في بعض بيئات المؤسسات، تسجيل الدخول ممكن يعتمد على آليات مصادقة مرتبطة بحسابات المؤسسة ونظام التشغيل، زي Windows Authentication."
+        },
+        {
+          "type": "heading",
+          "text": "Form-Based Authentication"
+        },
+        {
+          "type": "paragraph",
+          "text": "دي الطريقة اللي بتشوفها كتير: صفحة فيها Username وPassword وزرار Login. التطبيق بيستقبل البيانات ويتحقق منها، وبعد النجاح ممكن ينشئ Session."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Method",
+            "فكرتها"
+          ],
+          "rows": [
+            [
+              "Basic",
+              "Credentials باستخدام Base64 داخل HTTP."
+            ],
+            [
+              "Digest",
+              "Hashing وNonce في HTTP Authentication."
+            ],
+            [
+              "Windows",
+              "مصادقة مرتبطة ببيئة المؤسسة."
+            ],
+            [
+              "Form-Based",
+              "Login Form وSession Management."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "ليه HTTPS مهمة؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "لو المستخدم بترسل Credentials عبر اتصال غير مشفر، شخص قادر على مراقبة الاتصال ممكن يحصل على بيانات حساسة. HTTPS بتساعد في حماية الاتصال أثناء النقل."
+        },
+        {
+          "type": "note",
+          "title": "جرب بفهم مش بحسابك الحقيقي",
+          "text": "افتح صفحة Login تجريبية أو مشروع بتطوره، وشوف في Network الفرق بين Form Submission وResponse. متشاركش Password حقيقية أو Session Cookie مع أي شخص."
+        },
+        {
+          "type": "heading",
+          "text": "إيه اللي اتعلمناه؟"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Authentication بتتحقق من الهوية.",
+            "401 مرتبط بمتطلبات المصادقة.",
+            "WWW-Authenticate بتحدد Challenge.",
+            "Base64 مش Encryption.",
+            "Digest بتستخدم Hashing وNonces.",
+            "Form-Based Login بتستخدم Forms وSessions.",
+            "HTTPS مهمة لحماية بيانات الاعتماد أثناء النقل."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Authentication بتجاوب على أنهي سؤال؟",
+          "options": [
+            "إنت مين؟",
+            "مسموح لك تعمل إيه؟",
+            "كام سرعة الإنترنت؟",
+            "إيه لون الموقع؟"
+          ],
+          "correctIndex": 0,
+          "explanation": "Authentication بتتحقق من الهوية."
+        },
+        {
+          "question": "Base64 تعتبر إيه؟",
+          "options": [
+            "Encryption قوية",
+            "Encoding",
+            "Firewall",
+            "Database"
+          ],
+          "correctIndex": 1,
+          "explanation": "Base64 Encoding ومش بتوفر سرية لوحدها."
+        },
+        {
+          "question": "أنهي Status مرتبطة بالحاجة إلى Authentication صالحة؟",
+          "options": [
+            "200",
+            "301",
+            "401",
+            "503"
+          ],
+          "correctIndex": 2,
+          "explanation": "401 Unauthorized تُستخدم مع Authentication Challenge."
+        },
+        {
+          "question": "أنهي Header بتعلن Challenge المصادقة؟",
+          "options": [
+            "Content-Type",
+            "WWW-Authenticate",
+            "ETag",
+            "Date"
+          ],
+          "correctIndex": 1,
+          "explanation": "WWW-Authenticate بتحدد طريقة المصادقة المطلوبة."
+        }
+      ]
+    },
+    "authorization-encryption": {
+      "title": "1.12 — Authorization and HTTPS",
+      "introduction": "دخلت حسابك بنجاح. هل ده معناه إنك تقدر تفتح أي صفحة في الموقع؟ طبعًا لأ. وهنا بيظهر الفرق بين Authentication وAuthorization، وكمان أهمية HTTPS.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Authentication vs Authorization"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Authentication",
+            "Authorization"
+          ],
+          "rows": [
+            [
+              "إنت مين؟",
+              "مسموح لك تعمل إيه؟"
+            ],
+            [
+              "بتتحقق من الهوية.",
+              "بتتحقق من الصلاحيات."
+            ],
+            [
+              "مثال: تسجيل الدخول.",
+              "مثال: هل ينفع تدخل صفحة Admin؟"
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "مثال من منصة تعليمية"
+        },
+        {
+          "type": "example",
+          "title": "طالب ولا Admin؟",
+          "text": "طالب سجل الدخول وفتح ملفه الشخصي. Authentication نجحت. لكن لو حاول يفتح صفحة تعديل درجات كل الطلاب، Authorization لازم تمنعه لأنه مش عنده الصلاحية."
+        },
+        {
+          "type": "heading",
+          "text": "403 Forbidden"
+        },
+        {
+          "type": "paragraph",
+          "text": "لو السيرفر فهمت الطلب لكنها رافضة تنفذه بسبب سياسة الوصول أو أسباب أخرى، ممكن ترجع 403 Forbidden."
+        },
+        {
+          "type": "heading",
+          "text": "Encryption معناها إيه؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "Encryption بتحول البيانات إلى شكل مش مفهوم للطرف اللي معندوش المفتاح المناسب. الهدف الأساسي حماية سرية المحتوى."
+        },
+        {
+          "type": "heading",
+          "text": "HTTP vs HTTPS"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "HTTP",
+            "HTTPS"
+          ],
+          "rows": [
+            [
+              "بتحدد طلبات واستجابات الويب.",
+              "بتوفر تبادل HTTP مع حماية TLS في الاتصال."
+            ],
+            [
+              "مش بتشفر النقل لوحدها.",
+              "بتحمي سرية وسلامة البيانات بين TLS Endpoints."
+            ],
+            [
+              "Default Port: 80.",
+              "Default Port: 443."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "TLS"
+        },
+        {
+          "type": "paragraph",
+          "text": "TLS اختصار Transport Layer Security. بتساعد المتصفح والسيرفر ينشئوا اتصالًا محميًا، مع التحقق من هوية السيرفر باستخدام Certificate مناسبة وحماية البيانات أثناء النقل."
+        },
+        {
+          "type": "heading",
+          "text": "شكل الاتصال"
+        },
+        {
+          "type": "code",
+          "code": "Browser\n   |\n   |  HTTPS / TLS\n   |  Encrypted Connection\n   v\nWeb Server"
+        },
+        {
+          "type": "heading",
+          "text": "HTTPS مش ضمان لكل حاجة"
+        },
+        {
+          "type": "paragraph",
+          "text": "وجود HTTPS مع شهادة صالحة بيساعدك تتأكد إن الاتصال محمي مع الموقع المقصود. لكن ده مش معناه إن الموقع نفسه مستحيل يكون مضلل أو إن كل محتواه آمن."
+        },
+        {
+          "type": "heading",
+          "text": "جرب بنفسك"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "افتح موقعًا يستخدم HTTPS.",
+            "اضغط على أيقونة معلومات الاتصال بجانب العنوان حسب متصفحك.",
+            "شوف معلومات الاتصال الآمن والشهادة المتاحة.",
+            "افتح Developer Tools ثم Network.",
+            "لاحظ Request URL وهل بتبدأ بـhttps.",
+            "افتكر إن بيانات Request ظاهرة لك داخل متصفحك، وده مش معناه إنها مكشوفة لأي شخص في الطريق."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "إيه اللي اتعلمناه؟"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Authentication للتحقق من الهوية.",
+            "Authorization للتحقق من الصلاحيات.",
+            "403 Forbidden بتعبر عن رفض تنفيذ طلب.",
+            "Encryption بتحمي سرية البيانات.",
+            "HTTPS بتستخدم TLS لحماية الاتصال.",
+            "الأمان محتاج حماية للاتصال وصلاحيات صحيحة معًا."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "question": "المستخدم سجل الدخول بنجاح لكنه مش مسموح له بصفحة معينة. دي مشكلة إيه؟",
+          "options": [
+            "Authentication فقط",
+            "Authorization",
+            "CSS",
+            "TCP"
+          ],
+          "correctIndex": 1,
+          "explanation": "Authorization بتحدد صلاحيات المستخدم."
+        },
+        {
+          "question": "أنهي Status Code مناسبة لرفض الوصول؟",
+          "options": [
+            "200",
+            "201",
+            "301",
+            "403"
+          ],
+          "correctIndex": 3,
+          "explanation": "403 Forbidden معناها إن السيرفر بترفض تنفيذ الطلب."
+        },
+        {
+          "question": "HTTPS بتستخدم أنهي بروتوكول للحماية في الاتصال التقليدي؟",
+          "options": [
+            "SMTP",
+            "ARP",
+            "TLS",
+            "FTP"
+          ],
+          "correctIndex": 2,
+          "explanation": "TLS بتوفر حماية الاتصال."
+        },
+        {
+          "question": "هل HTTPS ضمان إن محتوى كل موقع آمن وموثوق؟",
+          "options": [
+            "أيوه دائمًا",
+            "لأ، هي بتحمي الاتصال مش كل تصرفات الموقع",
+            "أيوه لو الموقع فيه صور",
+            "أيوه لو فيه JavaScript"
+          ],
+          "correctIndex": 1,
+          "explanation": "HTTPS بتحمي الاتصال، لكنها مش ضمان لسلوك الموقع أو محتواه."
+        }
+      ]
+    },
+    "web-review": {
+      "title": "1.13 — Build the Full Picture",
+      "introduction": "دلوقتي بدل ما نحفظ 20 مصطلح منفصل، هنربط كل اللي اتعلمناه في موقف واحد. من أول ما تكتب عنوان موقع لحد ما الصفحة تظهر، وتسجل الدخول، وتفتحها مرة تانية.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "تخيل السيناريو ده"
+        },
+        {
+          "type": "paragraph",
+          "text": "أنت هتفتح منصة تعليمية، تبحث عن مادة، تسجل دخول، وبعدين تفتح نفس الصفحة مرة تانية. خلينا نشوف إيه اللي بيحصل في كل خطوة."
+        },
+        {
+          "type": "heading",
+          "text": "Step 1 — فتح الموقع"
+        },
+        {
+          "type": "code",
+          "code": "https://example.com/courses?name=web"
+        },
+        {
+          "type": "example",
+          "title": "URL Analysis",
+          "text": "Scheme = https. Host = example.com. Path = /courses. Query = name=web. المتصفح هتحاول توصل للمورد المناسب باستخدام العنوان ده."
+        },
+        {
+          "type": "heading",
+          "text": "Step 2 — إرسال الطلب"
+        },
+        {
+          "type": "code",
+          "code": "GET /courses?name=web HTTP/1.1\nHost: example.com\nAccept: text/html"
+        },
+        {
+          "type": "paragraph",
+          "text": "دي HTTP Request. المتصفح بتطلب المورد باستخدام GET وبتعلن إنها تقبل HTML."
+        },
+        {
+          "type": "heading",
+          "text": "Step 3 — استلام الرد"
+        },
+        {
+          "type": "code",
+          "code": "HTTP/1.1 200 OK\nContent-Type: text/html; charset=utf-8\nCache-Control: max-age=60\n\n<h1>Web Technology</h1>"
+        },
+        {
+          "type": "paragraph",
+          "text": "السيرفر رجعت 200 OK. المحتوى HTML. وCache-Control بتحدد مدة Freshness مقدارها 60 ثانية، لو شروط التخزين مناسبة."
+        },
+        {
+          "type": "heading",
+          "text": "Step 4 — عرض الصفحة"
+        },
+        {
+          "type": "paragraph",
+          "text": "المتصفح بتقرأ HTML، وتطلب ملفات CSS وJavaScript والصور المطلوبة. وبعدها بتعرض الصفحة وتنفذ التفاعلات المناسبة."
+        },
+        {
+          "type": "heading",
+          "text": "Step 5 — تسجيل الدخول"
+        },
+        {
+          "type": "paragraph",
+          "text": "المستخدم بتبعت بيانات تسجيل الدخول من خلال HTTPS. السيرفر تتحقق من هويته Authentication، وبعد النجاح ممكن تنشئ Session وتبعت Session Cookie."
+        },
+        {
+          "type": "heading",
+          "text": "Step 6 — فتح صفحة خاصة"
+        },
+        {
+          "type": "paragraph",
+          "text": "المستخدم يحاول يدخل صفحة الإدارة. السيرفر بتتحقق من صلاحياته Authorization. لو مش مسموح له، ممكن ترجع 403 Forbidden."
+        },
+        {
+          "type": "heading",
+          "text": "Step 7 — فتح الصفحة مرة تانية"
+        },
+        {
+          "type": "paragraph",
+          "text": "المتصفح ممكن تستخدم موارد محفوظة في Cache أو تعمل Conditional Requests للتأكد إن بعض الملفات ما اتغيرتش."
+        },
+        {
+          "type": "heading",
+          "text": "الخريطة الكاملة"
+        },
+        {
+          "type": "code",
+          "code": "URL\n |\n v\nHTTP Request\n |\n v\nServer Processing\n |\n v\nHTTP Response + Status\n |\n v\nHTML / CSS / JavaScript\n |\n v\nRendered Web Page\n |\n +--> Cookies / Sessions\n |\n +--> Caching\n |\n +--> Authentication / Authorization\n |\n +--> HTTPS / TLS"
+        },
+        {
+          "type": "heading",
+          "text": "فرق بين الحاجات المتشابهة"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Concept A",
+            "Concept B",
+            "الفرق"
+          ],
+          "rows": [
+            [
+              "Internet",
+              "Web",
+              "البنية الشبكية مقابل خدمة مبنية عليها."
+            ],
+            [
+              "Web Page",
+              "Website",
+              "صفحة واحدة مقابل مجموعة منظمة."
+            ],
+            [
+              "HTTP",
+              "TCP",
+              "طلب موارد الويب مقابل نقل بيانات مرتب وموثوق."
+            ],
+            [
+              "Request",
+              "Response",
+              "الطلب مقابل رد السيرفر."
+            ],
+            [
+              "Accept",
+              "Content-Type",
+              "الأنواع المقبولة مقابل نوع المحتوى المرسل."
+            ],
+            [
+              "Caching",
+              "Cookies",
+              "تخزين الموارد مقابل بيانات حالة مرتبطة بالمتصفح."
+            ],
+            [
+              "Authentication",
+              "Authorization",
+              "الهوية مقابل الصلاحيات."
+            ],
+            [
+              "HTTP",
+              "HTTPS",
+              "تبادل البيانات بدون حماية نقل مدمجة مقابل اتصال محمي بـTLS."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "تحدي عملي"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "افتح TechAtlas باستخدام Live Server.",
+            "افتح Network في Developer Tools.",
+            "حدد أول HTTP Request للصفحة.",
+            "اقرأ Request URL وRequest Method.",
+            "اقرأ Response Status وContent-Type.",
+            "ابحث عن أي ملف CSS أو JSON وراقب طريقة تحميله.",
+            "افتح Application أو Storage وراجع Local Storage.",
+            "اكتب لنفسك الفرق بين Request وResponse وCaching وCookies."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "هل أنت جاهز للفصل اللي بعده؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "لو تقدر تشرح لحد تاني إيه اللي بيحصل لما يفتح موقع، وتقرأ URL وHTTP Request وResponse، يبقى أنت بنيت أساس قوي. الخطوة الجاية هنشوف إزاي نبني صفحات الويب نفسها باستخدام HTML."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "في https://example.com/search?q=css، قيمة q إيه؟",
+          "options": [
+            "search",
+            "css",
+            "example.com",
+            "https"
+          ],
+          "correctIndex": 1,
+          "explanation": "q اسم Parameter وcss هي القيمة."
+        },
+        {
+          "question": "أنهي Method عادة بتستخدم لاسترجاع صفحة؟",
+          "options": [
+            "DELETE",
+            "PATCH",
+            "GET",
+            "PUT"
+          ],
+          "correctIndex": 2,
+          "explanation": "GET بتُستخدم لاسترجاع الموارد."
+        },
+        {
+          "question": "لو Response فيها 200 OK، ده معناه إيه؟",
+          "options": [
+            "الطلب نجح",
+            "الصفحة مش موجودة",
+            "لازم تسجل دخول",
+            "السيرفر تعطلت"
+          ],
+          "correctIndex": 0,
+          "explanation": "200 OK حالة نجاح."
+        },
+        {
+          "question": "أنهي Header توضح إن السيرفر رجعت JSON؟",
+          "options": [
+            "Accept-Language: ar",
+            "Content-Type: application/json",
+            "User-Agent: Browser",
+            "Location: /home"
+          ],
+          "correctIndex": 1,
+          "explanation": "Content-Type بتحدد نوع البيانات المرسلة."
+        },
+        {
+          "question": "المتصفح عندها نسخة من ملف، وعايزة تتأكد إنه متغيرش. إيه اللي ممكن تستخدمه؟",
+          "options": [
+            "Conditional Request",
+            "DELETE",
+            "SMTP",
+            "CSS Selector"
+          ],
+          "correctIndex": 0,
+          "explanation": "Conditional Requests بتساعد في Cache Validation."
+        },
+        {
+          "question": "أنهي Header بتُستخدم لتعيين Cookie من السيرفر؟",
+          "options": [
+            "Cookie",
+            "Accept",
+            "Set-Cookie",
+            "Date"
+          ],
+          "correctIndex": 2,
+          "explanation": "Set-Cookie بتستخدمها السيرفر لتعيين Cookies."
+        },
+        {
+          "question": "مستخدم سجل دخوله بنجاح لكن اتمنع من صفحة Admin. المشكلة مرتبطة بإيه؟",
+          "options": [
+            "Authorization",
+            "HTML",
+            "CSS",
+            "IP Routing"
+          ],
+          "correctIndex": 0,
+          "explanation": "Authorization بتحدد الصلاحيات."
+        },
+        {
+          "question": "إيه اللي بتحميه HTTPS؟",
+          "options": [
+            "لون الصفحة",
+            "اتصال البيانات بين TLS Endpoints",
+            "عدد ملفات الموقع",
+            "حجم الصور دائمًا"
+          ],
+          "correctIndex": 1,
+          "explanation": "HTTPS بتستخدم TLS لحماية الاتصال."
+        }
+      ]
+    }
+  }
+}

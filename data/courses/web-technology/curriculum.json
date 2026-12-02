@@ -1,122 +1,642 @@
 
 {
   "id": "web-technology",
-  "code": "IS231",
-  "description": "كورس Web Technology بيجمع أساسيات الويب وتطوير الواجهات، بالإضافة إلى Python وDjango لتطوير الـBackend.",
+  "title": "Web Technology",
+  "description": "اتعلم تطوير الويب خطوة بخطوة، من فهم الإنترنت وHTTP لحد HTML وCSS وJavaScript وPython وDjango.",
   "level": "Beginner to Intermediate",
-  "language": "شرح مصري ومصطلحات إنجليزية",
-  "reference": "IS231 Web Technology — محاضرات Dr. Neamat El Tazi وDr. Mohamed Noureldin",
+  "language": "شرح بالمصري مع المصطلحات الإنجليزية",
   "objectives": [
-    "تفهم طريقة عمل الويب والـInternet Protocols.",
-    "تتعلم HTML وCSS وJavaScript وDOM وAJAX.",
-    "تتعرف على أساسيات Python وOOP.",
-    "تفهم Django وتطبيقاته وقواعد البيانات."
+    "فهم طريقة عمل الويب والاتصال بين المتصفح والسيرفر.",
+    "التعامل مع HTTP Requests وResponses.",
+    "بناء صفحات باستخدام HTML.",
+    "تنسيق الصفحات باستخدام CSS.",
+    "إضافة التفاعل باستخدام JavaScript.",
+    "فهم DOM وAJAX.",
+    "تعلم أساسيات Python.",
+    "بناء تطبيقات ويب باستخدام Django."
   ],
   "chapters": [
     {
-      "id": "frontend-01",
-      "title": "Frontend — Web Fundamentals",
+      "id": "chapter-01",
+      "file": "chapters/chapter-01.json",
+      "title": "Chapter 1 — How the Web Works",
       "lessons": [
         {
-          "id": "web-introduction",
-          "title": "Introduction to Web Technology",
+          "id": "web-first-request",
+          "title": "1.1 — إيه اللي بيحصل لما تفتح موقع؟",
           "available": true
         },
         {
-          "id": "internet-protocols",
-          "title": "Internet Protocols",
-          "available": false
+          "id": "websites-and-apps",
+          "title": "1.2 — Web Pages, Websites and Web Apps",
+          "available": true
         },
         {
-          "id": "web-architecture-html",
-          "title": "Web Architecture and HTML",
-          "available": false
+          "id": "tcp-ip-protocols",
+          "title": "1.3 — Internet Protocols: TCP, IP and HTTP",
+          "available": true
+        },
+        {
+          "id": "http-url",
+          "title": "1.4 — افهم أي URL بتشوفه",
+          "available": true
+        },
+        {
+          "id": "http-request",
+          "title": "1.5 — HTTP Requests and Methods",
+          "available": true
+        },
+        {
+          "id": "http-response",
+          "title": "1.6 — HTTP Responses and Status Codes",
+          "available": true
+        },
+        {
+          "id": "media-types",
+          "title": "1.7 — Media Types and Content Negotiation",
+          "available": true
+        },
+        {
+          "id": "caching",
+          "title": "1.8 — HTTP Caching",
+          "available": true
+        },
+        {
+          "id": "cookies",
+          "title": "1.9 — Cookies and Sessions",
+          "available": true
+        },
+        {
+          "id": "connection",
+          "title": "1.10 — How HTTP Connections Work",
+          "available": true
+        },
+        {
+          "id": "authentication",
+          "title": "1.11 — Authentication: إنت مين؟",
+          "available": true
+        },
+        {
+          "id": "authorization-encryption",
+          "title": "1.12 — Authorization and HTTPS",
+          "available": true
+        },
+        {
+          "id": "web-review",
+          "title": "1.13 — Build the Full Picture",
+          "available": true
         }
       ]
     },
+
     {
-      "id": "frontend-02",
-      "title": "Frontend — HTML, CSS and DOM",
-      "lessons": [
+    "id": "chapter-02",
+    "file": "chapters/chapter-02.json",
+    "title": "Chapter 2 — HTML & Web Architecture",
+    "lessons": [
         {
-          "id": "html-dom",
-          "title": "HTML Document Object Model",
-          "available": false
+        "id": "web-architecture",
+        "title": "2.1 — إزاي المتصفح والسيرفر بيشتغلوا مع بعض؟",
+        "available": true
         },
         {
-          "id": "css",
-          "title": "Cascading Style Sheets",
-          "available": false
+        "id": "ports-and-local-server",
+        "title": "2.2 — Ports and Your First Local Server",
+        "available": true
+        },
+        {
+        "id": "html-document",
+        "title": "2.3 — Build Your First HTML Page",
+        "available": true
+        },
+        {
+        "id": "tags-and-attributes",
+        "title": "2.4 — HTML Tags, Elements and Attributes",
+        "available": true
+        },
+        {
+        "id": "headings-and-paragraphs",
+        "title": "2.5 — Headings, Paragraphs and Horizontal Rules",
+        "available": true
+        },
+        {
+        "id": "formatting-and-styles",
+        "title": "2.6 — Text Formatting and Inline Styles",
+        "available": true
+        },
+        {
+        "id": "entities-and-comments",
+        "title": "2.7 — Special Characters and HTML Comments",
+        "available": true
+        },
+        {
+        "id": "links-and-paths",
+        "title": "2.8 — Links, Absolute and Relative Paths",
+        "available": true
+        },
+        {
+        "id": "html-images",
+        "title": "2.9 — Images and Clickable Images",
+        "available": true
+        },
+        {
+        "id": "html-lists",
+        "title": "2.10 — Ordered and Unordered Lists",
+        "available": true
+        },
+        {
+        "id": "html-tables",
+        "title": "2.11 — Build Tables with HTML",
+        "available": true
+        },
+        {
+        "id": "html5-inputs",
+        "title": "2.12 — HTML5 Forms and Input Types",
+        "available": true
+        },
+        {
+        "id": "web-storage",
+        "title": "2.13 — Local Storage and Session Storage",
+        "available": true
+        },
+        {
+        "id": "offline-web",
+        "title": "2.14 — Offline Web and Application Caching",
+        "available": true
+        },
+        {
+        "id": "html-mini-project",
+        "title": "2.15 — Build Your First Two-Page Website",
+        "available": true
         }
-      ]
+    ]
     },
+
     {
-      "id": "frontend-03",
-      "title": "Frontend — JavaScript and AJAX",
-      "lessons": [
+    "id": "chapter-03",
+    "file": "chapters/chapter-03.json",
+    "title": "Chapter 3 — DOM & Interactive Web Pages",
+    "lessons": [
         {
-          "id": "javascript-1",
-          "title": "JavaScript — Part 1",
-          "available": false
+        "id": "dom-introduction",
+        "title": "3.1 — DOM: إزاي JavaScript بتشوف الصفحة؟",
+        "available": true
         },
         {
-          "id": "javascript-2-ajax",
-          "title": "JavaScript — Part 2 and AJAX",
-          "available": false
+        "id": "dom-relationships",
+        "title": "3.2 — Parent, Child and Sibling Nodes",
+        "available": true
+        },
+        {
+        "id": "dom-node-types",
+        "title": "3.3 — Elements, Text Nodes and Whitespace",
+        "available": true
+        },
+        {
+        "id": "dom-find-elements",
+        "title": "3.4 — Find Elements by ID, Class and Tag",
+        "available": true
+        },
+        {
+        "id": "dom-selectors",
+        "title": "3.5 — querySelector and querySelectorAll",
+        "available": true
+        },
+        {
+        "id": "dom-change-content",
+        "title": "3.6 — Change Text with DOM",
+        "available": true
+        },
+        {
+        "id": "dom-attributes-styles",
+        "title": "3.7 — Attributes, Styles and Classes",
+        "available": true
+        },
+        {
+        "id": "dom-create-remove",
+        "title": "3.8 — Create, Add, Remove and Replace Elements",
+        "available": true
+        },
+        {
+        "id": "dom-events",
+        "title": "3.9 — Events and addEventListener",
+        "available": true
+        },
+        {
+        "id": "dom-event-object",
+        "title": "3.10 — Event Object and Bubbling",
+        "available": true
+        },
+        {
+        "id": "dom-delegation",
+        "title": "3.11 — Event Delegation",
+        "available": true
+        },
+        {
+        "id": "dom-modern-apis",
+        "title": "3.12 — classList, dataset, closest and matches",
+        "available": true
+        },
+        {
+        "id": "dom-performance-security",
+        "title": "3.13 — DOM Performance and Safe Updates",
+        "available": true
+        },
+        {
+        "id": "dom-mini-project",
+        "title": "3.14 — Build an Interactive Task List",
+        "available": true
         }
-      ]
+    ]
     },
+
     {
-      "id": "backend-01",
-      "title": "Backend — Python Fundamentals",
-      "lessons": [
+    "id": "chapter-04",
+    "file": "chapters/chapter-04.json",
+    "title": "Chapter 4 — CSS & Responsive Design",
+    "lessons": [
         {
-          "id": "backend-introduction",
-          "title": "Introduction to Backend Development",
-          "available": false
+        "id": "css-first-style",
+        "title": "4.1 — CSS: غيّر شكل أول صفحة",
+        "available": true
         },
         {
-          "id": "python-essentials",
-          "title": "Python Essentials",
-          "available": false
+        "id": "css-three-ways",
+        "title": "4.2 — Inline, Internal and External CSS",
+        "available": true
         },
         {
-          "id": "python-oop-files",
-          "title": "OOP and File Handling",
-          "available": false
+        "id": "css-simple-selectors",
+        "title": "4.3 — اختار العناصر باستخدام CSS Selectors",
+        "available": true
         },
         {
-          "id": "http-urls-status",
-          "title": "Web Basics, HTTP, URLs and Status Codes",
-          "available": false
+        "id": "css-combinators",
+        "title": "4.4 — Descendant, Child and Sibling Selectors",
+        "available": true
+        },
+        {
+        "id": "css-pseudo-classes",
+        "title": "4.5 — Hover, Focus and Pseudo-classes",
+        "available": true
+        },
+        {
+        "id": "css-pseudo-elements",
+        "title": "4.6 — Pseudo-elements: before, after and more",
+        "available": true
+        },
+        {
+        "id": "css-attribute-selectors",
+        "title": "4.7 — Attribute Selectors",
+        "available": true
+        },
+        {
+        "id": "css-cascade-specificity",
+        "title": "4.8 — ليه CSS أحيانًا مش بتتطبق؟",
+        "available": true
+        },
+        {
+        "id": "css-colors",
+        "title": "4.9 — CSS Colors: HEX, RGB and HSL",
+        "available": true
+        },
+        {
+        "id": "css-backgrounds-borders",
+        "title": "4.10 — Backgrounds and Borders",
+        "available": true
+        },
+        {
+        "id": "css-box-model",
+        "title": "4.11 — Margin, Padding and Box Model",
+        "available": true
+        },
+        {
+        "id": "css-text-sizing",
+        "title": "4.12 — Fonts, Text and Element Sizes",
+        "available": true
+        },
+        {
+        "id": "css-responsive",
+        "title": "4.13 — Responsive Design and Media Queries",
+        "available": true
+        },
+        {
+        "id": "css-grid",
+        "title": "4.14 — CSS Grid: نظم الكروت في أعمدة",
+        "available": true
+        },
+        {
+        "id": "css-flexbox",
+        "title": "4.15 — Flexbox: رتب العناصر بسهولة",
+        "available": true
+        },
+        {
+        "id": "css-variables-theme",
+        "title": "4.16 — CSS Variables and Light/Dark Mode",
+        "available": true
+        },
+        {
+        "id": "css-transitions",
+        "title": "4.17 — Transitions and Interactive Effects",
+        "available": true
+        },
+        {
+        "id": "css-frameworks",
+        "title": "4.18 — Bootstrap, Tailwind and CSS Frameworks",
+        "available": true
+        },
+        {
+        "id": "css-mini-project",
+        "title": "4.19 — Build a Responsive Course Gallery",
+        "available": true
         }
-      ]
+    ]
     },
+
     {
-      "id": "backend-02",
-      "title": "Backend — Django",
-      "lessons": [
+    "id": "chapter-05",
+    "file": "chapters/chapter-05.json",
+    "title": "Chapter 5 — JavaScript Fundamentals",
+    "lessons": [
         {
-          "id": "django-introduction",
-          "title": "Getting Started with Django",
-          "available": false
+        "id": "js-introduction",
+        "title": "5.1 — JavaScript: خلي الصفحة تتفاعل",
+        "available": true
         },
         {
-          "id": "django-apps-views",
-          "title": "Django Apps, URLs and Views",
-          "available": false
+        "id": "js-in-html",
+        "title": "5.2 — Add JavaScript to Your Website",
+        "available": true
         },
         {
-          "id": "django-templates",
-          "title": "Django Templates and Dynamic Pages",
-          "available": false
+        "id": "js-variables",
+        "title": "5.3 — Variables: let, const and var",
+        "available": true
         },
         {
-          "id": "django-models",
-          "title": "Django Models, Database, Migrations and Admin",
-          "available": false
+        "id": "js-data-types",
+        "title": "5.4 — JavaScript Data Types",
+        "available": true
+        },
+        {
+        "id": "js-type-conversion",
+        "title": "5.5 — Type Conversion and Truthy/Falsy",
+        "available": true
+        },
+        {
+        "id": "js-operators-control",
+        "title": "5.6 — Operators, Conditions and Loops",
+        "available": true
+        },
+        {
+        "id": "js-dialogs",
+        "title": "5.7 — alert, confirm and prompt",
+        "available": true
+        },
+        {
+        "id": "js-arrays",
+        "title": "5.8 — Arrays and Loops",
+        "available": true
+        },
+        {
+        "id": "js-strings",
+        "title": "5.9 — Working with Strings",
+        "available": true
+        },
+        {
+        "id": "js-functions",
+        "title": "5.10 — Functions, Parameters and Return",
+        "available": true
+        },
+        {
+        "id": "js-function-expressions",
+        "title": "5.11 — Function Expressions and Arguments",
+        "available": true
+        },
+        {
+        "id": "js-objects",
+        "title": "5.12 — Objects and Properties",
+        "available": true
+        },
+        {
+        "id": "js-built-in-objects",
+        "title": "5.13 — Math, Date and Built-in Objects",
+        "available": true
+        },
+        {
+        "id": "js-browser-objects",
+        "title": "5.14 — window, document and globalThis",
+        "available": true
+        },
+        {
+        "id": "js-form-validation",
+        "title": "5.15 — Handle Forms with JavaScript",
+        "available": true
+        },
+        {
+        "id": "js-errors",
+        "title": "5.16 — Errors, try/catch and Safe JavaScript",
+        "available": true
+        },
+        {
+        "id": "js-prototypes",
+        "title": "5.17 — Constructors, Classes and Prototypes",
+        "available": true
+        },
+        {
+        "id": "js-mini-project",
+        "title": "5.18 — Build a Student Grade Calculator",
+        "available": true
         }
-      ]
+    ]
+    },
+
+    {
+    "id": "chapter-06",
+    "file": "chapters/chapter-06.json",
+    "title": "Chapter 6 — Modern JavaScript & AJAX",
+    "lessons": [
+        {
+        "id": "js-es5-strict",
+        "title": "6.1 — Modern JavaScript and Strict Mode",
+        "available": true
+        },
+        {
+        "id": "js-array-transform",
+        "title": "6.2 — forEach and map: اشتغل على Arrays بذكاء",
+        "available": true
+        },
+        {
+        "id": "js-array-search",
+        "title": "6.3 — filter, find, every and some",
+        "available": true
+        },
+        {
+        "id": "js-array-reduce",
+        "title": "6.4 — reduce, reduceRight and Array Search",
+        "available": true
+        },
+        {
+        "id": "js-json",
+        "title": "6.5 — JSON.parse and JSON.stringify",
+        "available": true
+        },
+        {
+        "id": "js-es5-objects",
+        "title": "6.6 — Getters, Setters and Object Properties",
+        "available": true
+        },
+        {
+        "id": "js-es6-refresh",
+        "title": "6.7 — ES6: Arrow Functions, Defaults and Rest",
+        "available": true
+        },
+        {
+        "id": "js-inheritance",
+        "title": "6.8 — Classes, Inheritance, extends and super",
+        "available": true
+        },
+        {
+        "id": "js-promises",
+        "title": "6.9 — Promises: لما النتيجة تتأخر",
+        "available": true
+        },
+        {
+        "id": "js-es7",
+        "title": "6.10 — ES7: includes and Exponentiation",
+        "available": true
+        },
+        {
+        "id": "js-string-padding",
+        "title": "6.11 — padStart and padEnd",
+        "available": true
+        },
+        {
+        "id": "js-async-await",
+        "title": "6.12 — Async/Await and Error Handling",
+        "available": true
+        },
+        {
+        "id": "js-spread-finally",
+        "title": "6.13 — Rest, Spread and Promise.finally",
+        "available": true
+        },
+        {
+        "id": "js-modern-features",
+        "title": "6.14 — flat, flatMap and Private Class Fields",
+        "available": true
+        },
+        {
+        "id": "ajax-introduction",
+        "title": "6.15 — AJAX: حدّث الصفحة من غير Refresh",
+        "available": true
+        },
+        {
+        "id": "ajax-xmlhttprequest",
+        "title": "6.16 — XMLHttpRequest and AJAX Lifecycle",
+        "available": true
+        },
+        {
+        "id": "ajax-fetch",
+        "title": "6.17 — Fetch API: الطريقة الحديثة لجلب البيانات",
+        "available": true
+        },
+        {
+        "id": "ajax-mini-project",
+        "title": "6.18 — Build a Dynamic Course Explorer",
+        "available": true
+        }
+    ]
+    },
+
+    {
+    "id": "chapter-07",
+    "file": "chapters/chapter-07.json",
+    "title": "Chapter 7 — Backend Architecture & Python Fundamentals",
+    "lessons": [
+        {
+        "id": "backend-introduction",
+        "title": "7.1 — Backend: إيه اللي بيحصل ورا الموقع؟",
+        "available": true
+        },
+        {
+        "id": "backend-architecture",
+        "title": "7.2 — Frontend, Backend and Database",
+        "available": true
+        },
+        {
+        "id": "mvc-mvt-pattern",
+        "title": "7.3 — MVC and Django MVT Explained",
+        "available": true
+        },
+        {
+        "id": "python-environment",
+        "title": "7.4 — Install Python and Prepare VS Code",
+        "available": true
+        },
+        {
+        "id": "python-first-program",
+        "title": "7.5 — Your First Python Program",
+        "available": true
+        },
+        {
+        "id": "python-variables",
+        "title": "7.6 — Python Variables and Data Types",
+        "available": true
+        },
+        {
+        "id": "python-input-conversion",
+        "title": "7.7 — Input, Output and Type Conversion",
+        "available": true
+        },
+        {
+        "id": "python-operators",
+        "title": "7.8 — Python Operators and Strings",
+        "available": true
+        },
+        {
+        "id": "python-conditions",
+        "title": "7.9 — if, elif and else",
+        "available": true
+        },
+        {
+        "id": "python-loops",
+        "title": "7.10 — for, while, range and Loop Control",
+        "available": true
+        },
+        {
+        "id": "python-lists-tuples",
+        "title": "7.11 — Lists and Tuples",
+        "available": true
+        },
+        {
+        "id": "python-sets-dicts",
+        "title": "7.12 — Sets and Dictionaries",
+        "available": true
+        },
+        {
+        "id": "python-functions",
+        "title": "7.13 — Functions, Parameters, Return and Scope",
+        "available": true
+        },
+        {
+        "id": "python-modules",
+        "title": "7.14 — Python Modules and Imports",
+        "available": true
+        },
+        {
+        "id": "python-errors-files",
+        "title": "7.15 — Errors, Exceptions and File Basics",
+        "available": true
+        },
+        {
+        "id": "python-mini-project",
+        "title": "7.16 — Build a Student Grade Manager",
+        "available": true
+        }
+    ]
     }
+
+
   ]
 }

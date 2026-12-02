@@ -1,0 +1,1922 @@
+
+{
+  "id": "chapter-07",
+  "title": "Backend Architecture & Python Fundamentals",
+  "lessons": {
+    "backend-introduction": {
+      "title": "7.1 — Backend: إيه اللي بيحصل ورا الموقع؟",
+      "introduction": "تخيل إنك فتحت موقع كورسات وضغطت Login. أنت شايف زرار وحقول، لكن مين بيتأكد من بيانات الحساب؟ ومين بيقرر تقدر تشوف أنهي محتوى؟ هنا بيظهر دور Backend.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "يعني إيه Backend؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "Backend هو الجزء اللي بيشتغل على السيرفر وبيتعامل مع منطق التطبيق وطلبات المستخدم والبيانات والصلاحيات. المستخدم مش بيشوف الكود اللي شغال على السيرفر، لكنه بيشوف نتيجة شغله."
+        },
+        {
+          "type": "heading",
+          "text": "تخيل عملية Login"
+        },
+        {
+          "type": "code",
+          "code": "1. User enters login details\n             |\n             v\n2. Browser sends HTTPS Request\n             |\n             v\n3. Backend checks the credentials\n             |\n             v\n4. Backend creates an appropriate response\n             |\n             v\n5. Browser displays the result"
+        },
+        {
+          "type": "paragraph",
+          "text": "الـBackend مش مطلوب منها ترجع صفحة HTML في كل مرة. ممكن ترجع JSON عشان JavaScript تستخدمه في تحديث الواجهة."
+        },
+        {
+          "type": "heading",
+          "text": "مسؤوليات Backend"
+        },
+        {
+          "type": "list",
+          "items": [
+            "استقبال HTTP Requests.",
+            "التحقق من المدخلات قبل استخدامها.",
+            "تنفيذ Business Logic أو قواعد التطبيق.",
+            "القراءة من Database والكتابة فيها عند الحاجة.",
+            "التحقق من هوية المستخدم وصلاحياته.",
+            "إرجاع Responses مناسبة.",
+            "التعامل مع الأخطاء والتواصل مع خدمات أخرى."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Backend Languages"
+        },
+        {
+          "type": "paragraph",
+          "text": "ممكن تبني Backend باستخدام Python أو JavaScript مع Node.js أو Java أو C# أو PHP وغيرها. في المسار ده هنستخدم Python، وبعدها هنتعرف على Django."
+        },
+        {
+          "type": "heading",
+          "text": "هل كل موقع محتاج Backend؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "لأ. موقع تعليمي بيعرض محتوى ثابت من HTML وCSS وJavaScript وJSON ممكن يشتغل على Static Hosting. لكن لو احتاج حسابات وصلاحيات مركزية وتخزين بيانات على سيرفر، غالبًا هيحتاج خدمات Backend مناسبة."
+        },
+        {
+          "type": "example",
+          "title": "مثال عملي",
+          "text": "صفحة تعرض قائمة كورسات من JSON ثابتة ممكن تشتغل بدون Backend مخصصة. لكن لو الطالب بيسجل حسابًا وتقدمه لازم يظهر على أجهزة متعددة، فهتحتاج نظامًا مركزيًا يدير البيانات والصلاحيات."
+        },
+        {
+          "type": "note",
+          "title": "افتكر",
+          "text": "Frontend هي الجزء اللي المستخدم بيتفاعل معاه، وBackend بتتعامل مع قواعد التطبيق والخدمات والبيانات على السيرفر."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "مين المسؤول عادة عن تنفيذ قواعد تسجيل الدخول والتحقق من الصلاحيات؟",
+          "options": [
+            "CSS",
+            "Backend",
+            "HTML Head",
+            "Image File"
+          ],
+          "correctIndex": 1,
+          "explanation": "التحقق الفعلي من الحسابات والصلاحيات بيحصل على جهة موثوقة، غالبًا Backend."
+        },
+        {
+          "question": "هل Backend لازم ترجع HTML فقط؟",
+          "options": [
+            "أيوه",
+            "لأ، ممكن ترجع JSON أو أنواع بيانات أخرى",
+            "بترد بصور فقط",
+            "مش بتتعامل مع HTTP"
+          ],
+          "correctIndex": 1,
+          "explanation": "Server Response ممكن تحتوي HTML أو JSON أو غيرها."
+        },
+        {
+          "question": "هل كل موقع Static يحتاج Database؟",
+          "options": [
+            "أيوه دائمًا",
+            "لو فيه CSS",
+            "لأ",
+            "لو فيه صور"
+          ],
+          "correctIndex": 2,
+          "explanation": "المواقع الثابتة ممكن تشتغل من غير Database."
+        }
+      ]
+    },
+    "backend-architecture": {
+      "title": "7.2 — Frontend, Backend and Database",
+      "introduction": "أحيانًا بنسمع 3 كلمات مع بعض: Frontend وBackend وDatabase. بس هل هما نفس الحاجة؟ تعال نشوف إزاي بيتعاونوا لبناء تطبيق ويب.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "التقسيم الأساسي"
+        },
+        {
+          "type": "code",
+          "code": "Presentation Layer\nHTML + CSS + JavaScript\n          |\n          | HTTP Request / Response\n          v\nApplication Layer\nPython + Django\n          |\n          | Database Operations\n          v\nData Layer\nSQLite / PostgreSQL / MySQL"
+        },
+        {
+          "type": "heading",
+          "text": "Frontend"
+        },
+        {
+          "type": "paragraph",
+          "text": "Frontend بتهتم بالواجهة اللي المستخدم بيشوفها: التصميم والأزرار والـForms والتنقل والتفاعل. غالبًا بنستخدم HTML وCSS وJavaScript في المتصفح."
+        },
+        {
+          "type": "heading",
+          "text": "Backend"
+        },
+        {
+          "type": "paragraph",
+          "text": "Backend بتستقبل الطلب وتنفذ المنطق المطلوب. مثلًا تتحقق إن الطالب مسجل في كورس قبل ما تسمح له يشوف محتوى خاص."
+        },
+        {
+          "type": "heading",
+          "text": "Database"
+        },
+        {
+          "type": "paragraph",
+          "text": "Database بتستخدم لتخزين وتنظيم البيانات واسترجاعها. زي حسابات الطلاب أو سجلات الكورسات أو الدرجات. مش المفروض المتصفح تتصل مباشرة بقاعدة بيانات خاصة باستخدام بيانات دخول سرية."
+        },
+        {
+          "type": "heading",
+          "text": "Static vs Dynamic"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Static Website",
+            "Dynamic Web Application"
+          ],
+          "rows": [
+            [
+              "ممكن تقدم ملفات ثابتة جاهزة.",
+              "المحتوى ممكن يتحدد بناءً على المستخدم أو البيانات."
+            ],
+            [
+              "مش محتاجة Backend مخصصة بالضرورة.",
+              "ممكن تعتمد على Backend وخدمات خارجية."
+            ],
+            [
+              "مناسبة لصفحات تعريفية ومحتوى تعليمي ثابت.",
+              "مناسبة لحسابات المستخدمين والبوابات والخدمات المعقدة."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "مثال طلب نتيجة طالب"
+        },
+        {
+          "type": "code",
+          "code": "Browser\n  |\n  | GET /my-results\n  v\nBackend\n  |-- Checks user identity\n  |-- Checks permissions\n  |-- Reads authorized data\n  v\nDatabase\n  |\n  | Result data\n  v\nBackend --> Response --> Browser"
+        },
+        {
+          "type": "paragraph",
+          "text": "الـBackend لازم تتحقق من صلاحية الطالب للوصول للنتيجة. مجرد إخفاء زرار في Frontend مش وسيلة كافية لحماية البيانات."
+        },
+        {
+          "type": "note",
+          "title": "معلومة مهمة",
+          "text": "موقع Static ممكن يعرض محتوى متغير محليًا باستخدام JavaScript، زي فلترة الكورسات أو تبديل الثيم. كلمة Static هنا مش معناها إن الصفحة لازم تكون بلا تفاعل."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "أنهي Layer مسؤولة أساسًا عن عرض الواجهة؟",
+          "options": [
+            "Presentation Layer",
+            "Data Layer",
+            "Database Engine فقط",
+            "Network Cable"
+          ],
+          "correctIndex": 0,
+          "explanation": "Presentation Layer بتتعامل مع الواجهة."
+        },
+        {
+          "question": "أين تُخزن سجلات المستخدمين عادة في تطبيق مركزي؟",
+          "options": [
+            "داخل CSS",
+            "في Database أو نظام تخزين مناسب",
+            "داخل عنوان الصفحة",
+            "داخل صورة"
+          ],
+          "correctIndex": 1,
+          "explanation": "Database من الأنظمة الشائعة لحفظ بيانات التطبيقات."
+        },
+        {
+          "question": "هل إخفاء زرار في Frontend يكفي لمنع مستخدم غير مصرح له من الوصول لبيانات خاصة؟",
+          "options": [
+            "أيوه",
+            "لو الزرار لونه غامق",
+            "لأ",
+            "لو الصفحة Responsive"
+          ],
+          "correctIndex": 2,
+          "explanation": "لازم التحقق من الصلاحيات في الجهة اللي بتقدم البيانات نفسها."
+        }
+      ]
+    },
+    "mvc-mvt-pattern": {
+      "title": "7.3 — MVC and Django MVT Explained",
+      "introduction": "تخيل إنك بتحاول تحط كل كود الموقع في ملف واحد: عرض الصفحة، والتعامل مع البيانات، والحسابات كلها متداخلة. مع الوقت هتبقى صيانته صعبة. عشان كده بنفصل المسؤوليات.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "يعني إيه MVC؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "MVC اختصار Model-View-Controller. ده Architecture Pattern بيساعد على فصل البيانات عن واجهة العرض وعن منطق التعامل مع طلبات المستخدم وتفاعل التطبيق."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Component",
+            "مسؤوليته العامة"
+          ],
+          "rows": [
+            [
+              "Model",
+              "تمثيل البيانات والقواعد المرتبطة بيها."
+            ],
+            [
+              "View",
+              "عرض المعلومات للمستخدم."
+            ],
+            [
+              "Controller",
+              "التنسيق بين المدخلات والمنطق والجزء المناسب من التطبيق."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "مثال من موقع كورسات"
+        },
+        {
+          "type": "code",
+          "code": "User requests a course\n          |\n          v\nController\n          |\n          | Requests course information\n          v\nModel\n          |\n          | Course data\n          v\nView\n          |\n          v\nCourse page displayed"
+        },
+        {
+          "type": "paragraph",
+          "text": "دي صورة مبسطة لفكرة MVC. التفاصيل الدقيقة لتدفق البيانات بتختلف حسب إطار العمل والتصميم."
+        },
+        {
+          "type": "heading",
+          "text": "طب Django بتستخدم إيه؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "Django بتستخدم تنظيمًا اسمه Model-View-Template أو MVT. هو قريب في فكرة فصل المسؤوليات من MVC، لكن المسميات وأدوار المكونات مش متطابقة حرفيًا."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Django Component",
+            "وظيفته"
+          ],
+          "rows": [
+            [
+              "Model",
+              "تمثيل البيانات والتعامل معها باستخدام ORM."
+            ],
+            [
+              "View",
+              "استقبال Request وتنفيذ المنطق وإرجاع Response."
+            ],
+            [
+              "Template",
+              "قالب العرض اللي بيتحول لمحتوى HTML."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Django Request Flow"
+        },
+        {
+          "type": "code",
+          "code": "Browser\n   |\n   v\nURL Routing\n   |\n   v\nDjango View\n   |----> Model / Database (if needed)\n   |\n   v\nTemplate (if needed)\n   |\n   v\nHTTP Response --> Browser"
+        },
+        {
+          "type": "heading",
+          "text": "فكرة View في Django"
+        },
+        {
+          "type": "code",
+          "code": "from django.http import HttpResponse\n\n\ndef home(request):\n    return HttpResponse('Welcome to TechAtlas')"
+        },
+        {
+          "type": "paragraph",
+          "text": "دي View بسيطة بتستقبل Request وترجع Response. مش لازم كل View تستخدم Database أو Template. الكود ده جزء من مشروع Django، مش ملف Python مستقل تقدر تشغله من غير Django."
+        },
+        {
+          "type": "note",
+          "title": "هنطبق Django لاحقًا",
+          "text": "دلوقتي المطلوب تفهم الفكرة: مين بيحفظ البيانات، ومين بينفذ المنطق، ومين بيعرض النتيجة. تطبيق Django وإعداد مشروع حقيقي هييجي بعد ما نتعلم Python."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "MVC اختصار لإيه؟",
+          "options": [
+            "Model View Controller",
+            "Memory Video Cache",
+            "Main Virtual Connection",
+            "Module Variable Class"
+          ],
+          "correctIndex": 0,
+          "explanation": "MVC = Model-View-Controller."
+        },
+        {
+          "question": "في Django، Template مسؤولة أساسًا عن إيه؟",
+          "options": [
+            "تشغيل قاعدة البيانات",
+            "عرض المحتوى",
+            "تثبيت Python",
+            "إدارة منافذ الشبكة"
+          ],
+          "correctIndex": 1,
+          "explanation": "Templates بتستخدم لتكوين المحتوى المعروض للمستخدم."
+        },
+        {
+          "question": "هل Django MVT مطابقة حرفيًا لكل تفاصيل MVC؟",
+          "options": [
+            "أيوه",
+            "كلها CSS",
+            "لأ، لكنها قريبة في فصل المسؤوليات",
+            "Django ليس فيها Views"
+          ],
+          "correctIndex": 2,
+          "explanation": "المفهومان متقاربان لكن الأدوار والمسميات مش متطابقة حرفيًا."
+        }
+      ]
+    },
+    "python-environment": {
+      "title": "7.4 — Install Python and Prepare VS Code",
+      "introduction": "قبل ما تكتب أول برنامج Python، لازم تتأكد إن اللغة متسطبة وإن VS Code قادرة تساعدك تكتب وتشغل ملفاتها.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "هتحتاج إيه؟"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Python 3.",
+            "VS Code أو محرر أكواد مناسب.",
+            "Python Extension من Microsoft داخل VS Code.",
+            "Terminal لتشغيل الأوامر.",
+            "فولدر منفصل للتجارب."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "تأكد إن Python متسطبة"
+        },
+        {
+          "type": "code",
+          "code": "python --version"
+        },
+        {
+          "type": "paragraph",
+          "text": "نفّذ الأمر في Terminal. لو Python متاحة من الأمر python، هيظهر رقم الإصدار. بعض الأنظمة بتستخدم python3 بدل python."
+        },
+        {
+          "type": "heading",
+          "text": "شوف المساعدة"
+        },
+        {
+          "type": "code",
+          "code": "python --help"
+        },
+        {
+          "type": "heading",
+          "text": "اعمل فولدر للتجربة"
+        },
+        {
+          "type": "code",
+          "code": "python-lab/\n  hello.py"
+        },
+        {
+          "type": "paragraph",
+          "text": "افتح الفولدر في VS Code باستخدام File ثم Open Folder، وبعدها افتح Terminal من القائمة."
+        },
+        {
+          "type": "heading",
+          "text": "أوامر Terminal مفيدة"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Command",
+            "وظيفته"
+          ],
+          "rows": [
+            [
+              "cd folder_name",
+              "الدخول إلى فولدر."
+            ],
+            [
+              "cd ..",
+              "الرجوع للفولدر الأب."
+            ],
+            [
+              "dir",
+              "عرض الملفات على Windows."
+            ],
+            [
+              "ls",
+              "عرض الملفات على Linux أو macOS."
+            ],
+            [
+              "python --version",
+              "معرفة إصدار Python."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Python Interpreter"
+        },
+        {
+          "type": "paragraph",
+          "text": "Python Interpreter هو البرنامج اللي بينفّذ كود Python. VS Code مجرد محرر بيساعدك تكتب وتشغّل الكود، لكنه مش بديل عن وجود Python نفسها."
+        },
+        {
+          "type": "note",
+          "title": "لو الأمر مش شغال",
+          "text": "راجع تثبيت Python وإعدادات PATH أو اختيار Interpreter داخل VS Code. متفترضش إن المشكلة في الكود قبل التأكد إن البيئة شغالة."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "أنهي أمر بيعرض إصدار Python؟",
+          "options": [
+            "python --version",
+            "python --css",
+            "html --version",
+            "pip run html"
+          ],
+          "correctIndex": 0,
+          "explanation": "python --version بيعرض إصدار الـInterpreter المتاح."
+        },
+        {
+          "question": "VS Code عبارة عن إيه؟",
+          "options": [
+            "Database",
+            "Code Editor",
+            "Python Interpreter نفسه",
+            "Web Framework"
+          ],
+          "correctIndex": 1,
+          "explanation": "VS Code محرر أكواد."
+        }
+      ]
+    },
+    "python-first-program": {
+      "title": "7.5 — Your First Python Program",
+      "introduction": "أول برنامج Python مش محتاج عشرات السطور. هنكتب رسالة ونشغلها، وبعدها نخلي البرنامج يسأل المستخدم عن اسمه.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "أول ملف"
+        },
+        {
+          "type": "paragraph",
+          "text": "اعمل ملف اسمه hello.py. امتداد .py بيساعدك تتعرف على ملفات Python."
+        },
+        {
+          "type": "code",
+          "code": "print('Hello, TechAtlas!')"
+        },
+        {
+          "type": "heading",
+          "text": "شغّل الملف"
+        },
+        {
+          "type": "code",
+          "code": "python hello.py"
+        },
+        {
+          "type": "example",
+          "title": "الناتج",
+          "text": "Hello, TechAtlas!"
+        },
+        {
+          "type": "heading",
+          "text": "يعني إيه print؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "print Function جاهزة في Python بتعرض القيم في Terminal. والنصوص بنكتبها بين Single Quotes أو Double Quotes."
+        },
+        {
+          "type": "heading",
+          "text": "نخلي البرنامج يسأل سؤال"
+        },
+        {
+          "type": "code",
+          "code": "name = input('What is your name? ')\n\nprint('Welcome,', name)"
+        },
+        {
+          "type": "paragraph",
+          "text": "input بتنتظر المستخدم يكتب قيمة، وبعد ما يضغط Enter بترجع القيمة كنص String."
+        },
+        {
+          "type": "heading",
+          "text": "Python Comments"
+        },
+        {
+          "type": "code",
+          "code": "# This is a comment\n\nprint('Learning Python')"
+        },
+        {
+          "type": "paragraph",
+          "text": "علامة # بتبدأ تعليقًا حتى نهاية السطر في السياق المعتاد. Python مش بتنفذ التعليق."
+        },
+        {
+          "type": "heading",
+          "text": "أخطاء متوقعة"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "المشكلة",
+            "الحل"
+          ],
+          "rows": [
+            [
+              "NameError عند كتابة print(Hello)",
+              "اكتب النص بين Quotes."
+            ],
+            [
+              "File not found",
+              "اتأكد إن Terminal في الفولدر الصحيح."
+            ],
+            [
+              "التعديل مش ظاهر",
+              "احفظ الملف قبل تشغيله."
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "title": "تحدي",
+          "text": "اكتب برنامج يسأل المستخدم عن اسمه والمجال اللي عايز يتعلمه، وبعدها يطبع رسالة ترحيب بالمعلومات دي."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "أنهي Function بتعرض نصًا في Terminal؟",
+          "options": [
+            "input",
+            "print",
+            "open",
+            "range"
+          ],
+          "correctIndex": 1,
+          "explanation": "print بتعرض القيم."
+        },
+        {
+          "question": "input بترجع أنهي نوع في الحالة العادية؟",
+          "options": [
+            "String",
+            "Integer دائمًا",
+            "Boolean دائمًا",
+            "List"
+          ],
+          "correctIndex": 0,
+          "explanation": "input بترجع النص اللي المستخدم كتبه."
+        }
+      ]
+    },
+    "python-variables": {
+      "title": "7.6 — Python Variables and Data Types",
+      "introduction": "عايز تحفظ اسم طالب ودرجته وحالته؟ في Python تقدر تعمل ده بسهولة من غير ما تكتب let أو const قبل كل متغير.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Variables"
+        },
+        {
+          "type": "code",
+          "code": "student_name = 'Mona'\nage = 20\nscore = 91.5\npassed = True\n\nprint(student_name)\nprint(age)\nprint(score)\nprint(passed)"
+        },
+        {
+          "type": "heading",
+          "text": "Data Types"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Python Type",
+            "مثال"
+          ],
+          "rows": [
+            [
+              "str",
+              "'Mona'"
+            ],
+            [
+              "int",
+              "20"
+            ],
+            [
+              "float",
+              "91.5"
+            ],
+            [
+              "bool",
+              "True أو False"
+            ],
+            [
+              "NoneType",
+              "None"
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "اكتشف نوع القيمة"
+        },
+        {
+          "type": "code",
+          "code": "name = 'Ali'\nscore = 95\n\nprint(type(name))\nprint(type(score))"
+        },
+        {
+          "type": "heading",
+          "text": "تسمية المتغيرات"
+        },
+        {
+          "type": "code",
+          "code": "student_name = 'Ali'\ncourse_count = 5\nis_active = True"
+        },
+        {
+          "type": "paragraph",
+          "text": "الأسماء المفهومة بتخلي الكود أسهل في القراءة. في Python بنستخدم غالبًا snake_case، يعني كلمات صغيرة مفصولة بـUnderscores."
+        },
+        {
+          "type": "heading",
+          "text": "أسماء غلط"
+        },
+        {
+          "type": "code",
+          "code": "# Invalid variable names:\n# 2student = 'Mona'\n# student name = 'Mona'\n# for = 10"
+        },
+        {
+          "type": "paragraph",
+          "text": "اسم المتغير مينفعش يبدأ برقم، ومينفعش يحتوي مسافة عادية، ومينفعش يكون Keyword محجوزة زي for أو if."
+        },
+        {
+          "type": "heading",
+          "text": "الفرق عن JavaScript"
+        },
+        {
+          "type": "code",
+          "code": "# Python\npassed = True\nfailed = False\n\n# JavaScript uses true and false instead."
+        },
+        {
+          "type": "note",
+          "title": "مهم",
+          "text": "Python حساسة لحالة الحروف. True صحيحة، لكن true مش هي نفس القيمة. وكذلك student_name غير Student_Name."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "نوع القيمة 12.5 في Python إيه؟",
+          "options": [
+            "str",
+            "float",
+            "bool",
+            "list"
+          ],
+          "correctIndex": 1,
+          "explanation": "الأرقام العشرية المعتادة من نوع float."
+        },
+        {
+          "question": "إزاي تكتب True في Python؟",
+          "options": [
+            "true",
+            "TRUE",
+            "True",
+            "'true' فقط"
+          ],
+          "correctIndex": 2,
+          "explanation": "القيمة المنطقية بتتكتب True بحرف T كبير."
+        },
+        {
+          "question": "أنهي اسم متغير صالح؟",
+          "options": [
+            "student_name",
+            "2student",
+            "student name",
+            "for"
+          ],
+          "correctIndex": 0,
+          "explanation": "student_name اسم صالح ويتبع أسلوب snake_case."
+        }
+      ]
+    },
+    "python-input-conversion": {
+      "title": "7.7 — Input, Output and Type Conversion",
+      "introduction": "لو سألت المستخدم عن عمره وكتب 20، هل Python هتعتبرها رقمًا؟ لأ، input بترجع String. تعال نتعلم إمتى وإزاي نحوّل القيم.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "المشكلة"
+        },
+        {
+          "type": "code",
+          "code": "age = input('Enter your age: ')\n\nprint(type(age))"
+        },
+        {
+          "type": "paragraph",
+          "text": "حتى لو المستخدم كتب 20، القيمة هتكون String."
+        },
+        {
+          "type": "heading",
+          "text": "int وfloat"
+        },
+        {
+          "type": "code",
+          "code": "age = int(input('Enter your age: '))\nheight = float(input('Enter your height: '))\n\nprint(age + 1)\nprint(height)"
+        },
+        {
+          "type": "heading",
+          "text": "str"
+        },
+        {
+          "type": "code",
+          "code": "score = 90\nmessage = 'Your score: ' + str(score)\n\nprint(message)"
+        },
+        {
+          "type": "heading",
+          "text": "f-strings"
+        },
+        {
+          "type": "code",
+          "code": "name = 'Mona'\nscore = 95\n\nprint(f'{name} scored {score} points')"
+        },
+        {
+          "type": "paragraph",
+          "text": "f-strings بتخليك تدخل قيم Variables أو Expressions داخل النص باستخدام الأقواس المعقوفة."
+        },
+        {
+          "type": "heading",
+          "text": "ماذا لو المستخدم كتب كلامًا بدل رقم؟"
+        },
+        {
+          "type": "code",
+          "code": "try:\n    age = int(input('Enter age: '))\n    print(age + 1)\nexcept ValueError:\n    print('Please enter a whole number.')"
+        },
+        {
+          "type": "paragraph",
+          "text": "int ممكن ترمي ValueError لو النص مش قابل للتحويل إلى عدد صحيح. وهنشرح Exception Handling بالتفصيل في درس لاحق."
+        },
+        {
+          "type": "note",
+          "title": "تحدي",
+          "text": "اكتب برنامج يطلب سعر منتج وكمية، ويطبع السعر الإجمالي. استخدم float للسعر وint للكمية."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "أنهي Function بتحول النص الرقمي إلى Integer؟",
+          "options": [
+            "str",
+            "int",
+            "print",
+            "type"
+          ],
+          "correctIndex": 1,
+          "explanation": "int بتحاول تحويل القيمة إلى عدد صحيح."
+        },
+        {
+          "question": "أنهي Function مناسبة لتحويل '3.5' إلى رقم عشري؟",
+          "options": [
+            "float",
+            "list",
+            "input",
+            "bool"
+          ],
+          "correctIndex": 0,
+          "explanation": "float مناسبة للأرقام العشرية."
+        },
+        {
+          "question": "لو كتبنا f'Hello {name}'، إيه اللي بيحصل؟",
+          "options": [
+            "بيتنفذ CSS",
+            "بيتغير اسم الملف",
+            "بتدخل قيمة name داخل النص",
+            "بيتم حذف المتغير"
+          ],
+          "correctIndex": 2,
+          "explanation": "f-strings بتدعم إدخال Expressions داخل النص."
+        }
+      ]
+    },
+    "python-operators": {
+      "title": "7.8 — Python Operators and Strings",
+      "introduction": "إيه الفرق بين / و//؟ وإزاي تعرف الرقم زوجي ولا فردي؟ وكمان إزاي تتعامل مع نصوص من غير ما تكرر نفس الكود كتير؟",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Arithmetic Operators"
+        },
+        {
+          "type": "code",
+          "code": "a = 10\nb = 3\n\nprint(a + b)   # 13\nprint(a - b)   # 7\nprint(a * b)   # 30\nprint(a / b)   # 3.333...\nprint(a // b)  # 3\nprint(a % b)   # 1\nprint(a ** b)  # 1000"
+        },
+        {
+          "type": "heading",
+          "text": "Division vs Floor Division"
+        },
+        {
+          "type": "paragraph",
+          "text": "علامة / بتعمل Division عادية. أما // فبتعمل Floor Division، يعني بتقرّب نتيجة القسمة لأسفل. خلي بالك إن ده مش مجرد حذف الأرقام العشرية في حالة الأعداد السالبة."
+        },
+        {
+          "type": "code",
+          "code": "print(10 / 3)    # 3.333...\nprint(10 // 3)   # 3\nprint(-10 // 3)  # -4"
+        },
+        {
+          "type": "heading",
+          "text": "Even or Odd"
+        },
+        {
+          "type": "code",
+          "code": "number = 8\n\nprint(number % 2 == 0)  # True"
+        },
+        {
+          "type": "heading",
+          "text": "Comparison Operators"
+        },
+        {
+          "type": "code",
+          "code": "score = 80\n\nprint(score >= 50)  # True\nprint(score == 100) # False\nprint(score != 0)   # True"
+        },
+        {
+          "type": "heading",
+          "text": "Logical Operators"
+        },
+        {
+          "type": "code",
+          "code": "logged_in = True\nis_admin = False\n\nprint(logged_in and is_admin)  # False\nprint(logged_in or is_admin)   # True\nprint(not logged_in)          # False"
+        },
+        {
+          "type": "heading",
+          "text": "Strings"
+        },
+        {
+          "type": "code",
+          "code": "course = 'Python Basics'\n\nprint(course.upper())\nprint(course.lower())\nprint(course[0])\nprint(len(course))"
+        },
+        {
+          "type": "heading",
+          "text": "String Slicing"
+        },
+        {
+          "type": "code",
+          "code": "word = 'Python'\n\nprint(word[0:3]) # Pyt\nprint(word[-1])  # n"
+        },
+        {
+          "type": "note",
+          "title": "تحدي",
+          "text": "اكتب برنامج يستقبل عددًا صحيحًا ويعرض هل هو Even ولا Odd باستخدام % وif."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "ناتج 10 // 3 إيه؟",
+          "options": [
+            "3.33",
+            "3",
+            "1",
+            "30"
+          ],
+          "correctIndex": 1,
+          "explanation": "// بتعمل Floor Division."
+        },
+        {
+          "question": "أنهي Operator بيحسب باقي القسمة؟",
+          "options": [
+            "/",
+            "**",
+            "%",
+            "//"
+          ],
+          "correctIndex": 2,
+          "explanation": "% بتعيد Remainder."
+        },
+        {
+          "question": "في Python، أنهي Operator منطقي صحيح؟",
+          "options": [
+            "and",
+            "&&",
+            "&and",
+            "AND فقط"
+          ],
+          "correctIndex": 0,
+          "explanation": "Python بتستخدم and وor وnot."
+        }
+      ]
+    },
+    "python-conditions": {
+      "title": "7.9 — if, elif and else",
+      "introduction": "عايز برنامج يحدد هل الطالب نجح ولا محتاج يراجع؟ أو يختار رسالة مختلفة حسب الدرجة؟ هنا بنستخدم Conditions.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "if"
+        },
+        {
+          "type": "code",
+          "code": "score = 75\n\nif score >= 50:\n    print('Passed')"
+        },
+        {
+          "type": "heading",
+          "text": "if / else"
+        },
+        {
+          "type": "code",
+          "code": "score = 40\n\nif score >= 50:\n    print('Passed')\nelse:\n    print('Needs practice')"
+        },
+        {
+          "type": "heading",
+          "text": "if / elif / else"
+        },
+        {
+          "type": "code",
+          "code": "score = 88\n\nif score >= 85:\n    print('Excellent')\nelif score >= 65:\n    print('Good')\nelse:\n    print('Needs improvement')"
+        },
+        {
+          "type": "paragraph",
+          "text": "Python بتفحص الشروط بالترتيب. أول شرط True بينفذ الـBlock الخاصة بيه، ومش بيكمل باقي فروع السلسلة."
+        },
+        {
+          "type": "heading",
+          "text": "Indentation مهمة جدًا"
+        },
+        {
+          "type": "code",
+          "code": "logged_in = True\n\nif logged_in:\n    print('Welcome')\n    print('Open dashboard')\n\nprint('Program finished')"
+        },
+        {
+          "type": "paragraph",
+          "text": "المسافات في بداية السطر مش مجرد تنسيق. Python بتستخدم Indentation لتحديد أي سطور موجودة داخل الـBlock."
+        },
+        {
+          "type": "heading",
+          "text": "Nested Conditions"
+        },
+        {
+          "type": "code",
+          "code": "logged_in = True\nis_admin = False\n\nif logged_in:\n    if is_admin:\n        print('Admin dashboard')\n    else:\n        print('Student dashboard')\nelse:\n    print('Please log in')"
+        },
+        {
+          "type": "paragraph",
+          "text": "ده مثال لتوضيح منطق القرار فقط. في تطبيق حقيقي، قيم logged_in وis_admin لازم تتحدد من نظام موثوق يتحقق من الهوية والصلاحيات."
+        },
+        {
+          "type": "note",
+          "title": "تحدي",
+          "text": "اكتب برنامج يطلب درجة من المستخدم ويطبع Excellent لو 85 أو أكثر، Good لو 65 أو أكثر، وNeeds improvement في غير كده. اعتبر الدرجات من 0 إلى 100."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "أنهي Keyword بتضيف شرطًا آخر بعد if؟",
+          "options": [
+            "elseif",
+            "elif",
+            "else if",
+            "switch"
+          ],
+          "correctIndex": 1,
+          "explanation": "Python بتستخدم elif."
+        },
+        {
+          "question": "ليه Indentation مهمة؟",
+          "options": [
+            "عشان تغيّر لون الكود",
+            "عشان تكبر الخط",
+            "عشان تحدد Code Blocks",
+            "عشان تحفظ المتغيرات"
+          ],
+          "correctIndex": 2,
+          "explanation": "Indentation جزء من Syntax في Python."
+        },
+        {
+          "question": "لو أول if شرطها True، هل elif اللي بعدها بتتنفذ؟",
+          "options": [
+            "لأ",
+            "أيوه دائمًا",
+            "حسب اسم المتغير فقط",
+            "لو فيه print"
+          ],
+          "correctIndex": 0,
+          "explanation": "في سلسلة if/elif/else بينفذ أول فرع شرطه True."
+        }
+      ]
+    },
+    "python-loops": {
+      "title": "7.10 — for, while, range and Loop Control",
+      "introduction": "محتاج تطبع 100 اسم أو تحسب مجموع درجات كتير؟ مش منطقي تكتب نفس السطر 100 مرة. Loops بتوفر عليك التكرار.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "for Loop"
+        },
+        {
+          "type": "code",
+          "code": "for i in range(5):\n    print(i)"
+        },
+        {
+          "type": "paragraph",
+          "text": "range(5) بتنتج قيم تبدأ من 0 وتنتهي قبل 5. يعني الناتج من 0 لحد 4."
+        },
+        {
+          "type": "heading",
+          "text": "range(start, stop)"
+        },
+        {
+          "type": "code",
+          "code": "for number in range(1, 6):\n    print(number)"
+        },
+        {
+          "type": "paragraph",
+          "text": "هنا هنطبع الأرقام من 1 إلى 5، لأن Stop Value مش ضمن القيم."
+        },
+        {
+          "type": "heading",
+          "text": "Loop على List"
+        },
+        {
+          "type": "code",
+          "code": "courses = ['HTML', 'CSS', 'Python']\n\nfor course in courses:\n    print(course)"
+        },
+        {
+          "type": "heading",
+          "text": "while Loop"
+        },
+        {
+          "type": "code",
+          "code": "attempts = 1\n\nwhile attempts <= 3:\n    print('Attempt', attempts)\n    attempts += 1"
+        },
+        {
+          "type": "paragraph",
+          "text": "while بتكرر الكود طول ما الشرط True. لازم تنتبه لتحديث القيم عشان الحلقة متفضلش شغالة بلا نهاية."
+        },
+        {
+          "type": "heading",
+          "text": "break وcontinue وpass"
+        },
+        {
+          "type": "code",
+          "code": "for number in range(1, 6):\n    if number == 3:\n        continue\n\n    if number == 5:\n        break\n\n    print(number)"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Keyword",
+            "وظيفتها"
+          ],
+          "rows": [
+            [
+              "break",
+              "الخروج من أقرب Loop."
+            ],
+            [
+              "continue",
+              "تخطي باقي التكرار الحالي."
+            ],
+            [
+              "pass",
+              "Statement مش بتنفذ إجراء؛ ممكن تُستخدم كـPlaceholder."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "تطبيق: جدول الضرب"
+        },
+        {
+          "type": "code",
+          "code": "number = 4\n\nfor i in range(1, 11):\n    print(f'{number} x {i} = {number * i}')"
+        },
+        {
+          "type": "note",
+          "title": "تحدي",
+          "text": "اكتب برنامج يطبع جدول ضرب رقم يدخله المستخدم من 1 إلى 10."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "range(5) بتبدأ من كام؟",
+          "options": [
+            "1",
+            "5",
+            "0",
+            "-5"
+          ],
+          "correctIndex": 2,
+          "explanation": "range(5) بتنتج 0 و1 و2 و3 و4."
+        },
+        {
+          "question": "أنهي Keyword بتخرج من Loop؟",
+          "options": [
+            "break",
+            "continue",
+            "pass",
+            "elif"
+          ],
+          "correctIndex": 0,
+          "explanation": "break بتخرج من أقرب Loop."
+        },
+        {
+          "question": "while Loop بتفضل تشتغل إمتى؟",
+          "options": [
+            "مرة واحدة فقط",
+            "طالما شرطها True",
+            "لما البرنامج يقفل",
+            "لما اسم المتغير يكون i"
+          ],
+          "correctIndex": 1,
+          "explanation": "while بتكرر التنفيذ طول ما شرطها True."
+        }
+      ]
+    },
+    "python-lists-tuples": {
+      "title": "7.11 — Lists and Tuples",
+      "introduction": "تخيل عندك أسماء كل الطلاب في كورس. بدل ما تحفظ كل اسم في Variable، تقدر تجمعهم داخل List. وفي حالات تانية ممكن تحتاج مجموعة قيم ثابتة؛ هنا Tuples مفيدة.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "List"
+        },
+        {
+          "type": "code",
+          "code": "students = ['Ali', 'Mona', 'Sara']\n\nprint(students[0])\nprint(students[1])\nprint(len(students))"
+        },
+        {
+          "type": "paragraph",
+          "text": "List بتحفظ مجموعة عناصر بترتيب محدد، وIndex بتبدأ من صفر. وهي Mutable، يعني تقدر تغيّر عناصرها."
+        },
+        {
+          "type": "heading",
+          "text": "إضافة وحذف"
+        },
+        {
+          "type": "code",
+          "code": "students = ['Ali', 'Mona']\n\nstudents.append('Sara')\nstudents.remove('Ali')\n\nprint(students)"
+        },
+        {
+          "type": "heading",
+          "text": "تغيير عنصر"
+        },
+        {
+          "type": "code",
+          "code": "courses = ['HTML', 'CSS']\n\ncourses[1] = 'JavaScript'\n\nprint(courses)"
+        },
+        {
+          "type": "heading",
+          "text": "Tuple"
+        },
+        {
+          "type": "code",
+          "code": "point = (10, 20)\n\nprint(point[0])\nprint(point[1])"
+        },
+        {
+          "type": "paragraph",
+          "text": "Tuple بتحفظ عناصر مرتبة، لكنها Immutable. يعني مينفعش تعيد تعيين عنصر جوّاها زي List. ولو جواها Object قابلة للتعديل، الكائن الداخلي نفسه ممكن يتغير."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "List",
+            "Tuple"
+          ],
+          "rows": [
+            [
+              "بتستخدم [ ].",
+              "بتستخدم ( ) في الشكل الشائع."
+            ],
+            [
+              "Mutable.",
+              "Immutable."
+            ],
+            [
+              "مناسبة لقائمة ممكن تتغير.",
+              "مناسبة لقيم مجمعة ثابتة."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Loop على List"
+        },
+        {
+          "type": "code",
+          "code": "courses = ['HTML', 'CSS', 'Python']\n\nfor course in courses:\n    print(course)"
+        },
+        {
+          "type": "note",
+          "title": "تمرين",
+          "text": "اعمل List فيها 3 مواد، أضف مادة رابعة، واحذف مادة، واطبع النتيجة باستخدام for Loop."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "أنهي Data Structure قابلة لتغيير عناصرها؟",
+          "options": [
+            "Tuple",
+            "List",
+            "String",
+            "كلهم Immutable"
+          ],
+          "correctIndex": 1,
+          "explanation": "Lists في Python Mutable."
+        },
+        {
+          "question": "أول Index في List كام؟",
+          "options": [
+            "0",
+            "1",
+            "-1",
+            "10"
+          ],
+          "correctIndex": 0,
+          "explanation": "الـIndex بتبدأ من صفر."
+        },
+        {
+          "question": "أنهي Method بتضيف عنصرًا في نهاية List؟",
+          "options": [
+            "remove",
+            "clear",
+            "append",
+            "pop فقط"
+          ],
+          "correctIndex": 2,
+          "explanation": "append بتضيف عنصرًا في النهاية."
+        }
+      ]
+    },
+    "python-sets-dicts": {
+      "title": "7.12 — Sets and Dictionaries",
+      "introduction": "محتاج تمنع تكرار أسماء مواد في قائمة؟ أو تخزن بيانات طالب فيها اسم وعمر وقسم؟ Set وDictionary مناسبين جدًا للحالات دي.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Set"
+        },
+        {
+          "type": "code",
+          "code": "courses = {'HTML', 'CSS', 'HTML', 'Python'}\n\nprint(courses)"
+        },
+        {
+          "type": "paragraph",
+          "text": "Set بتحتفظ بعناصر فريدة بدون تكرار. وهي مش List مرتبة بالـIndex، فلا تعتمد على ترتيب الطباعة."
+        },
+        {
+          "type": "heading",
+          "text": "إضافة عنصر للـSet"
+        },
+        {
+          "type": "code",
+          "code": "skills = {'HTML', 'CSS'}\n\nskills.add('Python')\n\nprint('Python' in skills)"
+        },
+        {
+          "type": "heading",
+          "text": "Dictionary"
+        },
+        {
+          "type": "code",
+          "code": "student = {\n    'name': 'Mona',\n    'age': 20,\n    'department': 'IT'\n}\n\nprint(student['name'])\nprint(student['department'])"
+        },
+        {
+          "type": "paragraph",
+          "text": "Dictionary بتخزن بيانات باستخدام Key-Value Pairs. كل Key بتحدد القيمة المرتبطة بيها."
+        },
+        {
+          "type": "heading",
+          "text": "تعديل Dictionary"
+        },
+        {
+          "type": "code",
+          "code": "student = {'name': 'Mona', 'age': 20}\n\nstudent['age'] = 21\nstudent['department'] = 'IT'\n\nprint(student)"
+        },
+        {
+          "type": "heading",
+          "text": "قراءة آمنة باستخدام get"
+        },
+        {
+          "type": "code",
+          "code": "student = {'name': 'Mona'}\n\nprint(student.get('name'))\nprint(student.get('grade', 'Not available'))"
+        },
+        {
+          "type": "paragraph",
+          "text": "get بتساعدك تقرأ Key وتحدد Default Value لو مش موجودة، بدل ما تواجه KeyError بسبب الوصول المباشر إلى Key غير موجودة."
+        },
+        {
+          "type": "heading",
+          "text": "اختيار Data Structure"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Structure",
+            "استخدمها إمتى؟"
+          ],
+          "rows": [
+            [
+              "List",
+              "مجموعة مرتبة قابلة للتعديل."
+            ],
+            [
+              "Tuple",
+              "مجموعة مرتبة غير قابلة لتغيير عناصرها."
+            ],
+            [
+              "Set",
+              "مجموعة فريدة بدون تكرار."
+            ],
+            [
+              "Dictionary",
+              "بيانات لكل قيمة فيها اسم أو Key."
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "title": "تطبيق",
+          "text": "اعمل Dictionary لطالب فيها الاسم والقسم والدرجة، وبعدها اعمل List تحتوي 3 Dictionaries لثلاثة طلاب."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "أنهي Data Structure بتمنع العناصر المكررة؟",
+          "options": [
+            "List",
+            "Tuple",
+            "Set",
+            "String"
+          ],
+          "correctIndex": 2,
+          "explanation": "Set بتحتفظ بقيم فريدة."
+        },
+        {
+          "question": "أنهي Structure مناسبة لتخزين name وage وdepartment؟",
+          "options": [
+            "Dictionary",
+            "Integer",
+            "Boolean",
+            "String واحدة"
+          ],
+          "correctIndex": 0,
+          "explanation": "Dictionary بتخزن قيمًا مرتبطة بـKeys."
+        },
+        {
+          "question": "إيه ميزة dict.get؟",
+          "options": [
+            "بتحذف كل البيانات",
+            "بتسمح بقيمة افتراضية لو Key مش موجودة",
+            "بتنشئ HTML",
+            "بتحوّل Dictionary إلى Database"
+          ],
+          "correctIndex": 1,
+          "explanation": "get بتتيح Default بدل KeyError في الحالات دي."
+        }
+      ]
+    },
+    "python-functions": {
+      "title": "7.13 — Functions, Parameters, Return and Scope",
+      "introduction": "عندك عملية لحساب المتوسط هتحتاجها في أكتر من مكان. بدل ما تكرر المعادلة، اعمل Function واحدة واستخدمها كل مرة.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "أول Function"
+        },
+        {
+          "type": "code",
+          "code": "def welcome():\n    print('Welcome to Python!')\n\nwelcome()"
+        },
+        {
+          "type": "paragraph",
+          "text": "def بتعرّف Function. لكن مجرد تعريفها مش بيشغّلها؛ لازم تناديها باستخدام اسمها والأقواس."
+        },
+        {
+          "type": "heading",
+          "text": "Parameters and Arguments"
+        },
+        {
+          "type": "code",
+          "code": "def greet(name):\n    print(f'Hello, {name}')\n\ngreet('Mona')\ngreet('Ali')"
+        },
+        {
+          "type": "paragraph",
+          "text": "name اسمها Parameter داخل تعريف Function، أما 'Mona' فهي Argument اتبعتت وقت الاستدعاء."
+        },
+        {
+          "type": "heading",
+          "text": "return vs print"
+        },
+        {
+          "type": "code",
+          "code": "def add(a, b):\n    return a + b\n\nresult = add(5, 7)\nprint(result)  # 12"
+        },
+        {
+          "type": "paragraph",
+          "text": "return بترجع نتيجة للكود اللي نادى Function. أما print فبتعرض قيمة على الشاشة. ممكن تستخدم return وتقرر بعدين تعرض النتيجة أو تخزنها."
+        },
+        {
+          "type": "heading",
+          "text": "Function لحساب المتوسط"
+        },
+        {
+          "type": "code",
+          "code": "def calculate_average(scores):\n    if not scores:\n        return None\n\n    return sum(scores) / len(scores)\n\nprint(calculate_average([80, 90, 100]))"
+        },
+        {
+          "type": "paragraph",
+          "text": "لو List فاضية بنرجع None هنا بدل القسمة على صفر. وده اختيار واضح للحالة دي، بشرط إن الكود اللي بيستخدم النتيجة يتعامل مع None."
+        },
+        {
+          "type": "heading",
+          "text": "Local Scope"
+        },
+        {
+          "type": "code",
+          "code": "def show_message():\n    message = 'Inside function'\n    print(message)\n\nshow_message()\n\n# print(message)  # NameError"
+        },
+        {
+          "type": "paragraph",
+          "text": "message هنا Local Variable، ومش متاحة بشكل مباشر من خارج Function."
+        },
+        {
+          "type": "heading",
+          "text": "Default Parameters"
+        },
+        {
+          "type": "code",
+          "code": "def welcome_student(name='Student'):\n    return f'Welcome, {name}'\n\nprint(welcome_student())\nprint(welcome_student('Mona'))"
+        },
+        {
+          "type": "note",
+          "title": "تحدي",
+          "text": "اكتب 3 Functions: الأولى تحسب مربع رقم، والتانية تتحقق هل الرقم Even، والتالتة تستقبل اسمًا وترجع رسالة ترحيب."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "أنهي Keyword بتعرّف Function في Python؟",
+          "options": [
+            "function",
+            "def",
+            "func",
+            "let"
+          ],
+          "correctIndex": 1,
+          "explanation": "Python بتستخدم def."
+        },
+        {
+          "question": "إيه الفرق الأساسي بين print وreturn؟",
+          "options": [
+            "مفيش فرق",
+            "print بترجع Number دائمًا",
+            "return بترجع قيمة، وprint بتعرض قيمة",
+            "return بتكتب ملف"
+          ],
+          "correctIndex": 2,
+          "explanation": "return بتعيد النتيجة إلى Caller."
+        },
+        {
+          "question": "Variable داخل Function عادة بتكون أنهي نوع Scope؟",
+          "options": [
+            "Local",
+            "Global دائمًا",
+            "HTML",
+            "CSS"
+          ],
+          "correctIndex": 0,
+          "explanation": "المتغيرات المحلية بتعيش في النطاق المحلي للدالة."
+        }
+      ]
+    },
+    "python-modules": {
+      "title": "7.14 — Python Modules and Imports",
+      "introduction": "تخيل إن برنامجك كبر وبقى فيه 100 Function. هل الأفضل تسيبهم كلهم في ملف واحد؟ لأ. Modules بتساعدك تقسم الكود وتنظمه.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Module يعني إيه؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "Module في Python ممكن تكون ملف .py فيه Functions وClasses ومتغيرات قابلة لإعادة الاستخدام. بدل تكرار الكود، تقدر تستورده."
+        },
+        {
+          "type": "heading",
+          "text": "Built-in Module"
+        },
+        {
+          "type": "code",
+          "code": "import math\n\nprint(math.sqrt(25))\nprint(math.pi)"
+        },
+        {
+          "type": "paragraph",
+          "text": "math Module جاهزة ضمن Python Standard Library، وفيها أدوات رياضية زي sqrt وpi."
+        },
+        {
+          "type": "heading",
+          "text": "اعمل Module بنفسك"
+        },
+        {
+          "type": "code",
+          "code": "python-lab/\n  helpers.py\n  main.py"
+        },
+        {
+          "type": "heading",
+          "text": "helpers.py"
+        },
+        {
+          "type": "code",
+          "code": "def greet(name):\n    return f'Hello, {name}'\n\n\ndef calculate_total(numbers):\n    return sum(numbers)"
+        },
+        {
+          "type": "heading",
+          "text": "main.py"
+        },
+        {
+          "type": "code",
+          "code": "from helpers import greet, calculate_total\n\nprint(greet('Mona'))\nprint(calculate_total([10, 20, 30]))"
+        },
+        {
+          "type": "heading",
+          "text": "شغّل المشروع"
+        },
+        {
+          "type": "code",
+          "code": "python main.py"
+        },
+        {
+          "type": "paragraph",
+          "text": "خلّي الملفين في نفس الفولدر، وشغّل main.py من مكان مناسب. Python هتستخدم Module اسمها helpers للوصول للدوال المطلوبة."
+        },
+        {
+          "type": "heading",
+          "text": "ليه ده مهم للـBackend؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "لما تبدأ Django، هتتعامل مع Modules كثيرة زي urls وviews وmodels. فهم import من دلوقتي هيخلي تنظيم المشاريع أسهل."
+        },
+        {
+          "type": "note",
+          "title": "معلومة",
+          "text": "متسمّيش ملفاتك بأسماء Modules جاهزة زي math.py أو json.py بدون سبب، لأن ده ممكن يسبب Shadowing ويخلّي Python تستورد ملفك بدل الـModule المقصودة."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Module في Python ممكن تكون إيه؟",
+          "options": [
+            "ملف .py فيه كود قابل لإعادة الاستخدام",
+            "ملف CSS فقط",
+            "صورة",
+            "رابط HTML"
+          ],
+          "correctIndex": 0,
+          "explanation": "Python Module ممكن تكون ملف Python."
+        },
+        {
+          "question": "أنهي Module فيها sqrt؟",
+          "options": [
+            "os فقط",
+            "math",
+            "json فقط",
+            "random فقط"
+          ],
+          "correctIndex": 1,
+          "explanation": "math.sqrt بتحسب الجذر التربيعي."
+        }
+      ]
+    },
+    "python-errors-files": {
+      "title": "7.15 — Errors, Exceptions and File Basics",
+      "introduction": "المستخدم كتب حروف بدل رقم، أو البرنامج حاول يفتح ملف مش موجود. بدل ما تفضل محتار، لازم تفهم رسائل الأخطاء وتتعامل مع العمليات اللي ممكن تفشل.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Common Python Errors"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Error",
+            "سبب محتمل"
+          ],
+          "rows": [
+            [
+              "SyntaxError",
+              "صيغة كود غير صالحة."
+            ],
+            [
+              "NameError",
+              "اسم غير معرّف في النطاق المناسب."
+            ],
+            [
+              "TypeError",
+              "عملية غير مناسبة لنوع القيمة."
+            ],
+            [
+              "ValueError",
+              "قيمة غير مناسبة للتحويل أو العملية."
+            ],
+            [
+              "IndentationError",
+              "مشكلة في المسافات أو التداخل."
+            ],
+            [
+              "FileNotFoundError",
+              "ملف مطلوب مش موجود في المسار."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "try / except"
+        },
+        {
+          "type": "code",
+          "code": "try:\n    number = int(input('Enter a number: '))\n    print(number * 2)\nexcept ValueError:\n    print('Please enter a valid number.')"
+        },
+        {
+          "type": "paragraph",
+          "text": "try بتحاول تنفذ الكود، وexcept بتتعامل مع Exception معينة لو حصلت. تحديد نوع الخطأ أفضل من استخدام except عامة في أغلب الحالات."
+        },
+        {
+          "type": "heading",
+          "text": "قراءة ملف"
+        },
+        {
+          "type": "code",
+          "code": "with open('notes.txt', 'r', encoding='utf-8') as file:\n    content = file.read()\n\nprint(content)"
+        },
+        {
+          "type": "paragraph",
+          "text": "r معناها Read Mode. والـwith Statement بتساعد على غلق الملف بطريقة صحيحة عند الخروج من الـBlock."
+        },
+        {
+          "type": "heading",
+          "text": "كتابة ملف"
+        },
+        {
+          "type": "code",
+          "code": "with open('report.txt', 'w', encoding='utf-8') as file:\n    file.write('Learning Python!')"
+        },
+        {
+          "type": "paragraph",
+          "text": "w معناها Write Mode. لو الملف موجود، محتواه القديم بيتستبدل في الوضع المعتاد، فخلي بالك قبل استخدامه على ملفات مهمة."
+        },
+        {
+          "type": "heading",
+          "text": "Append بدل Overwrite"
+        },
+        {
+          "type": "code",
+          "code": "with open('report.txt', 'a', encoding='utf-8') as file:\n    file.write('\\nNext lesson: Django')"
+        },
+        {
+          "type": "paragraph",
+          "text": "a بتضيف محتوى في نهاية الملف بدل استبداله."
+        },
+        {
+          "type": "heading",
+          "text": "لو الملف مش موجود"
+        },
+        {
+          "type": "code",
+          "code": "try:\n    with open('notes.txt', 'r', encoding='utf-8') as file:\n        print(file.read())\nexcept FileNotFoundError:\n    print('File not found.')"
+        },
+        {
+          "type": "note",
+          "title": "هنرجع للملفات",
+          "text": "ده مدخل سريع للتعامل مع Files. هنشرح OOP وFile Handling بصورة أعمق في الفصل التالي، قبل إنشاء تطبيق Django."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "أنهي Exception ممكن تحصل من int('hello')؟",
+          "options": [
+            "FileNotFoundError",
+            "ValueError",
+            "KeyError فقط",
+            "ImportError دائمًا"
+          ],
+          "correctIndex": 1,
+          "explanation": "النص غير صالح للتحويل إلى Integer."
+        },
+        {
+          "question": "أنهي File Mode ممكن تستبدل محتوى ملف موجود؟",
+          "options": [
+            "r",
+            "a",
+            "w",
+            "rb فقط"
+          ],
+          "correctIndex": 2,
+          "explanation": "w بتفتح للكتابة وقد تستبدل المحتوى الموجود."
+        },
+        {
+          "question": "إيه ميزة with عند التعامل مع الملفات؟",
+          "options": [
+            "بتساعد على إدارة وغلق الملف بشكل صحيح",
+            "بتحوّل الملف إلى HTML",
+            "بتعمل Database",
+            "بتمنع كل أنواع الأخطاء"
+          ],
+          "correctIndex": 0,
+          "explanation": "with بتستخدم Context Manager لإدارة المورد."
+        }
+      ]
+    },
+    "python-mini-project": {
+      "title": "7.16 — Build a Student Grade Manager",
+      "introduction": "هنختم الشابتر بمشروع Console بسيط. هتقدر تضيف أسماء طلاب ودرجاتهم، تعرضهم، وتحسب المتوسط. هنستخدم Python وLists وDictionaries وFunctions وLoops.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "هنبني إيه؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "برنامج اسمه Student Grade Manager. المستخدم يختار من Menu: إضافة طالب، عرض الطلاب، حساب المتوسط، أو الخروج. البرنامج للتجربة فقط، ومش بيستخدم Database."
+        },
+        {
+          "type": "heading",
+          "text": "Folder Structure"
+        },
+        {
+          "type": "code",
+          "code": "student-manager/\n  main.py"
+        },
+        {
+          "type": "heading",
+          "text": "main.py — الكود الكامل"
+        },
+        {
+          "type": "code",
+          "code": "students = []\n\n\ndef add_student():\n    name = input('Student name: ').strip()\n\n    if not name:\n        print('Name cannot be empty.')\n        return\n\n    try:\n        score = float(input('Score (0-100): '))\n    except ValueError:\n        print('Invalid score.')\n        return\n\n    if not 0 <= score <= 100:\n        print('Score must be between 0 and 100.')\n        return\n\n    student = {\n        'name': name,\n        'score': score\n    }\n\n    students.append(student)\n    print('Student added successfully.')\n\n\ndef show_students():\n    if not students:\n        print('No students yet.')\n        return\n\n    for index, student in enumerate(students, start=1):\n        name = student['name']\n        score = student['score']\n        print(f'{index}. {name}: {score:.2f}')\n\n\ndef show_average():\n    if not students:\n        print('No grades available.')\n        return\n\n    total = sum(student['score'] for student in students)\n    average = total / len(students)\n\n    print(f'Class average: {average:.2f}')\n\n\ndef main():\n    while True:\n        print('\\n=== Student Grade Manager ===')\n        print('1. Add student')\n        print('2. Show students')\n        print('3. Show average')\n        print('4. Exit')\n\n        choice = input('Choose an option: ').strip()\n\n        if choice == '1':\n            add_student()\n        elif choice == '2':\n            show_students()\n        elif choice == '3':\n            show_average()\n        elif choice == '4':\n            print('Goodbye!')\n            break\n        else:\n            print('Invalid option. Try again.')\n\n\nif __name__ == '__main__':\n    main()"
+        },
+        {
+          "type": "heading",
+          "text": "شغّل المشروع"
+        },
+        {
+          "type": "code",
+          "code": "python main.py"
+        },
+        {
+          "type": "heading",
+          "text": "البرنامج بيشتغل إزاي؟"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "بنبدأ بـList فاضية اسمها students.",
+            "main بتعرض Menu داخل while Loop.",
+            "المستخدم بيختار العملية المطلوبة.",
+            "add_student بتقرأ الاسم والدرجة.",
+            "try/except بتتعامل مع مدخلات رقمية غير صالحة.",
+            "كل طالب بيتخزن كـDictionary.",
+            "الـDictionary بتتضاف إلى List.",
+            "show_students بتعرض البيانات باستخدام for Loop.",
+            "show_average بتجمع الدرجات وتقسمها على عدد الطلاب.",
+            "اختيار Exit بيوقف الـLoop باستخدام break."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "اختبر البرنامج"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "شغّل البرنامج وجرب اختيار Show Students قبل إضافة أي طالب.",
+            "أضف طالب اسمه Ali ودرجته 80.",
+            "أضف طالبة اسمها Mona ودرجتها 90.",
+            "اعرض الطلاب وتأكد من ظهور الاسمين.",
+            "احسب المتوسط؛ المفروض يكون 85.",
+            "جرب درجة أكبر من 100.",
+            "جرب كتابة نص بدل الدرجة.",
+            "اخرج من البرنامج باستخدام اختيار 4."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "ليه استخدمنا if __name__؟"
+        },
+        {
+          "type": "code",
+          "code": "if __name__ == '__main__':\n    main()"
+        },
+        {
+          "type": "paragraph",
+          "text": "الشرط ده بيخلي main تتنفذ تلقائيًا لما تشغّل الملف مباشرة، لكن مش لمجرد استيراد الملف كـModule في برنامج آخر."
+        },
+        {
+          "type": "heading",
+          "text": "Level Up — تحديات إضافية"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "أضف خيارًا للبحث عن طالب باسمه.",
+            "أضف خيارًا لحذف طالب.",
+            "اعرض أعلى درجة وأقل درجة.",
+            "اعرض عدد الطلاب اللي درجاتهم 50 أو أكثر.",
+            "استخدم Module منفصلة لحساب المتوسط.",
+            "أضف إمكانية حفظ البيانات في ملف JSON محلي وقراءتها مرة تانية.",
+            "جرّب تحويل البرنامج لاستخدام Class اسمها Student بعد تعلم OOP."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "إيه علاقة ده بالـBackend؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "البرنامج ده بيستخدم Data Structures وFunctions وValidation عشان يدير بيانات بسيطة. في Backend حقيقية، ممكن نفس المنطق يتنفذ استجابة لطلبات HTTP بدل الاختيارات الموجودة في Menu، وممكن البيانات تتحفظ في Database."
+        },
+        {
+          "type": "note",
+          "title": "حدود المشروع",
+          "text": "البيانات موجودة في Memory أثناء تشغيل البرنامج. لما تقفله، هتضيع؛ لأننا لسه معملناش تخزين دائم. والمشروع مش موقع ويب ومش بيستخدم Django."
+        },
+        {
+          "type": "heading",
+          "text": "مبروك!"
+        },
+        {
+          "type": "paragraph",
+          "text": "دلوقتي فهمت أساسيات Backend Architecture، وعرفت الفكرة وراء MVC وMVT، وقدرت تكتب Python باستخدام Variables وConditions وLoops وData Structures وFunctions. الخطوة الجاية هنعمّق فهمنا لـOOP وFile Handling، وبعدها نبني تطبيق Django."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "في المشروع، كل طالب اتحفظ كأنهي Data Structure؟",
+          "options": [
+            "Dictionary",
+            "Tuple فقط",
+            "String فقط",
+            "Set فقط"
+          ],
+          "correctIndex": 0,
+          "explanation": "كل طالب بيتخزن كـDictionary فيها name وscore."
+        },
+        {
+          "question": "لو الدرجات 80 و90، المتوسط كام؟",
+          "options": [
+            "80",
+            "85",
+            "90",
+            "170"
+          ],
+          "correctIndex": 1,
+          "explanation": "(80 + 90) / 2 = 85."
+        },
+        {
+          "question": "هل البيانات هتفضل محفوظة بعد إغلاق البرنامج الحالي؟",
+          "options": [
+            "أيوه للأبد",
+            "هتتخزن في Database تلقائيًا",
+            "لأ، لأنها في Memory فقط",
+            "هتتحول لملف HTML"
+          ],
+          "correctIndex": 2,
+          "explanation": "النسخة الأساسية مش فيها Persistent Storage."
+        },
+        {
+          "question": "إيه فائدة if __name__ == '__main__'؟",
+          "options": [
+            "إضافة CSS",
+            "تشفير البيانات",
+            "إنشاء قاعدة بيانات",
+            "تشغيل main عند تنفيذ الملف مباشرة"
+          ],
+          "correctIndex": 3,
+          "explanation": "الشرط بيحدد نقطة تشغيل البرنامج عند التنفيذ المباشر."
+        }
+      ]
+    }
+  }
+}

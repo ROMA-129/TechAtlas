@@ -1,0 +1,2216 @@
+
+{
+  "id": "chapter-02",
+  "title": "HTML & Web Architecture",
+  "lessons": {
+    "web-architecture": {
+      "title": "2.1 — إزاي المتصفح والسيرفر بيشتغلوا مع بعض؟",
+      "introduction": "لما تدخل موقع، أنت بتشوف الأزرار والصور والصفحات. لكن فيه جزء تاني ممكن يكون شغال بعيد عنك على السيرفر. تعال نفهم مين بيعمل إيه.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "تخيل إنك بتفتح صفحة كورس"
+        },
+        {
+          "type": "paragraph",
+          "text": "المتصفح بتطلب الصفحة. السيرفر بتستقبل الطلب وترجع ملفات أو بيانات. المتصفح بتقرأ اللي وصلها وتعرضه للمستخدم. العملية دي اسمها Client-Server Communication."
+        },
+        {
+          "type": "code",
+          "code": "CLIENT                         SERVER\n\nBrowser  ---- HTTP Request ---> Web Server\n\nBrowser  <--- HTTP Response --- Web Server\n\nParse HTML + CSS + JS\n          |\n          v\n    Visible Web Page"
+        },
+        {
+          "type": "heading",
+          "text": "Client Side"
+        },
+        {
+          "type": "paragraph",
+          "text": "Client Side هو الجزء اللي بيتنفذ عند المستخدم، غالبًا داخل المتصفح. من أمثلته HTML وCSS وJavaScript. المتصفح بتبني الصفحة وبتدير التفاعل مع المستخدم."
+        },
+        {
+          "type": "heading",
+          "text": "Server Side"
+        },
+        {
+          "type": "paragraph",
+          "text": "Server Side هو الجزء اللي بيعالج طلبات محتاجة شغل على السيرفر، زي التحقق من حساب مستخدم أو قراءة بيانات من Database أو إنشاء Response مناسبة."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Client Side",
+            "Server Side"
+          ],
+          "rows": [
+            [
+              "HTML",
+              "Python"
+            ],
+            [
+              "CSS",
+              "Django أو Flask"
+            ],
+            [
+              "JavaScript داخل المتصفح",
+              "Database زي SQLite أو MySQL"
+            ],
+            [
+              "عرض الصفحة والتفاعل",
+              "معالجة البيانات وإدارة الخدمات"
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "يعني إيه Parse وRender؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "Parse معناها إن المتصفح تحلل HTML وتفهم عناصرها وتبني منها هيكلًا للصفحة. Render معناها تحويل الهيكل والتنسيقات إلى الشكل المرئي على الشاشة."
+        },
+        {
+          "type": "heading",
+          "text": "DOM"
+        },
+        {
+          "type": "paragraph",
+          "text": "DOM اختصار Document Object Model. ده تمثيل للصفحة على شكل شجرة من العناصر، وJavaScript تقدر تتعامل مع الشجرة دي عشان تقرأ أو تغيّر محتوى الصفحة."
+        },
+        {
+          "type": "example",
+          "title": "مثال من TechAtlas",
+          "text": "لما تضغط على زرار Dark Mode، JavaScript بتغير إعداد المظهر، وCSS بتغير الألوان المعروضة. العملية دي ممكن تحصل بالكامل عند المستخدم من غير طلب جديد للسيرفر."
+        },
+        {
+          "type": "heading",
+          "text": "إيه اللي محتاج تفهمه؟"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Browser هي Client بتعرض الصفحة.",
+            "Web Server بتستقبل Requests وترجع Responses.",
+            "HTML وCSS وJavaScript من تقنيات Client Side.",
+            "Python وDjango ممكن يستخدموا في Server Side.",
+            "DOM تمثيل لعناصر الصفحة.",
+            "Parse وRender جزء من عمل المتصفح."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "question": "مين المسؤول عادة عن عرض الصفحة على شاشة المستخدم؟",
+          "options": [
+            "Database",
+            "Browser",
+            "Router فقط",
+            "Python فقط"
+          ],
+          "correctIndex": 1,
+          "explanation": "Browser بتقرأ الموارد وبتعرض الصفحة."
+        },
+        {
+          "question": "Django غالبًا بتستخدم فين؟",
+          "options": [
+            "Server Side",
+            "CSS Styling",
+            "HTML Attributes",
+            "تصميم الصور"
+          ],
+          "correctIndex": 0,
+          "explanation": "Django إطار عمل Server Side باستخدام Python."
+        },
+        {
+          "question": "DOM بتمثل إيه؟",
+          "options": [
+            "سرعة الإنترنت",
+            "قاعدة بيانات",
+            "هيكل عناصر الصفحة",
+            "نوع الشاشة"
+          ],
+          "correctIndex": 2,
+          "explanation": "DOM بتمثل مستند الويب على شكل شجرة من Nodes."
+        }
+      ]
+    },
+    "ports-and-local-server": {
+      "title": "2.2 — Ports and Your First Local Server",
+      "introduction": "جهاز واحد ممكن يشغّل موقع ويب وخدمة بريد إلكتروني وخدمات تانية في نفس الوقت. إزاي يعرف كل اتصال رايح لأنهي خدمة؟ هنا بيظهر دور Ports.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "IP Address مش كفاية؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "IP Address بتساعد في الوصول لجهاز على الشبكة. لكن الجهاز ممكن يكون عليه برامج وخدمات كتير. Port Number بتساعد Transport Layer توصل الاتصال للبرنامج أو الخدمة المناسبة."
+        },
+        {
+          "type": "example",
+          "title": "عمارة فيها شقق",
+          "text": "اعتبر IP Address عنوان العمارة، والـPort رقم الشقة. التشبيه مش مطابق لكل التفاصيل التقنية، لكنه بيساعدك تفهم إزاي جهاز واحد يقدر يشغّل خدمات متعددة."
+        },
+        {
+          "type": "heading",
+          "text": "Well-Known Ports"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Port",
+            "Service"
+          ],
+          "rows": [
+            [
+              "25",
+              "SMTP — نقل البريد الإلكتروني"
+            ],
+            [
+              "80",
+              "HTTP — Web"
+            ],
+            [
+              "443",
+              "HTTPS — Secure Web"
+            ],
+            [
+              "109",
+              "POP2 — بروتوكول بريد قديم"
+            ],
+            [
+              "110",
+              "POP3 — استلام البريد الإلكتروني"
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "يعني إيه localhost؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "localhost هو اسم بيشير للجهاز اللي أنت شغال عليه. عنوان IPv4 الشائع له هو 127.0.0.1. لما تشغّل Local Server، تقدر تدخل عليها من المتصفح على جهازك."
+        },
+        {
+          "type": "heading",
+          "text": "شغّل Server في أقل من دقيقة"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "اعمل فولدر جديد اسمه html-lab.",
+            "افتح الفولدر في VS Code.",
+            "أنشئ ملف index.html.",
+            "اكتب فيه كود HTML بسيط.",
+            "افتح Terminal داخل الفولدر.",
+            "شغّل الأمر python -m http.server 90.",
+            "افتح http://127.0.0.1:90/index.html في المتصفح."
+          ]
+        },
+        {
+          "type": "code",
+          "code": "python -m http.server 90"
+        },
+        {
+          "type": "heading",
+          "text": "اقرأ عنوان السيرفر"
+        },
+        {
+          "type": "code",
+          "code": "http://127.0.0.1:90/index.html"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Part",
+            "Meaning"
+          ],
+          "rows": [
+            [
+              "http",
+              "Scheme"
+            ],
+            [
+              "127.0.0.1",
+              "Loopback Address"
+            ],
+            [
+              "90",
+              "Port"
+            ],
+            [
+              "/index.html",
+              "Resource Path"
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "إيه فايدة التجربة؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "دلوقتي بدل ما تفتح HTML File مباشرة، أنت بتطلب الملف من Server محلي. لو بصيت في Terminal هتلاقي Requests وصلت للسيرفر لما فتحت الصفحة."
+        },
+        {
+          "type": "note",
+          "title": "Local Server للتجربة",
+          "text": "python -m http.server مناسب للتعلم والتطوير المحلي، لكنه مش Web Server مجهز للنشر الإنتاجي. وقبل استخدامه اتأكد إن الفولدر مش بيحتوي ملفات خاصة، وإن السيرفر مش متاح لأجهزة غير مقصودة."
+        },
+        {
+          "type": "heading",
+          "text": "إيه اللي اتعلمناه؟"
+        },
+        {
+          "type": "list",
+          "items": [
+            "IP Address بتحدد جهازًا، وPort بتساعد في تحديد خدمة.",
+            "HTTP تستخدم Port 80 افتراضيًا.",
+            "HTTPS تستخدم Port 443 افتراضيًا.",
+            "localhost بتشير لجهازك.",
+            "Python تقدر تشغّل Local Development Server.",
+            "Requests بتظهر في Terminal أثناء التجربة."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "question": "الـDefault Port لـHTTPS كام؟",
+          "options": [
+            "25",
+            "80",
+            "90",
+            "443"
+          ],
+          "correctIndex": 3,
+          "explanation": "HTTPS غالبًا تستخدم Port 443."
+        },
+        {
+          "question": "127.0.0.1 بتشير لإيه؟",
+          "options": [
+            "الجهاز المحلي",
+            "أي جهاز في العالم",
+            "اسم Database",
+            "نوع ملف HTML"
+          ],
+          "correctIndex": 0,
+          "explanation": "127.0.0.1 عنوان Loopback للجهاز المحلي."
+        },
+        {
+          "question": "أنهي أمر بيشغّل Python HTTP Server على Port 90؟",
+          "options": [
+            "python run html",
+            "python -m http.server 90",
+            "html server start",
+            "python -m css"
+          ],
+          "correctIndex": 1,
+          "explanation": "python -m http.server 90 بيشغّل HTTP Server للتجربة."
+        }
+      ]
+    },
+    "html-document": {
+      "title": "2.3 — Build Your First HTML Page",
+      "introduction": "أهو وصلنا لأول كود HTML حقيقي! هنعمل صفحة من الصفر ونعرف وظيفة كل سطر، بدل ما ننسخ كود وخلاص.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "HTML يعني إيه؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "HTML اختصار HyperText Markup Language. هي لغة توصيف بتستخدم Elements عشان تحدد معنى وهيكل المحتوى، زي العناوين والفقرات والروابط والصور. مش لغة برمجة عامة زي Python أو JavaScript."
+        },
+        {
+          "type": "heading",
+          "text": "أول صفحة كاملة"
+        },
+        {
+          "type": "code",
+          "code": "<!DOCTYPE html>\n<html lang=\"ar\" dir=\"rtl\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>صفحتي الأولى</title>\n</head>\n<body>\n  <h1>أهلًا بيك!</h1>\n  <p>دي أول صفحة HTML أعملها بنفسي.</p>\n</body>\n</html>"
+        },
+        {
+          "type": "heading",
+          "text": "تعال نفك الكود"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Element",
+            "وظيفتها"
+          ],
+          "rows": [
+            [
+              "<!DOCTYPE html>",
+              "بتعرّف المتصفح إن المستند HTML حديث."
+            ],
+            [
+              "<html>",
+              "العنصر الأساسي اللي بيحتوي المستند."
+            ],
+            [
+              "<head>",
+              "معلومات عن الصفحة مش محتوى العرض الرئيسي."
+            ],
+            [
+              "<meta>",
+              "معلومات إضافية زي ترميز الحروف."
+            ],
+            [
+              "<title>",
+              "اسم الصفحة اللي بيظهر في Tab المتصفح."
+            ],
+            [
+              "<body>",
+              "المحتوى الأساسي المعروض للمستخدم."
+            ],
+            [
+              "<h1>",
+              "العنوان الرئيسي."
+            ],
+            [
+              "<p>",
+              "فقرة نصية."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Head مش Body"
+        },
+        {
+          "type": "paragraph",
+          "text": "لو كتبت اسم الصفحة داخل <title>، غالبًا هتشوفه في Tab المتصفح. أما النص اللي داخل <h1> في <body> فهو اللي هيظهر داخل الصفحة نفسها."
+        },
+        {
+          "type": "heading",
+          "text": "ليه UTF-8 مهمة؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "UTF-8 بيساعد المتصفح تعرض العربي والإنجليزي ورموز كتير بصورة صحيحة. من غير تحديد الترميز المناسب، ممكن تظهر حروف غريبة في بعض الحالات."
+        },
+        {
+          "type": "heading",
+          "text": "lang وdir"
+        },
+        {
+          "type": "paragraph",
+          "text": "lang=\"ar\" بتحدد اللغة الأساسية للمستند، وdir=\"rtl\" بتخلي اتجاه العرض من اليمين للشمال. دول مهمين لما نكتب صفحات بالعربي."
+        },
+        {
+          "type": "heading",
+          "text": "جرب بنفسك"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "اعمل ملف index.html.",
+            "انسخ الكود السابق.",
+            "احفظ الملف.",
+            "افتحه باستخدام Live Server.",
+            "غيّر محتوى h1 لاسمك.",
+            "غيّر title ولاحظ الفرق بين عنوان الصفحة والمحتوى."
+          ]
+        },
+        {
+          "type": "note",
+          "title": "الخطوة الجاية",
+          "text": "لسه الصفحة بسيطة من غير ألوان أو تنسيقات. ده طبيعي، لأننا دلوقتي بنبني الهيكل. CSS هتخلينا نتحكم في الشكل لاحقًا."
+        },
+        {
+          "type": "heading",
+          "text": "إيه اللي اتعلمناه؟"
+        },
+        {
+          "type": "list",
+          "items": [
+            "HTML بتحدد هيكل ومعنى المحتوى.",
+            "DOCTYPE بيحدد وضع HTML الحديث.",
+            "head للمعلومات الوصفية، وbody للمحتوى.",
+            "title مختلفة عن h1.",
+            "UTF-8 مهمة للعربي.",
+            "تقدر تنشئ صفحة HTML كاملة بنفسك."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "question": "أنهي Element بتحمل محتوى الصفحة الظاهر؟",
+          "options": [
+            "<head>",
+            "<body>",
+            "<title>",
+            "<meta>"
+          ],
+          "correctIndex": 1,
+          "explanation": "body بتحتوي محتوى الصفحة الرئيسي."
+        },
+        {
+          "question": "فين بيظهر نص <title> عادة؟",
+          "options": [
+            "في Tab المتصفح",
+            "داخل كل فقرة",
+            "داخل كل صورة",
+            "في Terminal بس"
+          ],
+          "correctIndex": 0,
+          "explanation": "title بتحدد عنوان المستند اللي بيظهر في Tab."
+        },
+        {
+          "question": "أنهي إعداد مناسب لعرض صفحة عربية من اليمين للشمال؟",
+          "options": [
+            "dir=\"ltr\"",
+            "charset=\"ASCII\"",
+            "dir=\"rtl\"",
+            "type=\"email\""
+          ],
+          "correctIndex": 2,
+          "explanation": "dir=\"rtl\" بتحدد اتجاه العرض من اليمين للشمال."
+        }
+      ]
+    },
+    "tags-and-attributes": {
+      "title": "2.4 — HTML Tags, Elements and Attributes",
+      "introduction": "في HTML هتلاقي علامات زي <p> و<h1> و<img>. دي مش رموز عشوائية؛ كل واحدة بتقول للمتصفح نوع المحتوى اللي قدامها.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Tag vs Element"
+        },
+        {
+          "type": "code",
+          "code": "<p>أنا بتعلم HTML</p>"
+        },
+        {
+          "type": "paragraph",
+          "text": "عندنا Opening Tag وهي <p>، ومحتوى نصي، وClosing Tag وهي </p>. المجموعة كلها بتكوّن Paragraph Element."
+        },
+        {
+          "type": "heading",
+          "text": "Nested Elements"
+        },
+        {
+          "type": "code",
+          "code": "<p>\n  أنا بحب <strong>البرمجة</strong> جدًا.\n</p>"
+        },
+        {
+          "type": "paragraph",
+          "text": "عنصر strong موجود داخل p. ده اسمه Nesting. مهم العناصر تدخل جوا بعضها بشكل صحيح بدل ما Closing Tags تتلخبط."
+        },
+        {
+          "type": "heading",
+          "text": "Attributes"
+        },
+        {
+          "type": "code",
+          "code": "<a href=\"about.html\">عن المشروع</a>"
+        },
+        {
+          "type": "paragraph",
+          "text": "href اسم Attribute، وabout.html قيمتها. الـAttribute بتضيف معلومات للعنصر، وهنا بتحدد الرابط اللي هيتفتح."
+        },
+        {
+          "type": "heading",
+          "text": "Void Elements"
+        },
+        {
+          "type": "paragraph",
+          "text": "بعض عناصر HTML مش ليها محتوى داخلي ولا Closing Tag، زي img وbr وhr وinput وmeta. اسمها Void Elements."
+        },
+        {
+          "type": "code",
+          "code": "<img src=\"photo.png\" alt=\"صورة توضيحية\">\n<br>\n<hr>"
+        },
+        {
+          "type": "heading",
+          "text": "المتصفح بتصلّح بعض الأخطاء"
+        },
+        {
+          "type": "paragraph",
+          "text": "Browsers أحيانًا بتتعامل مع HTML غير مكتملة أو فيها أخطاء، وتحاول تبني الصفحة رغم المشكلة. لكن النتيجة مش دايمًا متوقعة، فلازم نكتب كود منظم وواضح."
+        },
+        {
+          "type": "heading",
+          "text": "قواعد عملية للكود النظيف"
+        },
+        {
+          "type": "list",
+          "items": [
+            "اكتب أسماء الـTags بحروف صغيرة lowercase لتوحيد الأسلوب.",
+            "حط قيم Attributes بين علامتي تنصيص.",
+            "اقفل العناصر اللي محتاجة Closing Tags.",
+            "استخدم Indentation عشان تفهم التداخل.",
+            "استخدم Elements مناسبة لمعنى المحتوى."
+          ]
+        },
+        {
+          "type": "note",
+          "title": "معلومة دقيقة",
+          "text": "HTML الحديثة مش بتشترط lowercase لكل أسماء العناصر، وبعض قيم Attributes ممكن تُكتب بدون علامات تنصيص في حالات معينة. لكن استخدام lowercase وQuotes أسلوب أنظف وأقل عرضة للأخطاء. وVoid Elements زي img مش محتاجة Closing Tag."
+        },
+        {
+          "type": "heading",
+          "text": "تجربة"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "اعمل Paragraph فيها strong وem.",
+            "ضيف رابط باستخدام href.",
+            "ضيف صورة باستخدام src وalt.",
+            "راجع التداخل وأماكن Closing Tags.",
+            "افتح الصفحة في Browser ولاحظ النتيجة."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "question": "في <a href=\"home.html\">Home</a>، كلمة href اسمها إيه؟",
+          "options": [
+            "Element",
+            "Attribute",
+            "Closing Tag",
+            "DOCTYPE"
+          ],
+          "correctIndex": 1,
+          "explanation": "href هي Attribute بتحدد وجهة الرابط."
+        },
+        {
+          "question": "أنهي عنصر من دول Void Element؟",
+          "options": [
+            "<p>",
+            "<strong>",
+            "<img>",
+            "<h1>"
+          ],
+          "correctIndex": 2,
+          "explanation": "img مش محتاجة Closing Tag."
+        },
+        {
+          "question": "ليه بنستخدم Indentation في HTML؟",
+          "options": [
+            "عشان تنظّم الكود وتوضح التداخل",
+            "عشان تزود سرعة الإنترنت",
+            "عشان تشغّل Python",
+            "عشان تمنع كل الأخطاء تلقائيًا"
+          ],
+          "correctIndex": 0,
+          "explanation": "Indentation بتساعد المطور يقرأ هيكل العناصر."
+        }
+      ]
+    },
+    "headings-and-paragraphs": {
+      "title": "2.5 — Headings, Paragraphs and Horizontal Rules",
+      "introduction": "تخيل صفحة أخبار كلها مكتوبة بنفس الحجم ومن غير فقرات. هتكون متعبة جدًا. HTML بتساعدنا نقسم المحتوى لعناوين وفقرات وأجزاء مفهومة.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Headings"
+        },
+        {
+          "type": "paragraph",
+          "text": "HTML بتوفر 6 مستويات للعناوين من h1 لحد h6. العناوين بتنظم المحتوى حسب أهميته وتسلسله، مش بس حسب حجمه."
+        },
+        {
+          "type": "code",
+          "code": "<h1>تعلم HTML</h1>\n<h2>العناصر الأساسية</h2>\n<h3>العناوين والفقرات</h3>\n<h4>ملاحظة فرعية</h4>\n<h5>تفصيل إضافي</h5>\n<h6>عنوان صغير</h6>"
+        },
+        {
+          "type": "heading",
+          "text": "Paragraphs"
+        },
+        {
+          "type": "code",
+          "code": "<p>دي أول فقرة في الصفحة.</p>\n<p>ودي فقرة تانية مستقلة.</p>"
+        },
+        {
+          "type": "paragraph",
+          "text": "عنصر p بيحدد فقرة. لو حطيت عدة مسافات أو سطور جديدة وسط النص في الكود، المتصفح غالبًا بتعرض المسافات المتتالية كمسافة واحدة في العرض العادي."
+        },
+        {
+          "type": "heading",
+          "text": "Line Break"
+        },
+        {
+          "type": "code",
+          "code": "<p>الاسم: أحمد<br>القسم: IT</p>"
+        },
+        {
+          "type": "paragraph",
+          "text": "br بتعمل Line Break داخل المحتوى. لكن متستخدمهاش بدل إنشاء Paragraphs أو بدل CSS عشان تضبط المسافات بين الأقسام."
+        },
+        {
+          "type": "heading",
+          "text": "Horizontal Rule"
+        },
+        {
+          "type": "code",
+          "code": "<h2>الفصل الأول</h2>\n<p>محتوى الفصل الأول.</p>\n<hr>\n<h2>الفصل الثاني</h2>\n<p>محتوى الفصل الثاني.</p>"
+        },
+        {
+          "type": "paragraph",
+          "text": "hr بتعبر عن فاصل موضوعي بين أجزاء المحتوى، وبتظهر عادة كخط أفقي في المتصفح."
+        },
+        {
+          "type": "heading",
+          "text": "جرب تعمل صفحة مقال"
+        },
+        {
+          "type": "code",
+          "code": "<h1>رحلتي في تعلم الويب</h1>\n<p>بدأت بتعلم HTML.</p>\n<h2>أول حاجة فهمتها</h2>\n<p>HTML بتنظم محتوى الصفحة.</p>\n<hr>\n<h2>الخطوة الجاية</h2>\n<p>هتعلم CSS.</p>"
+        },
+        {
+          "type": "note",
+          "title": "نصيحة تنظيم",
+          "text": "استخدم العناوين حسب التسلسل المنطقي. مثلًا h1 عنوان الصفحة الرئيسي، وh2 للأقسام، وh3 لعناوين فرعية جوا الأقسام."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "أنهي Element مناسبة لعنوان رئيسي؟",
+          "options": [
+            "<p>",
+            "<h1>",
+            "<hr>",
+            "<br>"
+          ],
+          "correctIndex": 1,
+          "explanation": "h1 عادة عنوان الصفحة الرئيسي."
+        },
+        {
+          "question": "أنهي Element بتحدد فقرة؟",
+          "options": [
+            "<p>",
+            "<img>",
+            "<table>",
+            "<a>"
+          ],
+          "correctIndex": 0,
+          "explanation": "p = Paragraph."
+        },
+        {
+          "question": "أنهي عنصر بيعبّر عن فاصل موضوعي؟",
+          "options": [
+            "<strong>",
+            "<span>",
+            "<hr>",
+            "<title>"
+          ],
+          "correctIndex": 2,
+          "explanation": "hr بتستخدم لفصل أجزاء المحتوى موضوعيًا."
+        }
+      ]
+    },
+    "formatting-and-styles": {
+      "title": "2.6 — Text Formatting and Inline Styles",
+      "introduction": "عايز تبرز كلمة مهمة أو تشطب سعرًا قديمًا أو تكتب رقمًا مرفوعًا؟ HTML فيها عناصر للمعاني دي. وكمان ممكن تجرب تغير اللون والحجم، بس لازم تعرف إمتى تستخدم CSS.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Formatting Elements"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Element",
+            "استخدامها"
+          ],
+          "rows": [
+            [
+              "<b>",
+              "لفت الانتباه للنص بدون إعطائه أهمية إضافية بالضرورة."
+            ],
+            [
+              "<strong>",
+              "نص له أهمية قوية."
+            ],
+            [
+              "<i>",
+              "نص مختلف في الأسلوب، زي مصطلح."
+            ],
+            [
+              "<em>",
+              "تأكيد أو تشديد في معنى النص."
+            ],
+            [
+              "<mark>",
+              "تمييز النص."
+            ],
+            [
+              "<small>",
+              "ملاحظات أو نص أصغر أهمية."
+            ],
+            [
+              "<del>",
+              "محتوى محذوف."
+            ],
+            [
+              "<ins>",
+              "محتوى مضاف."
+            ],
+            [
+              "<sub>",
+              "Subscript مثل الرموز الكيميائية."
+            ],
+            [
+              "<sup>",
+              "Superscript مثل الأسس."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "مثال واحد يجمع العناصر"
+        },
+        {
+          "type": "code",
+          "code": "<p>ده نص <strong>مهم جدًا</strong>.</p>\n<p>وده نص <em>بنأكد عليه</em>.</p>\n<p>راجع <mark>الجزء ده</mark>.</p>\n<p>السعر: <del>200</del> <ins>150</ins></p>\n<p>H<sub>2</sub>O</p>\n<p>2<sup>3</sup> = 8</p>"
+        },
+        {
+          "type": "heading",
+          "text": "strong ولا b؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "الاتنين ممكن يظهروا بخط سميك افتراضيًا، لكن strong بتوصف أهمية المحتوى، بينما b بتلفت الانتباه بصورة أسلوبية. الأفضل تختار العنصر حسب المعنى."
+        },
+        {
+          "type": "heading",
+          "text": "em ولا i؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "em بتعبر عن التشديد في معنى الكلام، أما i فممكن تُستخدم لتمييز مصطلح أو صوت مختلف. الشكل الافتراضي ممكن يكون Italic في الحالتين."
+        },
+        {
+          "type": "heading",
+          "text": "Inline Styles"
+        },
+        {
+          "type": "code",
+          "code": "<p style=\"color: purple;\">نص بنفسجي</p>\n<p style=\"font-size: 24px;\">نص أكبر</p>\n<p style=\"font-family: Arial;\">خط Arial</p>"
+        },
+        {
+          "type": "paragraph",
+          "text": "Attribute اسمها style بتسمح بكتابة CSS مباشرة على عنصر HTML. دي طريقة سريعة للتجربة، لكن لما الموقع يكبر الأفضل نفصل التنسيق في CSS مستقلة."
+        },
+        {
+          "type": "heading",
+          "text": "Background Color"
+        },
+        {
+          "type": "code",
+          "code": "<body style=\"background-color: lavender;\">\n  <h1>صفحتي</h1>\n  <p>خلفية بنفسجية فاتحة.</p>\n</body>"
+        },
+        {
+          "type": "heading",
+          "text": "ليه نفصل HTML عن CSS؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "HTML بتوصف المحتوى، وCSS بتتحكم في عرضه. فصلهم بيخلينا نغيّر تصميم صفحات كثيرة من مكان واحد، ونقلل تكرار التنسيقات."
+        },
+        {
+          "type": "note",
+          "title": "جرب بنفسك",
+          "text": "اعمل صفحة منتج فيها اسم وسعر قديم وسعر جديد. استخدم strong وdel وins. وبعدها غير لون العنوان باستخدام style، وشوف الفرق."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "أنهي Element بتوصف نص له أهمية قوية؟",
+          "options": [
+            "<strong>",
+            "<small>",
+            "<br>",
+            "<hr>"
+          ],
+          "correctIndex": 0,
+          "explanation": "strong بتعبّر عن أهمية قوية."
+        },
+        {
+          "question": "تكتب H2O بالرقم السفلي باستخدام أنهي Element؟",
+          "options": [
+            "<sup>",
+            "<sub>",
+            "<del>",
+            "<mark>"
+          ],
+          "correctIndex": 1,
+          "explanation": "sub = Subscript."
+        },
+        {
+          "question": "أنهي Attribute بتسمح بإضافة CSS على نفس العنصر؟",
+          "options": [
+            "href",
+            "src",
+            "alt",
+            "style"
+          ],
+          "correctIndex": 3,
+          "explanation": "style بتسمح بكتابة Inline CSS."
+        }
+      ]
+    },
+    "entities-and-comments": {
+      "title": "2.7 — Special Characters and HTML Comments",
+      "introduction": "عايز تكتب <h1> كنص في الصفحة، لكن المتصفح بتفهمه على إنه Tag؟ أو تسيب ملاحظة في الكود من غير ما تظهر للمستخدم؟ هنا هنستخدم Entities وComments.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "ليه بعض الرموز محتاجة طريقة خاصة؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "HTML بتستخدم رموز زي < و> في كتابة الـTags. لو عايز تظهرهم كنص عادي، الأفضل تكتب Character References مناسبة عشان المتصفح ما تفسرش الكلام كـMarkup."
+        },
+        {
+          "type": "heading",
+          "text": "HTML Entities"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Entity",
+            "النتيجة"
+          ],
+          "rows": [
+            [
+              "&lt;",
+              "<"
+            ],
+            [
+              "&gt;",
+              ">"
+            ],
+            [
+              "&amp;",
+              "&"
+            ],
+            [
+              "&quot;",
+              "\""
+            ],
+            [
+              "&copy;",
+              "©"
+            ],
+            [
+              "&euro;",
+              "€"
+            ],
+            [
+              "&nbsp;",
+              "مسافة غير قابلة للفصل"
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "مثال"
+        },
+        {
+          "type": "code",
+          "code": "<p>HTML Tag: &lt;h1&gt;</p>\n<p>5 &gt; 3</p>\n<p>Tom &amp; Jerry</p>\n<p>&copy; TechAtlas</p>"
+        },
+        {
+          "type": "paragraph",
+          "text": "الكود هيعرض رموز < و> و& و© كنص. مثلًا &lt;h1&gt; هتظهر للمستخدم على شكل <h1> بدل ما المتصفح تعتبرها عنصر عنوان."
+        },
+        {
+          "type": "heading",
+          "text": "HTML Comments"
+        },
+        {
+          "type": "code",
+          "code": "<!-- دي ملاحظة للمطور -->\n<h1>أهلًا!</h1>"
+        },
+        {
+          "type": "paragraph",
+          "text": "الـComment مش بتظهر كنص داخل الصفحة، لكنها بتفضل موجودة في Source Code ويمكن لأي شخص يقرأ المصدر يشوفها."
+        },
+        {
+          "type": "heading",
+          "text": "إمتى تستخدم Comments؟"
+        },
+        {
+          "type": "list",
+          "items": [
+            "لتوضيح وظيفة جزء من الكود.",
+            "لتقسيم ملف طويل إلى أقسام.",
+            "لترك ملاحظة تطوير غير حساسة.",
+            "للتجربة المؤقتة أثناء كتابة الصفحة."
+          ]
+        },
+        {
+          "type": "note",
+          "title": "مهم للأمان",
+          "text": "متكتبش Passwords أو API Keys أو بيانات خاصة داخل HTML Comments؛ لأن المستخدم يقدر يشوف مصدر الصفحة حتى لو الـComment مش ظاهرة."
+        },
+        {
+          "type": "heading",
+          "text": "جرب بنفسك"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "اكتب Paragraph فيها علامة < باستخدام &lt;.",
+            "اكتب علامة > باستخدام &gt;.",
+            "أضف Comment قبل عنوان الصفحة.",
+            "افتح الصفحة وشوف إن الـComment مش ظاهرة.",
+            "افتح View Page Source وشوف مكان الـComment."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "question": "أنهي Entity بتعرض علامة < ؟",
+          "options": [
+            "&gt;",
+            "&amp;",
+            "&lt;",
+            "&copy;"
+          ],
+          "correctIndex": 2,
+          "explanation": "&lt; بتعرض علامة أقل من."
+        },
+        {
+          "question": "أنهي Entity بتعرض علامة & ؟",
+          "options": [
+            "&amp;",
+            "&quot;",
+            "&nbsp;",
+            "&euro;"
+          ],
+          "correctIndex": 0,
+          "explanation": "&amp; بتمثل علامة Ampersand."
+        },
+        {
+          "question": "هل HTML Comments سرية عن المستخدم؟",
+          "options": [
+            "أيوه دائمًا",
+            "لأ، ممكن تظهر في Source Code",
+            "بتتشفر تلقائيًا",
+            "بتتحذف من السيرفر دائمًا"
+          ],
+          "correctIndex": 1,
+          "explanation": "Comments مش ظاهرة في الصفحة، لكنها ممكن تُقرأ في المصدر."
+        }
+      ]
+    },
+    "links-and-paths": {
+      "title": "2.8 — Links, Absolute and Relative Paths",
+      "introduction": "إزاي تخلي المستخدم يضغط على كلمة وينتقل لصفحة تانية؟ وإيه الفرق بين رابط يبدأ بـhttps ورابط فيه اسم ملف فقط؟",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "عنصر a"
+        },
+        {
+          "type": "code",
+          "code": "<a href=\"about.html\">عن المشروع</a>"
+        },
+        {
+          "type": "paragraph",
+          "text": "a اختصار Anchor. وhref بتحدد عنوان الوجهة. النص الموجود بين Opening وClosing Tags هو الجزء اللي المستخدم يقدر يضغط عليه."
+        },
+        {
+          "type": "heading",
+          "text": "Absolute URL"
+        },
+        {
+          "type": "code",
+          "code": "<a href=\"https://example.com\">افتح الموقع</a>"
+        },
+        {
+          "type": "paragraph",
+          "text": "Absolute URL بتحتوي عنوانًا كاملًا، زي Scheme وHost. ممكن تشير لمورد موجود على موقع مختلف."
+        },
+        {
+          "type": "heading",
+          "text": "Relative URL"
+        },
+        {
+          "type": "code",
+          "code": "<a href=\"about.html\">صفحة عن المشروع</a>"
+        },
+        {
+          "type": "paragraph",
+          "text": "Relative URL بتتفسر بالنسبة إلى عنوان الصفحة أو Base URL الحالية. لو index.html وabout.html في نفس الفولدر، الرابط ده يقدر ينقلك من الأولى للتانية."
+        },
+        {
+          "type": "heading",
+          "text": "افهم المسارات"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Path",
+            "معناها"
+          ],
+          "rows": [
+            [
+              "about.html",
+              "ملف بجانب الصفحة الحالية."
+            ],
+            [
+              "pages/about.html",
+              "ملف داخل فولدر pages."
+            ],
+            [
+              "../index.html",
+              "ملف في الفولدر الأب."
+            ],
+            [
+              "/courses",
+              "مسار من جذر الموقع أو Origin."
+            ],
+            [
+              "#contact",
+              "الانتقال إلى عنصر في نفس الصفحة عند وجود المعرف المناسب."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "روابط داخل نفس الصفحة"
+        },
+        {
+          "type": "code",
+          "code": "<a href=\"#contact\">تواصل معنا</a>\n\n<section id=\"contact\">\n  <h2>التواصل</h2>\n</section>"
+        },
+        {
+          "type": "heading",
+          "text": "اعمل صفحتين"
+        },
+        {
+          "type": "code",
+          "code": "html-lab/\n  page1.html\n  page2.html"
+        },
+        {
+          "type": "heading",
+          "text": "page1.html"
+        },
+        {
+          "type": "code",
+          "code": "<h1>الصفحة الأولى</h1>\n<a href=\"page2.html\">روح للصفحة التانية</a>"
+        },
+        {
+          "type": "heading",
+          "text": "page2.html"
+        },
+        {
+          "type": "code",
+          "code": "<h1>الصفحة الثانية</h1>\n<a href=\"page1.html\">ارجع للأولى</a>"
+        },
+        {
+          "type": "example",
+          "title": "جرب",
+          "text": "شغّل السيرفر المحلي وافتح page1.html، واضغط الرابط. بعدها ارجع باستخدام رابط الصفحة الثانية. لو الملف مش موجود في المسار المكتوب، ممكن تحصل على 404."
+        },
+        {
+          "type": "note",
+          "title": "نصيحة",
+          "text": "متفترضش إن كل رابط Relative بيبدأ من جذر المشروع. مكان الملف الحالي مهم، وده سبب شائع جدًا لمشكلات الصور وروابط الصفحات."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "أنهي Attribute بتحدد وجهة الرابط؟",
+          "options": [
+            "src",
+            "alt",
+            "href",
+            "style"
+          ],
+          "correctIndex": 2,
+          "explanation": "href هي وجهة Anchor Link."
+        },
+        {
+          "question": "لو الملفين جنب بعض، أنهي رابط مناسب لفتح about.html؟",
+          "options": [
+            "href=\"about.html\"",
+            "src=\"about.html\"",
+            "alt=\"about.html\"",
+            "type=\"about.html\""
+          ],
+          "correctIndex": 0,
+          "explanation": "Relative Path باسم الملف تكفي لو الاتنين في نفس المجلد."
+        },
+        {
+          "question": "في Relative Path، ../ معناها إيه؟",
+          "options": [
+            "الصفحة نفسها",
+            "الفولدر الأب",
+            "دومين جديد",
+            "حذف الملف"
+          ],
+          "correctIndex": 1,
+          "explanation": "../ بترجع مستوى واحد للأعلى في المسار."
+        }
+      ]
+    },
+    "html-images": {
+      "title": "2.9 — Images and Clickable Images",
+      "introduction": "عايز تضيف صورة لصفحتك؟ الموضوع مش مجرد اسم الصورة. لازم تفهم src وalt ومسار الملف، وإزاي تخلي الصورة نفسها رابطًا قابلًا للضغط.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "عنصر img"
+        },
+        {
+          "type": "code",
+          "code": "<img src=\"photo.png\" alt=\"منظر طبيعي\">"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Attribute",
+            "وظيفتها"
+          ],
+          "rows": [
+            [
+              "src",
+              "مسار ملف الصورة."
+            ],
+            [
+              "alt",
+              "وصف نصي بديل للصورة عند الحاجة."
+            ],
+            [
+              "width",
+              "العرض."
+            ],
+            [
+              "height",
+              "الارتفاع."
+            ],
+            [
+              "loading",
+              "ممكن تستخدم lazy لتأجيل تحميل بعض الصور."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "الصورة مش بتظهر؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "أشهر سبب هو إن src بتشير لمسار غلط. المتصفح بتحاول تجيب الملف، ولما مش بتلاقيه ممكن تظهر علامة صورة مكسورة مع النص البديل."
+        },
+        {
+          "type": "heading",
+          "text": "مثال فولدر"
+        },
+        {
+          "type": "code",
+          "code": "html-lab/\n  index.html\n  images/\n    photo.png"
+        },
+        {
+          "type": "code",
+          "code": "<img src=\"images/photo.png\" alt=\"صورة من الرحلة\" width=\"300\">"
+        },
+        {
+          "type": "heading",
+          "text": "إزاي تخلي الصورة رابط؟"
+        },
+        {
+          "type": "code",
+          "code": "<a href=\"about.html\">\n  <img src=\"images/photo.png\" alt=\"افتح صفحة عن المشروع\" width=\"180\">\n</a>"
+        },
+        {
+          "type": "paragraph",
+          "text": "إحنا حطينا img جوه a، فبقت الصورة نفسها قابلة للضغط. النص البديل هنا بيوضح وظيفة الرابط."
+        },
+        {
+          "type": "heading",
+          "text": "ليه alt مهمة؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "alt بتساعد المستخدمين اللي بيعتمدوا على Screen Readers على فهم المحتوى أو وظيفة الصورة. لو الصورة للزينة فقط ومش بتضيف معنى، ممكن تستخدم alt فاضية حسب السياق."
+        },
+        {
+          "type": "heading",
+          "text": "جرب بنفسك"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "اعمل فولدر images داخل html-lab.",
+            "حط صورة باسم photo.png.",
+            "أضفها باستخدام img.",
+            "غيّر width ولاحظ الحجم.",
+            "غيّر src لمسار غلط مؤقتًا وشوف النتيجة.",
+            "ارجع للمسار الصحيح.",
+            "حط الصورة داخل رابط a."
+          ]
+        },
+        {
+          "type": "note",
+          "title": "تذكير مهم",
+          "text": "متكتبش امتداد PNG لو الملف الحقيقي JPG أو WebP. لازم اسم الملف والمسار والامتداد يطابقوا المورد الموجود."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "أنهي Attribute بتحدد مسار الصورة؟",
+          "options": [
+            "href",
+            "src",
+            "alt",
+            "id"
+          ],
+          "correctIndex": 1,
+          "explanation": "src بتحدد عنوان الصورة."
+        },
+        {
+          "question": "ليه alt مهمة؟",
+          "options": [
+            "بتزود حجم الصورة",
+            "بتشغّل Python",
+            "بتوفر وصفًا بديلًا مناسبًا",
+            "بتغير اسم الملف"
+          ],
+          "correctIndex": 2,
+          "explanation": "alt بتساعد في الوصول للمحتوى وفهم الصورة."
+        },
+        {
+          "question": "إزاي تخلي صورة قابلة للضغط؟",
+          "options": [
+            "تحط img داخل a",
+            "تحط a داخل title",
+            "تستخدم hr",
+            "تمسح src"
+          ],
+          "correctIndex": 0,
+          "explanation": "Anchor ممكن تحتوي على Image فتكون الصورة جزءًا من الرابط."
+        }
+      ]
+    },
+    "html-lists": {
+      "title": "2.10 — Ordered and Unordered Lists",
+      "introduction": "تخيل قائمة مشتريات، وخطوات وصفة، وقائمة مواد دراسية. هل المفروض نستخدم نفس نوع القائمة في الحالات التلاتة؟ HTML بتوفر أنواع مختلفة حسب المعنى.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Unordered List — ul"
+        },
+        {
+          "type": "paragraph",
+          "text": "ul بتستخدم لما العناصر مجموعة، والترتيب مش جزء أساسي من المعنى. كل عنصر بيتكتب داخل li."
+        },
+        {
+          "type": "code",
+          "code": "<h2>مواد بتعلمها</h2>\n<ul>\n  <li>HTML</li>\n  <li>CSS</li>\n  <li>JavaScript</li>\n</ul>"
+        },
+        {
+          "type": "heading",
+          "text": "Ordered List — ol"
+        },
+        {
+          "type": "paragraph",
+          "text": "ol بتستخدم لما ترتيب العناصر مهم، زي خطوات تنفيذ تجربة."
+        },
+        {
+          "type": "code",
+          "code": "<h2>خطوات البداية</h2>\n<ol>\n  <li>افتح VS Code.</li>\n  <li>اعمل index.html.</li>\n  <li>اكتب الكود.</li>\n  <li>افتح الصفحة.</li>\n</ol>"
+        },
+        {
+          "type": "heading",
+          "text": "Nested Lists"
+        },
+        {
+          "type": "code",
+          "code": "<ul>\n  <li>Frontend\n    <ul>\n      <li>HTML</li>\n      <li>CSS</li>\n    </ul>\n  </li>\n  <li>Backend\n    <ul>\n      <li>Python</li>\n      <li>Django</li>\n    </ul>\n  </li>\n</ul>"
+        },
+        {
+          "type": "heading",
+          "text": "List فيها روابط"
+        },
+        {
+          "type": "code",
+          "code": "<ul>\n  <li><a href=\"index.html\">الرئيسية</a></li>\n  <li><a href=\"about.html\">عن المشروع</a></li>\n</ul>"
+        },
+        {
+          "type": "heading",
+          "text": "ul ولا ol؟"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "استخدم ul",
+            "استخدم ol"
+          ],
+          "rows": [
+            [
+              "قائمة مواد متاحة.",
+              "خطوات إنشاء صفحة."
+            ],
+            [
+              "أسماء أعضاء فريق.",
+              "تعليمات لازم تتنفذ بالترتيب."
+            ],
+            [
+              "روابط تنقل.",
+              "ترتيب مراحل مشروع."
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "title": "جرب",
+          "text": "اعمل قائمة فيها 3 مجالات تقنية، وتحت كل مجال List فرعية فيها المواد المناسبة ليه."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "أنهي Element بتعمل قائمة غير مرتبة؟",
+          "options": [
+            "<ol>",
+            "<ul>",
+            "<table>",
+            "<p>"
+          ],
+          "correctIndex": 1,
+          "explanation": "ul = Unordered List."
+        },
+        {
+          "question": "أنهي Element بتحدد List Item؟",
+          "options": [
+            "<li>",
+            "<tr>",
+            "<th>",
+            "<hr>"
+          ],
+          "correctIndex": 0,
+          "explanation": "li بتحدد عنصرًا داخل قائمة."
+        },
+        {
+          "question": "لو ترتيب الخطوات مهم، تستخدم إيه؟",
+          "options": [
+            "<img>",
+            "<ul>",
+            "<ol>",
+            "<meta>"
+          ],
+          "correctIndex": 2,
+          "explanation": "ol = Ordered List."
+        }
+      ]
+    },
+    "html-tables": {
+      "title": "2.11 — Build Tables with HTML",
+      "introduction": "عندك بيانات درجات أو أسعار أو مقارنة بين تقنيات؟ بدل ما تكتبها في فقرات طويلة، ممكن تنظمها في جدول واضح.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Table Structure"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Element",
+            "وظيفتها"
+          ],
+          "rows": [
+            [
+              "<table>",
+              "بداية الجدول."
+            ],
+            [
+              "<tr>",
+              "Table Row."
+            ],
+            [
+              "<th>",
+              "Header Cell."
+            ],
+            [
+              "<td>",
+              "Data Cell."
+            ],
+            [
+              "<thead>",
+              "تجميع صفوف رأس الجدول."
+            ],
+            [
+              "<tbody>",
+              "تجميع صفوف البيانات."
+            ],
+            [
+              "<caption>",
+              "عنوان وصفي للجدول."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "جدول مواد"
+        },
+        {
+          "type": "code",
+          "code": "<table>\n  <caption>المواد التقنية</caption>\n  <thead>\n    <tr>\n      <th scope=\"col\">المادة</th>\n      <th scope=\"col\">اللغة</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td>Web Technology</td>\n      <td>HTML</td>\n    </tr>\n    <tr>\n      <td>Data Structures</td>\n      <td>C++</td>\n    </tr>\n  </tbody>\n</table>"
+        },
+        {
+          "type": "heading",
+          "text": "إزاي المتصفح بتفهم الجدول؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "كل tr بتبدأ صفًا جديدًا. جوا الصف، th بتحدد خلية عنوان، وtd بتحدد خلية بيانات. ترتيب الخلايا بيساعد على تكوين الأعمدة."
+        },
+        {
+          "type": "heading",
+          "text": "ليه th مختلفة عن td؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "th بتدي معنى إن الخلية Header مرتبطة بصف أو عمود، وده مهم لفهم البيانات وإمكانية الوصول. ممكن نستخدم scope=\"col\" لو العنوان يخص عمودًا."
+        },
+        {
+          "type": "heading",
+          "text": "هل الجدول ليه حدود تلقائيًا؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "مش لازم يظهر بحدود واضحة افتراضيًا. HTML بتعمل الهيكل، وCSS بتضيف Borders ومسافات وألوان وأسلوب عرض."
+        },
+        {
+          "type": "heading",
+          "text": "ممنوع تستخدم Table لكل حاجة"
+        },
+        {
+          "type": "paragraph",
+          "text": "Tables مناسبة للبيانات الجدولية، مش لتقسيم تصميم الصفحة الرئيسية إلى أعمدة. للتخطيط العام بنستخدم CSS Layout زي Grid وFlexbox."
+        },
+        {
+          "type": "heading",
+          "text": "تحدي"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "اعمل جدول فيه اسم المادة والمدة والمستوى.",
+            "ضيف 3 صفوف بيانات.",
+            "استخدم caption.",
+            "خلي أول صف داخل thead.",
+            "اعرض الجدول وشوف ترتيب الأعمدة."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "question": "أنهي Element بتحدد صفًا داخل Table؟",
+          "options": [
+            "<td>",
+            "<tr>",
+            "<th>",
+            "<li>"
+          ],
+          "correctIndex": 1,
+          "explanation": "tr = Table Row."
+        },
+        {
+          "question": "أنهي Element بتحدد خلية عنوان؟",
+          "options": [
+            "<th>",
+            "<td>",
+            "<p>",
+            "<a>"
+          ],
+          "correctIndex": 0,
+          "explanation": "th = Table Header Cell."
+        },
+        {
+          "question": "الأفضل نستخدم Table في إيه؟",
+          "options": [
+            "تخطيط الصفحة كلها",
+            "عرض صور الخلفية",
+            "البيانات الجدولية",
+            "تشغيل JavaScript"
+          ],
+          "correctIndex": 2,
+          "explanation": "Tables مناسبة للبيانات ذات الصفوف والأعمدة."
+        }
+      ]
+    },
+    "html5-inputs": {
+      "title": "2.12 — HTML5 Forms and Input Types",
+      "introduction": "عايز المستخدم يدخل بريده أو يختار تاريخًا أو لونًا أو رقمًا من Slider؟ HTML5 فيها Input Types بتساعد على بناء Forms مناسبة لنوع البيانات.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Form يعني إيه؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "Form هي مجموعة عناصر بتسمح للمستخدم يدخل بيانات. ممكن تحتوي على Inputs وLabels وأزرار، وبعدها التطبيق يتعامل مع القيم حسب تصميمه."
+        },
+        {
+          "type": "heading",
+          "text": "أشهر أنواع Input"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Type",
+            "الاستخدام"
+          ],
+          "rows": [
+            [
+              "text",
+              "نص عادي."
+            ],
+            [
+              "email",
+              "عنوان بريد إلكتروني."
+            ],
+            [
+              "date",
+              "اختيار تاريخ."
+            ],
+            [
+              "time",
+              "اختيار وقت."
+            ],
+            [
+              "color",
+              "اختيار لون."
+            ],
+            [
+              "range",
+              "اختيار قيمة من مدى."
+            ],
+            [
+              "number",
+              "إدخال قيمة رقمية."
+            ],
+            [
+              "password",
+              "إخفاء عرض الحروف أثناء الإدخال."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Form كاملة للتجربة"
+        },
+        {
+          "type": "code",
+          "code": "<form>\n  <label for=\"name\">الاسم:</label>\n  <input id=\"name\" name=\"name\" type=\"text\" required>\n\n  <label for=\"email\">البريد:</label>\n  <input id=\"email\" name=\"email\" type=\"email\" required>\n\n  <label for=\"date\">التاريخ:</label>\n  <input id=\"date\" name=\"date\" type=\"date\">\n\n  <label for=\"color\">اختار لون:</label>\n  <input id=\"color\" name=\"color\" type=\"color\">\n\n  <label for=\"level\">مستوى الصعوبة:</label>\n  <input id=\"level\" name=\"level\" type=\"range\" min=\"1\" max=\"10\">\n\n  <button type=\"submit\">إرسال</button>\n</form>"
+        },
+        {
+          "type": "heading",
+          "text": "Label وInput"
+        },
+        {
+          "type": "paragraph",
+          "text": "label بتشرح وظيفة الحقل. Attribute اسمها for بتربط الـLabel بالـInput لما قيمتها تساوي id الخاصة بالحقل. ده بيساعد المستخدمين ويخلي الضغط على الـLabel ينقل التركيز للحقل."
+        },
+        {
+          "type": "heading",
+          "text": "required"
+        },
+        {
+          "type": "paragraph",
+          "text": "required بتطلب وجود قيمة قبل إرسال Form في حالات مناسبة. وtype=\"email\" ممكن يفعّل Browser Validation لشكل البريد."
+        },
+        {
+          "type": "heading",
+          "text": "هل Form هتحفظ البيانات تلقائيًا؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "لأ. Form بتجمع مدخلات المستخدم، لكن حفظ البيانات أو إرسالها لخدمة معينة يحتاج منطقًا مناسبًا في JavaScript أو Server، حسب التطبيق."
+        },
+        {
+          "type": "heading",
+          "text": "جرب بنفسك"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "انسخ Form في صفحة HTML.",
+            "افتحها في المتصفح.",
+            "اضغط على Email Input وجرب تكتب نصًا مش بريدًا.",
+            "اضغط Submit ولاحظ Browser Validation.",
+            "جرب Color Picker.",
+            "حرك Range Slider ولاحظ تغيير القيمة."
+          ]
+        },
+        {
+          "type": "note",
+          "title": "التحقق في المتصفح مش حماية كافية",
+          "text": "Client-Side Validation بتساعد تجربة المستخدم، لكن لو فيه Server بتستقبل بيانات، لازم تعمل Validation وصلاحيات على السيرفر نفسه. ومتستخدمش Form تجريبية لجمع بيانات خاصة من أشخاص حقيقيين."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "أنهي Input Type مناسبة للبريد الإلكتروني؟",
+          "options": [
+            "text",
+            "email",
+            "range",
+            "color"
+          ],
+          "correctIndex": 1,
+          "explanation": "type=\"email\" مناسبة لإدخال البريد الإلكتروني."
+        },
+        {
+          "question": "أنهي Input Type بتسمح باختيار لون؟",
+          "options": [
+            "date",
+            "password",
+            "color",
+            "number"
+          ],
+          "correctIndex": 2,
+          "explanation": "type=\"color\" بتوفر واجهة لاختيار الألوان حسب المتصفح."
+        },
+        {
+          "question": "for في label المفروض تطابق إيه؟",
+          "options": [
+            "id الخاصة بالـInput",
+            "اسم ملف CSS",
+            "عنوان السيرفر",
+            "اسم المتصفح"
+          ],
+          "correctIndex": 0,
+          "explanation": "for بتربط Label بـInput عن طريق id."
+        },
+        {
+          "question": "هل Browser Validation تغني عن Server Validation؟",
+          "options": [
+            "أيوه",
+            "لو الموقع صغير بس",
+            "لو فيه HTML فقط",
+            "لأ"
+          ],
+          "correctIndex": 3,
+          "explanation": "التحقق على السيرفر ضروري في التطبيقات اللي بتستقبل بيانات."
+        }
+      ]
+    },
+    "web-storage": {
+      "title": "2.13 — Local Storage and Session Storage",
+      "introduction": "عملت Dark Mode، وقفلت المتصفح، ورجعت لقيت الموقع فاكر اختيارك. إزاي ده حصل من غير حساب ومن غير Database على السيرفر؟",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Web Storage"
+        },
+        {
+          "type": "paragraph",
+          "text": "Web Storage API بتسمح لـJavaScript تحفظ بيانات بسيطة داخل المتصفح على هيئة Key-Value Pairs. من أشهر أنواعها localStorage وsessionStorage."
+        },
+        {
+          "type": "heading",
+          "text": "Local Storage"
+        },
+        {
+          "type": "paragraph",
+          "text": "localStorage بتحتفظ بالبيانات عبر جلسات المتصفح في نفس الـOrigin، لحد ما يتم حذفها أو مسح بيانات الموقع أو يتدخل المتصفح وفق ظروف التخزين."
+        },
+        {
+          "type": "heading",
+          "text": "جرب Local Storage"
+        },
+        {
+          "type": "code",
+          "code": "localStorage.setItem(\"theme\", \"dark\");\n\nconst theme = localStorage.getItem(\"theme\");\n\nconsole.log(theme);"
+        },
+        {
+          "type": "example",
+          "title": "هتشوف إيه؟",
+          "text": "أول سطر بيحفظ قيمة dark تحت اسم theme. السطر الثاني بيقرأها، والثالث بيطبع dark في Console. ولو عملت Refresh، غالبًا القيمة هتفضل محفوظة."
+        },
+        {
+          "type": "heading",
+          "text": "Session Storage"
+        },
+        {
+          "type": "paragraph",
+          "text": "sessionStorage شبيهة بـlocalStorage، لكن نطاقها مرتبط بالـOrigin وPage Session الخاصة بالـTab. بياناتها عادة بتختفي بعد انتهاء جلسة الـTab."
+        },
+        {
+          "type": "code",
+          "code": "sessionStorage.setItem(\"currentStep\", \"2\");\n\nconst step = sessionStorage.getItem(\"currentStep\");\n\nconsole.log(step);"
+        },
+        {
+          "type": "heading",
+          "text": "Local vs Session Storage"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "localStorage",
+            "sessionStorage"
+          ],
+          "rows": [
+            [
+              "تستمر عبر جلسات المتصفح عادة.",
+              "مرتبطة بجلسة Tab."
+            ],
+            [
+              "مناسبة لتفضيلات محلية وتقدم المستخدم.",
+              "مناسبة لحالة مؤقتة داخل Tab."
+            ],
+            [
+              "تُشارك بين صفحات نفس Origin وفق قواعد التخزين.",
+              "منفصلة عادة بين Tabs مختلفة."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "إزالة البيانات"
+        },
+        {
+          "type": "code",
+          "code": "localStorage.removeItem(\"theme\");\n\nsessionStorage.removeItem(\"currentStep\");"
+        },
+        {
+          "type": "heading",
+          "text": "Cookies vs Web Storage"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Cookies",
+            "Web Storage"
+          ],
+          "rows": [
+            [
+              "ممكن تُرسل مع HTTP Requests حسب شروطها.",
+              "مش بتتبعت تلقائيًا في HTTP Requests."
+            ],
+            [
+              "قد تستخدم مع Sessions على السيرفر.",
+              "مناسبة للبيانات المحلية المرتبطة بالمتصفح."
+            ],
+            [
+              "لها Attributes زي Secure وHttpOnly.",
+              "يمكن قراءتها بوساطة JavaScript المصرح لها في نفس الـOrigin."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "مثال TechAtlas"
+        },
+        {
+          "type": "paragraph",
+          "text": "موقع تعليمي ممكن يستخدم localStorage عشان يحفظ الدروس اللي خلصتها، أو آخر Theme اخترتها. لكن ده مش حسابًا مركزيًا ولا مزامنة بين أجهزة مختلفة."
+        },
+        {
+          "type": "heading",
+          "text": "تجربة"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "افتح صفحة تجريبية باستخدام Local Server.",
+            "افتح Console.",
+            "نفّذ setItem عشان تحفظ قيمة بسيطة.",
+            "نفّذ getItem واقرأ القيمة.",
+            "اعمل Refresh وجرب تقرأها تاني.",
+            "افتح Application ثم Local Storage لمشاهدة القيمة.",
+            "احذف القيمة باستخدام removeItem."
+          ]
+        },
+        {
+          "type": "note",
+          "title": "أمان Web Storage",
+          "text": "متخزنش Passwords أو Secrets أو Session Tokens حساسة في localStorage باعتبارها خزنة آمنة. البيانات قد تكون متاحة لأي JavaScript قادرة على التنفيذ في نفس الـOrigin. وحدود المساحة بتختلف حسب المتصفح."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "أنهي دالة بتحفظ قيمة في localStorage؟",
+          "options": [
+            "setItem()",
+            "push()",
+            "appendChild()",
+            "fetch()"
+          ],
+          "correctIndex": 0,
+          "explanation": "setItem بتضيف أو تحدث Key-Value Pair."
+        },
+        {
+          "question": "أنهي Storage غالبًا بتستمر بعد إغلاق المتصفح وفتحه؟",
+          "options": [
+            "sessionStorage",
+            "localStorage",
+            "متغير عادي داخل Function",
+            "Console Log"
+          ],
+          "correctIndex": 1,
+          "explanation": "localStorage مصممة للاحتفاظ بالبيانات عبر جلسات المتصفح."
+        },
+        {
+          "question": "هل localStorage بتتبعت تلقائيًا مع HTTP Requests؟",
+          "options": [
+            "أيوه دائمًا",
+            "مع الصور فقط",
+            "لأ",
+            "مع CSS فقط"
+          ],
+          "correctIndex": 2,
+          "explanation": "Web Storage مش بتُرسل تلقائيًا مثل Cookies المناسبة."
+        }
+      ]
+    },
+    "offline-web": {
+      "title": "2.14 — Offline Web and Application Caching",
+      "introduction": "هل ممكن تفتح موقع من غير إنترنت؟ أحيانًا أيوه، لو الموقع متصمم إنه يحتفظ بالملفات المطلوبة للاستخدام Offline. بس فيه فرق بين التقنيات القديمة والحلول الحديثة.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Offline Web"
+        },
+        {
+          "type": "paragraph",
+          "text": "Offline Web معناها إن بعض صفحات أو وظائف الموقع تقدر تستمر حتى لو الاتصال بالإنترنت اتقطع. ده بيحتاج تحضير مسبق وتخزين الموارد اللي الصفحة محتاجاها."
+        },
+        {
+          "type": "heading",
+          "text": "ليه نحتاج Offline Support؟"
+        },
+        {
+          "type": "list",
+          "items": [
+            "المستخدم يقدر يقرأ محتوى سبق تحميله بدون إنترنت.",
+            "تقليل الحاجة لإعادة تنزيل ملفات.",
+            "تحسين سرعة الوصول لبعض الموارد.",
+            "استمرار بعض الوظائف أثناء انقطاع الاتصال."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Application Cache — AppCache"
+        },
+        {
+          "type": "paragraph",
+          "text": "Application Cache كانت آلية قديمة في HTML5 لتحديد ملفات التطبيق المطلوب تخزينها للاستخدام دون اتصال. كانت تعتمد على Cache Manifest، لكنها بقت تقنية Deprecated واتشال دعمها من متصفحات حديثة."
+        },
+        {
+          "type": "heading",
+          "text": "إيه البديل الحديث؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "Service Workers مع Cache API من التقنيات المستخدمة حاليًا لبناء Offline Experiences. الـService Worker تقدر تتدخل في بعض Network Requests وتقدم ملفات محفوظة مسبقًا حسب تصميم التطبيق."
+        },
+        {
+          "type": "heading",
+          "text": "Cache API vs Local Storage"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Cache API",
+            "localStorage"
+          ],
+          "rows": [
+            [
+              "تخزين Request وResponse Objects.",
+              "تخزين Key-Value Strings."
+            ],
+            [
+              "مناسبة لحفظ موارد الشبكة.",
+              "مناسبة لتفضيلات وبيانات نصية صغيرة."
+            ],
+            [
+              "تُستخدم مع Service Workers في تطبيقات Offline.",
+              "مش آلية لإدارة طلبات Offline تلقائيًا."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "تخيل منصة تعليمية Offline"
+        },
+        {
+          "type": "example",
+          "title": "Student Offline Scenario",
+          "text": "طالب فتح درس HTML وهو متصل بالإنترنت. التطبيق جهز ملفات الصفحة والشرح للتخزين المحلي باستخدام تصميم Offline مناسب. لما الاتصال يفصل، التطبيق ممكن تعرض نسخة محفوظة من الدرس، لكن أي محتوى جديد غير مخزن هيحتاج اتصال."
+        },
+        {
+          "type": "heading",
+          "text": "هل كل موقع يشتغل Offline تلقائيًا؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "لأ. مجرد إنك فتحت الصفحة مرة مش ضمان إنها هتشتغل من غير إنترنت. لازم التطبيق يتصمم ويختبر سلوك الـCaching وفشل الشبكة."
+        },
+        {
+          "type": "note",
+          "title": "معلومة مهمة",
+          "text": "Application Cache موضوع تاريخي مفيد لفهم تطور الويب، لكن متستخدمهاش في مشروع جديد. ولو هتتعلم Service Workers، اعرف إنها تحتاج عادة Secure Context مثل HTTPS، مع السماح بـlocalhost أثناء التطوير."
+        },
+        {
+          "type": "heading",
+          "text": "إيه اللي اتعلمناه؟"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Offline Support محتاجة تجهيزًا مسبقًا.",
+            "AppCache تقنية قديمة ومتوقفة.",
+            "Service Workers وCache API من الحلول الحديثة.",
+            "Web Storage مختلفة عن Cache API.",
+            "مش كل الموارد تقدر تفتح Offline تلقائيًا."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "question": "هل Application Cache مناسبة لمشروع ويب جديد؟",
+          "options": [
+            "أيوه، هي أحدث حل",
+            "لأ، تقنية قديمة ومتوقفة",
+            "هي لغة برمجة",
+            "هي بديل عن HTML"
+          ],
+          "correctIndex": 1,
+          "explanation": "AppCache قديمة، وService Workers مع Cache API من البدائل الحديثة."
+        },
+        {
+          "question": "أنهي تقنية بتُستخدم مع Service Workers لتخزين Responses؟",
+          "options": [
+            "Cache API",
+            "CSS Variables",
+            "HTML Comments",
+            "TCP Ports"
+          ],
+          "correctIndex": 0,
+          "explanation": "Cache API بتخزن Request وResponse Objects."
+        },
+        {
+          "question": "هل فتح موقع مرة واحدة يضمن تشغيله Offline؟",
+          "options": [
+            "أيوه دائمًا",
+            "لو فيه صورة واحدة",
+            "لأ، لازم دعم Offline مناسب",
+            "لو اسمه index.html"
+          ],
+          "correctIndex": 2,
+          "explanation": "Offline Experience محتاجة تصميم واختبار."
+        }
+      ]
+    },
+    "html-mini-project": {
+      "title": "2.15 — Build Your First Two-Page Website",
+      "introduction": "كفاية أمثلة منفصلة! دلوقتي هتستخدم HTML عشان تبني موقعًا صغيرًا بنفسك. الموقع هيكون فيه صفحتين، وروابط للتنقل، وصورة اختيارية، وقائمة، وجدول.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "المشروع المطلوب"
+        },
+        {
+          "type": "paragraph",
+          "text": "هنبني Mini Website عن رحلة تعلم البرمجة. الصفحة الأولى فيها مقدمة وقائمة مهارات، والصفحة الثانية فيها جدول خطة التعلم. كل صفحة هتقدر تنقلك للتانية."
+        },
+        {
+          "type": "heading",
+          "text": "Folder Structure"
+        },
+        {
+          "type": "code",
+          "code": "html-lab/\n  index.html\n  about.html"
+        },
+        {
+          "type": "heading",
+          "text": "الملف الأول: index.html"
+        },
+        {
+          "type": "code",
+          "code": "<!DOCTYPE html>\n<html lang=\"ar\" dir=\"rtl\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>رحلتي في البرمجة</title>\n</head>\n<body>\n\n  <h1>أهلًا في رحلتي!</h1>\n\n  <p>أنا بدأت أتعلم تطوير الويب.</p>\n\n  <h2>المهارات اللي بتعلمها</h2>\n\n  <ul>\n    <li>HTML</li>\n    <li>CSS</li>\n    <li>JavaScript</li>\n  </ul>\n\n  <hr>\n\n  <p>\n    افتح <a href=\"about.html\">خطة التعلم</a>.\n  </p>\n\n</body>\n</html>"
+        },
+        {
+          "type": "heading",
+          "text": "الملف الثاني: about.html"
+        },
+        {
+          "type": "code",
+          "code": "<!DOCTYPE html>\n<html lang=\"ar\" dir=\"rtl\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>خطة التعلم</title>\n</head>\n<body>\n\n  <h1>خطة التعلم</h1>\n\n  <p>هتعلم كل تقنية خطوة بخطوة.</p>\n\n  <table>\n    <caption>المهارات</caption>\n    <tr>\n      <th scope=\"col\">المرحلة</th>\n      <th scope=\"col\">التقنية</th>\n    </tr>\n    <tr>\n      <td>1</td>\n      <td>HTML</td>\n    </tr>\n    <tr>\n      <td>2</td>\n      <td>CSS</td>\n    </tr>\n    <tr>\n      <td>3</td>\n      <td>JavaScript</td>\n    </tr>\n  </table>\n\n  <p>\n    <a href=\"index.html\">ارجع للرئيسية</a>\n  </p>\n\n</body>\n</html>"
+        },
+        {
+          "type": "heading",
+          "text": "شغّل الموقع"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "أنشئ الفولدر html-lab.",
+            "أنشئ index.html وabout.html داخله.",
+            "انسخ كل كود في ملفه الصحيح.",
+            "افتح Terminal داخل html-lab.",
+            "شغّل python -m http.server 90.",
+            "افتح http://127.0.0.1:90/index.html.",
+            "اضغط رابط خطة التعلم.",
+            "ارجع للصفحة الأولى باستخدام رابط الرجوع."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "إيه المفروض تلاحظ؟"
+        },
+        {
+          "type": "list",
+          "items": [
+            "الصفحة الرئيسية فيها h1 وp وul.",
+            "صفحة الخطة فيها table وtr وth وtd.",
+            "href بتربط الصفحتين ببعض.",
+            "title بتتغير حسب الصفحة.",
+            "الموقع شغال بدون JavaScript أو Backend خاص بيه."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Level Up — 4 تحديات"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "أضف صورة مناسبة داخل الصفحة الأولى باستخدام img وalt.",
+            "أضف لونًا للعنوان باستخدام style.",
+            "أضف Form بسيطة فيها الاسم والبريد.",
+            "أضف صفحة ثالثة اسمها contact.html واربطها بالصفحتين."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "راجع معلوماتك"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "الموضوع",
+            "لازم تكون عارف"
+          ],
+          "rows": [
+            [
+              "Client / Server",
+              "مين بيطلب ومين بيرد."
+            ],
+            [
+              "HTML Structure",
+              "الفرق بين head وbody."
+            ],
+            [
+              "Tags / Attributes",
+              "إزاي العناصر بتتكتب."
+            ],
+            [
+              "Text Elements",
+              "h1 وp وstrong وem."
+            ],
+            [
+              "Links",
+              "href وRelative Paths."
+            ],
+            [
+              "Images",
+              "src وalt."
+            ],
+            [
+              "Lists",
+              "ul وol وli."
+            ],
+            [
+              "Tables",
+              "table وtr وth وtd."
+            ],
+            [
+              "Forms",
+              "input وأنواعها."
+            ],
+            [
+              "Storage",
+              "localStorage وsessionStorage."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "إيه اللي بعد HTML؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "أنت دلوقتي تقدر تعمل هيكل موقع بسيط بنفسك. الخطوة الجاية هي فهم DOM بصورة أعمق، وبعدها نستخدم CSS لتنسيق الصفحات وJavaScript عشان نخليها تفاعلية."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "لو index.html وabout.html جنب بعض، أنهي href صحيحة؟",
+          "options": [
+            "href=\"about.html\"",
+            "href=\"../about.html\" دائمًا",
+            "src=\"about.html\"",
+            "alt=\"about.html\""
+          ],
+          "correctIndex": 0,
+          "explanation": "اسم الملف كفاية لو الاتنين في نفس الفولدر."
+        },
+        {
+          "question": "أنهي Element بتستخدم لعرض بيانات في صفوف وأعمدة؟",
+          "options": [
+            "<p>",
+            "<table>",
+            "<strong>",
+            "<img>"
+          ],
+          "correctIndex": 1,
+          "explanation": "table بتحدد جدولًا للبيانات."
+        },
+        {
+          "question": "أنهي Element بتستخدم لصورة؟",
+          "options": [
+            "<a>",
+            "<hr>",
+            "<img>",
+            "<ul>"
+          ],
+          "correctIndex": 2,
+          "explanation": "img بتستخدم لإضافة صورة."
+        },
+        {
+          "question": "أنهي جزء من HTML بيحتوي النص الظاهر في الصفحة؟",
+          "options": [
+            "<title>",
+            "<head>",
+            "<meta>",
+            "<body>"
+          ],
+          "correctIndex": 3,
+          "explanation": "body بتحتوي المحتوى الأساسي المعروض."
+        },
+        {
+          "question": "الخطوة الطبيعية لتحسين شكل الموقع بعد HTML إيه؟",
+          "options": [
+            "CSS",
+            "إلغاء كل الروابط",
+            "حذف الصفحات",
+            "تغيير IP فقط"
+          ],
+          "correctIndex": 0,
+          "explanation": "CSS بتتحكم في تصميم وتنسيق عناصر HTML."
+        }
+      ]
+    }
+  }
+}
