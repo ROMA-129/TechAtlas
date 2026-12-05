@@ -1,0 +1,1918 @@
+
+{
+  "id": "chapter-03",
+  "title": "DOM & Interactive Web Pages",
+  "lessons": {
+    "dom-introduction": {
+      "title": "3.1 — DOM: إزاي JavaScript بتشوف الصفحة؟",
+      "introduction": "تخيلي إنك ضغطتي على زرار في موقع، وفجأة العنوان اتغير أو عنصر جديد ظهر. إزاي JavaScript قدرت توصل للعنصر ده وتعدله؟ السر اسمه DOM.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "الصفحة مش مجرد نص HTML"
+        },
+        {
+          "type": "paragraph",
+          "text": "لما المتصفح تقرأ HTML، بتبني تمثيل للمستند على شكل شجرة من Nodes. التمثيل ده اسمه Document Object Model، أو DOM اختصارًا. JavaScript تقدر تستخدمه للوصول للعناصر وتغييرها."
+        },
+        {
+          "type": "heading",
+          "text": "شوف HTML بسيطة"
+        },
+        {
+          "type": "code",
+          "code": "<html>\n  <head>\n    <title>My Page</title>\n  </head>\n  <body>\n    <h1>Welcome</h1>\n    <p>Hello!</p>\n  </body>\n</html>"
+        },
+        {
+          "type": "heading",
+          "text": "ودي شجرة الـDOM"
+        },
+        {
+          "type": "code",
+          "code": "Document\n   |\n   html\n   |-- head\n   |    |-- title\n   |         |-- \"My Page\"\n   |\n   |-- body\n        |-- h1\n        |    |-- \"Welcome\"\n        |\n        |-- p\n             |-- \"Hello!\""
+        },
+        {
+          "type": "paragraph",
+          "text": "كل عنصر في HTML بيظهر كـElement Node في الشجرة، والنص الموجود داخله بيتمثل في Text Node. المتصفح تقدر تتعامل مع كل Node حسب نوعها."
+        },
+        {
+          "type": "heading",
+          "text": "document Object"
+        },
+        {
+          "type": "code",
+          "code": "console.log(document);\nconsole.log(document.documentElement);\nconsole.log(document.body);"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Expression",
+            "بتوصل لإيه؟"
+          ],
+          "rows": [
+            [
+              "document",
+              "تمثيل المستند."
+            ],
+            [
+              "document.documentElement",
+              "عنصر html الأساسي."
+            ],
+            [
+              "document.body",
+              "عنصر body."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "جرب بنفسك"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "افتح صفحة HTML في المتصفح.",
+            "اضغط F12.",
+            "افتح تبويب Elements أو Inspector.",
+            "افتح العناصر من الأسهم الموجودة بجانبها.",
+            "لاحظ إن html جواه head وbody.",
+            "افتح Console وجرب document.body."
+          ]
+        },
+        {
+          "type": "note",
+          "title": "الفكرة الأساسية",
+          "text": "HTML هي الكود اللي كتبته، والـDOM هو التمثيل اللي المتصفح بتبنيه للمستند. JavaScript بتستخدم DOM APIs للتعامل مع الصفحة."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "DOM اختصار لإيه؟",
+          "options": [
+            "Document Object Model",
+            "Data Output Method",
+            "Digital Object Memory",
+            "Document Online Machine"
+          ],
+          "correctIndex": 0,
+          "explanation": "DOM = Document Object Model."
+        },
+        {
+          "question": "أنهي Expression بترجع عنصر body؟",
+          "options": [
+            "document.head",
+            "document.body",
+            "document.title",
+            "document.html"
+          ],
+          "correctIndex": 1,
+          "explanation": "document.body بترجع Body Element."
+        },
+        {
+          "question": "المتصفح بتمثل HTML في DOM على شكل إيه؟",
+          "options": [
+            "جدول درجات",
+            "ملف CSS",
+            "شجرة Nodes",
+            "عنوان IP"
+          ],
+          "correctIndex": 2,
+          "explanation": "DOM عبارة عن Tree Representation للمستند."
+        }
+      ]
+    },
+    "dom-relationships": {
+      "title": "3.2 — Parent, Child and Sibling Nodes",
+      "introduction": "في شجرة العيلة عندك أب وأبناء وإخوات. شجرة الـDOM شبهها جدًا: كل Node ليها مكان وعلاقة بالعناصر اللي حواليها.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "شوف المثال"
+        },
+        {
+          "type": "code",
+          "code": "<body>\n  <section id=\"courses\">\n    <h2>المناهج</h2>\n    <p>اختار المادة المناسبة.</p>\n  </section>\n</body>"
+        },
+        {
+          "type": "heading",
+          "text": "العلاقات في الشجرة"
+        },
+        {
+          "type": "code",
+          "code": "body\n  |\n  section#courses\n     |-- h2\n     |-- p"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Relationship",
+            "Example"
+          ],
+          "rows": [
+            [
+              "Parent",
+              "section هي Parent لـh2 وp."
+            ],
+            [
+              "Child",
+              "h2 هي Child للـsection."
+            ],
+            [
+              "Sibling",
+              "h2 وp إخوات لأن ليهم نفس الـParent."
+            ],
+            [
+              "Root Element",
+              "html هي Root Element للمستند."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "نجيب Parent باستخدام JavaScript"
+        },
+        {
+          "type": "code",
+          "code": "const title = document.querySelector('#courses h2');\n\nconsole.log(title.parentNode);"
+        },
+        {
+          "type": "paragraph",
+          "text": "الناتج هيكون section في المثال، لأنها الـParent اللي تحتوي عنوان h2."
+        },
+        {
+          "type": "heading",
+          "text": "نجيب العناصر الموجودة داخل Parent"
+        },
+        {
+          "type": "code",
+          "code": "const section = document.getElementById('courses');\n\nconsole.log(section.children);\nconsole.log(section.firstElementChild);\nconsole.log(section.lastElementChild);"
+        },
+        {
+          "type": "paragraph",
+          "text": "children بتجيب Element Children فقط. firstElementChild بتوصل لأول عنصر ابن، وlastElementChild لآخر عنصر ابن."
+        },
+        {
+          "type": "heading",
+          "text": "نجيب العنصر اللي جنب عنصر تاني"
+        },
+        {
+          "type": "code",
+          "code": "const title = document.querySelector('#courses h2');\n\nconsole.log(title.nextElementSibling);"
+        },
+        {
+          "type": "example",
+          "title": "النتيجة المتوقعة",
+          "text": "هترجع عنصر p لأنه موجود بعد h2 في نفس الـParent."
+        },
+        {
+          "type": "heading",
+          "text": "إيه الفرق بين Parent وSibling؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "Parent عنصر بيحتوي عنصرًا آخر مباشرة. Sibling عنصر موجود على نفس المستوى مع عنصر تاني تحت نفس الـParent. العلاقات دي بتساعدنا نتحرك داخل DOM Tree بدل ما ندور على كل عنصر من أول المستند."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "لو h2 وp داخل نفس section، علاقتهم إيه؟",
+          "options": [
+            "Parent",
+            "Sibling",
+            "Root",
+            "Attribute"
+          ],
+          "correctIndex": 1,
+          "explanation": "Siblings ليهم نفس الـParent."
+        },
+        {
+          "question": "أنهي Property بترجع Parent Node؟",
+          "options": [
+            "parentNode",
+            "nextSibling",
+            "nodeName",
+            "innerHTML"
+          ],
+          "correctIndex": 0,
+          "explanation": "parentNode بتوصل للـParent."
+        },
+        {
+          "question": "أنهي Property بترجع أول عنصر ابن بدون Text Nodes؟",
+          "options": [
+            "firstChild",
+            "nodeValue",
+            "firstElementChild",
+            "parentNode"
+          ],
+          "correctIndex": 2,
+          "explanation": "firstElementChild بتجيب أول Element Child."
+        }
+      ]
+    },
+    "dom-node-types": {
+      "title": "3.3 — Elements, Text Nodes and Whitespace",
+      "introduction": "في سؤال بيوقع ناس كتير: ليه firstChild ساعات بترجع Text Node بدل أول عنصر HTML؟ السبب ممكن يكون مجرد سطر جديد في الكود!",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "مش كل Node عبارة عن HTML Element"
+        },
+        {
+          "type": "paragraph",
+          "text": "DOM فيها أنواع Nodes مختلفة. فيه Element Nodes زي div وp، وفيه Text Nodes، وكمان Comment Nodes."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "nodeType",
+            "Node Type"
+          ],
+          "rows": [
+            [
+              "1",
+              "Element Node"
+            ],
+            [
+              "3",
+              "Text Node"
+            ],
+            [
+              "8",
+              "Comment Node"
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "المفاجأة في المثال ده"
+        },
+        {
+          "type": "code",
+          "code": "<ul id=\"subjects\">\n  <li>HTML</li>\n  <li>CSS</li>\n</ul>"
+        },
+        {
+          "type": "paragraph",
+          "text": "في HTML دي، فيه سطر جديد ومسافات بين Opening Tag الخاصة بـul وأول li. المسافات دي ممكن تتمثل في DOM كـText Node."
+        },
+        {
+          "type": "code",
+          "code": "const list = document.getElementById('subjects');\n\nconsole.log(list.firstChild.nodeType); // 3\nconsole.log(list.firstChild.nodeName); // #text\n\nconsole.log(list.firstElementChild.nodeType); // 1\nconsole.log(list.firstElementChild.nodeName); // LI"
+        },
+        {
+          "type": "heading",
+          "text": "childNodes ولا children؟"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "childNodes",
+            "children"
+          ],
+          "rows": [
+            [
+              "بتشمل أنواع Nodes المختلفة.",
+              "بتشمل Element Children فقط."
+            ],
+            [
+              "ممكن تحتوي Text Nodes بسبب المسافات.",
+              "مش بتحتوي Text Nodes."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "خصائص مهمة"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Function"
+          ],
+          "rows": [
+            [
+              "nodeType",
+              "نوع الـNode كرقم."
+            ],
+            [
+              "nodeName",
+              "اسم الـNode، مثل LI أو #text."
+            ],
+            [
+              "nodeValue",
+              "قيمة الـNode؛ في Text Nodes ممكن تكون النص."
+            ],
+            [
+              "childNodes",
+              "Nodes الأبناء، بما فيها النصوص والتعليقات."
+            ],
+            [
+              "nextSibling",
+              "الـNode التالية، وممكن تكون نصًا."
+            ],
+            [
+              "previousSibling",
+              "الـNode السابقة، وممكن تكون نصًا."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "نجيب النص من Text Node"
+        },
+        {
+          "type": "code",
+          "code": "const item = document.querySelector('#subjects li');\nconst textNode = item.firstChild;\n\nconsole.log(textNode.nodeValue); // HTML"
+        },
+        {
+          "type": "note",
+          "title": "قاعدة هتوفر عليك أخطاء كتير",
+          "text": "لو عايز تتحرك بين HTML Elements فقط، استخدم firstElementChild وnextElementSibling وchildren. لو محتاج تتعامل مع كل أنواع Nodes، استخدم firstChild وchildNodes وnextSibling."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "nodeType = 3 معناها إيه؟",
+          "options": [
+            "Element",
+            "Text Node",
+            "Comment",
+            "Document"
+          ],
+          "correctIndex": 1,
+          "explanation": "Text Node نوعها رقم 3."
+        },
+        {
+          "question": "ليه ul.firstChild ممكن ترجع #text؟",
+          "options": [
+            "بسبب سطر جديد ومسافات في HTML",
+            "عشان ul ممنوعة",
+            "عشان JavaScript مش شغالة",
+            "عشان CSS ناقصة"
+          ],
+          "correctIndex": 0,
+          "explanation": "Whitespace ممكن تتمثل في DOM كـText Node."
+        },
+        {
+          "question": "أنهي Property بتجيب Element Children فقط؟",
+          "options": [
+            "childNodes",
+            "nodeValue",
+            "children",
+            "nodeType"
+          ],
+          "correctIndex": 2,
+          "explanation": "children بتحتوي العناصر الأبناء فقط."
+        }
+      ]
+    },
+    "dom-find-elements": {
+      "title": "3.4 — Find Elements by ID, Class and Tag",
+      "introduction": "عندك صفحة فيها 50 عنصر، وعايز تغيّر عنوان واحد بس. مش منطقي تلف على كل العناصر بإيدك. JavaScript فيها Methods بتوصلك للعنصر المطلوب.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "الصفحة اللي هنجرب عليها"
+        },
+        {
+          "type": "code",
+          "code": "<h1 id=\"page-title\">مناهج TechAtlas</h1>\n<p class=\"note\">شرح عملي بالمصري.</p>\n<p class=\"note\">اختبارات بعد كل درس.</p>\n<ul>\n  <li>HTML</li>\n  <li>CSS</li>\n</ul>"
+        },
+        {
+          "type": "heading",
+          "text": "1. getElementById"
+        },
+        {
+          "type": "code",
+          "code": "const title = document.getElementById('page-title');\n\nconsole.log(title.textContent);"
+        },
+        {
+          "type": "paragraph",
+          "text": "دي بتبحث باستخدام id وبترجع العنصر المطابق، أو null لو مش موجود. الـid المفروض تكون فريدة في المستند."
+        },
+        {
+          "type": "heading",
+          "text": "2. getElementsByClassName"
+        },
+        {
+          "type": "code",
+          "code": "const notes = document.getElementsByClassName('note');\n\nconsole.log(notes.length); // 2\nconsole.log(notes[0].textContent);"
+        },
+        {
+          "type": "paragraph",
+          "text": "بترجع HTMLCollection فيها العناصر المطابقة للـClass. المجموعة Live، يعني ممكن تتغير مع تغيير العناصر المطابقة في DOM."
+        },
+        {
+          "type": "heading",
+          "text": "3. getElementsByTagName"
+        },
+        {
+          "type": "code",
+          "code": "const items = document.getElementsByTagName('li');\n\nconsole.log(items.length); // 2"
+        },
+        {
+          "type": "paragraph",
+          "text": "بترجع العناصر حسب اسم الـTag، زي li أو p أو div."
+        },
+        {
+          "type": "heading",
+          "text": "4. getElementsByName"
+        },
+        {
+          "type": "code",
+          "code": "<input type=\"email\" name=\"studentEmail\">\n\n<script>\n  const fields = document.getElementsByName('studentEmail');\n  console.log(fields.length);\n</script>"
+        },
+        {
+          "type": "paragraph",
+          "text": "مفيدة في التعامل مع العناصر اللي ليها name Attribute، خصوصًا بعض عناصر Forms."
+        },
+        {
+          "type": "heading",
+          "text": "مقارنة سريعة"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Method",
+            "بتبحث باستخدام",
+            "النتيجة"
+          ],
+          "rows": [
+            [
+              "getElementById",
+              "id",
+              "Element أو null"
+            ],
+            [
+              "getElementsByClassName",
+              "class",
+              "HTMLCollection"
+            ],
+            [
+              "getElementsByTagName",
+              "Tag Name",
+              "HTMLCollection"
+            ],
+            [
+              "getElementsByName",
+              "name",
+              "NodeList"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "title": "خد بالك من null",
+          "text": "لو الـid غلط أو الكود اشتغل قبل ما العنصر يتبني، ممكن getElementById ترجع null. وقتها محاولة قراءة textContent مباشرة ممكن تسبب Error. استخدم defer أو حط Script في مكان مناسب، واتأكد إن العنصر موجود."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "عايز عنصر واحد باستخدام id. تستخدم إيه؟",
+          "options": [
+            "getElementsByClassName",
+            "getElementById",
+            "getElementsByTagName",
+            "getElementsByName"
+          ],
+          "correctIndex": 1,
+          "explanation": "getElementById بتبحث باستخدام id."
+        },
+        {
+          "question": "getElementsByClassName بترجع إيه؟",
+          "options": [
+            "HTMLCollection",
+            "String دائمًا",
+            "Boolean دائمًا",
+            "CSS File"
+          ],
+          "correctIndex": 0,
+          "explanation": "بترجع Live HTMLCollection."
+        },
+        {
+          "question": "لو getElementById ملقتش العنصر، بترجع إيه؟",
+          "options": [
+            "0",
+            "false",
+            "null",
+            "undefined دائمًا"
+          ],
+          "correctIndex": 2,
+          "explanation": "بترجع null."
+        }
+      ]
+    },
+    "dom-selectors": {
+      "title": "3.5 — querySelector and querySelectorAll",
+      "introduction": "تعلمت تدور باستخدام id وClass. طيب لو عايز أول زرار جوه Card معينة، أو كل العناصر اللي عليها Attribute محددة؟ هنا CSS Selectors هتوفر عليك شغل كتير.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "querySelector"
+        },
+        {
+          "type": "paragraph",
+          "text": "querySelector بتستقبل CSS Selector وبترجع أول Element مطابق، أو null لو مفيش عنصر مناسب."
+        },
+        {
+          "type": "code",
+          "code": "const title = document.querySelector('#page-title');\nconst firstNote = document.querySelector('.note');\nconst firstButton = document.querySelector('button');"
+        },
+        {
+          "type": "heading",
+          "text": "querySelectorAll"
+        },
+        {
+          "type": "code",
+          "code": "const notes = document.querySelectorAll('.note');\n\nnotes.forEach(note => {\n  console.log(note.textContent);\n});"
+        },
+        {
+          "type": "paragraph",
+          "text": "querySelectorAll بترجع Static NodeList فيها كل العناصر المطابقة وقت الاستدعاء. Static معناها إن القائمة نفسها مش بتتحدث تلقائيًا لما تضيف عناصر جديدة بعد كده."
+        },
+        {
+          "type": "heading",
+          "text": "CSS Selectors متقدمة"
+        },
+        {
+          "type": "code",
+          "code": "document.querySelector('#courses .card');\ndocument.querySelector('input[type=\"email\"]');\ndocument.querySelector('ul > li');\ndocument.querySelectorAll('.card button');"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Selector",
+            "معناه"
+          ],
+          "rows": [
+            [
+              "#courses .card",
+              "عنصر Class اسمه card داخل عنصر id اسمه courses."
+            ],
+            [
+              "input[type=\"email\"]",
+              "Input نوعها email."
+            ],
+            [
+              "ul > li",
+              "عنصر li ابن مباشر لـul."
+            ],
+            [
+              ".card button",
+              "أي Button موجود داخل عنصر Class اسمه card."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Scoped Search"
+        },
+        {
+          "type": "code",
+          "code": "const courses = document.getElementById('courses');\n\nif (courses) {\n  const buttons = courses.querySelectorAll('button');\n  console.log(buttons.length);\n}"
+        },
+        {
+          "type": "paragraph",
+          "text": "بدل ما تدور في المستند كله، تقدر تعمل Search داخل عنصر محدد. ده مفيد جدًا لو الصفحة فيها أقسام مختلفة."
+        },
+        {
+          "type": "heading",
+          "text": "Live vs Static Collections"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "getElementsByClassName",
+            "querySelectorAll"
+          ],
+          "rows": [
+            [
+              "Live HTMLCollection.",
+              "Static NodeList."
+            ],
+            [
+              "بتعكس العناصر المطابقة الموجودة حاليًا.",
+              "بتحتفظ بنتيجة الاختيار وقت الاستدعاء."
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "title": "جرب بنفسك",
+          "text": "اعمل 3 Cards، كل واحدة فيها h3 وButton. استخدم querySelectorAll عشان تطبع نصوص كل الأزرار، وبعدها اختار أول Button داخل Card معينة."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "querySelector بترجع إيه؟",
+          "options": [
+            "كل العناصر",
+            "أول عنصر مطابق",
+            "آخر عنصر دائمًا",
+            "CSS File"
+          ],
+          "correctIndex": 1,
+          "explanation": "querySelector بتجيب أول Element مطابق."
+        },
+        {
+          "question": "querySelectorAll بترجع إيه؟",
+          "options": [
+            "Static NodeList",
+            "String",
+            "Live HTMLCollection دائمًا",
+            "Document جديد"
+          ],
+          "correctIndex": 0,
+          "explanation": "querySelectorAll بترجع Static NodeList."
+        },
+        {
+          "question": "معنى ul > li إيه؟",
+          "options": [
+            "كل عناصر HTML",
+            "أي li في المستند",
+            "li ابن مباشر لـul",
+            "ul بعد li"
+          ],
+          "correctIndex": 2,
+          "explanation": "علامة > في CSS Selector بتحدد Direct Child."
+        }
+      ]
+    },
+    "dom-change-content": {
+      "title": "3.6 — Change Text with DOM",
+      "introduction": "دلوقتي هنشوف الحاجة الممتعة: إزاي تغير عنوان الصفحة أو تكتب نتيجة جديدة باستخدام JavaScript، من غير ما تفتح ملف HTML وتعدله بإيدك.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "ابدأ بعنصر بسيط"
+        },
+        {
+          "type": "code",
+          "code": "<h1 id=\"message\">أهلًا!</h1>"
+        },
+        {
+          "type": "heading",
+          "text": "textContent"
+        },
+        {
+          "type": "code",
+          "code": "const message = document.getElementById('message');\n\nmessage.textContent = 'أهلًا بيك في TechAtlas!';"
+        },
+        {
+          "type": "paragraph",
+          "text": "السطر ده بيغير محتوى العنصر النصي. بدل كلمة أهلًا، هتشوف الجملة الجديدة داخل الصفحة."
+        },
+        {
+          "type": "heading",
+          "text": "innerHTML"
+        },
+        {
+          "type": "code",
+          "code": "message.innerHTML = 'أهلًا <strong>بيك!</strong>';"
+        },
+        {
+          "type": "paragraph",
+          "text": "innerHTML بتفسر النص اللي بتكتبه على إنه HTML Markup. فالعنصر strong بيتبني كعنصر حقيقي داخل الصفحة."
+        },
+        {
+          "type": "heading",
+          "text": "textContent vs innerText vs innerHTML"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "بتتعامل مع إيه؟"
+          ],
+          "rows": [
+            [
+              "textContent",
+              "المحتوى النصي للعنصر وأبنائه بدون تفسيره كـHTML."
+            ],
+            [
+              "innerText",
+              "النص المعروض بصورة تتأثر بالتنسيق والرؤية."
+            ],
+            [
+              "innerHTML",
+              "HTML Markup الموجودة داخل العنصر."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "جرب الفرق"
+        },
+        {
+          "type": "code",
+          "code": "<div id=\"box\"></div>\n\n<script>\n  const box = document.getElementById('box');\n\n  box.textContent = '<strong>Hello</strong>';\n  // هيظهر النص بعلامات الـTags\n\n  box.innerHTML = '<strong>Hello</strong>';\n  // هيتعمل عنصر strong داخل box\n</script>"
+        },
+        {
+          "type": "heading",
+          "text": "متستخدمش innerHTML مع مدخلات غير موثوقة"
+        },
+        {
+          "type": "paragraph",
+          "text": "لو المستخدم كتب نصًا وعايز تعرضه، استخدم textContent. تمرير نص غير موثوق إلى innerHTML ممكن يسبب Cross-Site Scripting أو XSS."
+        },
+        {
+          "type": "code",
+          "code": "const userInput = document.getElementById('name').value;\nconst output = document.getElementById('output');\n\noutput.textContent = userInput;"
+        },
+        {
+          "type": "note",
+          "title": "اختيارك الافتراضي",
+          "text": "لو بتعرض نصًا عاديًا، استخدم textContent. استخدم innerHTML فقط لما تحتاج HTML فعلًا وتكون البيانات موثوقة أو متعالجة بطريقة آمنة مناسبة."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "أنهي Property مناسبة لتغيير نص عادي؟",
+          "options": [
+            "nodeType",
+            "textContent",
+            "parentNode",
+            "childNodes"
+          ],
+          "correctIndex": 1,
+          "explanation": "textContent بتغير المحتوى النصي."
+        },
+        {
+          "question": "أنهي Property بتفسر HTML Tags عند الكتابة؟",
+          "options": [
+            "innerHTML",
+            "textContent",
+            "nodeName",
+            "parentNode"
+          ],
+          "correctIndex": 0,
+          "explanation": "innerHTML بتفسر النص كـHTML Markup."
+        },
+        {
+          "question": "لو هتعرض نصًا كتبه المستخدم، تختار إيه غالبًا؟",
+          "options": [
+            "innerHTML بدون تحقق",
+            "eval",
+            "textContent",
+            "document.write"
+          ],
+          "correctIndex": 2,
+          "explanation": "textContent ما بتفسرش النص كـHTML، فبتتجنب نوعًا مهمًا من مخاطر XSS."
+        }
+      ]
+    },
+    "dom-attributes-styles": {
+      "title": "3.7 — Attributes, Styles and Classes",
+      "introduction": "تخيل زرار يغير لون عنوان، أو رابط يوديك لصفحة مختلفة، أو كارت يضيء لما تختاره. ده ممكن يحصل عن طريق DOM من غير تعديل ملف HTML الأصلي.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "نغير Style مباشرة"
+        },
+        {
+          "type": "code",
+          "code": "<h1 id=\"title\">TechAtlas</h1>\n\n<script>\n  const title = document.getElementById('title');\n\n  title.style.color = 'purple';\n  title.style.fontSize = '36px';\n</script>"
+        },
+        {
+          "type": "paragraph",
+          "text": "JavaScript غيرت لون العنوان وحجمه. لاحظ إن font-size في CSS بقت fontSize في JavaScript."
+        },
+        {
+          "type": "heading",
+          "text": "Attributes"
+        },
+        {
+          "type": "code",
+          "code": "<a id=\"website\" href=\"/\">افتح الموقع</a>\n\n<script>\n  const link = document.getElementById('website');\n\n  link.setAttribute('href', 'https://example.com');\n  console.log(link.getAttribute('href'));\n</script>"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Method",
+            "وظيفتها"
+          ],
+          "rows": [
+            [
+              "getAttribute",
+              "قراءة قيمة Attribute."
+            ],
+            [
+              "setAttribute",
+              "تحديد أو تحديث قيمة Attribute."
+            ],
+            [
+              "removeAttribute",
+              "حذف Attribute."
+            ],
+            [
+              "hasAttribute",
+              "التحقق من وجود Attribute."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "className"
+        },
+        {
+          "type": "code",
+          "code": "const title = document.getElementById('title');\n\ntitle.className = 'highlight important';"
+        },
+        {
+          "type": "paragraph",
+          "text": "className بتحدد قيمة Class Attribute بالكامل. لو العنصر كان عليه Classes أخرى، التعيين ده هيستبدلها."
+        },
+        {
+          "type": "heading",
+          "text": "الأفضل غالبًا classList"
+        },
+        {
+          "type": "code",
+          "code": "title.classList.add('highlight');\ntitle.classList.remove('important');\ntitle.classList.toggle('selected');"
+        },
+        {
+          "type": "heading",
+          "text": "مثال تصميم"
+        },
+        {
+          "type": "code",
+          "code": "<style>\n  .selected {\n    background: lavender;\n    border: 2px solid purple;\n  }\n</style>\n\n<article id=\"card\">HTML Course</article>\n\n<script>\n  const card = document.getElementById('card');\n  card.classList.add('selected');\n</script>"
+        },
+        {
+          "type": "note",
+          "title": "الفرق بين style وclassList",
+          "text": "style مناسبة لتغيير خاصية مباشرة. لكن في تصميمات المواقع الحقيقية، استخدام Classes مع CSS غالبًا أنظف وأسهل في الصيانة من كتابة تنسيقات كثيرة داخل JavaScript."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "إزاي تغير CSS font-size باستخدام JavaScript؟",
+          "options": [
+            "style.font-size",
+            "style.fontSize",
+            "style.font_size",
+            "style.fontsize فقط"
+          ],
+          "correctIndex": 1,
+          "explanation": "fontSize هي الصيغة المستخدمة في JavaScript."
+        },
+        {
+          "question": "أنهي Method بتغير قيمة Attribute؟",
+          "options": [
+            "getAttribute",
+            "nodeType",
+            "setAttribute",
+            "parentNode"
+          ],
+          "correctIndex": 2,
+          "explanation": "setAttribute بتضيف أو تحدث Attribute."
+        },
+        {
+          "question": "إيه ميزة classList.add على تعيين className؟",
+          "options": [
+            "بتضيف Class بدون استبدال كل الـClasses الموجودة",
+            "بتحذف الصفحة",
+            "بتغير عنوان IP",
+            "بتشغّل Server"
+          ],
+          "correctIndex": 0,
+          "explanation": "classList.add بتضيف Class وتحافظ على باقي الـClasses."
+        }
+      ]
+    },
+    "dom-create-remove": {
+      "title": "3.8 — Create, Add, Remove and Replace Elements",
+      "introduction": "بدل ما كل العناصر تكون مكتوبة مسبقًا في HTML، ممكن JavaScript تنشئ عناصر جديدة وقت تشغيل الصفحة. زي إضافة مادة للقائمة أو حذف Task خلصتها.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "إنشاء Element جديدة"
+        },
+        {
+          "type": "code",
+          "code": "const item = document.createElement('li');\nitem.textContent = 'JavaScript';"
+        },
+        {
+          "type": "paragraph",
+          "text": "createElement بتنشئ عنصرًا جديدًا في الذاكرة، لكن مش هيتعرض داخل الصفحة إلا لما تضيفه لمكان في DOM."
+        },
+        {
+          "type": "heading",
+          "text": "appendChild"
+        },
+        {
+          "type": "code",
+          "code": "<ul id=\"subjects\">\n  <li>HTML</li>\n  <li>CSS</li>\n</ul>\n\n<script>\n  const list = document.getElementById('subjects');\n  const item = document.createElement('li');\n\n  item.textContent = 'JavaScript';\n  list.appendChild(item);\n</script>"
+        },
+        {
+          "type": "paragraph",
+          "text": "النتيجة: JavaScript هتظهر كآخر عنصر في القائمة."
+        },
+        {
+          "type": "heading",
+          "text": "prepend"
+        },
+        {
+          "type": "code",
+          "code": "const first = document.createElement('li');\nfirst.textContent = 'Start Here';\n\nlist.prepend(first);"
+        },
+        {
+          "type": "paragraph",
+          "text": "prepend بتضيف العنصر في بداية محتوى الـParent."
+        },
+        {
+          "type": "heading",
+          "text": "insertBefore"
+        },
+        {
+          "type": "code",
+          "code": "const urgent = document.createElement('li');\nurgent.textContent = 'Important';\n\nlist.insertBefore(urgent, list.firstElementChild);"
+        },
+        {
+          "type": "paragraph",
+          "text": "insertBefore بتضيف Node قبل Child معينة داخل نفس الـParent."
+        },
+        {
+          "type": "heading",
+          "text": "Remove and Replace"
+        },
+        {
+          "type": "code",
+          "code": "const firstItem = list.firstElementChild;\n\nif (firstItem) {\n  firstItem.remove();\n}\n\nconst lastItem = list.lastElementChild;\n\nif (lastItem) {\n  const replacement = document.createElement('li');\n  replacement.textContent = 'New Subject';\n  lastItem.replaceWith(replacement);\n}"
+        },
+        {
+          "type": "heading",
+          "text": "طرق قديمة وحديثة"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Traditional API",
+            "Modern Alternative"
+          ],
+          "rows": [
+            [
+              "appendChild(newNode)",
+              "append(newNode)"
+            ],
+            [
+              "insertBefore(newNode, firstChild)",
+              "prepend(newNode) لإضافتها في البداية"
+            ],
+            [
+              "removeChild(childNode)",
+              "childNode.remove()"
+            ],
+            [
+              "replaceChild(newNode, oldNode)",
+              "oldNode.replaceWith(newNode)"
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "createTextNode"
+        },
+        {
+          "type": "code",
+          "code": "const p = document.createElement('p');\nconst text = document.createTextNode('أهلًا في TechAtlas');\n\np.appendChild(text);\ndocument.body.appendChild(p);"
+        },
+        {
+          "type": "heading",
+          "text": "createElementNS"
+        },
+        {
+          "type": "paragraph",
+          "text": "لو بتنشئ عناصر من Namespace مختلفة عن HTML، زي SVG، ممكن تستخدم createElementNS بدل createElement."
+        },
+        {
+          "type": "code",
+          "code": "const svgNS = 'http://www.w3.org/2000/svg';\n\nconst circle = document.createElementNS(svgNS, 'circle');\ncircle.setAttribute('r', '20');"
+        },
+        {
+          "type": "note",
+          "title": "تمرين",
+          "text": "اعمل ul فاضية وزرار Add. في الدرس الجاي هنعرف نربط الزرار بحدث Click عشان يضيف li جديدة كل مرة المستخدم يضغط عليه."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "أنهي Method بتنشئ HTML Element جديدة؟",
+          "options": [
+            "document.createElement",
+            "document.getElementById",
+            "document.querySelector",
+            "document.nodeType"
+          ],
+          "correctIndex": 0,
+          "explanation": "createElement بتنشئ عنصرًا جديدًا."
+        },
+        {
+          "question": "أنهي Method بتضيف Child في نهاية Parent؟",
+          "options": [
+            "removeChild",
+            "replaceChild",
+            "appendChild",
+            "getAttribute"
+          ],
+          "correctIndex": 2,
+          "explanation": "appendChild بتضيف Node في النهاية."
+        },
+        {
+          "question": "أنهي Modern Method بتزيل Element من DOM؟",
+          "options": [
+            "getElementById",
+            "remove",
+            "matches",
+            "querySelector"
+          ],
+          "correctIndex": 1,
+          "explanation": "element.remove() بتزيل العنصر من DOM."
+        }
+      ]
+    },
+    "dom-events": {
+      "title": "3.9 — Events and addEventListener",
+      "introduction": "إزاي الموقع يعرف إنك ضغطت على زرار أو كتبت في Input؟ JavaScript عندها Events بتخلينا نرد على تصرفات المستخدم.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Event يعني إيه؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "Event هي حاجة حصلت أثناء استخدام الصفحة، زي Click أو ضغط زر في Keyboard أو تحميل المستند. ممكن نسجل Function تتنفذ لما Event معينة تحصل."
+        },
+        {
+          "type": "heading",
+          "text": "أول Click Event"
+        },
+        {
+          "type": "code",
+          "code": "<button id=\"hello-btn\">اضغط هنا</button>\n<p id=\"message\"></p>\n\n<script>\n  const button = document.getElementById('hello-btn');\n  const message = document.getElementById('message');\n\n  button.addEventListener('click', () => {\n    message.textContent = 'أهلًا بيك!';\n  });\n</script>"
+        },
+        {
+          "type": "paragraph",
+          "text": "كل مرة تضغط على الزرار، JavaScript بتنفذ Function وبتغير محتوى Paragraph."
+        },
+        {
+          "type": "heading",
+          "text": "Common Events"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Event",
+            "بتحصل إمتى؟"
+          ],
+          "rows": [
+            [
+              "click",
+              "عند الضغط على عنصر قابل للتفاعل."
+            ],
+            [
+              "dblclick",
+              "عند الضغط المزدوج."
+            ],
+            [
+              "mouseenter",
+              "عند دخول مؤشر الماوس إلى العنصر."
+            ],
+            [
+              "keydown",
+              "عند الضغط على زر من Keyboard."
+            ],
+            [
+              "input",
+              "عند تغير قيمة Input أثناء الإدخال."
+            ],
+            [
+              "DOMContentLoaded",
+              "عندما يصبح مستند HTML جاهزًا بعد تحليله."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Keyboard Event"
+        },
+        {
+          "type": "code",
+          "code": "document.addEventListener('keydown', (event) => {\n  console.log('Key:', event.key);\n});"
+        },
+        {
+          "type": "heading",
+          "text": "DOMContentLoaded"
+        },
+        {
+          "type": "code",
+          "code": "document.addEventListener('DOMContentLoaded', () => {\n  console.log('HTML is ready');\n});"
+        },
+        {
+          "type": "heading",
+          "text": "onclick ولا addEventListener؟"
+        },
+        {
+          "type": "code",
+          "code": "button.onclick = () => {\n  console.log('First handler');\n};\n\nbutton.addEventListener('click', () => {\n  console.log('Another handler');\n});"
+        },
+        {
+          "type": "paragraph",
+          "text": "onclick Property بتحتفظ بـHandler واحدة في كل مرة، وتعيين قيمة جديدة بيستبدل القديمة. أما addEventListener فتقدر تسجل أكثر من Listener لنفس الـEvent."
+        },
+        {
+          "type": "note",
+          "title": "نصيحة",
+          "text": "استخدم addEventListener في تطبيقاتك. وخلي JavaScript في ملفات منفصلة قدر الإمكان بدل كتابة JavaScript داخل onclick Attribute في HTML."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "أنهي Event بتحصل عند الضغط على زرار؟",
+          "options": [
+            "keydown",
+            "click",
+            "DOMContentLoaded",
+            "mouseenter فقط"
+          ],
+          "correctIndex": 1,
+          "explanation": "click بتحصل عند الضغط المناسب على عنصر."
+        },
+        {
+          "question": "أنهي Method الأفضل لإضافة أكثر من Event Listener؟",
+          "options": [
+            "addEventListener",
+            "getAttribute",
+            "appendChild",
+            "removeChild"
+          ],
+          "correctIndex": 0,
+          "explanation": "addEventListener بتسمح بوجود عدة Listeners."
+        },
+        {
+          "question": "لو عايز تعرف زر Keyboard اللي اتضغط، تقرأ إيه؟",
+          "options": [
+            "event.href",
+            "event.style",
+            "event.key",
+            "event.src"
+          ],
+          "correctIndex": 2,
+          "explanation": "event.key بتحدد قيمة الزر المضغوط."
+        }
+      ]
+    },
+    "dom-event-object": {
+      "title": "3.10 — Event Object and Bubbling",
+      "introduction": "المستخدم ضغط على زرار داخل Card. هل الحدث بيتسمع على الزرار بس؟ ولا الـCard نفسها ممكن تعرف إن فيه Click حصل جواها؟",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Event Object"
+        },
+        {
+          "type": "paragraph",
+          "text": "لما Event Listener تتنفذ، المتصفح بتمرر لها Event Object فيها معلومات عن الحدث، زي العنصر المستهدف ومفاتيح Keyboard وبعض طرق التحكم في سلوك الحدث."
+        },
+        {
+          "type": "heading",
+          "text": "event.target"
+        },
+        {
+          "type": "code",
+          "code": "<button id=\"save\">Save</button>\n\n<script>\n  document.getElementById('save').addEventListener('click', event => {\n    console.log(event.target);\n  });\n</script>"
+        },
+        {
+          "type": "paragraph",
+          "text": "event.target بتشير للعنصر اللي بدأ منه الحدث. وevent.currentTarget بتشير للعنصر اللي الـListener الحالية مسجلة عليه."
+        },
+        {
+          "type": "heading",
+          "text": "Event Bubbling"
+        },
+        {
+          "type": "code",
+          "code": "<div id=\"card\">\n  <button id=\"open\">Open</button>\n</div>\n\n<script>\n  const card = document.getElementById('card');\n  const button = document.getElementById('open');\n\n  card.addEventListener('click', () => {\n    console.log('Card clicked');\n  });\n\n  button.addEventListener('click', () => {\n    console.log('Button clicked');\n  });\n</script>"
+        },
+        {
+          "type": "example",
+          "title": "توقع النتيجة",
+          "text": "لما تضغط على Button، هتظهر Button clicked وبعدها Card clicked، لأن Click Event بتنتقل لأعلى عبر الـAncestors أثناء مرحلة Bubbling."
+        },
+        {
+          "type": "heading",
+          "text": "preventDefault"
+        },
+        {
+          "type": "code",
+          "code": "const form = document.querySelector('form');\n\nform.addEventListener('submit', event => {\n  event.preventDefault();\n  console.log('Form submission handled in JavaScript');\n});"
+        },
+        {
+          "type": "paragraph",
+          "text": "preventDefault بتمنع Default Browser Action لو الحدث قابل للإلغاء، زي إرسال Form أو الانتقال من Link."
+        },
+        {
+          "type": "heading",
+          "text": "stopPropagation"
+        },
+        {
+          "type": "code",
+          "code": "button.addEventListener('click', event => {\n  event.stopPropagation();\n  console.log('Only button handler here');\n});"
+        },
+        {
+          "type": "paragraph",
+          "text": "stopPropagation بتوقف استمرار انتشار الحدث في مسار الـPropagation. لكن متستخدمهاش لمجرد إنك عايز تمنع Form من الإرسال؛ دي وظيفة preventDefault."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Method",
+            "بتعمل إيه؟"
+          ],
+          "rows": [
+            [
+              "preventDefault",
+              "بتمنع السلوك الافتراضي للحدث إذا كان قابلًا للإلغاء."
+            ],
+            [
+              "stopPropagation",
+              "بتوقف انتشار الحدث إلى Nodes أخرى في المسار."
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "title": "المعلومة اللي لازم تفتكرها",
+          "text": "Bubbling هي الأساس اللي هنستخدمه في Event Delegation، لأنها بتسمح لـParent واحدة تراقب أحداث حصلت على Elements داخلها."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "event.target بتشير لإيه؟",
+          "options": [
+            "العنصر اللي بدأ منه الحدث",
+            "عنوان الموقع",
+            "نوع CSS",
+            "آخر صفحة زرتها"
+          ],
+          "correctIndex": 0,
+          "explanation": "event.target هي Target الأصلية للـEvent."
+        },
+        {
+          "question": "Event Bubbling بتنتقل فين؟",
+          "options": [
+            "من Parent إلى Child فقط",
+            "من العنصر إلى Ancestors الأعلى",
+            "إلى السيرفر مباشرة",
+            "إلى CSS File"
+          ],
+          "correctIndex": 1,
+          "explanation": "أثناء Bubbling الحدث بيصعد إلى Ancestors."
+        },
+        {
+          "question": "أنهي Method تمنع إرسال Form افتراضيًا؟",
+          "options": [
+            "stopPropagation",
+            "appendChild",
+            "preventDefault",
+            "querySelector"
+          ],
+          "correctIndex": 2,
+          "explanation": "preventDefault بتمنع السلوك الافتراضي للحدث."
+        }
+      ]
+    },
+    "dom-delegation": {
+      "title": "3.11 — Event Delegation",
+      "introduction": "تخيل عندك قائمة فيها 100 زرار Delete. هل لازم تسجل Event Listener على كل زرار؟ فيه طريقة أذكى: تسجل Listener واحدة على الـParent.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "الفكرة الأساسية"
+        },
+        {
+          "type": "paragraph",
+          "text": "Event Delegation معناها إنك تستغل Bubbling وتسجل Event Listener على Parent مشتركة، وبعدها تحدد العنصر اللي المستخدم ضغط عليه."
+        },
+        {
+          "type": "heading",
+          "text": "HTML للتجربة"
+        },
+        {
+          "type": "code",
+          "code": "<ul id=\"tasks\">\n  <li>مذاكرة HTML <button type=\"button\">Delete</button></li>\n  <li>مذاكرة CSS <button type=\"button\">Delete</button></li>\n</ul>"
+        },
+        {
+          "type": "heading",
+          "text": "Listener واحدة لكل القائمة"
+        },
+        {
+          "type": "code",
+          "code": "const tasks = document.getElementById('tasks');\n\ntasks.addEventListener('click', event => {\n  const button = event.target.closest('button');\n\n  if (!button || !tasks.contains(button)) return;\n\n  button.closest('li').remove();\n});"
+        },
+        {
+          "type": "paragraph",
+          "text": "كل مرة المستخدم يضغط Delete، الـEvent بتوصل إلى ul. بنحدد الزرار باستخدام closest، وبعدين بنوصل للـli اللي محتواه ونحذفها."
+        },
+        {
+          "type": "heading",
+          "text": "الميزة الكبيرة"
+        },
+        {
+          "type": "paragraph",
+          "text": "حتى لو أضفت Tasks جديدة بعد تسجيل Listener، نفس الكود هيشتغل عليها، طالما الأزرار الجديدة داخل الـParent نفسها والحدث بينتشر ليها."
+        },
+        {
+          "type": "heading",
+          "text": "ليه نستخدم closest بدل tagName فقط؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "لو الزرار جواه span أو icon، المستخدم ممكن يضغط على العنصر الداخلي. closest('button') بتدور من Target للأعلى لحد ما تلاقي Button مناسبة."
+        },
+        {
+          "type": "heading",
+          "text": "Direct Listeners vs Delegation"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Direct Listeners",
+            "Event Delegation"
+          ],
+          "rows": [
+            [
+              "Listener لكل عنصر.",
+              "Listener واحدة على Parent مشتركة."
+            ],
+            [
+              "العناصر الجديدة غالبًا تحتاج Listener إضافية.",
+              "العناصر الجديدة ممكن تشتغل تلقائيًا."
+            ],
+            [
+              "مناسبة أحيانًا لعدد صغير من العناصر المستقلة.",
+              "مفيدة للقوائم والمجموعات الديناميكية."
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "title": "مهم",
+          "text": "Event Delegation بتحتاج Event مناسبة بتنتشر بالطريقة اللي متوقعها. وكمان لازم تتحقق إن العنصر المستهدف فعلًا داخل الحاوية المقصودة قبل تنفيذ العملية."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "الفكرة الأساسية لـEvent Delegation إيه؟",
+          "options": [
+            "Listener واحدة على Parent",
+            "فتح Server جديد",
+            "حذف كل Events",
+            "استخدام CSS فقط"
+          ],
+          "correctIndex": 0,
+          "explanation": "Event Delegation بتستخدم Parent Listener للتعامل مع أحداث عناصرها."
+        },
+        {
+          "question": "إيه اللي بيساعد Event Delegation تشتغل مع Click Events؟",
+          "options": [
+            "Local Storage",
+            "Event Bubbling",
+            "HTTP Caching",
+            "CSS Variables"
+          ],
+          "correctIndex": 1,
+          "explanation": "Bubbling بتوصل أحداث الأبناء للـParent."
+        },
+        {
+          "question": "ليه closest('button') مفيدة؟",
+          "options": [
+            "بتغير لون Button",
+            "بتحذف DOM كله",
+            "بتلاقي Button لو الضغط حصل على عنصر داخلها",
+            "بتمنع كل Events"
+          ],
+          "correctIndex": 2,
+          "explanation": "closest بتبحث عن العنصر المطابق بدءًا من Target ولأعلى."
+        }
+      ]
+    },
+    "dom-modern-apis": {
+      "title": "3.12 — classList, dataset, closest and matches",
+      "introduction": "بعد ما فهمت أساسيات DOM، فيه أدوات حديثة بتخلي الكود أقصر وأوضح. هنستخدمها عشان نبني Cards قابلة للتحديد ونتعامل مع بيانات العناصر.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "classList"
+        },
+        {
+          "type": "code",
+          "code": "const card = document.querySelector('.card');\n\ncard.classList.add('active');\ncard.classList.remove('hidden');\ncard.classList.toggle('selected');\n\nconsole.log(card.classList.contains('active'));"
+        },
+        {
+          "type": "paragraph",
+          "text": "classList بتساعدك تضيف وتحذف وتبدّل Classes من غير ما تستبدل الـClass Attribute كلها."
+        },
+        {
+          "type": "heading",
+          "text": "dataset"
+        },
+        {
+          "type": "code",
+          "code": "<article id=\"course\" data-course-id=\"web-technology\" data-level=\"beginner\">\n  Web Technology\n</article>\n\n<script>\n  const course = document.getElementById('course');\n\n  console.log(course.dataset.courseId);\n  console.log(course.dataset.level);\n\n  course.dataset.level = 'intermediate';\n</script>"
+        },
+        {
+          "type": "paragraph",
+          "text": "dataset بتسمح بقراءة وكتابة Attributes اللي بتبدأ بـdata-. مثل data-course-id بنوصل لها باستخدام dataset.courseId."
+        },
+        {
+          "type": "heading",
+          "text": "matches"
+        },
+        {
+          "type": "code",
+          "code": "const course = document.getElementById('course');\n\nconsole.log(course.matches('[data-level=\"intermediate\"]'));"
+        },
+        {
+          "type": "paragraph",
+          "text": "matches بتشوف هل العنصر نفسه مطابق لـCSS Selector وترجع true أو false."
+        },
+        {
+          "type": "heading",
+          "text": "closest"
+        },
+        {
+          "type": "code",
+          "code": "<article class=\"card\">\n  <h3>HTML Course</h3>\n  <button class=\"open-btn\">Open</button>\n</article>\n\n<script>\n  const button = document.querySelector('.open-btn');\n  const card = button.closest('.card');\n\n  console.log(card);\n</script>"
+        },
+        {
+          "type": "paragraph",
+          "text": "closest بتدور على العنصر نفسه ثم Ancestors بتوعه لحد ما تلاقي CSS Selector مطابقة."
+        },
+        {
+          "type": "heading",
+          "text": "Modern Insertion"
+        },
+        {
+          "type": "code",
+          "code": "const list = document.getElementById('tasks');\n\nconst item = document.createElement('li');\nitem.textContent = 'Review DOM';\n\nlist.append(item);"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "API",
+            "وظيفتها"
+          ],
+          "rows": [
+            [
+              "classList",
+              "إدارة CSS Classes."
+            ],
+            [
+              "dataset",
+              "التعامل مع data-* Attributes."
+            ],
+            [
+              "matches",
+              "اختبار مطابقة Selector."
+            ],
+            [
+              "closest",
+              "البحث من العنصر لأعلى بين Ancestors."
+            ],
+            [
+              "append / prepend",
+              "إضافة Nodes أو نصوص داخل عنصر."
+            ],
+            [
+              "remove / replaceWith",
+              "حذف العنصر أو استبداله."
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "title": "جرب",
+          "text": "اعمل 3 Cards لكل واحدة data-course-id مختلفة. لما تضغط على Card، اطبع الـID بتاعتها وأضف Class اسمها selected."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "أنهي API بتستخدم لإضافة أو إزالة CSS Classes؟",
+          "options": [
+            "classList",
+            "dataset",
+            "parentNode",
+            "nodeValue"
+          ],
+          "correctIndex": 0,
+          "explanation": "classList مسؤولة عن إدارة Classes."
+        },
+        {
+          "question": "data-course-id بتتقرأ إزاي؟",
+          "options": [
+            "element.course",
+            "element.dataset.courseId",
+            "element.data.course-id",
+            "element.getElementById"
+          ],
+          "correctIndex": 1,
+          "explanation": "dataset بتحول اسم data-course-id إلى courseId."
+        },
+        {
+          "question": "matches بتعمل إيه؟",
+          "options": [
+            "بتضيف Class",
+            "بتحذف عنصر",
+            "بتختبر مطابقة عنصر لـCSS Selector",
+            "بتنشئ Web Server"
+          ],
+          "correctIndex": 2,
+          "explanation": "matches بترجع Boolean حسب تطابق العنصر مع Selector."
+        }
+      ]
+    },
+    "dom-performance-security": {
+      "title": "3.13 — DOM Performance and Safe Updates",
+      "introduction": "كود DOM ممكن يكون صحيح، لكن بطيء أو غير آمن. تخيل إنك بتضيف 1000 عنصر مرة واحدة، أو بتعرض نصًا كتبه مستخدم. فيه طرق تخلي الشغل أنضف وأكثر أمانًا.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "ليه بعض DOM Operations بتكون مكلفة؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "المتصفح بتحتاج تحسب Layout وترسم العناصر على الشاشة. بعض التغييرات وقراءات الأبعاد ممكن تتسبب في إعادة حسابات مكلفة، خصوصًا لما نخلط قراءات Layout وكتابتها داخل Loops."
+        },
+        {
+          "type": "heading",
+          "text": "DocumentFragment"
+        },
+        {
+          "type": "paragraph",
+          "text": "DocumentFragment هي حاوية DOM مؤقتة، تقدر تبني فيها مجموعة Nodes وبعدين تضيفها للمستند مرة واحدة."
+        },
+        {
+          "type": "code",
+          "code": "const list = document.getElementById('tasks');\nconst fragment = document.createDocumentFragment();\n\nconst subjects = ['HTML', 'CSS', 'JavaScript'];\n\nsubjects.forEach(subject => {\n  const li = document.createElement('li');\n  li.textContent = subject;\n  fragment.appendChild(li);\n});\n\nlist.appendChild(fragment);"
+        },
+        {
+          "type": "paragraph",
+          "text": "بنينا العناصر في Fragment وبعدين أضفناها للقائمة. ده ممكن يساعد في تنظيم التحديثات وتقليل بعض الأعمال المتكررة، لكن مش ضمان تلقائي إن كل حالة هتبقى أسرع؛ الأداء بيعتمد على نوع العمليات."
+        },
+        {
+          "type": "heading",
+          "text": "Read and Write Layout"
+        },
+        {
+          "type": "paragraph",
+          "text": "قراءة أبعاد عنصر بعد تغييرات على Layout ممكن تجبر المتصفح تعمل حسابات Layout فورًا. الأفضل تتجنب تكرار نمط تغيير التنسيق ثم قراءة الأبعاد في Loop كبيرة من غير داعي."
+        },
+        {
+          "type": "heading",
+          "text": "الأمان: textContent vs innerHTML"
+        },
+        {
+          "type": "code",
+          "code": "const output = document.getElementById('output');\nconst input = document.getElementById('name');\n\noutput.textContent = input.value;"
+        },
+        {
+          "type": "paragraph",
+          "text": "لما تعرض نص المستخدم باستخدام textContent، المتصفح بتتعامل معاه كنص، مش HTML. ده بيمنع إدخال Markup وتنفيذها من خلال العملية دي."
+        },
+        {
+          "type": "heading",
+          "text": "الكود اللي نتجنبه"
+        },
+        {
+          "type": "code",
+          "code": "// Avoid passing untrusted input to innerHTML\noutput.innerHTML = input.value;"
+        },
+        {
+          "type": "paragraph",
+          "text": "لو دخل نص غير موثوق لـinnerHTML، ممكن يتحول إلى HTML فعلي، وده يفتح بابًا لمخاطر Cross-Site Scripting أو XSS حسب السياق."
+        },
+        {
+          "type": "heading",
+          "text": "3 قواعد مهمة"
+        },
+        {
+          "type": "list",
+          "items": [
+            "استخدم textContent للنصوص العادية ومدخلات المستخدم.",
+            "جمع DOM Updates لما يكون عندك عناصر كتير.",
+            "تجنب Layout Reads وWrites المتكررة في Loops كبيرة بدون داعي."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "اختبر كودك"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "افتح Console وتأكد من عدم وجود Errors.",
+            "جرب إضافة عناصر جديدة.",
+            "تأكد إن Events بتشتغل على العناصر اللي اتضافت.",
+            "جرب إدخال نص فيه علامات < و> في Input تجريبية.",
+            "تأكد إن النص بيتعرض كنص، مش بيتفسر كـHTML.",
+            "استخدم Performance Tools لو عندك مشكلة بطء فعلية."
+          ]
+        },
+        {
+          "type": "note",
+          "title": "متسرعش في Optimization",
+          "text": "اكتب كودًا واضحًا وصحيحًا الأول. لو فيه بطء فعلي، قيس الأداء وحدد السبب. مش كل DOM Update محتاجة DocumentFragment أو Optimization معقدة."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "DocumentFragment بتساعد في إيه؟",
+          "options": [
+            "تجميع Nodes قبل إضافتها للمستند",
+            "إنشاء Database",
+            "إرسال HTTP Request",
+            "تغيير IP Address"
+          ],
+          "correctIndex": 0,
+          "explanation": "DocumentFragment حاوية مؤقتة لبناء مجموعة Nodes."
+        },
+        {
+          "question": "ليه innerHTML مع بيانات غير موثوقة خطيرة؟",
+          "options": [
+            "بتغير عنوان الموقع دائمًا",
+            "ممكن تسبب XSS",
+            "بتوقف CSS",
+            "بتحذف JavaScript تلقائيًا"
+          ],
+          "correctIndex": 1,
+          "explanation": "innerHTML ممكن تفسر Markup غير موثوقة."
+        },
+        {
+          "question": "إيه الأفضل قبل تحسين الأداء؟",
+          "options": [
+            "حذف كل العناصر",
+            "تغيير كل الأكواد مرة واحدة",
+            "قياس المشكلة وتحديد سببها",
+            "منع استخدام DOM"
+          ],
+          "correctIndex": 2,
+          "explanation": "القياس بيساعدك تحدد الاختناق الحقيقي بدل التخمين."
+        }
+      ]
+    },
+    "dom-mini-project": {
+      "title": "3.14 — Build an Interactive Task List",
+      "introduction": "دلوقتي هنجمّع كل اللي اتعلمناه في مشروع صغير: To-Do List تقدر تضيف فيها Tasks، تعلّم المكتمل، وتحذف Tasks. وكل ده باستخدام HTML وCSS وJavaScript.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "هنبني إيه؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "واجهة بسيطة فيها Input وزرار Add Task وقائمة. كل Task جديدة هيكون جنبها زرار Done وزرار Delete."
+        },
+        {
+          "type": "heading",
+          "text": "Folder Structure"
+        },
+        {
+          "type": "code",
+          "code": "dom-lab/\n  index.html\n  style.css\n  app.js"
+        },
+        {
+          "type": "heading",
+          "text": "الملف الأول: index.html"
+        },
+        {
+          "type": "code",
+          "code": "<!DOCTYPE html>\n<html lang=\"ar\" dir=\"rtl\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>My Task List</title>\n  <link rel=\"stylesheet\" href=\"style.css\">\n  <script src=\"app.js\" defer></script>\n</head>\n<body>\n  <main class=\"app\">\n    <h1>قائمة مهامي</h1>\n\n    <form id=\"task-form\">\n      <label for=\"task-input\">اكتب مهمة جديدة</label>\n      <input id=\"task-input\" type=\"text\" required>\n      <button type=\"submit\">إضافة</button>\n    </form>\n\n    <ul id=\"task-list\"></ul>\n  </main>\n</body>\n</html>"
+        },
+        {
+          "type": "heading",
+          "text": "الملف الثاني: style.css"
+        },
+        {
+          "type": "code",
+          "code": "* { box-sizing: border-box; }\n\nbody {\n  margin: 0;\n  font-family: Arial, sans-serif;\n  background: #f0e9fa;\n  color: #211b30;\n}\n\n.app {\n  width: min(600px, 92%);\n  margin: 50px auto;\n  padding: 25px;\n  background: white;\n  border-radius: 18px;\n}\n\nform { display: grid; gap: 10px; }\n\ninput, button {\n  padding: 12px;\n  font: inherit;\n  border-radius: 10px;\n}\n\nbutton {\n  cursor: pointer;\n  border: 0;\n  background: #6845c5;\n  color: white;\n}\n\nul { padding: 0; list-style: none; }\n\nli {\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  padding: 12px;\n  margin-top: 10px;\n  background: #eae4f7;\n  border-radius: 10px;\n}\n\nli span { flex: 1; overflow-wrap: anywhere; }\nli.done span { text-decoration: line-through; }\nli button { padding: 8px; }"
+        },
+        {
+          "type": "heading",
+          "text": "الملف الثالث: app.js"
+        },
+        {
+          "type": "code",
+          "code": "const form = document.getElementById('task-form');\nconst input = document.getElementById('task-input');\nconst list = document.getElementById('task-list');\n\nform.addEventListener('submit', event => {\n  event.preventDefault();\n\n  const value = input.value.trim();\n  if (!value) return;\n\n  const li = document.createElement('li');\n  const text = document.createElement('span');\n  const doneButton = document.createElement('button');\n  const deleteButton = document.createElement('button');\n\n  text.textContent = value;\n\n  doneButton.textContent = 'Done';\n  doneButton.type = 'button';\n  doneButton.dataset.action = 'done';\n\n  deleteButton.textContent = 'Delete';\n  deleteButton.type = 'button';\n  deleteButton.dataset.action = 'delete';\n\n  li.append(text, doneButton, deleteButton);\n  list.appendChild(li);\n\n  input.value = '';\n  input.focus();\n});\n\nlist.addEventListener('click', event => {\n  const button = event.target.closest('button');\n  if (!button || !list.contains(button)) return;\n\n  const item = button.closest('li');\n  if (!item) return;\n\n  if (button.dataset.action === 'delete') {\n    item.remove();\n  }\n\n  if (button.dataset.action === 'done') {\n    item.classList.toggle('done');\n  }\n});"
+        },
+        {
+          "type": "heading",
+          "text": "إزاي المشروع شغال؟"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "المستخدم يكتب Task داخل Input.",
+            "لما يضغط إضافة، Form بتطلق Submit Event.",
+            "preventDefault بتمنع إعادة تحميل الصفحة بسبب الإرسال الافتراضي.",
+            "JavaScript بتقرأ قيمة Input.",
+            "createElement بتنشئ عناصر Task الجديدة.",
+            "textContent بتعرض نص المستخدم بأمان كنص.",
+            "append بتجمع عناصر Task.",
+            "appendChild بتضيف Task للقائمة.",
+            "Event Delegation بتتعامل مع Done وDelete.",
+            "classList.toggle بتغير شكل المهمة المكتملة.",
+            "remove بتحذف المهمة من الصفحة."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "تجربة المشروع"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "أنشئ الملفات الثلاثة داخل فولدر dom-lab.",
+            "افتح index.html باستخدام Live Server.",
+            "اكتب مهمة واضغط إضافة.",
+            "ضيف أكثر من مهمة.",
+            "اضغط Done على واحدة وشوف الخط اللي بيظهر عليها.",
+            "اضغط Done تاني وشوف إنها ترجع عادية.",
+            "اضغط Delete على مهمة.",
+            "جرب تضيف مهمة جديدة وتتأكد إن الأزرار بتشتغل عليها."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Level Up — تحديات إضافية"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "اعرض عدد المهام الموجودة في القائمة.",
+            "اعرض عدد المهام المكتملة.",
+            "ضيف زرار يحذف كل المهام المكتملة.",
+            "استخدم Local Storage لحفظ المهام بعد Refresh.",
+            "ضيف رسالة تظهر لما القائمة تكون فاضية."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "اختبر فهمك للكود"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Code",
+            "Purpose"
+          ],
+          "rows": [
+            [
+              "getElementById",
+              "الوصول لعناصر محددة."
+            ],
+            [
+              "addEventListener",
+              "الاستجابة لتفاعل المستخدم."
+            ],
+            [
+              "preventDefault",
+              "منع الإرسال الافتراضي للـForm."
+            ],
+            [
+              "createElement",
+              "إنشاء عناصر جديدة."
+            ],
+            [
+              "textContent",
+              "وضع نص داخل عنصر."
+            ],
+            [
+              "appendChild",
+              "إضافة Node للقائمة."
+            ],
+            [
+              "dataset",
+              "تحديد نوع العملية في Buttons."
+            ],
+            [
+              "closest",
+              "الوصول للزرار أو Task المناسبة."
+            ],
+            [
+              "classList.toggle",
+              "تبديل حالة المهمة."
+            ],
+            [
+              "remove",
+              "حذف المهمة."
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "title": "ملاحظة عن حفظ المهام",
+          "text": "النسخة الأساسية من المشروع بتحتفظ بالمهام في DOM أثناء فتح الصفحة فقط. لما تعمل Refresh، المهام هتختفي. حفظها باستخدام Local Storage تحدي إضافي، مش ميزة موجودة في الكود الحالي."
+        },
+        {
+          "type": "heading",
+          "text": "مبروك!"
+        },
+        {
+          "type": "paragraph",
+          "text": "دلوقتي أنت مش بس بتقرأ HTML؛ أنت بتستخدم JavaScript للتعامل مع DOM وإنشاء عناصر جديدة والاستجابة للأحداث. الخطوة الجاية في Web Technology هي CSS، وهنستخدمها عشان نبني تصميمات أجمل وأكثر تنظيمًا."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "ليه استخدمنا preventDefault داخل Submit Event؟",
+          "options": [
+            "عشان نمنع الإرسال الافتراضي للـForm",
+            "عشان نغير لون الزرار",
+            "عشان نضيف CSS",
+            "عشان نحذف Input"
+          ],
+          "correctIndex": 0,
+          "explanation": "preventDefault بتمنع السلوك الافتراضي للـForm."
+        },
+        {
+          "question": "إزاي أضفنا Task جديدة؟",
+          "options": [
+            "باستخدام CSS فقط",
+            "createElement مع appendChild",
+            "بتعديل ملف HTML يدويًا",
+            "باستخدام HTTP DELETE"
+          ],
+          "correctIndex": 1,
+          "explanation": "createElement بتنشئ العناصر وappendChild بتضيفها للـDOM."
+        },
+        {
+          "question": "ليه الأزرار الجديدة بتشتغل رغم إنها اتضافت بعد تسجيل Event Listener؟",
+          "options": [
+            "بسبب Local Storage",
+            "بسبب CSS",
+            "بسبب Event Delegation",
+            "بسبب HTTP"
+          ],
+          "correctIndex": 2,
+          "explanation": "Event Delegation بتستخدم Listener على Parent للقائمة كلها."
+        },
+        {
+          "question": "لو عملت Refresh للمشروع الحالي، إيه اللي هيحصل للمهام؟",
+          "options": [
+            "هتتحفظ تلقائيًا للأبد",
+            "هتتحول لملفات JSON",
+            "هتتبعت للسيرفر",
+            "هتختفي لأنها مش محفوظة في Storage"
+          ],
+          "correctIndex": 3,
+          "explanation": "الكود الحالي مش بيستخدم Local Storage لحفظ المهام."
+        }
+      ]
+    }
+  }
+}

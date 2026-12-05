@@ -1,0 +1,2642 @@
+
+{
+  "id": "chapter-04",
+  "title": "CSS & Responsive Design",
+  "lessons": {
+    "css-first-style": {
+      "title": "4.1 — CSS: غيّر شكل أول صفحة",
+      "introduction": "تخيل إنك عملت صفحة HTML فيها عنوان وزرار وكلام. كل حاجة شغالة، بس شكلها عادي جدًا. إزاي نخليها شبه المواقع اللي بنستخدمها كل يوم؟ هنا بييجي دور CSS.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "HTML بتبني، وCSS بتجمّل"
+        },
+        {
+          "type": "paragraph",
+          "text": "HTML بتحدد المحتوى وهيكله: عنوان، فقرة، صورة أو زرار. CSS اختصار Cascading Style Sheets، ودي اللغة اللي بتتحكم في شكل العناصر: ألوانها وأحجامها والمسافات بينها وطريقة توزيعها في الصفحة."
+        },
+        {
+          "type": "heading",
+          "text": "أول تجربة CSS"
+        },
+        {
+          "type": "code",
+          "code": "<!DOCTYPE html>\n<html lang=\"ar\" dir=\"rtl\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>First CSS</title>\n  <style>\n    body {\n      background-color: #f0e9fa;\n      font-family: Arial, sans-serif;\n    }\n\n    h1 {\n      color: #6845c5;\n    }\n\n    p {\n      font-size: 20px;\n    }\n  </style>\n</head>\n<body>\n  <h1>أهلًا في TechAtlas</h1>\n  <p>دي أول صفحة بننسقها باستخدام CSS.</p>\n</body>\n</html>"
+        },
+        {
+          "type": "heading",
+          "text": "هيحصل إيه؟"
+        },
+        {
+          "type": "example",
+          "title": "توقع النتيجة",
+          "text": "خلفية الصفحة هتبقى بنفسجية فاتحة، والعنوان بنفسجي غامق، والفقرة خطها أكبر من الحجم الافتراضي. HTML نفسها متغيرتش؛ اللي اتغير طريقة عرضها."
+        },
+        {
+          "type": "heading",
+          "text": "افهم CSS Rule"
+        },
+        {
+          "type": "code",
+          "code": "h1 {\n  color: purple;\n  font-size: 32px;\n}"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "الجزء",
+            "معناه"
+          ],
+          "rows": [
+            [
+              "h1",
+              "Selector: بيحدد العناصر المطلوبة."
+            ],
+            [
+              "color",
+              "Property: الخاصية اللي هتتغير."
+            ],
+            [
+              "purple",
+              "Value: القيمة الجديدة."
+            ],
+            [
+              "{ }",
+              "بتحتوي مجموعة Declarations."
+            ],
+            [
+              ";",
+              "بتفصل الـDeclarations عن بعضها."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "CSS Comments"
+        },
+        {
+          "type": "code",
+          "code": "/* ده تعليق في CSS */\n\nh1 {\n  color: purple;\n}\n\n/*\n  تعليق ممكن\n  يمتد على أكتر من سطر\n*/"
+        },
+        {
+          "type": "paragraph",
+          "text": "التعليقات بتساعدك تنظم الكود وتشرح أجزاء منه، ومش بتظهر كنص داخل الصفحة."
+        },
+        {
+          "type": "heading",
+          "text": "دورك تجرب"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "انسخ صفحة HTML السابقة.",
+            "غيّر لون العنوان إلى darkblue.",
+            "غيّر font-size إلى 40px.",
+            "جرّب لون خلفية جديد.",
+            "احفظ الملف ولاحظ الفرق في المتصفح."
+          ]
+        },
+        {
+          "type": "note",
+          "title": "القاعدة الذهبية",
+          "text": "HTML مسؤولة عن معنى المحتوى، وCSS مسؤولة عن عرضه. الفصل بينهم بيخلي الموقع أسهل في التصميم والصيانة."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "CSS اختصار لإيه؟",
+          "options": [
+            "Creative Computer System",
+            "Cascading Style Sheets",
+            "Computer Script Syntax",
+            "Color Styling Software"
+          ],
+          "correctIndex": 1,
+          "explanation": "CSS معناها Cascading Style Sheets."
+        },
+        {
+          "question": "في h1 { color: purple; } كلمة color تعتبر إيه؟",
+          "options": [
+            "Selector",
+            "Value",
+            "Property",
+            "HTML Tag"
+          ],
+          "correctIndex": 2,
+          "explanation": "color هي Property، وpurple هي Value."
+        },
+        {
+          "question": "أنهي Syntax صحيحة لتعليق في CSS؟",
+          "options": [
+            "<!-- Comment -->",
+            "/* Comment */",
+            "// Comment",
+            "# Comment"
+          ],
+          "correctIndex": 1,
+          "explanation": "تعليقات CSS بتتكتب بين /* و */."
+        }
+      ]
+    },
+    "css-three-ways": {
+      "title": "4.2 — Inline, Internal and External CSS",
+      "introduction": "تخيل إن عندك 20 صفحة وعايز تغيّر لون كل العناوين. هتفتح كل ملف وتعدّل فيه؟ ولا فيه طريقة تخليك تغيّرهم من مكان واحد؟",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "الطريقة الأولى: Inline CSS"
+        },
+        {
+          "type": "code",
+          "code": "<h1 style=\"color: purple; font-size: 32px;\">\n  أهلا!\n</h1>"
+        },
+        {
+          "type": "paragraph",
+          "text": "هنا كتبنا CSS في Attribute اسمها style على نفس العنصر. مفيدة للتجارب الصغيرة، لكن لو كررت التنسيق على عناصر كتير هيبقى التعديل متعب."
+        },
+        {
+          "type": "heading",
+          "text": "الطريقة الثانية: Internal CSS"
+        },
+        {
+          "type": "code",
+          "code": "<head>\n  <style>\n    h1 {\n      color: purple;\n    }\n  </style>\n</head>"
+        },
+        {
+          "type": "paragraph",
+          "text": "بنكتب CSS داخل عنصر style في الصفحة نفسها، غالبًا داخل head. مناسبة لصفحة صغيرة محتاجة تنسيق خاص بيها."
+        },
+        {
+          "type": "heading",
+          "text": "الطريقة الثالثة: External CSS"
+        },
+        {
+          "type": "code",
+          "code": "my-website/\n  index.html\n  about.html\n  style.css"
+        },
+        {
+          "type": "heading",
+          "text": "index.html"
+        },
+        {
+          "type": "code",
+          "code": "<!DOCTYPE html>\n<html lang=\"ar\" dir=\"rtl\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Home</title>\n  <link rel=\"stylesheet\" href=\"style.css\">\n</head>\n<body>\n  <h1>الصفحة الرئيسية</h1>\n</body>\n</html>"
+        },
+        {
+          "type": "heading",
+          "text": "style.css"
+        },
+        {
+          "type": "code",
+          "code": "body {\n  background-color: #f0e9fa;\n}\n\nh1 {\n  color: #6845c5;\n}"
+        },
+        {
+          "type": "paragraph",
+          "text": "دلوقتي تقدر تستخدم نفس style.css في أكتر من صفحة. لو غيّرت لون h1 في الملف ده، كل صفحة مرتبطة بيه هتستفيد من التغيير."
+        },
+        {
+          "type": "heading",
+          "text": "مقارنة"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Method",
+            "مكان CSS",
+            "أنسب استخدام"
+          ],
+          "rows": [
+            [
+              "Inline",
+              "داخل style Attribute",
+              "تجربة سريعة لعنصر محدد."
+            ],
+            [
+              "Internal",
+              "داخل style Element",
+              "تنسيق خاص بصفحة واحدة."
+            ],
+            [
+              "External",
+              "ملف .css مستقل",
+              "موقع فيه صفحات ومكونات مشتركة."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "أهم غلطة ممكن تحصل"
+        },
+        {
+          "type": "paragraph",
+          "text": "لو ملف style.css مش في نفس فولدر index.html، لازم تكتب Relative Path صحيحة في href. غير كده المتصفح ممكن تفتح HTML عادي من غير أي تنسيق."
+        },
+        {
+          "type": "note",
+          "title": "زي TechAtlas",
+          "text": "وجود main.css مشترك، مع ملفات CSS خاصة بالصفحات، بيخلينا نحافظ على نفس الهوية البصرية من غير تكرار كل الأكواد."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "أنهي طريقة أفضل لموقع فيه صفحات كثيرة بتستخدم نفس التصميم؟",
+          "options": [
+            "Inline CSS",
+            "External CSS",
+            "حذف CSS",
+            "كتابة كل التنسيقات داخل HTML"
+          ],
+          "correctIndex": 1,
+          "explanation": "External CSS بتسمح بإعادة استخدام نفس التنسيقات."
+        },
+        {
+          "question": "أنهي Element بتربط ملف CSS خارجي؟",
+          "options": [
+            "<script>",
+            "<img>",
+            "<link>",
+            "<section>"
+          ],
+          "correctIndex": 2,
+          "explanation": "link مع rel=\"stylesheet\" بتربط ملف CSS."
+        },
+        {
+          "question": "أين تُكتب Internal CSS عادة؟",
+          "options": [
+            "داخل style في head",
+            "داخل ملف Python",
+            "داخل alt",
+            "داخل عنوان URL"
+          ],
+          "correctIndex": 0,
+          "explanation": "Internal CSS بتكون داخل style Element."
+        }
+      ]
+    },
+    "css-simple-selectors": {
+      "title": "4.3 — اختار العناصر باستخدام CSS Selectors",
+      "introduction": "عندك 5 عناوين و10 فقرات، بس عايز تخلي كروت الكورسات بنفسجي، والعنوان الرئيسي بلون مختلف. إزاي تختار كل مجموعة من غير ما تأثر على الباقي؟",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Element Selector"
+        },
+        {
+          "type": "code",
+          "code": "p {\n  color: #625970;\n}"
+        },
+        {
+          "type": "paragraph",
+          "text": "Selector اسمها p بتختار كل عناصر p المطابقة في نطاق التنسيق."
+        },
+        {
+          "type": "heading",
+          "text": "ID Selector"
+        },
+        {
+          "type": "code",
+          "code": "<h1 id=\"main-title\">TechAtlas</h1>"
+        },
+        {
+          "type": "code",
+          "code": "#main-title {\n  color: #6845c5;\n}"
+        },
+        {
+          "type": "paragraph",
+          "text": "علامة # بتختار عنصر حسب id. المفروض كل id تكون فريدة داخل الصفحة."
+        },
+        {
+          "type": "heading",
+          "text": "Class Selector"
+        },
+        {
+          "type": "code",
+          "code": "<article class=\"course-card\">HTML</article>\n<article class=\"course-card\">CSS</article>"
+        },
+        {
+          "type": "code",
+          "code": ".course-card {\n  background-color: #eae4f7;\n  padding: 20px;\n}"
+        },
+        {
+          "type": "paragraph",
+          "text": "علامة . بتختار عناصر حسب Class. تقدر تستخدم نفس Class لعناصر كتير، وده مفيد للكروت والأزرار المتشابهة."
+        },
+        {
+          "type": "heading",
+          "text": "Element + Class"
+        },
+        {
+          "type": "code",
+          "code": "p.highlight {\n  color: purple;\n}"
+        },
+        {
+          "type": "paragraph",
+          "text": "الـSelector دي بتختار عناصر p اللي عليها Class اسمها highlight، مش أي عنصر عليه Class دي."
+        },
+        {
+          "type": "heading",
+          "text": "Multiple Classes"
+        },
+        {
+          "type": "code",
+          "code": "<button class=\"btn primary\">ابدأ</button>\n<button class=\"btn secondary\">تفاصيل</button>"
+        },
+        {
+          "type": "code",
+          "code": ".btn {\n  padding: 12px 20px;\n  border-radius: 12px;\n}\n\n.primary {\n  background: purple;\n  color: white;\n}\n\n.secondary {\n  background: lavender;\n  color: #211b30;\n}"
+        },
+        {
+          "type": "heading",
+          "text": "Universal Selector"
+        },
+        {
+          "type": "code",
+          "code": "* {\n  box-sizing: border-box;\n}"
+        },
+        {
+          "type": "paragraph",
+          "text": "علامة * بتختار كل العناصر. من أشهر استخداماتها تطبيق box-sizing على كل عناصر الصفحة."
+        },
+        {
+          "type": "heading",
+          "text": "Grouping Selectors"
+        },
+        {
+          "type": "code",
+          "code": "h1, h2, h3 {\n  font-family: Arial, sans-serif;\n  line-height: 1.4;\n}"
+        },
+        {
+          "type": "paragraph",
+          "text": "الفاصلة معناها إن نفس القواعد هتتطبق على أكثر من Selector، فمش محتاج تكرر نفس الكود."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Selector",
+            "بيختار"
+          ],
+          "rows": [
+            [
+              "p",
+              "كل عناصر p."
+            ],
+            [
+              "#main-title",
+              "العنصر صاحب ID المحددة."
+            ],
+            [
+              ".course-card",
+              "كل العناصر اللي عليها Class دي."
+            ],
+            [
+              "p.highlight",
+              "فقرات p اللي عليها highlight."
+            ],
+            [
+              "*",
+              "كل العناصر."
+            ],
+            [
+              "h1, h2",
+              "مجموعتين من العناصر."
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "title": "نصيحة تصميم",
+          "text": "في المشاريع الكبيرة، Classes غالبًا أفضل لإعادة استخدام التصميم. استخدم IDs عند الحاجة لمعرّفات فريدة أو روابط أو تعامل برمجي."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "أنهي Selector تختار عناصر class=\"card\"؟",
+          "options": [
+            "#card",
+            ".card",
+            "card",
+            "*card"
+          ],
+          "correctIndex": 1,
+          "explanation": "Class Selector بتبدأ بنقطة."
+        },
+        {
+          "question": "أنهي Selector تختار عنصر id=\"header\"؟",
+          "options": [
+            ".header",
+            "header",
+            "#header",
+            "*"
+          ],
+          "correctIndex": 2,
+          "explanation": "ID Selector بتبدأ بعلامة #."
+        },
+        {
+          "question": "h1, h2 معناها إيه؟",
+          "options": [
+            "اختيار h1 داخل h2",
+            "اختيار كل h1 وh2",
+            "اختيار عنصر واحد فقط",
+            "اختيار h2 بعد h1 مباشرة"
+          ],
+          "correctIndex": 1,
+          "explanation": "الفاصلة بتجمع أكثر من Selector لتطبيق نفس التنسيق."
+        }
+      ]
+    },
+    "css-combinators": {
+      "title": "4.4 — Descendant, Child and Sibling Selectors",
+      "introduction": "ممكن يكون عندك Paragraph جوه Card، وParagraph تانية جوه Card داخلها. لو عايز تستهدف واحدة منهم بس، لازم تفهم العلاقات بين العناصر.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "HTML هنستخدمها في التجربة"
+        },
+        {
+          "type": "code",
+          "code": "<div class=\"box\">\n  <p>Paragraph A</p>\n  <section>\n    <p>Paragraph B</p>\n  </section>\n</div>\n<p>Paragraph C</p>\n<p>Paragraph D</p>"
+        },
+        {
+          "type": "heading",
+          "text": "Descendant Selector — مسافة"
+        },
+        {
+          "type": "code",
+          "code": ".box p {\n  color: purple;\n}"
+        },
+        {
+          "type": "example",
+          "title": "مين هيتلون؟",
+          "text": "Paragraph A وParagraph B؛ الاتنين موجودين داخل .box حتى لو B داخل section فرعية."
+        },
+        {
+          "type": "heading",
+          "text": "Child Selector — علامة >"
+        },
+        {
+          "type": "code",
+          "code": ".box > p {\n  color: purple;\n}"
+        },
+        {
+          "type": "example",
+          "title": "مين هيتلون؟",
+          "text": "Paragraph A فقط؛ لأنها Child مباشرة للـdiv. أما Paragraph B فهي Child للـsection."
+        },
+        {
+          "type": "heading",
+          "text": "Adjacent Sibling — علامة +"
+        },
+        {
+          "type": "code",
+          "code": ".box + p {\n  color: purple;\n}"
+        },
+        {
+          "type": "paragraph",
+          "text": "بتختار أول p جاية مباشرة بعد .box على نفس المستوى. في المثال دي Paragraph C."
+        },
+        {
+          "type": "heading",
+          "text": "General Sibling — علامة ~"
+        },
+        {
+          "type": "code",
+          "code": ".box ~ p {\n  color: purple;\n}"
+        },
+        {
+          "type": "paragraph",
+          "text": "بتختار كل عناصر p اللي بعد .box وليها نفس الـParent. في المثال Paragraph C وParagraph D."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Selector",
+            "معناه"
+          ],
+          "rows": [
+            [
+              "A B",
+              "B موجودة داخل A بأي عمق."
+            ],
+            [
+              "A > B",
+              "B ابن مباشر لـA."
+            ],
+            [
+              "A + B",
+              "B أخ مباشر جاي بعد A فورًا."
+            ],
+            [
+              "A ~ B",
+              "B أخ جاي بعد A ومش لازم مباشرة."
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "title": "تحدي",
+          "text": "انسخ HTML السابقة، وجرّب الـSelectors الأربعة واحدة واحدة. قبل ما تعمل Refresh، توقع أنهي Paragraphs هيتغير لونها."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "أنهي Combinator تختار الأبناء المباشرين فقط؟",
+          "options": [
+            "مسافة",
+            ">",
+            "+",
+            "~"
+          ],
+          "correctIndex": 1,
+          "explanation": "علامة > بتختار Direct Children."
+        },
+        {
+          "question": "A + B بتختار إيه؟",
+          "options": [
+            "أي B داخل A",
+            "كل B في الصفحة",
+            "أول B موجودة مباشرة بعد A ونفس الـParent",
+            "كل B قبل A"
+          ],
+          "correctIndex": 2,
+          "explanation": "+ هي Adjacent Sibling Combinator."
+        },
+        {
+          "question": "A ~ B بتختار إيه؟",
+          "options": [
+            "العناصر B التالية لـA على نفس المستوى",
+            "أول Child لـA فقط",
+            "عنصر A نفسه",
+            "العنصر B السابق لـA"
+          ],
+          "correctIndex": 0,
+          "explanation": "~ بتختار Following Siblings المطابقة."
+        }
+      ]
+    },
+    "css-pseudo-classes": {
+      "title": "4.5 — Hover, Focus and Pseudo-classes",
+      "introduction": "ليه بعض الأزرار لونها بيتغير لما تحط الماوس عليها؟ وليه Input بتظهر لها حدود مختلفة لما تبدأ تكتب فيها؟ CSS تقدر تتعامل مع الحالات دي من غير JavaScript.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "يعني إيه Pseudo-class؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "Pseudo-class بتختار عنصر بناءً على حالة معينة، زي Hover أو Focus أو كونه أول Child داخل Parent."
+        },
+        {
+          "type": "heading",
+          "text": "زرار بيتغير عند Hover"
+        },
+        {
+          "type": "code",
+          "code": "<button class=\"start-btn\">ابدأ المذاكرة</button>"
+        },
+        {
+          "type": "code",
+          "code": ".start-btn {\n  background: #6845c5;\n  color: white;\n  border: 0;\n  padding: 12px 24px;\n  border-radius: 12px;\n}\n\n.start-btn:hover {\n  background: #4c309c;\n}"
+        },
+        {
+          "type": "heading",
+          "text": "Focus للـInput"
+        },
+        {
+          "type": "code",
+          "code": "input {\n  border: 2px solid #ddd;\n  padding: 10px;\n}\n\ninput:focus {\n  border-color: purple;\n  outline: 2px solid #a78bfa;\n}"
+        },
+        {
+          "type": "paragraph",
+          "text": "Focus بتظهر لما العنصر يستقبل التركيز، مثلًا لما المستخدم يضغط عليه أو ينتقل له بالـKeyboard."
+        },
+        {
+          "type": "heading",
+          "text": "حالات الروابط"
+        },
+        {
+          "type": "code",
+          "code": "a:link { color: blue; }\na:visited { color: purple; }\na:hover { text-decoration: underline; }\na:active { color: crimson; }"
+        },
+        {
+          "type": "heading",
+          "text": "Pseudo-classes مهمة"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Pseudo-class",
+            "استخدامها"
+          ],
+          "rows": [
+            [
+              ":hover",
+              "لما مؤشر الماوس يبقى فوق العنصر."
+            ],
+            [
+              ":focus",
+              "العنصر مستقبِل التركيز."
+            ],
+            [
+              ":checked",
+              "Checkbox أو Radio متعلم عليها."
+            ],
+            [
+              ":disabled",
+              "عنصر Form معطل."
+            ],
+            [
+              ":first-child",
+              "العنصر أول Child للـParent."
+            ],
+            [
+              ":last-child",
+              "العنصر آخر Child."
+            ],
+            [
+              ":nth-child(2)",
+              "العنصر رقم 2 بين أبناء الـParent."
+            ],
+            [
+              ":not(.active)",
+              "عناصر مش مطابقة لـ.active."
+            ],
+            [
+              ":root",
+              "Root Element للمستند."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "اختار صفوف بالتبادل"
+        },
+        {
+          "type": "code",
+          "code": "li:nth-child(odd) {\n  background: #f0e9fa;\n}\n\nli:nth-child(even) {\n  background: white;\n}"
+        },
+        {
+          "type": "note",
+          "title": "خد بالك من Hover",
+          "text": "الموبايل مفيهوش Mouse Hover بنفس معنى الكمبيوتر. علشان كده متخليش وظيفة مهمة متاحة بالـHover فقط، واهتم بـ:focus-visible للمستخدم اللي بيتنقل بالـKeyboard."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "أنهي Pseudo-class بتشتغل لما الماوس يبقى فوق العنصر؟",
+          "options": [
+            ":focus",
+            ":hover",
+            ":checked",
+            ":disabled"
+          ],
+          "correctIndex": 1,
+          "explanation": ":hover بتستهدف الحالة دي."
+        },
+        {
+          "question": "أنهي Pseudo-class بتختار Checkbox متعلم عليها؟",
+          "options": [
+            ":checked",
+            ":visited",
+            ":root",
+            ":last-child"
+          ],
+          "correctIndex": 0,
+          "explanation": ":checked بتستهدف عناصر زي Checkbox وRadio المختارة."
+        },
+        {
+          "question": "li:nth-child(2) بتختار إيه؟",
+          "options": [
+            "أي li فيها رقم 2",
+            "كل li في الصفحة",
+            "عنصر li الموجود في ترتيب الابن الثاني",
+            "آخر li دائمًا"
+          ],
+          "correctIndex": 2,
+          "explanation": "nth-child(2) بتعتمد على ترتيب العنصر بين أبناء الـParent."
+        }
+      ]
+    },
+    "css-pseudo-elements": {
+      "title": "4.6 — Pseudo-elements: before, after and more",
+      "introduction": "تخيل مقال عايز أول حرف فيه يكون كبير، أو عايز تحط علامة زخرفية قبل عنوان من غير ما تضيف span في HTML. هنا نستخدم Pseudo-elements.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "الفرق عن Pseudo-class"
+        },
+        {
+          "type": "paragraph",
+          "text": "Pseudo-class بتستهدف حالة العنصر، زي :hover. أما Pseudo-element بتستهدف جزءًا من العنصر أو بتنشئ محتوى تجميليًا مرتبطًا به، زي ::first-letter أو ::before."
+        },
+        {
+          "type": "heading",
+          "text": "أول حرف"
+        },
+        {
+          "type": "code",
+          "code": "p::first-letter {\n  color: purple;\n  font-size: 2rem;\n  font-weight: bold;\n}"
+        },
+        {
+          "type": "heading",
+          "text": "أول سطر"
+        },
+        {
+          "type": "code",
+          "code": "p::first-line {\n  color: #6845c5;\n  font-weight: bold;\n}"
+        },
+        {
+          "type": "paragraph",
+          "text": "الـFirst Line بتتحدد حسب عرض العنصر وطريقة عرض النص، فممكن تختلف بين الموبايل واللاب."
+        },
+        {
+          "type": "heading",
+          "text": "Before and After"
+        },
+        {
+          "type": "code",
+          "code": ".course-title::before {\n  content: \"✦ \";\n  color: purple;\n}\n\n.course-title::after {\n  content: \" — جديد\";\n  color: #625970;\n}"
+        },
+        {
+          "type": "paragraph",
+          "text": "content بتحدد المحتوى اللي Pseudo-element هتعرضه. دي طريقة مناسبة لعلامات تجميلية بسيطة، مش للمعلومات الأساسية اللي المستخدم لازم يعتمد عليها."
+        },
+        {
+          "type": "heading",
+          "text": "Marker and Selection"
+        },
+        {
+          "type": "code",
+          "code": "li::marker {\n  color: purple;\n}\n\n::selection {\n  background: #6845c5;\n  color: white;\n}"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Pseudo-element",
+            "بتعمل إيه؟"
+          ],
+          "rows": [
+            [
+              "::first-letter",
+              "تنسيق أول حرف."
+            ],
+            [
+              "::first-line",
+              "تنسيق أول سطر معروض."
+            ],
+            [
+              "::before",
+              "محتوى تجميلي قبل محتوى العنصر."
+            ],
+            [
+              "::after",
+              "محتوى تجميلي بعد محتوى العنصر."
+            ],
+            [
+              "::marker",
+              "تنسيق علامة List Item."
+            ],
+            [
+              "::selection",
+              "تنسيق النص المحدد بالماوس أو لوحة المفاتيح."
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "title": "تحدي",
+          "text": "اعمل عنوان Course Card وحط نجمة قبل اسمه باستخدام ::before. وبعدها غيّر لون علامات عناصر القائمة باستخدام ::marker."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "أنهي Pseudo-element بتضيف محتوى قبل محتوى عنصر؟",
+          "options": [
+            ":hover",
+            "::before",
+            "::selection",
+            ":focus"
+          ],
+          "correctIndex": 1,
+          "explanation": "::before بتنشئ محتوى تجميليًا قبل محتوى العنصر."
+        },
+        {
+          "question": "إزاي تغيّر شكل أول حرف في فقرة؟",
+          "options": [
+            "p::first-letter",
+            "p:hover",
+            "p:checked",
+            "p::marker"
+          ],
+          "correctIndex": 0,
+          "explanation": "::first-letter بتستهدف أول حرف مناسب من العنصر."
+        },
+        {
+          "question": "أنهي Pseudo-element بتنسق علامات القوائم؟",
+          "options": [
+            "::after",
+            "::selection",
+            "::marker",
+            "::first-line"
+          ],
+          "correctIndex": 2,
+          "explanation": "::marker بتنسق List Markers."
+        }
+      ]
+    },
+    "css-attribute-selectors": {
+      "title": "4.7 — Attribute Selectors",
+      "introduction": "لو عندك Form فيها Text Inputs وEmail Inputs، وعايز تحط حدود مختلفة على حقول البريد بس، مش لازم تضيف Class لكل Input.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "اختيار حسب وجود Attribute"
+        },
+        {
+          "type": "code",
+          "code": "a[target] {\n  text-decoration: underline;\n}"
+        },
+        {
+          "type": "paragraph",
+          "text": "الكود بيختار أي عنصر a عنده Attribute اسمها target، بغض النظر عن قيمتها."
+        },
+        {
+          "type": "heading",
+          "text": "اختيار حسب قيمة محددة"
+        },
+        {
+          "type": "code",
+          "code": "input[type=\"email\"] {\n  border: 2px solid purple;\n}"
+        },
+        {
+          "type": "paragraph",
+          "text": "دي بتختار Inputs اللي قيمة type فيها email بالضبط."
+        },
+        {
+          "type": "heading",
+          "text": "أشكال Attribute Selectors"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Selector",
+            "بيختار إيه؟"
+          ],
+          "rows": [
+            [
+              "[attr]",
+              "أي عنصر عنده Attribute دي."
+            ],
+            [
+              "[attr=\"v\"]",
+              "القيمة تساوي v بالضبط."
+            ],
+            [
+              "[attr~=\"v\"]",
+              "القيمة فيها كلمة v ضمن كلمات مفصولة بمسافات."
+            ],
+            [
+              "[attr|=\"en\"]",
+              "القيمة en أو بتبدأ بـen-."
+            ],
+            [
+              "[attr^=\"v\"]",
+              "القيمة بتبدأ بـv."
+            ],
+            [
+              "[attr$=\"v\"]",
+              "القيمة بتنتهي بـv."
+            ],
+            [
+              "[attr*=\"v\"]",
+              "القيمة بتحتوي v في أي مكان."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "مثال روابط"
+        },
+        {
+          "type": "code",
+          "code": "a[href^=\"https://\"] {\n  color: green;\n}\n\na[href$=\".pdf\"] {\n  font-weight: bold;\n}\n\na[href*=\"github.com\"] {\n  text-decoration: underline;\n}"
+        },
+        {
+          "type": "paragraph",
+          "text": "أول Rule بتستهدف روابط تبدأ بـhttps://، والتانية روابط تنتهي بـ.pdf، والتالتة أي رابط فيه github.com داخل نص href."
+        },
+        {
+          "type": "heading",
+          "text": "اختيار حسب Language"
+        },
+        {
+          "type": "code",
+          "code": "[lang|=\"en\"] {\n  font-family: Arial, sans-serif;\n}"
+        },
+        {
+          "type": "paragraph",
+          "text": "بتطابق lang=\"en\" أو قيمة تبدأ بـen- مثل en-US."
+        },
+        {
+          "type": "note",
+          "title": "مهم",
+          "text": "Attribute Selector بتختار حسب نص الـAttribute، مش حسب صلاحية المورد نفسه. مثلًا href ينتهي بـ.pdf مش ضمان إن السيرفر هترجع ملف PDF فعلًا."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "أنهي Selector تختار input نوعها email؟",
+          "options": [
+            "input#email",
+            "input[type=\"email\"]",
+            "input:hover",
+            "input > email"
+          ],
+          "correctIndex": 1,
+          "explanation": "Attribute Selector بتستخدم الأقواس المربعة."
+        },
+        {
+          "question": "أنهي Operator معناها يبدأ بـ؟",
+          "options": [
+            "$=",
+            "*=",
+            "^=",
+            "~="
+          ],
+          "correctIndex": 2,
+          "explanation": "^= بتطابق بداية قيمة الـAttribute."
+        },
+        {
+          "question": "أنهي Selector تختار روابط بتنتهي بـ.pdf؟",
+          "options": [
+            "a[href$=\".pdf\"]",
+            "a[href^=\".pdf\"]",
+            "a[href~=\".pdf\"]",
+            "a[href=\"pdf\"]"
+          ],
+          "correctIndex": 0,
+          "explanation": "$= معناها إن القيمة بتنتهي بالنص المحدد."
+        }
+      ]
+    },
+    "css-cascade-specificity": {
+      "title": "4.8 — ليه CSS أحيانًا مش بتتطبق؟",
+      "introduction": "كتبت color: purple، لكن العنوان لسه أحمر! هل CSS فيها مشكلة؟ غالبًا لأ. فيه Rule تانية كسبت المنافسة. تعال نفهم Cascade وSpecificity.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "يعني إيه Cascade؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "ممكن أكثر من CSS Rule تستهدف نفس العنصر ونفس الخاصية. المتصفح بتستخدم قواعد Cascade عشان تختار القيمة النهائية. مش دائمًا آخر Rule هي اللي تكسب."
+        },
+        {
+          "type": "heading",
+          "text": "مثال بسيط"
+        },
+        {
+          "type": "code",
+          "code": "p {\n  color: red;\n}\n\np {\n  color: purple;\n}"
+        },
+        {
+          "type": "example",
+          "title": "النتيجة",
+          "text": "الفقرة هتبقى بنفسجي في المثال ده؛ لأن الـRules بنفس الأولوية والـSpecificity، فالقاعدة الأخيرة كسبت."
+        },
+        {
+          "type": "heading",
+          "text": "Specificity"
+        },
+        {
+          "type": "code",
+          "code": "<p id=\"message\" class=\"note\">Hello!</p>"
+        },
+        {
+          "type": "code",
+          "code": "p { color: red; }\n.note { color: blue; }\n#message { color: purple; }"
+        },
+        {
+          "type": "paragraph",
+          "text": "في المثال ده، #message هي اللي هتكسب لأن ID Selector لها Specificity أعلى من Class Selector وElement Selector، طالما مفيش قواعد Cascade أعلى أولوية."
+        },
+        {
+          "type": "heading",
+          "text": "Specificity Scores"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Selector",
+            "Score"
+          ],
+          "rows": [
+            [
+              "p",
+              "0-0-1"
+            ],
+            [
+              ".note",
+              "0-1-0"
+            ],
+            [
+              "[type=\"text\"]",
+              "0-1-0"
+            ],
+            [
+              ":hover",
+              "0-1-0"
+            ],
+            [
+              "#message",
+              "1-0-0"
+            ],
+            [
+              "#message p",
+              "1-0-1"
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Inline Style"
+        },
+        {
+          "type": "code",
+          "code": "<p id=\"message\" style=\"color: green;\">\n  Hello!\n</p>"
+        },
+        {
+          "type": "paragraph",
+          "text": "في الظروف العادية، Inline Style بتتغلب على الـNormal Author Rules المكتوبة في Stylesheets، حتى لو استخدمت ID Selector."
+        },
+        {
+          "type": "heading",
+          "text": "طب !important؟"
+        },
+        {
+          "type": "code",
+          "code": ".note {\n  color: red !important;\n}"
+        },
+        {
+          "type": "paragraph",
+          "text": "!important بتغيّر أولوية الـDeclaration في Cascade، وممكن تتغلب على Normal Inline Style. لكن استخدامها بكثرة بيصعّب التحكم في التصميم، والأفضل تعتمد على تنظيم الـSelectors والـStylesheets."
+        },
+        {
+          "type": "heading",
+          "text": "ترتيب الملفات"
+        },
+        {
+          "type": "code",
+          "code": "<link rel=\"stylesheet\" href=\"base.css\">\n<link rel=\"stylesheet\" href=\"page.css\">"
+        },
+        {
+          "type": "paragraph",
+          "text": "لو Rule في base.css وRule في page.css بنفس المستوى والـSpecificity وباقي عوامل Cascade، الـRule اللي في page.css غالبًا هتكسب لأنها اتقرأت بعد الأولى."
+        },
+        {
+          "type": "heading",
+          "text": "إزاي تشخص المشكلة؟"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "اضغط F12 وافتح Elements.",
+            "اختار العنصر اللي شكله غلط.",
+            "افتح Styles.",
+            "شوف الـRules اللي بتستهدفه.",
+            "لو فيه Declaration مشطوبة، راجع القاعدة اللي كسبتها.",
+            "افحص Specificity وترتيب الملفات و!important.",
+            "متزودش !important قبل ما تفهم السبب."
+          ]
+        },
+        {
+          "type": "note",
+          "title": "معلومة أدق",
+          "text": "الـCascade بتراعي Origin وImportance وCascade Layers قبل مقارنة Specificity في حالات معينة. لذلك قاعدة Inline > ID > Class > Element مفيدة كبداية فقط، مش قانونًا شاملًا لكل CSS."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "لو p و.note و#message بيغيروا نفس الخاصية بنفس ظروف Cascade، مين Specificity بتاعته أعلى؟",
+          "options": [
+            "p",
+            ".note",
+            "#message",
+            "كلهم متساويين"
+          ],
+          "correctIndex": 2,
+          "explanation": "ID Selector لها Specificity أعلى."
+        },
+        {
+          "question": "لو Rule بنفس Specificity اتكررت مرتين، غالبًا مين يكسب؟",
+          "options": [
+            "الأولى دائمًا",
+            "الأخيرة في ترتيب المصدر",
+            "الأقصر",
+            "اللي لونها أغمق"
+          ],
+          "correctIndex": 1,
+          "explanation": "مع تساوي عوامل Cascade الأخرى، آخر Declaration بتكسب."
+        },
+        {
+          "question": "أفضل حاجة تعملها لو CSS مش بتتطبق؟",
+          "options": [
+            "تزود !important على كل Rule",
+            "تمسح كل ملفات CSS",
+            "تراجع Styles وSpecificity في DevTools",
+            "تعيد تثبيت المتصفح"
+          ],
+          "correctIndex": 2,
+          "explanation": "DevTools بتساعدك تعرف ليه Rule اتغلبت عليها قاعدة أخرى."
+        }
+      ]
+    },
+    "css-colors": {
+      "title": "4.9 — CSS Colors: HEX, RGB and HSL",
+      "introduction": "ليه فيه ناس بتكتب purple، وناس بتكتب #6845c5، وناس بتستخدم rgb أو hsl؟ هل دي لغات مختلفة؟ لأ، كلها طرق لتحديد اللون.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Named Colors"
+        },
+        {
+          "type": "code",
+          "code": "h1 {\n  color: purple;\n}\n\nbody {\n  background-color: lavender;\n}"
+        },
+        {
+          "type": "paragraph",
+          "text": "CSS فيها أسماء ألوان جاهزة زي red وblue وtomato وpurple. سهلة للتجارب، لكن HEX أو RGB أو HSL بتديك تحكم أدق."
+        },
+        {
+          "type": "heading",
+          "text": "HEX"
+        },
+        {
+          "type": "code",
+          "code": ".card {\n  background-color: #f0e9fa;\n  color: #211b30;\n}"
+        },
+        {
+          "type": "paragraph",
+          "text": "في صيغة #RRGGBB، كل زوج Hexadecimal بيمثل مقدار Red أو Green أو Blue من 00 لحد FF. مثلًا #ff0000 أحمر، و#000000 أسود، و#ffffff أبيض."
+        },
+        {
+          "type": "heading",
+          "text": "RGB"
+        },
+        {
+          "type": "code",
+          "code": "h2 {\n  color: rgb(104, 69, 197);\n}"
+        },
+        {
+          "type": "paragraph",
+          "text": "RGB بتحدد شدة Red وGreen وBlue بالأرقام من 0 إلى 255 في الصيغة دي. القيمة rgb(104, 69, 197) تمثل نفس اللون #6845c5."
+        },
+        {
+          "type": "heading",
+          "text": "HSL"
+        },
+        {
+          "type": "code",
+          "code": "h2 {\n  color: hsl(256, 48%, 52%);\n}"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Part",
+            "Meaning"
+          ],
+          "rows": [
+            [
+              "Hue",
+              "درجة اللون على عجلة الألوان."
+            ],
+            [
+              "Saturation",
+              "مدى تشبع اللون."
+            ],
+            [
+              "Lightness",
+              "درجة الإضاءة من الأسود للأبيض."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Transparency"
+        },
+        {
+          "type": "code",
+          "code": ".overlay {\n  background-color: rgba(104, 69, 197, 0.3);\n}\n\n.badge {\n  background-color: hsla(256, 48%, 52%, 0.5);\n}"
+        },
+        {
+          "type": "paragraph",
+          "text": "Alpha بتحدد درجة الشفافية. 0 يعني شفاف تمامًا، و1 يعني معتم. والجزء ده مفيد للخلفيات الخفيفة والـOverlays."
+        },
+        {
+          "type": "heading",
+          "text": "Text وBackground وBorder"
+        },
+        {
+          "type": "code",
+          "code": ".course-card {\n  color: #211b30;\n  background-color: #f0e9fa;\n  border: 2px solid #6845c5;\n}"
+        },
+        {
+          "type": "note",
+          "title": "جرب",
+          "text": "اعمل Card وغيّر خلفيتها باستخدام HEX، وبعدها جرّب RGB وHSL، وشوف إزاي تقلل الشفافية من غير ما تغيّر باقي عناصر الكارت."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "في RGB، قيمة كل قناة في الصيغة الرقمية المعتادة من كام لكام؟",
+          "options": [
+            "0 إلى 1 فقط",
+            "0 إلى 255",
+            "0 إلى 1000",
+            "1 إلى 10"
+          ],
+          "correctIndex": 1,
+          "explanation": "RGB الرقمية المعتادة بتستخدم قيم من 0 إلى 255."
+        },
+        {
+          "question": "أنهي HEX تمثل اللون الأبيض؟",
+          "options": [
+            "#000000",
+            "#ff0000",
+            "#ffffff",
+            "#0000ff"
+          ],
+          "correctIndex": 2,
+          "explanation": "#ffffff معناها أقصى قيم Red وGreen وBlue."
+        },
+        {
+          "question": "في rgba(..., 0.5)، الرقم الأخير بيحدد إيه؟",
+          "options": [
+            "الشفافية",
+            "حجم الخط",
+            "عرض العنصر",
+            "عدد الألوان"
+          ],
+          "correctIndex": 0,
+          "explanation": "Alpha بتحدد درجة الشفافية."
+        }
+      ]
+    },
+    "css-backgrounds-borders": {
+      "title": "4.10 — Backgrounds and Borders",
+      "introduction": "الفرق بين Card عادية وCard شكلها احترافي أحيانًا بيكون مجرد خلفية مضبوطة وحدود بسيطة وزوايا ناعمة. يلا نجرب.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Background Color"
+        },
+        {
+          "type": "code",
+          "code": ".card {\n  background-color: #eae4f7;\n}"
+        },
+        {
+          "type": "heading",
+          "text": "Background Image"
+        },
+        {
+          "type": "code",
+          "code": ".hero {\n  background-image: url('images/background.jpg');\n  background-repeat: no-repeat;\n  background-position: center;\n  background-size: cover;\n}"
+        },
+        {
+          "type": "paragraph",
+          "text": "background-image بتحدد الصورة، وbackground-repeat بتتحكم في تكرارها، وbackground-position بتحدد مكانها، وbackground-size: cover بتحاول تغطي مساحة العنصر بالكامل حتى لو جزء من الصورة اتقص."
+        },
+        {
+          "type": "heading",
+          "text": "Background Attachment"
+        },
+        {
+          "type": "code",
+          "code": ".banner {\n  background-attachment: scroll;\n}"
+        },
+        {
+          "type": "paragraph",
+          "text": "background-attachment بتتحكم في سلوك حركة الخلفية مع التمرير. فيه قيم زي scroll وfixed، لكن تأثير fixed ممكن يختلف على متصفحات الموبايل."
+        },
+        {
+          "type": "heading",
+          "text": "Border"
+        },
+        {
+          "type": "code",
+          "code": ".card {\n  border: 2px solid #6845c5;\n}"
+        },
+        {
+          "type": "paragraph",
+          "text": "Border Shorthand بتجمع Width وStyle وColor في Rule واحدة."
+        },
+        {
+          "type": "heading",
+          "text": "Border Styles"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Style",
+            "شكلها"
+          ],
+          "rows": [
+            [
+              "solid",
+              "خط متصل."
+            ],
+            [
+              "dashed",
+              "شرطات."
+            ],
+            [
+              "dotted",
+              "نقط."
+            ],
+            [
+              "double",
+              "خطين."
+            ],
+            [
+              "none",
+              "بدون حدود ظاهرة."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Border لكل ناحية"
+        },
+        {
+          "type": "code",
+          "code": ".note {\n  border-inline-start: 4px solid purple;\n  padding: 15px;\n}"
+        },
+        {
+          "type": "paragraph",
+          "text": "border-inline-start مفيدة للمواقع اللي بتدعم RTL وLTR، لأنها بتحدد بداية الاتجاه بدل تثبيت الحدود على اليمين أو الشمال."
+        },
+        {
+          "type": "heading",
+          "text": "Rounded Corners"
+        },
+        {
+          "type": "code",
+          "code": ".card {\n  background: white;\n  border: 1px solid #ded5ec;\n  border-radius: 18px;\n}"
+        },
+        {
+          "type": "heading",
+          "text": "تجربة Card كاملة"
+        },
+        {
+          "type": "code",
+          "code": ".course-card {\n  padding: 24px;\n  background: #f0e9fa;\n  border: 1px solid #ded5ec;\n  border-radius: 18px;\n  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);\n}"
+        },
+        {
+          "type": "note",
+          "title": "مشكلة شائعة",
+          "text": "لو Background Image مش ظاهرة، راجع مسارها. داخل CSS، المسار النسبي في url() بيتحسب عادة بالنسبة لمكان ملف CSS نفسه، مش مكان ملف HTML."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "أنهي Property تمنع تكرار صورة الخلفية؟",
+          "options": [
+            "background-position",
+            "background-repeat: no-repeat",
+            "border-color",
+            "padding"
+          ],
+          "correctIndex": 1,
+          "explanation": "background-repeat بتتحكم في تكرار الخلفية."
+        },
+        {
+          "question": "border-radius بتعمل إيه؟",
+          "options": [
+            "تغير محتوى HTML",
+            "تزيد سرعة التحميل",
+            "تدوّر زوايا العنصر",
+            "تحذف الحدود دائمًا"
+          ],
+          "correctIndex": 2,
+          "explanation": "border-radius بتتحكم في استدارة الزوايا."
+        },
+        {
+          "question": "مسار url() النسبي في ملف CSS بيبدأ غالبًا منين؟",
+          "options": [
+            "مكان ملف CSS",
+            "مكان آخر صورة فتحتها",
+            "مكان ملف HTML دائمًا",
+            "عنوان GitHub"
+          ],
+          "correctIndex": 0,
+          "explanation": "المسارات النسبية داخل CSS بتتحسب بالنسبة إلى ملف الـStylesheet."
+        }
+      ]
+    },
+    "css-box-model": {
+      "title": "4.11 — Margin, Padding and Box Model",
+      "introduction": "عملت زرار لكن الكلام لازق في حوافه؟ أو عندك كارتين لازقين في بعض؟ غالبًا محتاج تفهم Padding وMargin بدل ما تزود مسافات عشوائية.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "كل عنصر بيتعامل كأنه Box"
+        },
+        {
+          "type": "paragraph",
+          "text": "في CSS Box Model، بنفكر في العنصر على شكل طبقات: Content، بعدها Padding، بعدها Border، وخارجهم Margin."
+        },
+        {
+          "type": "code",
+          "code": "Margin (outside)\n  Border\n    Padding\n      Content"
+        },
+        {
+          "type": "heading",
+          "text": "Padding"
+        },
+        {
+          "type": "code",
+          "code": ".button {\n  padding: 12px 24px;\n}"
+        },
+        {
+          "type": "paragraph",
+          "text": "Padding هي المسافة الداخلية بين المحتوى وحدود العنصر. هنا 12px فوق وتحت، و24px يمين وشمال."
+        },
+        {
+          "type": "heading",
+          "text": "Margin"
+        },
+        {
+          "type": "code",
+          "code": ".card {\n  margin-bottom: 20px;\n}"
+        },
+        {
+          "type": "paragraph",
+          "text": "Margin بتحدد المسافة الخارجية حول العنصر، وبتساعد في فصل العناصر عن بعضها."
+        },
+        {
+          "type": "heading",
+          "text": "Shorthand"
+        },
+        {
+          "type": "code",
+          "code": ".one { padding: 20px; }\n.two { padding: 10px 20px; }\n.three { margin: 10px 20px 30px; }\n.four { margin: 10px 20px 30px 40px; }"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "عدد القيم",
+            "الترتيب"
+          ],
+          "rows": [
+            [
+              "1",
+              "كل الجهات."
+            ],
+            [
+              "2",
+              "فوق وتحت، ثم يمين وشمال."
+            ],
+            [
+              "3",
+              "فوق، ثم الجانبين، ثم تحت."
+            ],
+            [
+              "4",
+              "فوق، يمين، تحت، شمال."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "box-sizing: border-box"
+        },
+        {
+          "type": "code",
+          "code": "* {\n  box-sizing: border-box;\n}\n\n.card {\n  width: 300px;\n  padding: 20px;\n  border: 2px solid purple;\n}"
+        },
+        {
+          "type": "paragraph",
+          "text": "مع border-box، الـPadding والـBorder بيتحسبوا ضمن Width المحددة في الحالة المعتادة، بدل ما يزوّدوا العرض الخارجي فوق 300px."
+        },
+        {
+          "type": "heading",
+          "text": "حساب بسيط"
+        },
+        {
+          "type": "example",
+          "title": "content-box مقابل border-box",
+          "text": "لو width=200px، وPadding يمين وشمال 20px، وBorder يمين وشمال 2px: في content-box العرض الخارجي = 244px بدون Margin. أما border-box فالعرض الخارجي = 200px."
+        },
+        {
+          "type": "heading",
+          "text": "توسيط كارت"
+        },
+        {
+          "type": "code",
+          "code": ".card {\n  width: min(400px, 90%);\n  margin: 0 auto;\n}"
+        },
+        {
+          "type": "paragraph",
+          "text": "دي طريقة شائعة لتوسيط Block Box ليها عرض محدد أو أقصى عرض ضمن المساحة المتاحة."
+        },
+        {
+          "type": "note",
+          "title": "جرب بنفسك",
+          "text": "اعمل Card بعرض 200px، وPadding 20px، وBorder 2px. شوف حجمها في DevTools قبل وبعد إضافة box-sizing: border-box."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Padding بتحدد إيه؟",
+          "options": [
+            "المسافة خارج الـBorder",
+            "المسافة بين المحتوى والـBorder",
+            "عنوان الصفحة",
+            "عدد العناصر"
+          ],
+          "correctIndex": 1,
+          "explanation": "Padding مسافة داخلية."
+        },
+        {
+          "question": "Margin بتستخدم غالبًا في إيه؟",
+          "options": [
+            "فصل العناصر بمسافات خارجية",
+            "تغيير HTML",
+            "اختيار CSS Selector",
+            "تشغيل Server"
+          ],
+          "correctIndex": 0,
+          "explanation": "Margin هي المسافة الخارجية."
+        },
+        {
+          "question": "إيه فايدة box-sizing: border-box؟",
+          "options": [
+            "إلغاء الـPadding",
+            "حذف الـBorders",
+            "حساب الـPadding والـBorder ضمن الأبعاد المحددة",
+            "تغيير نوع العنصر إلى Image"
+          ],
+          "correctIndex": 2,
+          "explanation": "border-box بتسهّل التحكم في حجم العناصر."
+        }
+      ]
+    },
+    "css-text-sizing": {
+      "title": "4.12 — Fonts, Text and Element Sizes",
+      "introduction": "الموقع ممكن يبقى بألوان جميلة، لكن الخط صغير جدًا أو الفقرات لازقة في بعض. يلا نتعلم نضبط الخطوط والأحجام والمسافات عشان المحتوى يبقى مريح للقراءة.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Font Family"
+        },
+        {
+          "type": "code",
+          "code": "body {\n  font-family: Arial, Tahoma, sans-serif;\n}"
+        },
+        {
+          "type": "paragraph",
+          "text": "المتصفح بتحاول تستخدم أول Font متاحة في القائمة. ولو مش موجودة تنتقل للي بعدها."
+        },
+        {
+          "type": "heading",
+          "text": "Font Size"
+        },
+        {
+          "type": "code",
+          "code": "h1 {\n  font-size: 2rem;\n}\n\np {\n  font-size: 1rem;\n}"
+        },
+        {
+          "type": "heading",
+          "text": "px وrem وem"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Unit",
+            "معناها"
+          ],
+          "rows": [
+            [
+              "px",
+              "وحدة CSS Pixel."
+            ],
+            [
+              "rem",
+              "مرتبطة بـFont Size للـRoot Element."
+            ],
+            [
+              "em",
+              "مرتبطة بـFont Size المستخدمة في السياق المناسب."
+            ],
+            [
+              "%",
+              "نسبة من قيمة مرجعية بتختلف حسب الخاصية."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Text Properties"
+        },
+        {
+          "type": "code",
+          "code": ".description {\n  color: #625970;\n  font-size: 1rem;\n  font-weight: 400;\n  line-height: 1.8;\n  text-align: right;\n}"
+        },
+        {
+          "type": "paragraph",
+          "text": "line-height بتحدد ارتفاع السطر وبتساعد في تحسين القراءة. وtext-align بتحدد محاذاة النص."
+        },
+        {
+          "type": "heading",
+          "text": "width وheight وmax-width"
+        },
+        {
+          "type": "code",
+          "code": ".container {\n  width: 90%;\n  max-width: 1100px;\n  margin: 0 auto;\n}\n\n.hero-image {\n  max-width: 100%;\n  height: auto;\n}"
+        },
+        {
+          "type": "paragraph",
+          "text": "max-width بتمنع العنصر من التوسع أكثر من حد معين. وmax-width: 100% مع الصور بتساعد على منع خروج الصورة عن الحاوية في حالات شائعة."
+        },
+        {
+          "type": "heading",
+          "text": "Outline"
+        },
+        {
+          "type": "code",
+          "code": "button:focus-visible {\n  outline: 3px solid #42c9d9;\n  outline-offset: 3px;\n}"
+        },
+        {
+          "type": "paragraph",
+          "text": "Outline مختلفة عن Border؛ غالبًا مش بتأثر على حساب Box Size. ومفيدة جدًا لإظهار مكان التركيز أثناء استخدام Keyboard."
+        },
+        {
+          "type": "heading",
+          "text": "نص متجاوب"
+        },
+        {
+          "type": "code",
+          "code": "h1 {\n  font-size: clamp(2rem, 5vw, 4rem);\n}"
+        },
+        {
+          "type": "paragraph",
+          "text": "clamp بتحدد أصغر قيمة، وقيمة مرنة، وأكبر قيمة. ده بيساعد العنوان يكبر ويصغر بشكل مناسب بدون ما يبقى ضخم جدًا أو صغير جدًا."
+        },
+        {
+          "type": "note",
+          "title": "تجربة",
+          "text": "اعمل عنوان وفقرة، وجرّب تغيّر font-size وline-height. بعدها صغّر نافذة المتصفح وشوف الفرق لما تستخدم clamp في العنوان."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "rem مرتبطة أساسًا بإيه؟",
+          "options": [
+            "حجم خط الـRoot Element",
+            "حجم الصورة",
+            "عدد الـCards",
+            "لون الخلفية"
+          ],
+          "correctIndex": 0,
+          "explanation": "rem مرتبطة بـRoot Font Size."
+        },
+        {
+          "question": "أنهي Property بتتحكم في المسافة الرأسية بين السطور؟",
+          "options": [
+            "border",
+            "line-height",
+            "background",
+            "position"
+          ],
+          "correctIndex": 1,
+          "explanation": "line-height بتحدد Line Box Height."
+        },
+        {
+          "question": "ليه max-width: 100% مفيدة للصور؟",
+          "options": [
+            "بتمنع تحميل الصورة",
+            "بتضيف Border",
+            "بتساعد الصورة متتجاوزش عرض الحاوية",
+            "بتغير امتداد الصورة"
+          ],
+          "correctIndex": 2,
+          "explanation": "بتقيد العرض الأقصى بنسبة من المساحة المتاحة."
+        }
+      ]
+    },
+    "css-responsive": {
+      "title": "4.13 — Responsive Design and Media Queries",
+      "introduction": "صفحة شكلها جميل جدًا على اللاب، لكن أول ما تفتحها من الموبايل الكروت تبقى صغيرة والكلام يخرج بره الشاشة! الحل اسمه Responsive Design.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "يعني إيه Responsive؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "Responsive Design معناها إن تصميم الصفحة يتكيف مع المساحة المتاحة، سواء المستخدم فاتحها من موبايل أو تابلت أو لاب."
+        },
+        {
+          "type": "heading",
+          "text": "Viewport Meta Tag"
+        },
+        {
+          "type": "code",
+          "code": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">"
+        },
+        {
+          "type": "paragraph",
+          "text": "الـMeta دي بتساعد المتصفحات على الموبايل تتعامل مع عرض الصفحة بشكل مناسب."
+        },
+        {
+          "type": "heading",
+          "text": "أول Media Query"
+        },
+        {
+          "type": "code",
+          "code": ".cards {\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n  gap: 20px;\n}\n\n@media (max-width: 768px) {\n  .cards {\n    grid-template-columns: 1fr;\n  }\n}"
+        },
+        {
+          "type": "example",
+          "title": "إيه اللي هيحصل؟",
+          "text": "على الشاشات الواسعة، الكروت هتظهر في 3 أعمدة. ولما عرض الـViewport يبقى 768px أو أقل، هتتحول لعمود واحد."
+        },
+        {
+          "type": "heading",
+          "text": "Mobile-First"
+        },
+        {
+          "type": "code",
+          "code": ".cards {\n  display: grid;\n  grid-template-columns: 1fr;\n  gap: 16px;\n}\n\n@media (min-width: 768px) {\n  .cards {\n    grid-template-columns: repeat(2, 1fr);\n  }\n}\n\n@media (min-width: 1024px) {\n  .cards {\n    grid-template-columns: repeat(3, 1fr);\n  }\n}"
+        },
+        {
+          "type": "paragraph",
+          "text": "Mobile-First يعني نبدأ بتصميم مناسب للموبايل، وبعدها نوسع التخطيط تدريجيًا باستخدام min-width."
+        },
+        {
+          "type": "heading",
+          "text": "Breakpoints"
+        },
+        {
+          "type": "paragraph",
+          "text": "Breakpoint هي النقطة اللي بيحتاج عندها التصميم يتغير. مفيش رقم واحد مناسب لكل المواقع؛ الأفضل تختار Breakpoints بناءً على احتياج المحتوى."
+        },
+        {
+          "type": "heading",
+          "text": "تجربة DevTools"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "افتح صفحة فيها Cards.",
+            "اضغط F12.",
+            "شغّل Device Toolbar أو Responsive Design Mode.",
+            "اختار عرض موبايل صغير.",
+            "كبّر العرض تدريجيًا.",
+            "لاحظ إمتى عدد الأعمدة بيتغير.",
+            "جرب تغيّر Breakpoint من 768px إلى 600px."
+          ]
+        },
+        {
+          "type": "note",
+          "title": "Responsive مش Media Queries بس",
+          "text": "استخدام عرض مرن للصور وFlexbox وGrid ووحدات مناسبة ممكن يخلي أجزاء من التصميم Responsive من غير Media Queries إضافية."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Media Query بتبدأ بأنهي كلمة؟",
+          "options": [
+            "@import فقط",
+            "@media",
+            "@html",
+            "@script"
+          ],
+          "correctIndex": 1,
+          "explanation": "@media بتحدد تنسيقات مشروطة."
+        },
+        {
+          "question": "Mobile-First معناها إيه؟",
+          "options": [
+            "تمنع الموقع من العمل على اللاب",
+            "تصمم للاب فقط",
+            "تبدأ بتخطيط الموبايل ثم توسّعه",
+            "تستخدم صور صغيرة دائمًا"
+          ],
+          "correctIndex": 2,
+          "explanation": "Mobile-First بتبدأ من الشاشات الصغيرة."
+        },
+        {
+          "question": "أنهي شرط بيشتغل عند عرض 768px أو أقل؟",
+          "options": [
+            "@media (max-width: 768px)",
+            "@media (min-width: 1024px)",
+            "@media (width > 1200px)",
+            "@media print"
+          ],
+          "correctIndex": 0,
+          "explanation": "max-width بتحدد الحد الأقصى للعرض المشمول."
+        }
+      ]
+    },
+    "css-grid": {
+      "title": "4.14 — CSS Grid: نظم الكروت في أعمدة",
+      "introduction": "عندك 6 كورسات وعايز تعرضهم 3 جنب بعض على اللاب، لكن على الموبايل ينزلوا تحت بعض. CSS Grid معمولة لنوع التخطيط ده.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "أول Grid"
+        },
+        {
+          "type": "code",
+          "code": "<div class=\"courses\">\n  <article>HTML</article>\n  <article>CSS</article>\n  <article>JavaScript</article>\n  <article>Python</article>\n</div>"
+        },
+        {
+          "type": "code",
+          "code": ".courses {\n  display: grid;\n  grid-template-columns: repeat(2, 1fr);\n  gap: 20px;\n}"
+        },
+        {
+          "type": "paragraph",
+          "text": "display: grid بتخلي الحاوية Grid Container. وgrid-template-columns بتحدد الأعمدة. هنا عندنا عمودين متساويين."
+        },
+        {
+          "type": "heading",
+          "text": "يعني إيه fr؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "fr وحدة بتعبّر عن حصة من المساحة المتاحة في Grid. لما نكتب 1fr 1fr، فإحنا بنوزع المساحة المتاحة بين عمودين متساويين في الظروف المناسبة."
+        },
+        {
+          "type": "heading",
+          "text": "3 أعمدة"
+        },
+        {
+          "type": "code",
+          "code": ".courses {\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n  gap: 16px;\n}"
+        },
+        {
+          "type": "heading",
+          "text": "Rows and Gaps"
+        },
+        {
+          "type": "code",
+          "code": ".courses {\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n  column-gap: 20px;\n  row-gap: 30px;\n}"
+        },
+        {
+          "type": "heading",
+          "text": "Responsive Grid من غير Breakpoint ثابتة"
+        },
+        {
+          "type": "code",
+          "code": ".courses {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));\n  gap: 20px;\n}"
+        },
+        {
+          "type": "paragraph",
+          "text": "auto-fit وminmax بيساعدوا Grid تختار عدد الأعمدة حسب المساحة المتاحة. واستخدام min(220px, 100%) بيقلل احتمال إن العمود يخرج بره شاشة ضيقة."
+        },
+        {
+          "type": "heading",
+          "text": "Grid Item يمتد على أعمدة"
+        },
+        {
+          "type": "code",
+          "code": ".featured-course {\n  grid-column: span 2;\n}"
+        },
+        {
+          "type": "paragraph",
+          "text": "العنصر ده هيمتد على مساحتين من Grid Columns، لو التخطيط بيسمح بكده. لازم تراجع سلوكه على الموبايل عشان ميعملش Overflow."
+        },
+        {
+          "type": "note",
+          "title": "أنسب استخدام",
+          "text": "Grid ممتازة لما تكون بتفكر في صفوف وأعمدة مع بعض، زي كروت المناهج أو معرض صور."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "أنهي Property بتحول العنصر إلى Grid Container؟",
+          "options": [
+            "display: grid",
+            "display: block",
+            "font-size: grid",
+            "position: grid"
+          ],
+          "correctIndex": 0,
+          "explanation": "display: grid بتفعّل Grid Layout."
+        },
+        {
+          "question": "repeat(3, 1fr) بتعمل إيه؟",
+          "options": [
+            "3 صفوف فقط",
+            "3 أعمدة متساوية في الظروف المناسبة",
+            "3 حدود",
+            "3 ألوان"
+          ],
+          "correctIndex": 1,
+          "explanation": "بتحدد 3 Grid Columns كل واحدة 1fr."
+        },
+        {
+          "question": "أنهي Property بتحدد المسافات بين Grid Items؟",
+          "options": [
+            "color",
+            "font-weight",
+            "gap",
+            "outline"
+          ],
+          "correctIndex": 2,
+          "explanation": "gap بتحدد المسافات بين الصفوف والأعمدة."
+        }
+      ]
+    },
+    "css-flexbox": {
+      "title": "4.15 — Flexbox: رتب العناصر بسهولة",
+      "introduction": "عايز اللوجو على طرف والروابط على الطرف التاني؟ أو زرارين جنب بعض ومتوسّطين؟ Flexbox بتخلي النوع ده من التخطيط أسهل.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Flex Container"
+        },
+        {
+          "type": "code",
+          "code": ".navbar {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  gap: 20px;\n}"
+        },
+        {
+          "type": "paragraph",
+          "text": "display: flex بتحول العنصر إلى Flex Container. وjustify-content بتوزع العناصر على المحور الرئيسي، وalign-items بتحدد المحاذاة على المحور العرضي."
+        },
+        {
+          "type": "heading",
+          "text": "اتجاه العناصر"
+        },
+        {
+          "type": "code",
+          "code": ".menu {\n  display: flex;\n  flex-direction: column;\n  gap: 12px;\n}"
+        },
+        {
+          "type": "paragraph",
+          "text": "flex-direction: column بترتب العناصر رأسيًا. أما row فهي الاتجاه الافتراضي، واتجاهها البصري بيتأثر بـDirection الخاصة بالمستند."
+        },
+        {
+          "type": "heading",
+          "text": "justify-content"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Value",
+            "بتعمل إيه؟"
+          ],
+          "rows": [
+            [
+              "center",
+              "توسيط العناصر على المحور الرئيسي."
+            ],
+            [
+              "space-between",
+              "توزيع المساحة بين العناصر."
+            ],
+            [
+              "space-around",
+              "مسافات حوالين العناصر."
+            ],
+            [
+              "flex-start",
+              "بداية المحور الرئيسي."
+            ],
+            [
+              "flex-end",
+              "نهاية المحور الرئيسي."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Flex Wrap"
+        },
+        {
+          "type": "code",
+          "code": ".actions {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 12px;\n}"
+        },
+        {
+          "type": "paragraph",
+          "text": "flex-wrap بتسمح للعناصر تنزل على سطر جديد لما المساحة تضيق، بدل ما تفضل مضغوطة جنب بعض."
+        },
+        {
+          "type": "heading",
+          "text": "Flex Grow"
+        },
+        {
+          "type": "code",
+          "code": ".search-input {\n  flex: 1;\n  min-width: 0;\n}"
+        },
+        {
+          "type": "paragraph",
+          "text": "flex: 1 بتخلي العنصر يشارك في استغلال المساحة المتاحة داخل Flex Container. وmin-width: 0 مفيدة أحيانًا لمنع المحتوى الطويل من إجبار العنصر على تجاوز المساحة."
+        },
+        {
+          "type": "heading",
+          "text": "Flexbox vs Grid"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Flexbox",
+            "Grid"
+          ],
+          "rows": [
+            [
+              "ممتازة لتوزيع العناصر على محور رئيسي واحد.",
+              "ممتازة لتخطيط صفوف وأعمدة."
+            ],
+            [
+              "Navbar أو Buttons.",
+              "Course Cards أو Photo Gallery."
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "title": "جرب",
+          "text": "اعمل Navbar فيها اسم الموقع و3 Links، واستخدم Flexbox لتوزيعهم. بعدها صغّر الشاشة وأضف flex-wrap."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "أنهي Property بتفعّل Flexbox؟",
+          "options": [
+            "display: grid",
+            "display: flex",
+            "display: inline",
+            "position: flex"
+          ],
+          "correctIndex": 1,
+          "explanation": "display: flex بتنشئ Flex Container."
+        },
+        {
+          "question": "justify-content: space-between بتعمل إيه؟",
+          "options": [
+            "بتوزع المساحة بين العناصر",
+            "بتغير لون النص",
+            "بتحذف المسافات",
+            "بتدوّر زوايا العنصر"
+          ],
+          "correctIndex": 0,
+          "explanation": "space-between بتوزع المساحة الحرة بين العناصر على المحور الرئيسي."
+        },
+        {
+          "question": "أنهي Property بتسمح للعناصر تلف لسطر جديد؟",
+          "options": [
+            "font-wrap",
+            "text-align",
+            "flex-wrap",
+            "box-shadow"
+          ],
+          "correctIndex": 2,
+          "explanation": "flex-wrap بتتحكم في التفاف Flex Items."
+        }
+      ]
+    },
+    "css-variables-theme": {
+      "title": "4.16 — CSS Variables and Light/Dark Mode",
+      "introduction": "تخيل إن البنفسجي مستخدم في 30 مكان في الموقع. لو حبيت تغيّره، هتدور على 30 سطر؟ لأ. CSS Variables بتخليك تحدد اللون مرة واحدة وتستخدمه في كل مكان.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "CSS Custom Properties"
+        },
+        {
+          "type": "code",
+          "code": ":root {\n  --primary: #6845c5;\n  --background: #f0e9fa;\n  --text: #211b30;\n}\n\nbody {\n  background: var(--background);\n  color: var(--text);\n}\n\nbutton {\n  background: var(--primary);\n  color: white;\n}"
+        },
+        {
+          "type": "paragraph",
+          "text": "Custom Property بتبدأ بـ--، وبنستخدمها من خلال var(). و:root بتستهدف العنصر الأساسي للمستند؛ في صفحة HTML بيكون html."
+        },
+        {
+          "type": "heading",
+          "text": "Dark Mode"
+        },
+        {
+          "type": "code",
+          "code": ":root {\n  --background: #f0e9fa;\n  --surface: #ffffff;\n  --text: #211b30;\n  --primary: #6845c5;\n}\n\nhtml[data-theme=\"dark\"] {\n  --background: #100d24;\n  --surface: #1b1729;\n  --text: #f5f1ff;\n  --primary: #a78bfa;\n}\n\nbody {\n  background: var(--background);\n  color: var(--text);\n}\n\n.card {\n  background: var(--surface);\n}"
+        },
+        {
+          "type": "paragraph",
+          "text": "هنا CSS بتغيّر قيم الـVariables لما عنصر html يكون عليه data-theme=\"dark\". كده كل عنصر بيستخدم Variables دي بيتأثر تلقائيًا."
+        },
+        {
+          "type": "heading",
+          "text": "اختبار يدوي بدون JavaScript"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "اكتب CSS السابقة.",
+            "خلّي بداية المستند <html data-theme=\"light\">.",
+            "افتح الصفحة ولاحظ الألوان.",
+            "غيّر القيمة يدويًا إلى dark.",
+            "اعمل Refresh ولاحظ الفرق."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "اختيار الوضع حسب الجهاز"
+        },
+        {
+          "type": "code",
+          "code": "@media (prefers-color-scheme: dark) {\n  :root {\n    --background: #100d24;\n    --text: #f5f1ff;\n  }\n}"
+        },
+        {
+          "type": "paragraph",
+          "text": "prefers-color-scheme بتسمح للصفحة تراعي تفضيل المظهر من نظام المستخدم أو المتصفح. أما لو عايز زرار تبديل يدوي، ممكن تضيف JavaScript في مرحلة لاحقة."
+        },
+        {
+          "type": "heading",
+          "text": "Fallback Value"
+        },
+        {
+          "type": "code",
+          "code": ".title {\n  color: var(--title-color, #6845c5);\n}"
+        },
+        {
+          "type": "paragraph",
+          "text": "لو --title-color مش موجودة أو غير صالحة وفق سياق var، القيمة البديلة #6845c5 ممكن تُستخدم."
+        },
+        {
+          "type": "note",
+          "title": "تطبيق من TechAtlas",
+          "text": "لما تستخدم Variables للألوان في main.css، بتقدر تبني Light وDark Mode وتخلّي كل الصفحات تتشارك نفس الألوان، بدل ما تكرر Hex Codes في كل ملف."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "إزاي تعرّف CSS Custom Property؟",
+          "options": [
+            "primary: purple",
+            "--primary: purple",
+            "$primary: purple",
+            "@primary: purple"
+          ],
+          "correctIndex": 1,
+          "explanation": "CSS Custom Properties بتبدأ بـ--."
+        },
+        {
+          "question": "إزاي تستخدم قيمة --primary؟",
+          "options": [
+            "var(--primary)",
+            "get(--primary)",
+            "use(--primary)",
+            "css(--primary)"
+          ],
+          "correctIndex": 0,
+          "explanation": "var() بتقرأ قيمة Custom Property."
+        },
+        {
+          "question": "prefers-color-scheme: dark بتستخدم في إيه؟",
+          "options": [
+            "إرسال Email",
+            "تغيير اسم الموقع",
+            "الاستجابة لتفضيل الوضع الغامق",
+            "تشغيل قاعدة بيانات"
+          ],
+          "correctIndex": 2,
+          "explanation": "Media Feature دي بتعبّر عن تفضيل المستخدم للمظهر."
+        }
+      ]
+    },
+    "css-transitions": {
+      "title": "4.17 — Transitions and Interactive Effects",
+      "introduction": "الزرار بيتغير لونه لما الماوس تعدي عليه، لكن التغيير فجائي. إزاي نخليه يحصل بنعومة؟ CSS Transitions هي الحل.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Transition بسيطة"
+        },
+        {
+          "type": "code",
+          "code": ".btn {\n  background: #6845c5;\n  color: white;\n  transition: background-color 0.3s ease;\n}\n\n.btn:hover {\n  background: #4c309c;\n}"
+        },
+        {
+          "type": "paragraph",
+          "text": "بدل ما لون الزرار يتغير فجأة، المتصفح بتحاول تنقل اللون تدريجيًا خلال 0.3 ثانية."
+        },
+        {
+          "type": "heading",
+          "text": "Transform"
+        },
+        {
+          "type": "code",
+          "code": ".card {\n  transition: transform 0.25s ease;\n}\n\n.card:hover {\n  transform: translateY(-5px);\n}"
+        },
+        {
+          "type": "paragraph",
+          "text": "translateY(-5px) بتحرّك الكارت لفوق خمس وحدات CSS Pixel بصريًا. وTransition بتخلي الحركة ناعمة."
+        },
+        {
+          "type": "heading",
+          "text": "أكثر من Property"
+        },
+        {
+          "type": "code",
+          "code": ".card {\n  border: 1px solid #ded5ec;\n  transition: transform 0.25s ease, border-color 0.25s ease;\n}\n\n.card:hover {\n  transform: translateY(-4px);\n  border-color: #6845c5;\n}"
+        },
+        {
+          "type": "heading",
+          "text": "Transition Properties"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "وظيفتها"
+          ],
+          "rows": [
+            [
+              "transition-property",
+              "تحديد الخصائص المتحركة."
+            ],
+            [
+              "transition-duration",
+              "مدة الانتقال."
+            ],
+            [
+              "transition-timing-function",
+              "منحنى السرعة."
+            ],
+            [
+              "transition-delay",
+              "التأخير قبل بدء الحركة."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "احترام Reduced Motion"
+        },
+        {
+          "type": "code",
+          "code": "@media (prefers-reduced-motion: reduce) {\n  .card, .btn {\n    transition: none;\n  }\n}"
+        },
+        {
+          "type": "paragraph",
+          "text": "بعض المستخدمين بيفضلوا تقليل الحركة. Media Query دي بتساعدنا نحترم تفضيلهم بدل ما نفرض Animations على الكل."
+        },
+        {
+          "type": "note",
+          "title": "نصيحة",
+          "text": "خلي الحركة تخدم التفاعل مش تشتت المستخدم. انتقال بسيط للون أو للكارت غالبًا أفضل من حركة كبيرة في كل عنصر."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Transition بتستخدم في إيه؟",
+          "options": [
+            "تغيير HTML Tags",
+            "الانتقال التدريجي بين قيم CSS",
+            "فتح Server",
+            "تخزين Cookies"
+          ],
+          "correctIndex": 1,
+          "explanation": "Transitions بتتحكم في الانتقال بين القيم القابلة للحركة."
+        },
+        {
+          "question": "translateY(-5px) بتعمل إيه؟",
+          "options": [
+            "بتحرك العنصر لفوق بصريًا",
+            "بتغير عرض العنصر إلى 5px",
+            "بتخفي كل النص",
+            "بتغير الـFont"
+          ],
+          "correctIndex": 0,
+          "explanation": "قيمة Y السالبة بتحرك العنصر لفوق في الإحداثيات البصرية المعتادة."
+        },
+        {
+          "question": "prefers-reduced-motion بتستخدم ليه؟",
+          "options": [
+            "لتغيير نوع الـDatabase",
+            "لتصغير الصور فقط",
+            "لاحترام تفضيل تقليل الحركة",
+            "لإجبار المستخدم على Animations"
+          ],
+          "correctIndex": 2,
+          "explanation": "بتساعد في تصميم تجربة تراعي المستخدمين اللي بيفضلوا حركة أقل."
+        }
+      ]
+    },
+    "css-frameworks": {
+      "title": "4.18 — Bootstrap, Tailwind and CSS Frameworks",
+      "introduction": "ليه مواقع كتير بتستخدم Bootstrap أو Tailwind بدل ما تكتب كل CSS من الصفر؟ هل ده معناه إن تعلم CSS مش مهم؟ بالعكس.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "يعني إيه CSS Framework؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "CSS Framework هي مجموعة Styles أو Utilities أو Components جاهزة بتساعدك تبني تصميمات أسرع. لكنها مش بديلًا عن فهم CSS نفسها."
+        },
+        {
+          "type": "heading",
+          "text": "Bootstrap"
+        },
+        {
+          "type": "paragraph",
+          "text": "Bootstrap بتوفر نظام Grid ومكونات وتنسيقات جاهزة زي Buttons وCards وForms، وده مفيد لما تحتاج تبني واجهة بسرعة."
+        },
+        {
+          "type": "heading",
+          "text": "مثال Bootstrap Classes"
+        },
+        {
+          "type": "code",
+          "code": "<button class=\"btn btn-primary\">ابدأ</button>"
+        },
+        {
+          "type": "paragraph",
+          "text": "الكود ده بيعتمد على تحميل Bootstrap CSS بشكل صحيح؛ Classes وحدها مش كفاية عشان الزرار يظهر بتنسيق Bootstrap."
+        },
+        {
+          "type": "heading",
+          "text": "Tailwind CSS"
+        },
+        {
+          "type": "paragraph",
+          "text": "Tailwind بتعتمد على Utility Classes صغيرة، كل واحدة بتعمل وظيفة محددة في التصميم، وبتجمعهم داخل عناصر HTML. وعادة بتحتاج إعداد مناسب في المشروع."
+        },
+        {
+          "type": "heading",
+          "text": "مثال Tailwind Classes"
+        },
+        {
+          "type": "code",
+          "code": "<button class=\"rounded-lg bg-purple-700 px-5 py-3 text-white\">\n  ابدأ\n</button>"
+        },
+        {
+          "type": "heading",
+          "text": "Bootstrap vs Tailwind"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Bootstrap",
+            "Tailwind"
+          ],
+          "rows": [
+            [
+              "بتركز على Components وStyles جاهزة.",
+              "بتركز على Utility Classes."
+            ],
+            [
+              "مناسبة للواجهات السريعة بالمكونات الجاهزة.",
+              "مناسبة لتصميمات مخصصة باستخدام Utilities."
+            ],
+            [
+              "التخصيص بيتم من خلال إعدادات وCSS إضافية.",
+              "التخصيص من خلال Utilities وإعدادات التصميم."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Frameworks أخرى"
+        },
+        {
+          "type": "paragraph",
+          "text": "فيه مكتبات وأطر CSS تانية زي Bulma وUIkit، وكل واحدة ليها طريقة وأسلوب في بناء الواجهات."
+        },
+        {
+          "type": "heading",
+          "text": "إمتى تستخدم Framework؟"
+        },
+        {
+          "type": "list",
+          "items": [
+            "لما تحتاج تسرع بناء واجهات كثيرة.",
+            "لما الفريق متفق على Design System جاهز.",
+            "لما تكون فاهم الأساسيات وتعرف تعدّل وتصلّح.",
+            "مش لازم تستخدم Framework في كل مشروع صغير."
+          ]
+        },
+        {
+          "type": "note",
+          "title": "بالنسبة لـTechAtlas",
+          "text": "تقدر تبني موقع كامل باستخدام CSS عادية وGrid وFlexbox وVariables من غير Bootstrap أو Tailwind. الأهم تختار الحل المناسب لحجم المشروع وقدرتك على صيانته."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Bootstrap مشهورة بإيه؟",
+          "options": [
+            "نقل ملفات HTTP",
+            "Components وتنسيقات جاهزة",
+            "تشغيل Python",
+            "تشفير Cookies"
+          ],
+          "correctIndex": 1,
+          "explanation": "Bootstrap بتوفر CSS Components وUtilities ونظام Layout."
+        },
+        {
+          "question": "Tailwind بتعتمد أساسًا على إيه؟",
+          "options": [
+            "Utility Classes",
+            "HTML فقط من غير CSS",
+            "TCP Connections",
+            "Database Queries"
+          ],
+          "correctIndex": 0,
+          "explanation": "Tailwind Utility-First CSS Framework."
+        },
+        {
+          "question": "هل لازم تستخدم CSS Framework في كل مشروع؟",
+          "options": [
+            "أيوه دائمًا",
+            "لو عندك صفحة واحدة بس",
+            "لأ، حسب احتياج المشروع",
+            "لأن CSS العادية مش بتشتغل"
+          ],
+          "correctIndex": 2,
+          "explanation": "اختيار Framework قرار تصميمي وتقني، مش شرط أساسي."
+        }
+      ]
+    },
+    "css-mini-project": {
+      "title": "4.19 — Build a Responsive Course Gallery",
+      "introduction": "وصلنا لأحلى جزء! دلوقتي هنجمّع CSS اللي اتعلمناه ونبني صفحة كورسات بألوان بنفسجية، فيها Cards جميلة، Hover Effects، وResponsive Layout، وكمان Light وDark Mode حسب إعداد الجهاز.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "المشروع المطلوب"
+        },
+        {
+          "type": "paragraph",
+          "text": "هنبني Course Gallery فيها Header وعنوان رئيسي و3 Course Cards. على الموبايل الكروت هتظهر تحت بعض، وعلى الشاشات الكبيرة هتتوزع في أعمدة."
+        },
+        {
+          "type": "heading",
+          "text": "Folder Structure"
+        },
+        {
+          "type": "code",
+          "code": "css-gallery/\n  index.html\n  style.css"
+        },
+        {
+          "type": "heading",
+          "text": "الملف الأول: index.html"
+        },
+        {
+          "type": "code",
+          "code": "<!DOCTYPE html>\n<html lang=\"ar\" dir=\"rtl\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>Course Gallery</title>\n  <link rel=\"stylesheet\" href=\"style.css\">\n</head>\n<body>\n\n  <header class=\"site-header\">\n    <div class=\"container nav\">\n      <strong class=\"brand\">TechAtlas</strong>\n      <a href=\"#courses\">المناهج</a>\n    </div>\n  </header>\n\n  <main class=\"container\">\n    <section class=\"hero\">\n      <span class=\"eyebrow\">EXPLORE • LEARN • PRACTICE</span>\n      <h1>ابدأ رحلة التعلم</h1>\n      <p>اختار كورس واتعلم خطوة بخطوة.</p>\n    </section>\n\n    <section id=\"courses\" class=\"courses\">\n\n      <article class=\"card\">\n        <span class=\"tag\">Frontend</span>\n        <h2>HTML</h2>\n        <p>اتعلم تبني هيكل صفحات الويب.</p>\n        <a class=\"button\" href=\"https://developer.mozilla.org/en-US/docs/Web/HTML\">ابدأ</a>\n      </article>\n\n      <article class=\"card\">\n        <span class=\"tag\">Design</span>\n        <h2>CSS</h2>\n        <p>اتعلم تنسق الصفحات وتخليها Responsive.</p>\n        <a class=\"button\" href=\"https://developer.mozilla.org/en-US/docs/Web/CSS\">ابدأ</a>\n      </article>\n\n      <article class=\"card\">\n        <span class=\"tag\">Programming</span>\n        <h2>JavaScript</h2>\n        <p>خلي صفحاتك تفاعلية وديناميكية.</p>\n        <a class=\"button\" href=\"https://developer.mozilla.org/en-US/docs/Web/JavaScript\">ابدأ</a>\n      </article>\n\n    </section>\n  </main>\n\n  <footer class=\"site-footer\">\n    <p>TechAtlas — Learn by Building</p>\n  </footer>\n\n</body>\n</html>"
+        },
+        {
+          "type": "heading",
+          "text": "الملف الثاني: style.css"
+        },
+        {
+          "type": "code",
+          "code": ":root {\n  --background: #f0e9fa;\n  --surface: #ffffff;\n  --text: #211b30;\n  --text-secondary: #625970;\n  --primary: #6845c5;\n  --border: #ded5ec;\n}\n\n* {\n  box-sizing: border-box;\n}\n\nhtml {\n  scroll-behavior: smooth;\n}\n\nbody {\n  margin: 0;\n  background: var(--background);\n  color: var(--text);\n  font-family: Arial, Tahoma, sans-serif;\n  line-height: 1.7;\n}\n\n.container {\n  width: min(1100px, 92%);\n  margin-inline: auto;\n}\n\n.site-header {\n  background: var(--surface);\n  border-bottom: 1px solid var(--border);\n}\n\n.nav {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  gap: 20px;\n  padding-block: 18px;\n}\n\n.brand {\n  color: var(--primary);\n  font-size: 1.5rem;\n}\n\na {\n  color: inherit;\n  text-decoration: none;\n}\n\na:focus-visible {\n  outline: 3px solid var(--primary);\n  outline-offset: 4px;\n}\n\n.hero {\n  text-align: center;\n  padding: 65px 0 45px;\n}\n\n.eyebrow {\n  color: var(--primary);\n  font-weight: bold;\n  letter-spacing: 1px;\n}\n\n.hero h1 {\n  font-size: clamp(2rem, 5vw, 3.5rem);\n  margin: 15px 0;\n}\n\n.hero p {\n  color: var(--text-secondary);\n}\n\n.courses {\n  display: grid;\n  grid-template-columns: 1fr;\n  gap: 20px;\n}\n\n.card {\n  padding: 28px;\n  border: 1px solid var(--border);\n  border-radius: 20px;\n  background: var(--surface);\n  transition: transform 0.25s ease, border-color 0.25s ease;\n}\n\n.card:hover {\n  transform: translateY(-5px);\n  border-color: var(--primary);\n}\n\n.card h2 {\n  margin: 20px 0 10px;\n}\n\n.card p {\n  color: var(--text-secondary);\n  min-height: 55px;\n}\n\n.tag {\n  display: inline-block;\n  padding: 5px 12px;\n  border-radius: 30px;\n  color: var(--primary);\n  background: var(--background);\n  font-size: 0.85rem;\n}\n\n.button {\n  display: inline-block;\n  padding: 10px 20px;\n  border-radius: 12px;\n  background: var(--primary);\n  color: white;\n  font-weight: bold;\n  transition: opacity 0.2s ease;\n}\n\n.button:hover {\n  opacity: 0.85;\n}\n\n.site-footer {\n  padding: 35px 20px;\n  margin-top: 70px;\n  text-align: center;\n  color: var(--text-secondary);\n}\n\n@media (min-width: 650px) {\n  .courses {\n    grid-template-columns: repeat(2, minmax(0, 1fr));\n  }\n}\n\n@media (min-width: 950px) {\n  .courses {\n    grid-template-columns: repeat(3, minmax(0, 1fr));\n  }\n}\n\n@media (prefers-color-scheme: dark) {\n  :root {\n    --background: #100d24;\n    --surface: #1b1729;\n    --text: #f5f1ff;\n    --text-secondary: #c0b6d4;\n    --primary: #a78bfa;\n    --border: #403555;\n  }\n\n  .button {\n    color: #100d24;\n  }\n}\n\n@media (prefers-reduced-motion: reduce) {\n  *, *::before, *::after {\n    scroll-behavior: auto;\n    transition: none;\n  }\n}"
+        },
+        {
+          "type": "heading",
+          "text": "تشغيل المشروع"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "اعمل فولدر css-gallery.",
+            "أنشئ index.html وstyle.css.",
+            "انسخ كل كود في ملفه الصحيح.",
+            "افتح index.html باستخدام Live Server.",
+            "تأكد إن الكروت بتظهر تحت بعض على شاشة الموبايل.",
+            "كبّر عرض المتصفح ولاحظ ظهور عمودين ثم ثلاثة.",
+            "مرر الماوس فوق Card وشوف تأثير Hover.",
+            "جرّب تغيير تفضيل Light/Dark من إعدادات الجهاز أو محاكاة prefers-color-scheme في DevTools."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "إيه اللي استخدمناه في المشروع؟"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Feature",
+            "CSS"
+          ],
+          "rows": [
+            [
+              "ألوان موحدة",
+              "Custom Properties وvar()"
+            ],
+            [
+              "تنظيم Header",
+              "Flexbox"
+            ],
+            [
+              "توزيع الكروت",
+              "Grid"
+            ],
+            [
+              "تجاوب الموبايل",
+              "Media Queries"
+            ],
+            [
+              "زوايا ناعمة",
+              "border-radius"
+            ],
+            [
+              "تأثير حركة",
+              "transition وtransform"
+            ],
+            [
+              "تفاعل مرئي",
+              ":hover و:focus-visible"
+            ],
+            [
+              "وضع غامق",
+              "prefers-color-scheme"
+            ],
+            [
+              "مسافات منظمة",
+              "padding وmargin وgap"
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Level Up — تحديات"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "أضف Card رابعة عن Python.",
+            "غيّر عدد الأعمدة في شاشات التابلت.",
+            "أضف Border مميزة للكارت اللي عليه Class اسمها featured.",
+            "اعمل لون جديد للـButtons باستخدام CSS Variable.",
+            "أضف :focus-visible واضح للروابط.",
+            "بدّل Light/Dark Mode يدويًا باستخدام data-theme وJavaScript من دروس DOM.",
+            "اختبر الصفحة على عرض 320px وتأكد إن مفيش Horizontal Scroll غير مقصود."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "مبروك!"
+        },
+        {
+          "type": "paragraph",
+          "text": "دلوقتي أنت مش بس بتعرف تكتب CSS Rules؛ أنت تقدر تبني Layout حقيقية، تتعامل مع Selectors وSpecificity، تختار ألوان مناسبة، وتخلي التصميم Responsive. الخطوة الجاية هنتعلم JavaScript بصورة أعمق ونضيف سلوك وتفاعل للصفحات."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "أنهي Layout استخدمناها لترتيب Course Cards؟",
+          "options": [
+            "CSS Grid",
+            "HTML Tables",
+            "Absolute Position فقط",
+            "Float فقط"
+          ],
+          "correctIndex": 0,
+          "explanation": "CSS Grid بتوزع الكروت في صفوف وأعمدة."
+        },
+        {
+          "question": "أنهي تقنية استخدمناها عشان عدد الأعمدة يتغير حسب عرض الشاشة؟",
+          "options": [
+            "Cookies",
+            "Media Queries",
+            "HTTP Requests",
+            "HTML Comments"
+          ],
+          "correctIndex": 1,
+          "explanation": "Media Queries بتطبق قواعد مختلفة حسب شروط العرض."
+        },
+        {
+          "question": "أنهي CSS Property ساعدتنا نستخدم ألوان موحدة؟",
+          "options": [
+            "float",
+            "clear",
+            "Custom Properties مع var()",
+            "overflow فقط"
+          ],
+          "correctIndex": 2,
+          "explanation": "CSS Variables بتسمح بإعادة استخدام قيم الألوان."
+        },
+        {
+          "question": "لو عايز تراعي تفضيل الجهاز للوضع الغامق، تستخدم إيه؟",
+          "options": [
+            "display: none",
+            "font-weight",
+            "border-style",
+            "prefers-color-scheme"
+          ],
+          "correctIndex": 3,
+          "explanation": "prefers-color-scheme بتتعامل مع تفضيل Light/Dark."
+        }
+      ]
+    }
+  }
+}

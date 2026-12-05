@@ -1,0 +1,64 @@
+
+.courses-header {
+  padding: 55px 0 25px;
+}
+
+.courses-header h1 {
+  margin: 10px 0;
+}
+
+.courses-header p {
+  color: var(--text-secondary);
+}
+
+.course-search {
+  width: 100%;
+  padding: 15px 18px;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  background: var(--surface);
+  color: var(--text);
+  outline: none;
+}
+
+.course-search:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(104, 69, 197, 0.1);
+}
+
+.courses-results {
+  margin-top: 25px;
+}
+
+.library-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 24px;
+}
+
+.library-card h2 {
+  font-size: 1.25rem;
+  margin: 0;
+}
+
+.library-card p {
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.library-card .btn {
+  margin-top: auto;
+}
+
+.library-status {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.search-message {
+  grid-column: 1 / -1;
+  padding: 20px;
+  text-align: center;
+}

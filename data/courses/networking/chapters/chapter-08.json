@@ -1,0 +1,2833 @@
+
+{
+  "id": "chapter-08",
+  "title": "Security in Computer Networks",
+  "reference": "Computer Networking: A Top-Down Approach — Kurose and Ross, 8th Edition, Chapter 8",
+  "lessons": {
+    "security-introduction": {
+      "title": "8.1 — What Is Network Security?",
+      "introduction": "تخيلي إن Alice عايزة تبعت رسالة لـBob عبر الإنترنت، لكن فيه شخص اسمه Trudy بيحاول يتجسس أو يعدل الرسالة. إزاي نخلي الاتصال بينهم آمن؟ ده السؤال الأساسي اللي هنبدأ بيه Chapter 8.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "What Is Network Security?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Network Security هي مجموعة تقنيات وسياسات هدفها حماية البيانات والاتصالات والأجهزة من الوصول أو التعديل أو التعطيل غير المصرح به. الحماية بتشمل البيانات أثناء انتقالها وكمان طريقة السماح للأطراف باستخدام الشبكة."
+        },
+        {
+          "type": "heading",
+          "text": "Alice, Bob and Trudy"
+        },
+        {
+          "type": "table",
+          "headers": ["Character", "Role"],
+          "rows": [
+            ["Alice", "الطرف اللي بيبعت البيانات."],
+            ["Bob", "الطرف المقصود باستقبال البيانات."],
+            ["Trudy", "Intruder بتحاول تراقب أو تغير الاتصال."]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "The Four Security Goals"
+        },
+        {
+          "type": "table",
+          "headers": ["Property", "Meaning"],
+          "rows": [
+            ["Confidentiality", "منع الأطراف غير المصرح لها من فهم محتوى البيانات."],
+            ["Message Integrity", "اكتشاف أي تعديل غير مصرح به في الرسالة."],
+            ["End-Point Authentication", "التحقق من هوية الطرف اللي بنتواصل معاه."],
+            ["Operational Security", "حماية الشبكات والأجهزة والخدمات من الهجمات والتعطيل."]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Confidentiality"
+        },
+        {
+          "type": "paragraph",
+          "text": "Confidentiality معناها إن محتوى الرسالة يفضل سرّي بين الأطراف المصرح لها. عادة بنستخدم Encryption عشان حتى لو شخص اعترض البيانات، ميقدرش يفهمها بسهولة."
+        },
+        {
+          "type": "example",
+          "title": "Confidentiality Example",
+          "text": "Alice بتبعت بيانات حساسة لـBob. لو الرسالة Plaintext، الشخص اللي يقدر يشوف الاتصال ممكن يقرأها. لو الرسالة مشفرة بتقنية صحيحة ومفتاحها محمي، اعتراضها وحده مش كفاية لفهم المحتوى."
+        },
+        {
+          "type": "heading",
+          "text": "Message Integrity"
+        },
+        {
+          "type": "paragraph",
+          "text": "Message Integrity بتساعد Bob يتأكد إن البيانات اللي وصلته هي نفسها البيانات اللي Alice بعتها، ومحدش غير فيها أثناء الطريق."
+        },
+        {
+          "type": "heading",
+          "text": "End-Point Authentication"
+        },
+        {
+          "type": "paragraph",
+          "text": "Authentication بتساعد طرف الاتصال يتحقق من هوية الطرف التاني. مجرد إن رسالة مكتوب فيها I am Alice مش دليل كافي إن المرسل هي Alice فعلًا."
+        },
+        {
+          "type": "heading",
+          "text": "Operational Security"
+        },
+        {
+          "type": "paragraph",
+          "text": "Operational Security بتركز على حماية الشبكات أثناء التشغيل باستخدام تقنيات زي Firewalls وIntrusion Detection Systems، ومعاها سياسات الوصول والمراقبة."
+        },
+        {
+          "type": "heading",
+          "text": "Common Network Threats"
+        },
+        {
+          "type": "table",
+          "headers": ["Threat", "Description"],
+          "rows": [
+            ["Eavesdropping", "التنصت على البيانات أثناء انتقالها."],
+            ["Impersonation", "انتحال هوية طرف آخر."],
+            ["Message Modification", "تعديل محتوى البيانات."],
+            ["Replay Attack", "إعادة إرسال رسالة قديمة صحيحة لخداع المستقبل."],
+            ["Denial of Service", "محاولة تعطيل خدمة أو منع المستخدمين من الوصول لها."],
+            ["Session Hijacking", "محاولة الاستيلاء على اتصال قائم."]
+          ]
+        },
+        {
+          "type": "example",
+          "title": "Security Scenario",
+          "text": "لو Trudy قدرت تقرأ رسالة Alice، فده تهديد للـConfidentiality. لو غيرت قيمة مالية في الرسالة، فده تهديد للـIntegrity. ولو انتحلت شخصية Alice، فده تهديد للـAuthentication."
+        },
+        {
+          "type": "heading",
+          "text": "ملخص الدرس"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Network Security بتحمي البيانات والاتصالات والخدمات.",
+            "Confidentiality تتعلق بسرية المحتوى.",
+            "Integrity تتعلق باكتشاف التعديلات.",
+            "Authentication تتعلق بالتحقق من الهوية.",
+            "Operational Security تحمي الشبكة أثناء تشغيلها.",
+            "التهديدات ممكن تكون Passive زي التنصت، أو Active زي تعديل الرسائل."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which property prevents unauthorized parties from understanding a message?",
+          "options": [
+            "Confidentiality",
+            "Availability only",
+            "Routing",
+            "Packet forwarding"
+          ],
+          "correctIndex": 0,
+          "explanation": "Confidentiality هدفها حماية سرية محتوى البيانات."
+        },
+        {
+          "question": "Which property detects unauthorized changes to a message?",
+          "options": [
+            "Message Integrity",
+            "IP Addressing",
+            "Multiplexing",
+            "Packet Scheduling"
+          ],
+          "correctIndex": 0,
+          "explanation": "Integrity بتساعد في اكتشاف التعديلات."
+        },
+        {
+          "question": "An attacker pretending to be another user is performing:",
+          "options": [
+            "Impersonation",
+            "Framing",
+            "Multiplexing",
+            "Compression"
+          ],
+          "correctIndex": 0,
+          "explanation": "Impersonation معناها انتحال الهوية."
+        },
+        {
+          "question": "Which technology is associated with operational security?",
+          "options": [
+            "Firewall",
+            "HTML",
+            "Image compression",
+            "CSS"
+          ],
+          "correctIndex": 0,
+          "explanation": "Firewalls من وسائل حماية الشبكات أثناء التشغيل."
+        }
+      ]
+    },
+    "symmetric-cryptography": {
+      "title": "8.2.1 — Symmetric Key Cryptography",
+      "introduction": "أول خطوة في التشفير إن Alice وBob يكون عندهم مفتاح سري مشترك. هنفهم Symmetric Encryption وBlock Ciphers وAES وCipher-Block Chaining.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "8.2 — Principles of Cryptography"
+        },
+        {
+          "type": "paragraph",
+          "text": "Cryptography هي استخدام خوارزميات ومفاتيح لتحويل البيانات إلى شكل يصعب فهمه بدون المعلومات اللازمة لفك التشفير. البيانات الأصلية اسمها Plaintext، والناتج المشفر اسمه Ciphertext."
+        },
+        {
+          "type": "heading",
+          "text": "Encryption and Decryption"
+        },
+        {
+          "type": "table",
+          "headers": ["Term", "Meaning"],
+          "rows": [
+            ["Plaintext", "الرسالة الأصلية المقروءة."],
+            ["Encryption", "تحويل الرسالة إلى Ciphertext."],
+            ["Ciphertext", "الرسالة بعد التشفير."],
+            ["Decryption", "استرجاع الرسالة الأصلية باستخدام المفتاح المناسب."],
+            ["Key", "قيمة بتحدد سلوك خوارزمية التشفير."]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "What Is Symmetric Encryption?"
+        },
+        {
+          "type": "paragraph",
+          "text": "في Symmetric Key Cryptography، المرسل والمستقبل بيستخدموا Secret Key مشتركة. المفتاح نفسه، أو مفاتيح مشتقة منه بصورة مترابطة، بيُستخدم للتشفير وفك التشفير حسب الخوارزمية."
+        },
+        {
+          "type": "heading",
+          "text": "Symmetric Encryption Model"
+        },
+        {
+          "type": "code",
+          "code": "Plaintext + Shared Secret Key\n              |\n              v\n          Encryption\n              |\n              v\n          Ciphertext\n              |\n              v\n          Decryption\n              |\n              v\n           Plaintext"
+        },
+        {
+          "type": "heading",
+          "text": "Simple XOR Example"
+        },
+        {
+          "type": "paragraph",
+          "text": "XOR عملية بتستخدم كثير في شرح التشفير. ناتج XOR بيساوي 1 لو الـBits مختلفة، و0 لو متساوية. المثال الجاي تعليمي فقط، ومش نظام تشفير آمن."
+        },
+        {
+          "type": "table",
+          "headers": ["A", "B", "A XOR B"],
+          "rows": [
+            ["0", "0", "0"],
+            ["0", "1", "1"],
+            ["1", "0", "1"],
+            ["1", "1", "0"]
+          ]
+        },
+        {
+          "type": "example",
+          "title": "XOR Encryption",
+          "text": "Plaintext = 101101، وKey = 011010. نعمل XOR لكل Bit من الرسالة مع الـBit المناظرة في المفتاح، فنحصل على Ciphertext = 110111."
+        },
+        {
+          "type": "example",
+          "title": "XOR Decryption",
+          "text": "لما نعمل XOR للـCiphertext 110111 مع نفس Key 011010، نرجع للـPlaintext الأصلية 101101."
+        },
+        {
+          "type": "heading",
+          "text": "Block Ciphers"
+        },
+        {
+          "type": "paragraph",
+          "text": "Block Cipher بتقسم البيانات إلى Blocks بطول محدد وتطبق عليها عمليات تشفير باستخدام Secret Key. الكتاب بيعرض أمثلة بسيطة لفكرة تحويل Blocks، وبعدها بيناقش خوارزميات حقيقية."
+        },
+        {
+          "type": "heading",
+          "text": "DES, 3DES and AES"
+        },
+        {
+          "type": "table",
+          "headers": ["Algorithm", "Basic Information"],
+          "rows": [
+            ["DES", "Block Cipher تاريخية بمفتاح فعّال طوله 56 bits."],
+            ["3DES", "تعتمد على تطبيق عمليات DES بصورة متكررة."],
+            ["AES", "Block Cipher تستخدم Blocks بحجم 128 bits ومفاتيح 128 أو 192 أو 256 bits."]
+          ]
+        },
+        {
+          "type": "note",
+          "title": "Historical vs Secure",
+          "text": "DES و3DES مهمين لفهم تطور التشفير، لكن مش اختيارات مناسبة لتصميم أنظمة حديثة جديدة. AES مستخدمة على نطاق واسع، مع أهمية اختيار وضع تشغيل آمن وإدارة المفاتيح بشكل صحيح."
+        },
+        {
+          "type": "heading",
+          "text": "Brute-Force Attacks"
+        },
+        {
+          "type": "paragraph",
+          "text": "Brute-Force Attack بتحاول تجربة مفاتيح مختلفة لحد الوصول إلى المفتاح الصحيح. لو طول المفتاح n bits، فعدد المفاتيح الممكنة في النموذج البسيط = 2^n."
+        },
+        {
+          "type": "example",
+          "title": "Key Space",
+          "text": "لو Key Length = 8 bits، يبقى عدد المفاتيح الممكنة 2^8 = 256. لو Key Length = 128 bits، يبقى عدد المفاتيح 2^128، وده أكبر بدرجة هائلة."
+        },
+        {
+          "type": "heading",
+          "text": "Cipher-Block Chaining — CBC"
+        },
+        {
+          "type": "paragraph",
+          "text": "لو شفّرنا Blocks متطابقة بشكل مستقل بنفس المفتاح وبطريقة حتمية، ممكن تنتج Ciphertext Blocks متطابقة. CBC بتربط كل Block بالـCiphertext السابقة باستخدام XOR قبل التشفير، مع Initialization Vector للـBlock الأولى."
+        },
+        {
+          "type": "note",
+          "title": "CBC Formula",
+          "text": "C1 = E_K(P1 XOR IV). For i > 1: Ci = E_K(Pi XOR C(i-1)). المعادلات دي بتفترض Block Cipher ووضع CBC القياسي."
+        },
+        {
+          "type": "heading",
+          "text": "The Key Distribution Problem"
+        },
+        {
+          "type": "paragraph",
+          "text": "أكبر تحدي في Symmetric Encryption إن Alice وBob لازم يتفقوا على Secret Key بطريقة آمنة قبل استخدام الاتصال. إرسال المفتاح نفسه مكشوفًا عبر قناة غير آمنة ممكن يفسد الحماية بالكامل."
+        },
+        {
+          "type": "heading",
+          "text": "ملخص الدرس"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Symmetric Encryption بتستخدم Secret Key مشتركة.",
+            "Plaintext تتحول إلى Ciphertext باستخدام Encryption.",
+            "XOR مفيدة في شرح بعض العمليات.",
+            "Block Ciphers بتشتغل على Blocks محددة الطول.",
+            "AES من الخوارزميات المهمة في التشفير المتماثل.",
+            "CBC بتربط Blocks ببعضها.",
+            "توزيع Secret Key بأمان تحدي أساسي."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Symmetric cryptography primarily uses:",
+          "options": [
+            "A shared secret key",
+            "Only public keys",
+            "No keys",
+            "Only IP addresses"
+          ],
+          "correctIndex": 0,
+          "explanation": "Symmetric Encryption بتعتمد على مفتاح سري مشترك."
+        },
+        {
+          "question": "AES uses a block size of:",
+          "options": [
+            "64 bits",
+            "128 bits",
+            "256 bits only",
+            "512 bits"
+          ],
+          "correctIndex": 1,
+          "explanation": "AES Block Size ثابتة عند 128 bits."
+        },
+        {
+          "question": "How many possible keys exist for an 8-bit key?",
+          "options": [
+            "8",
+            "64",
+            "128",
+            "256"
+          ],
+          "correctIndex": 3,
+          "explanation": "2^8 = 256."
+        },
+        {
+          "question": "XOR of 101101 and 011010 equals:",
+          "options": [
+            "110111",
+            "101101",
+            "011010",
+            "000000"
+          ],
+          "correctIndex": 0,
+          "explanation": "بنطبق XOR على كل زوج من الـBits فنحصل على 110111."
+        },
+        {
+          "question": "A major challenge in symmetric cryptography is:",
+          "options": [
+            "Secure key distribution",
+            "The absence of plaintext",
+            "The absence of algorithms",
+            "The impossibility of decryption"
+          ],
+          "correctIndex": 0,
+          "explanation": "لازم الطرفين يحصلوا على المفتاح السري بطريقة آمنة."
+        }
+      ]
+    },
+    "public-key-cryptography": {
+      "title": "8.2.2 — Public Key Encryption and RSA",
+      "introduction": "هنا كل شخص هيبقى عنده مفتاحين بدل مفتاح واحد: Public Key وPrivate Key. هنفهم الفرق بينهم، ونحل مثال RSA بالحساب خطوة بخطوة.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "What Is Public Key Cryptography?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Public Key Cryptography أو Asymmetric Cryptography بتستخدم Key Pair مترابطة رياضيًا: Public Key يمكن نشرها، وPrivate Key لازم تفضل سرية."
+        },
+        {
+          "type": "heading",
+          "text": "Public vs Private Keys"
+        },
+        {
+          "type": "table",
+          "headers": ["Public Key", "Private Key"],
+          "rows": [
+            ["ممكن تتشارك مع الآخرين.", "لازم يحافظ صاحبها على سريتها."],
+            ["يمكن استخدامها لتشفير بيانات إلى صاحب المفتاح في الأنظمة المناسبة.", "يمكن استخدامها لفك البيانات المشفرة للمفتاح العام المقابل."],
+            ["يمكن استخدامها للتحقق من Digital Signature.", "يمكن استخدامها لإنشاء Digital Signature."]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Encryption Scenario"
+        },
+        {
+          "type": "example",
+          "title": "Alice Sends to Bob",
+          "text": "Alice عايزة تبعت رسالة سرية لـBob. تستخدم Public Key الخاصة بـBob لتشفيرها، وBob يستخدم Private Key الخاصة به لفك التشفير. Alice مش محتاجة تعرف Private Key."
+        },
+        {
+          "type": "heading",
+          "text": "RSA"
+        },
+        {
+          "type": "paragraph",
+          "text": "RSA من خوارزميات Public Key Cryptography، وبتعتمد على عمليات Modular Arithmetic وخواص الأعداد الأولية. الكتاب بيشرح إنشاء المفاتيح والتشفير وفك التشفير بمثال رياضي."
+        },
+        {
+          "type": "heading",
+          "text": "RSA Key Generation"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "اختاري عددين أوليين مختلفين p وq.",
+            "احسبي n = p × q.",
+            "احسبي z = (p - 1) × (q - 1).",
+            "اختاري e بحيث gcd(e,z) = 1.",
+            "احسبي d بحيث (e × d) mod z = 1.",
+            "Public Key = (n,e).",
+            "Private Key تتضمن d والمعلومات السرية اللازمة."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "RSA Formulas"
+        },
+        {
+          "type": "note",
+          "title": "Important Formulas",
+          "text": "Encryption: c = m^e mod n. Decryption: m = c^d mod n. في المثال التعليمي بنمثل الرسالة بعدد صحيح m أصغر من n."
+        },
+        {
+          "type": "heading",
+          "text": "Solved RSA Example"
+        },
+        {
+          "type": "paragraph",
+          "text": "هنستخدم أعدادًا صغيرة لتسهيل الحساب فقط. المثال غير آمن للاستخدام الحقيقي."
+        },
+        {
+          "type": "table",
+          "headers": ["Variable", "Value"],
+          "rows": [
+            ["p", "5"],
+            ["q", "11"],
+            ["n = p × q", "55"],
+            ["z = (p-1)(q-1)", "40"],
+            ["e", "3"],
+            ["d", "27"],
+            ["m", "7"]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Step 1 — Calculate n and z"
+        },
+        {
+          "type": "example",
+          "title": "Find n and z",
+          "text": "n = 5 × 11 = 55. وz = (5-1) × (11-1) = 4 × 10 = 40."
+        },
+        {
+          "type": "heading",
+          "text": "Step 2 — Select e"
+        },
+        {
+          "type": "example",
+          "title": "Choose the Public Exponent",
+          "text": "نختار e = 3 لأن gcd(3,40) = 1، يعني 3 و40 مفيش بينهم Common Factor أكبر من 1."
+        },
+        {
+          "type": "heading",
+          "text": "Step 3 — Find d"
+        },
+        {
+          "type": "example",
+          "title": "Find the Private Exponent",
+          "text": "محتاجين d تحقق 3 × d mod 40 = 1. لو d = 27، يبقى 3 × 27 = 81، و81 mod 40 = 1. إذن d = 27."
+        },
+        {
+          "type": "heading",
+          "text": "Step 4 — Encrypt"
+        },
+        {
+          "type": "example",
+          "title": "RSA Encryption",
+          "text": "m = 7. نحسب c = 7^3 mod 55 = 343 mod 55. لأن 343 = 6 × 55 + 13، يبقى Ciphertext c = 13."
+        },
+        {
+          "type": "heading",
+          "text": "Step 5 — Decrypt"
+        },
+        {
+          "type": "example",
+          "title": "RSA Decryption",
+          "text": "نحسب m = 13^27 mod 55، والناتج = 7. كده استرجعنا الرسالة الأصلية."
+        },
+        {
+          "type": "heading",
+          "text": "Symmetric vs Asymmetric"
+        },
+        {
+          "type": "table",
+          "headers": ["Symmetric", "Asymmetric"],
+          "rows": [
+            ["Shared Secret Key.", "Public/Private Key Pair."],
+            ["مناسبة لتشفير كميات كبيرة من البيانات بكفاءة.", "غالبًا عملياتها الحسابية أثقل."],
+            ["توزيع المفتاح يحتاج آلية آمنة.", "Public Key يمكن نشرها مع ضرورة التحقق من ملكيتها."]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Hybrid Cryptography"
+        },
+        {
+          "type": "paragraph",
+          "text": "عشان Public Key Operations أثقل من Symmetric Encryption، الأنظمة ممكن تستخدم Public Key Cryptography للمساعدة في تأسيس Session Key، وبعدها تشفر البيانات نفسها باستخدام Symmetric Cipher أسرع."
+        },
+        {
+          "type": "note",
+          "title": "RSA in Real Systems",
+          "text": "RSA بالأرقام الصغيرة مجرد مثال رياضي. التطبيقات الحقيقية بتستخدم مفاتيح كبيرة وPadding أو Signature Schemes مناسبة. ومش آمن استخدام RSA الخام من غير تصميم تشفيري صحيح."
+        },
+        {
+          "type": "heading",
+          "text": "ملخص الدرس"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Asymmetric Cryptography بتستخدم Public وPrivate Keys.",
+            "RSA بتعتمد على Modular Arithmetic.",
+            "n = p × q.",
+            "z = (p-1)(q-1).",
+            "Encryption: c = m^e mod n.",
+            "Decryption: m = c^d mod n.",
+            "Hybrid Encryption بتجمع فوائد النوعين."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which RSA key is normally kept secret?",
+          "options": [
+            "Private key",
+            "Public key",
+            "Both keys must be public",
+            "Neither key exists"
+          ],
+          "correctIndex": 0,
+          "explanation": "Private Key لازم تفضل سرية."
+        },
+        {
+          "question": "For p = 5 and q = 11, n equals:",
+          "options": [
+            "16",
+            "40",
+            "55",
+            "110"
+          ],
+          "correctIndex": 2,
+          "explanation": "n = 5 × 11 = 55."
+        },
+        {
+          "question": "For p = 5 and q = 11, z = (p-1)(q-1) equals:",
+          "options": [
+            "10",
+            "40",
+            "55",
+            "60"
+          ],
+          "correctIndex": 1,
+          "explanation": "z = 4 × 10 = 40."
+        },
+        {
+          "question": "For m = 7, e = 3, n = 55, the RSA ciphertext is:",
+          "options": [
+            "7",
+            "13",
+            "27",
+            "55"
+          ],
+          "correctIndex": 1,
+          "explanation": "7^3 mod 55 = 13."
+        },
+        {
+          "question": "Hybrid encryption combines:",
+          "options": [
+            "Asymmetric and symmetric cryptography",
+            "DNS and ARP only",
+            "TCP and UDP only",
+            "HTML and CSS"
+          ],
+          "correctIndex": 0,
+          "explanation": "بنستخدم Public Key Techniques لتأسيس المفتاح وSymmetric Encryption للبيانات."
+        }
+      ]
+    },
+    "hashing-mac": {
+      "title": "8.3.1–8.3.2 — Hash Functions and Message Authentication Codes",
+      "introduction": "التشفير مش كفاية لوحده. لازم نكتشف لو حد غير الرسالة. هنا هنفهم Cryptographic Hash Functions وMessage Authentication Codes والفرق بينهم.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "8.3 — Message Integrity"
+        },
+        {
+          "type": "paragraph",
+          "text": "Message Integrity هدفها إن المستقبل يقدر يكتشف لو الرسالة اتغيرت أثناء النقل. من أهم الأدوات Cryptographic Hash Functions وMessage Authentication Codes."
+        },
+        {
+          "type": "heading",
+          "text": "What Is a Hash Function?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Hash Function بتاخد Input بأي طول وتنتج Output بطول ثابت في الخوارزمية المعينة. الناتج اسمه Hash أو Message Digest."
+        },
+        {
+          "type": "heading",
+          "text": "Hash Function Model"
+        },
+        {
+          "type": "code",
+          "code": "Message m\n   |\n   v\nHash Function H\n   |\n   v\nFixed-Length Digest H(m)"
+        },
+        {
+          "type": "heading",
+          "text": "Cryptographic Hash Properties"
+        },
+        {
+          "type": "table",
+          "headers": ["Property", "Meaning"],
+          "rows": [
+            ["Preimage Resistance", "صعب عمليًا نرجع إلى Input مناسبة من Hash معروفة."],
+            ["Second-Preimage Resistance", "صعب نلاقي رسالة مختلفة بنفس Hash لرسالة محددة."],
+            ["Collision Resistance", "صعب نلاقي رسالتين مختلفتين لهما نفس Hash."]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "CRC vs Cryptographic Hash"
+        },
+        {
+          "type": "table",
+          "headers": ["CRC", "Cryptographic Hash"],
+          "rows": [
+            ["مصممة أساسًا لاكتشاف أخطاء نقل عشوائية.", "مصممة لمقاومة محاولات إنشاء رسائل متصادمة أو بديلة."],
+            ["مش مناسبة لوحدها لحماية Integrity ضد Attacker.", "تُستخدم ضمن آليات Integrity وأمان أخرى."],
+            ["مثال من Chapter 6.", "أمثلة: SHA Family."]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Why Is a Hash Alone Not Enough?"
+        },
+        {
+          "type": "paragraph",
+          "text": "لو Alice بعتت Message ومعاها Hash من غير Secret أو Signature، مهاجم يقدر يغير الرسالة ويحسِب Hash جديدة للنسخة المعدلة. وبالتالي المستقبل محتاجة طريقة تثبت إن الـHash نفسها ناتجة عن طرف مصرح له."
+        },
+        {
+          "type": "heading",
+          "text": "Message Authentication Code — MAC"
+        },
+        {
+          "type": "paragraph",
+          "text": "Message Authentication Code بتستخدم Secret Key مشتركة لإنشاء Tag مرتبطة بمحتوى الرسالة. المستقبل بيحسب Tag مقابلة باستخدام المفتاح نفسه ويقارن النتيجة للتحقق من سلامة الرسالة ومعرفة إن من أنشأها يمتلك المفتاح."
+        },
+        {
+          "type": "heading",
+          "text": "MAC Verification Steps"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "Alice وBob عندهم Shared Secret Key.",
+            "Alice تحسب Authentication Tag للرسالة باستخدام المفتاح.",
+            "Alice تبعت Message مع Tag.",
+            "Bob تحسب Tag جديدة من الرسالة المستقبلة والمفتاح.",
+            "لو الـTags متطابقة، الرسالة نجحت في فحص المصادقة.",
+            "لو مختلفة، الرسالة تفشل في الفحص."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "HMAC"
+        },
+        {
+          "type": "paragraph",
+          "text": "HMAC اختصار Hash-based Message Authentication Code. هي طريقة قياسية لبناء Message Authentication Code باستخدام Cryptographic Hash Function وSecret Key."
+        },
+        {
+          "type": "note",
+          "title": "MAC Has Two Meanings",
+          "text": "MAC في Security = Message Authentication Code. أما MAC في Link Layer = Medium Access Control. نفس الحروف، لكن معناهم مختلف تمامًا."
+        },
+        {
+          "type": "heading",
+          "text": "Example — Detecting Tampering"
+        },
+        {
+          "type": "example",
+          "title": "Payment Message",
+          "text": "Alice تبعت Message فيها Amount = 100 ومعاها HMAC صحيحة. لو Attacker غير Amount إلى 900 من غير معرفة Secret Key، مش هيقدر عادة ينتج Tag صالحة للرسالة الجديدة، وBob تكتشف إن الفحص فشل."
+        },
+        {
+          "type": "note",
+          "title": "Hash Algorithms",
+          "text": "الكتاب بيعرض أمثلة تاريخية زي MD5 وSHA-1. دول مهمين لفهم المنهج، لكن لا يُنصح بتصميم نظام جديد يعتمد على مقاومتهم القديمة للتصادم. في التطبيقات الحديثة تُستخدم خوارزميات مناسبة مثل SHA-256 ضمن تصميم أمني صحيح."
+        },
+        {
+          "type": "heading",
+          "text": "ملخص الدرس"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Hash Function بتنتج Digest بطول ثابت.",
+            "Cryptographic Hash لازم تقاوم إيجاد تصادمات.",
+            "CRC مش بديل عن Cryptographic Integrity.",
+            "Hash وحدها مش بتثبت هوية المرسل.",
+            "MAC بتستخدم Secret Key مشتركة.",
+            "HMAC من الطرق القياسية لبناء Message Authentication Codes."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "question": "A cryptographic hash function produces:",
+          "options": [
+            "A fixed-length digest",
+            "An IP address",
+            "A routing table",
+            "A WiFi channel"
+          ],
+          "correctIndex": 0,
+          "explanation": "الناتج Hash أو Message Digest بطول ثابت."
+        },
+        {
+          "question": "Which property makes finding two messages with the same hash computationally difficult?",
+          "options": [
+            "Collision resistance",
+            "Packet forwarding",
+            "Bandwidth sharing",
+            "Routing convergence"
+          ],
+          "correctIndex": 0,
+          "explanation": "Collision Resistance معناها صعوبة إيجاد رسالتين مختلفتين بنفس Hash."
+        },
+        {
+          "question": "A MAC for message authentication uses:",
+          "options": [
+            "A shared secret key",
+            "Only a public IP address",
+            "Only an Ethernet port",
+            "No secret material"
+          ],
+          "correctIndex": 0,
+          "explanation": "MAC بتستخدم Secret Key."
+        },
+        {
+          "question": "HMAC stands for:",
+          "options": [
+            "Hash-based Message Authentication Code",
+            "Host Media Access Control",
+            "Hybrid Mail Access Connection",
+            "Hardware Message Address Cache"
+          ],
+          "correctIndex": 0,
+          "explanation": "HMAC = Hash-based Message Authentication Code."
+        }
+      ]
+    },
+    "digital-signatures": {
+      "title": "8.3.3 — Digital Signatures and Public Key Certification",
+      "introduction": "إزاي نثبت إن ملف أو رسالة اتوقّعت فعلًا من صاحبها؟ هنفهم Digital Signatures وCertificates وCertificate Authorities.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "What Is a Digital Signature?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Digital Signature هي آلية تشفيرية بتساعد على التحقق من مصدر رسالة وسلامة محتواها، باستخدام Private Key للتوقيع وPublic Key للتحقق."
+        },
+        {
+          "type": "heading",
+          "text": "Signing vs Encrypting"
+        },
+        {
+          "type": "table",
+          "headers": ["Digital Signature", "Encryption"],
+          "rows": [
+            ["تساعد في إثبات المصدر وسلامة البيانات.", "بتحمي سرية المحتوى."],
+            ["المُوقّع يستخدم Private Key.", "يمكن استخدام Public Key الخاصة بالمستقبل في Asymmetric Encryption."],
+            ["المستقبل تتحقق باستخدام Public Key الصحيحة.", "المستقبل يفك التشفير باستخدام المفتاح المناسب."]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Signing a Message"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "Bob تجهز Message.",
+            "تحسب Cryptographic Hash للرسالة.",
+            "تستخدم Private Key لإنشاء Signature على الـDigest وفق Signature Algorithm.",
+            "تبعت Message ومعاها Signature.",
+            "Alice تستخدم Public Key الخاصة بـBob للتحقق من التوقيع.",
+            "Alice تتحقق إن الرسالة لم تتغير."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Signing the Hash"
+        },
+        {
+          "type": "paragraph",
+          "text": "بدل إجراء عملية توقيع على رسالة ضخمة بالكامل، كثير من Digital Signature Schemes بتستخدم Digest ناتجة من Hash Function. ده بيخلي العمليات أكثر كفاءة، مع ضرورة اختيار Signature Scheme مناسبة."
+        },
+        {
+          "type": "heading",
+          "text": "MAC vs Digital Signature"
+        },
+        {
+          "type": "table",
+          "headers": ["MAC", "Digital Signature"],
+          "rows": [
+            ["بتستخدم Shared Secret.", "بتستخدم Private/Public Key Pair."],
+            ["كل طرف عنده Secret ممكن ينتج Tag.", "الطرف صاحب Private Key هو اللي ينشئ التوقيع."],
+            ["مناسبة للمصادقة بين أطراف تتشارك مفتاحًا.", "تسمح لطرف آخر بالتحقق باستخدام Public Key موثوقة."]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "The Public Key Problem"
+        },
+        {
+          "type": "paragraph",
+          "text": "لو Trudy أرسلت Public Key الخاصة بيها وقالت إنها تخص Bob، ممكن Alice تتحقق من Signature صحيحة رياضيًا، لكنها تكون خاصة بـTrudy مش Bob. إذن لازم نتأكد إن Public Key مرتبطة فعلًا بالهوية المطلوبة."
+        },
+        {
+          "type": "heading",
+          "text": "Certificate Authority — CA"
+        },
+        {
+          "type": "paragraph",
+          "text": "CA هي جهة بتتحقق من معلومات هوية معينة، وبتصدر Digital Certificate تربط هوية صاحب المفتاح بـPublic Key، وبتوقّع الشهادة رقميًا."
+        },
+        {
+          "type": "heading",
+          "text": "Digital Certificate"
+        },
+        {
+          "type": "table",
+          "headers": ["Certificate Information", "Purpose"],
+          "rows": [
+            ["Subject", "الجهة أو الاسم اللي الشهادة صادرة له."],
+            ["Public Key", "مفتاح التحقق أو التشفير المرتبط بالجهة."],
+            ["Issuer", "الجهة اللي أصدرت الشهادة."],
+            ["Validity Period", "فترة صلاحية الشهادة."],
+            ["CA Signature", "توقيع جهة الإصدار على معلومات الشهادة."]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "X.509 Certificates"
+        },
+        {
+          "type": "paragraph",
+          "text": "X.509 معيار مستخدم على نطاق واسع في Public Key Certificates. من التطبيقات المهمة له التحقق من هوية Servers في بروتوكولات زي TLS."
+        },
+        {
+          "type": "heading",
+          "text": "Certificate Verification"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "استلام Certificate الخاصة بالطرف.",
+            "التحقق من التوقيع وسلسلة الثقة إلى CA موثوقة.",
+            "التحقق من الصلاحية والاسم أو الهوية المناسبة.",
+            "التحقق من حالة الشهادة عند الحاجة.",
+            "استخدام Public Key بعد نجاح التحقق."
+          ]
+        },
+        {
+          "type": "note",
+          "title": "مهم",
+          "text": "وجود Certificate وحده مش كفاية. لازم التحقق من الثقة والهوية والصلاحية. كمان Digital Signature لا تعني إن محتوى الرسالة مشفر أو سري."
+        },
+        {
+          "type": "heading",
+          "text": "ملخص الدرس"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Digital Signature بتستخدم Private Key للتوقيع.",
+            "Public Key الصحيحة بتُستخدم للتحقق.",
+            "التوقيع يساعد على اكتشاف تغيير الرسالة.",
+            "CA بتربط Public Key بهوية.",
+            "X.509 معيار مهم للشهادات.",
+            "Certificate Verification خطوة أساسية قبل الثقة في المفتاح."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which key is used to create a digital signature?",
+          "options": [
+            "Signer's private key",
+            "Receiver's IP address",
+            "DNS cache",
+            "Ethernet MAC address"
+          ],
+          "correctIndex": 0,
+          "explanation": "التوقيع يتم باستخدام Private Key الخاصة بالمُوقّع."
+        },
+        {
+          "question": "A digital signature is normally verified using:",
+          "options": [
+            "The signer's public key",
+            "Any random password",
+            "The sender's MAC address",
+            "An HTTP port number"
+          ],
+          "correctIndex": 0,
+          "explanation": "Public Key الصحيحة بتُستخدم للتحقق."
+        },
+        {
+          "question": "A Certificate Authority helps:",
+          "options": [
+            "Bind public keys to identities",
+            "Increase WiFi bandwidth",
+            "Replace all routers",
+            "Calculate CRC"
+          ],
+          "correctIndex": 0,
+          "explanation": "CA بتصدر شهادات تربط المفاتيح بالهوية."
+        },
+        {
+          "question": "Does a digital signature alone hide message contents?",
+          "options": [
+            "No",
+            "Yes, always",
+            "Only for IPv4",
+            "Only for UDP"
+          ],
+          "correctIndex": 0,
+          "explanation": "التوقيع مش هو نفسه Encryption."
+        }
+      ]
+    },
+    "endpoint-authentication": {
+      "title": "8.4 — End-Point Authentication",
+      "introduction": "لو حد قال أنا Alice، ده مش دليل إنه Alice فعلًا. هنفهم ليه الطرق البسيطة بتفشل، وإزاي Nonces وChallenge-Response بيساعدوا ضد Replay Attacks.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "What Is End-Point Authentication?"
+        },
+        {
+          "type": "paragraph",
+          "text": "End-Point Authentication هي عملية التحقق من هوية الطرف اللي بنتواصل معاه في الوقت الحالي. الهدف مش بس معرفة إن رسالة قديمة تخص شخص معين، لكن التأكد إن الطرف الموجود في الاتصال دلوقتي يقدر يثبت هويته."
+        },
+        {
+          "type": "heading",
+          "text": "Authentication Protocol Evolution"
+        },
+        {
+          "type": "paragraph",
+          "text": "الكتاب بيطوّر Authentication Protocols على مراحل، وبيوضح ليه الطرق البسيطة مش كفاية."
+        },
+        {
+          "type": "heading",
+          "text": "Method 1 — Claiming Identity"
+        },
+        {
+          "type": "example",
+          "title": "I Am Alice",
+          "text": "طرف يبعت رسالة مكتوب فيها I am Alice. المشكلة إن أي شخص يقدر يكتب نفس الجملة. إذن ده مش Authentication حقيقية."
+        },
+        {
+          "type": "heading",
+          "text": "Method 2 — Using an IP Address"
+        },
+        {
+          "type": "paragraph",
+          "text": "الاعتماد على Source IP وحدها مش كفاية لإثبات الهوية، لأن معلومات الشبكة ممكن تتعرض لانتحال أو تلاعب في بعض الظروف."
+        },
+        {
+          "type": "heading",
+          "text": "Method 3 — Sending a Password"
+        },
+        {
+          "type": "paragraph",
+          "text": "لو Alice بعتت Password واضحة على شبكة غير محمية، شخص بيتنصت ممكن يسجلها ويستخدمها لاحقًا."
+        },
+        {
+          "type": "heading",
+          "text": "Replay Attack"
+        },
+        {
+          "type": "paragraph",
+          "text": "Replay Attack بتحصل لما مهاجم يسجل رسالة صحيحة من اتصال سابق ويعيد إرسالها في وقت آخر عشان النظام يتعامل معاها كأنها جديدة."
+        },
+        {
+          "type": "example",
+          "title": "Replay Example",
+          "text": "لو Server بتقبل نفس Authentication Response القديمة كل مرة، مهاجم سجل Response صحيحة ممكن يعيد إرسالها من غير ما يعرف الـSecret نفسها."
+        },
+        {
+          "type": "heading",
+          "text": "Nonce"
+        },
+        {
+          "type": "paragraph",
+          "text": "Nonce هي قيمة تُستخدم مرة واحدة في سياق العملية، وغالبًا تكون عشوائية أو فريدة. بنستخدمها عشان نثبت Freshness وإن الرد متعلق بالتحدي الحالي مش بتحدي قديم."
+        },
+        {
+          "type": "heading",
+          "text": "Challenge-Response Authentication"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "Alice تطلب إثبات الهوية.",
+            "Bob تبعت Challenge تحتوي على Nonce جديدة.",
+            "Alice تحسب Response باستخدام Secret Key والتحدي.",
+            "Alice تبعت Response.",
+            "Bob تتحقق من Response باستخدام معلومات التحقق المناسبة.",
+            "لو الفحص نجح، يبقى الطرف أثبت امتلاكه للمعلومة السرية المطلوبة في التحدي الحالي."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Simple Conceptual Example"
+        },
+        {
+          "type": "example",
+          "title": "Nonce-Based Authentication",
+          "text": "Bob تبعت Nonce = R1. Alice تحسب HMAC باستخدام Secret Key مشتركة والرسالة R1. Bob تتحقق من الـHMAC. في المرة التالية تستخدم Nonce مختلفة R2، فاستجابة R1 القديمة مش صالحة لتحدي R2."
+        },
+        {
+          "type": "heading",
+          "text": "Mutual Authentication"
+        },
+        {
+          "type": "paragraph",
+          "text": "Mutual Authentication معناها إن كل طرف يتحقق من الطرف الآخر، بدل ما Server تتحقق من Client فقط. ده مهم في كثير من بروتوكولات الاتصال الآمن."
+        },
+        {
+          "type": "note",
+          "title": "Nonce مش سحر",
+          "text": "Nonce بتساعد على منع Replay ضمن بروتوكول مُصمم بشكل صحيح. لكن لازم كمان حماية ارتباط الرد بالهوية والسياق ومنع التلاعب في الرسائل."
+        },
+        {
+          "type": "heading",
+          "text": "ملخص الدرس"
+        },
+        {
+          "type": "list",
+          "items": [
+            "مجرد إعلان الهوية مش Authentication.",
+            "إرسال Password بدون حماية خطر.",
+            "Replay Attack تستخدم رسائل قديمة.",
+            "Nonce بتساعد في إثبات Freshness.",
+            "Challenge-Response من الأفكار الأساسية للمصادقة.",
+            "Mutual Authentication بتتحقق من الطرفين."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "question": "A nonce is primarily used to provide:",
+          "options": [
+            "Freshness",
+            "Higher bandwidth",
+            "A larger IP address",
+            "Ethernet switching"
+          ],
+          "correctIndex": 0,
+          "explanation": "Nonce بتساعد على ربط الاستجابة بتحدي جديد."
+        },
+        {
+          "question": "Reusing a captured authentication message is called:",
+          "options": [
+            "Replay attack",
+            "Multiplexing",
+            "Framing",
+            "Subnetting"
+          ],
+          "correctIndex": 0,
+          "explanation": "Replay Attack بتعيد إرسال رسائل سبق تسجيلها."
+        },
+        {
+          "question": "Why is sending a password in cleartext dangerous?",
+          "options": [
+            "It can be intercepted",
+            "It changes the IP address",
+            "It creates VLANs",
+            "It disables CRC"
+          ],
+          "correctIndex": 0,
+          "explanation": "المهاجم ممكن يقرأ Password عبر الاتصال غير المحمي."
+        },
+        {
+          "question": "Mutual authentication means:",
+          "options": [
+            "Both parties authenticate each other",
+            "Only the client is checked",
+            "Only the server is checked",
+            "No authentication occurs"
+          ],
+          "correctIndex": 0,
+          "explanation": "كل طرف بيتحقق من هوية الطرف التاني."
+        }
+      ]
+    },
+    "secure-email": {
+      "title": "8.5 — Securing E-Mail and PGP",
+      "introduction": "هنطبق التشفير والتوقيع الرقمي على Email. إزاي نبعت رسالة محدش يقرأها غير المستقبل، وفي نفس الوقت يقدر يتأكد مين اللي بعتها؟",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Why Does E-Mail Need Security?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Email ممكن تمر عبر عدة Servers وشبكات. لو الرسالة مش محمية بالشكل المناسب، ممكن تتعرض للتنصت أو التعديل أو انتحال هوية المرسل."
+        },
+        {
+          "type": "heading",
+          "text": "8.5.1 — Secure E-Mail Requirements"
+        },
+        {
+          "type": "table",
+          "headers": ["Security Goal", "Mechanism"],
+          "rows": [
+            ["Confidentiality", "Encryption."],
+            ["Message Integrity", "Cryptographic Hash مع MAC أو Signature مناسبة."],
+            ["Sender Authentication", "Digital Signature والتحقق من هوية صاحب المفتاح."],
+            ["Secure Key Distribution", "Public Keys موثوقة أو Certificates أو Trust Model مناسب."]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Encrypting an E-Mail"
+        },
+        {
+          "type": "paragraph",
+          "text": "في نموذج Hybrid Encryption، Alice بتنشئ Session Key عشوائية، وتستخدمها لتشفير الرسالة بـSymmetric Encryption. وبعد كده تستخدم Public Key الخاصة بـBob لحماية Session Key."
+        },
+        {
+          "type": "heading",
+          "text": "Encryption Steps"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "Alice تجهز الرسالة.",
+            "تنشئ Session Key سرية.",
+            "تستخدم Symmetric Encryption لتشفير محتوى الرسالة.",
+            "تحمي Session Key باستخدام Public Key الخاصة بـBob في نموذج الكتاب.",
+            "تبعت Encrypted Message ومعاها معلومات المفتاح المحمية.",
+            "Bob تستخدم Private Key لاستخراج Session Key.",
+            "Bob تفك تشفير الرسالة."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Digitally Signing an E-Mail"
+        },
+        {
+          "type": "paragraph",
+          "text": "Alice تقدر تحسب Hash للرسالة وتوقّعها باستخدام Private Key. Bob تستخدم Public Key الموثوقة الخاصة بـAlice للتحقق من التوقيع."
+        },
+        {
+          "type": "heading",
+          "text": "Signing and Encrypting"
+        },
+        {
+          "type": "example",
+          "title": "Secure E-Mail Scenario",
+          "text": "Alice عايزة تبعت رسالة سرية ومُوقّعة. تجهز رسالة مع Digital Signature مناسبة، وبعدها تشفر المحتوى باستخدام Session Key، وتحمي المفتاح للمستقبل. Bob يفك التشفير ويتحقق من التوقيع."
+        },
+        {
+          "type": "heading",
+          "text": "8.5.2 — PGP"
+        },
+        {
+          "type": "paragraph",
+          "text": "PGP اختصار Pretty Good Privacy. الكتاب بيعرضها كنظام لحماية الرسائل والملفات باستخدام Encryption وDigital Signatures وإدارة Public Keys."
+        },
+        {
+          "type": "heading",
+          "text": "PGP Features"
+        },
+        {
+          "type": "list",
+          "items": [
+            "تشفير الرسائل.",
+            "توقيع الرسائل رقميًا.",
+            "الجمع بين Encryption وSigning.",
+            "استخدام Public وPrivate Keys.",
+            "آليات لبناء الثقة في Public Keys."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Web of Trust"
+        },
+        {
+          "type": "paragraph",
+          "text": "الكتاب بيوضح إن PGP بتدعم Web of Trust، بحيث المستخدمين يقدروا يصدقوا على ارتباط Public Keys بأصحابها، بدل الاعتماد حصريًا على جهة إصدار شهادات مركزية."
+        },
+        {
+          "type": "heading",
+          "text": "PGP vs TLS"
+        },
+        {
+          "type": "table",
+          "headers": ["PGP", "TLS"],
+          "rows": [
+            ["بتحمي محتوى رسائل أو ملفات حسب الاستخدام.", "بتحمي قناة اتصال بين طرفين."],
+            ["ممكن توفر End-to-End Message Protection.", "بتحمي البيانات بين TLS Endpoints."],
+            ["Digital Signatures مهمة في رسائل PGP.", "Certificate Authentication مهمة في استخدامات TLS الشائعة."]
+          ]
+        },
+        {
+          "type": "note",
+          "title": "مهم",
+          "text": "تشفير Email End-to-End مش معناه إن كل Metadata هتكون مخفية. بعض معلومات التوجيه والعناوين والعناوين الظاهرة للرسائل ممكن تفضل متاحة حسب البروتوكول والتنفيذ."
+        },
+        {
+          "type": "heading",
+          "text": "ملخص الدرس"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Secure Email محتاجة Confidentiality وIntegrity وAuthentication.",
+            "Hybrid Encryption بتستخدم Session Key.",
+            "Digital Signatures بتساعد في إثبات المصدر.",
+            "PGP بتدعم التشفير والتوقيع.",
+            "Web of Trust طريقة لبناء الثقة في المفاتيح."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "question": "PGP stands for:",
+          "options": [
+            "Pretty Good Privacy",
+            "Public Gateway Protocol",
+            "Private Group Packet",
+            "Protected General Port"
+          ],
+          "correctIndex": 0,
+          "explanation": "PGP = Pretty Good Privacy."
+        },
+        {
+          "question": "A digital signature on an e-mail primarily helps verify:",
+          "options": [
+            "Origin and integrity",
+            "WiFi signal strength",
+            "IP subnet size",
+            "Ethernet bandwidth"
+          ],
+          "correctIndex": 0,
+          "explanation": "التوقيع بيساعد في التحقق من المصدر وسلامة الرسالة."
+        },
+        {
+          "question": "Hybrid e-mail encryption commonly uses symmetric encryption for:",
+          "options": [
+            "The message content",
+            "Only the sender name",
+            "Only the DNS record",
+            "Only the source IP"
+          ],
+          "correctIndex": 0,
+          "explanation": "Symmetric Encryption مناسبة لتشفير محتوى البيانات."
+        },
+        {
+          "question": "PGP's Web of Trust is related to:",
+          "options": [
+            "Public key trust",
+            "Network bandwidth",
+            "TCP congestion",
+            "CRC generation"
+          ],
+          "correctIndex": 0,
+          "explanation": "Web of Trust بتساعد في توثيق ارتباط المفاتيح بأصحابها."
+        }
+      ]
+    },
+    "tls": {
+      "title": "8.6 — Securing TCP Connections: TLS",
+      "introduction": "لما تفتحي موقع HTTPS، إزاي المتصفح يتأكد إنه بيتكلم مع السيرفر الصحيح ويقدر يبعت بيانات مشفرة؟ هنفهم TLS Handshake وCertificates وSession Keys.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "What Is TLS?"
+        },
+        {
+          "type": "paragraph",
+          "text": "TLS اختصار Transport Layer Security. هي بروتوكول بيوفر حماية للاتصال بين Client وServer، وتشمل Confidentiality وIntegrity وAuthentication وفق طريقة إعداد الاتصال."
+        },
+        {
+          "type": "heading",
+          "text": "SSL vs TLS"
+        },
+        {
+          "type": "paragraph",
+          "text": "SSL هي العائلة التاريخية الأقدم. TLS طورت الفكرة وأصبحت البروتوكول المستخدم لحماية كثير من الاتصالات الحديثة. الإصدارات القديمة من SSL مش مناسبة للاستخدام الآمن الحالي."
+        },
+        {
+          "type": "heading",
+          "text": "HTTPS"
+        },
+        {
+          "type": "paragraph",
+          "text": "HTTPS معناها HTTP over TLS في الاستخدام التقليدي فوق TCP. TLS بتساعد على تشفير الاتصال والتحقق من السيرفر وحماية سلامة البيانات المتبادلة."
+        },
+        {
+          "type": "heading",
+          "text": "TLS Security Services"
+        },
+        {
+          "type": "table",
+          "headers": ["Service", "Explanation"],
+          "rows": [
+            ["Confidentiality", "تشفير محتوى البيانات."],
+            ["Integrity", "كشف التعديل غير المصرح به في البيانات المحمية."],
+            ["Server Authentication", "التحقق من هوية السيرفر باستخدام شهادات وآليات مناسبة."],
+            ["Optional Client Authentication", "بعض الأنظمة بتطلب Certificate من Client."]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "8.6.1 — The Big Picture"
+        },
+        {
+          "type": "paragraph",
+          "text": "الكتاب بيستخدم نموذج تعليمي اسمه Almost-TLS لشرح الخطوات الرئيسية: Handshake، وبعدها Key Derivation، وبعدها Secure Data Transfer."
+        },
+        {
+          "type": "heading",
+          "text": "Phase 1 — Handshake"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "Client تبدأ الاتصال بالسيرفر.",
+            "الطرفان يتبادلان معلومات عن البروتوكول والقدرات الأمنية.",
+            "Server تقدم Certificate مناسبة.",
+            "Client تتحقق من Certificate واسم السيرفر والثقة فيها.",
+            "يتم الاتفاق أو الاشتقاق على Shared Secret Material حسب إصدار TLS.",
+            "الطرفان يؤكدان نجاح إنشاء الجلسة المحمية."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Phase 2 — Key Derivation"
+        },
+        {
+          "type": "paragraph",
+          "text": "بعد تأسيس Shared Secret Material، الأطراف بتشتق Session Keys مناسبة لحماية البيانات. الكتاب في نموذج Almost-TLS بيوضح فكرة استخدام مفاتيح منفصلة لاتجاهات النقل والتشفير والتحقق من السلامة."
+        },
+        {
+          "type": "heading",
+          "text": "Phase 3 — Secure Data Transfer"
+        },
+        {
+          "type": "paragraph",
+          "text": "بيتم تقسيم البيانات إلى Records وحمايتها باستخدام التشفير وآليات Integrity المناسبة لإصدار TLS والـCipher Suite المستخدمة."
+        },
+        {
+          "type": "heading",
+          "text": "TLS Connection Example"
+        },
+        {
+          "type": "example",
+          "title": "Opening an HTTPS Website",
+          "text": "المتصفح تتصل بالموقع، وتتحقق من Certificate الخاصة بالدومين، ويتفق الطرفان على مفاتيح الجلسة، وبعدها HTTP Request وResponse تنتقلان داخل اتصال TLS محمي."
+        },
+        {
+          "type": "heading",
+          "text": "8.6.2 — A More Complete Picture"
+        },
+        {
+          "type": "paragraph",
+          "text": "المرجع بيوسع النموذج المبسط ويشرح تفاصيل اختيار التشفير، وإنشاء المفاتيح، وحماية الـRecords، وأرقام التسلسل التي تساعد على حماية سلامة التبادل."
+        },
+        {
+          "type": "heading",
+          "text": "Why Certificates Matter"
+        },
+        {
+          "type": "paragraph",
+          "text": "من غير Certificate Verification صحيحة، مهاجم ممكن يحاول ينتحل هوية السيرفر. المتصفح لازم تتحقق إن Public Key المقدمة مرتبطة فعلًا بالموقع المطلوب."
+        },
+        {
+          "type": "heading",
+          "text": "Important TLS Distinction"
+        },
+        {
+          "type": "note",
+          "title": "Historical Book Model",
+          "text": "الكتاب بيعرض خطوات تاريخية ومبسطة فيها RSA Encryption للـMaster Secret، ومفاهيم من إصدارات TLS أقدم. دي مهمة لفهم المنهج، لكنها مش وصفًا دقيقًا لكل اتصالات TLS الحديثة، خصوصًا TLS 1.3، اللي بتستخدم آليات مختلفة لتأسيس المفاتيح."
+        },
+        {
+          "type": "heading",
+          "text": "TLS Does Not Solve Everything"
+        },
+        {
+          "type": "paragraph",
+          "text": "TLS بتحمي الاتصال بين طرفيها، لكنها مش ضمان إن كل Server موثوقة في تصرفاتها أو إن الجهاز نفسه خالٍ من Malware. وكمان وجود HTTPS مش معناه إن كل معلومات الاتصال أو Metadata مخفية."
+        },
+        {
+          "type": "heading",
+          "text": "ملخص الدرس"
+        },
+        {
+          "type": "list",
+          "items": [
+            "TLS بتوفر قناة اتصال محمية.",
+            "HTTPS بتستخدم TLS لحماية HTTP.",
+            "Handshake بتجهز الاتصال وتتحقق من المعلومات اللازمة.",
+            "Certificates مهمة في Server Authentication.",
+            "Session Keys بتحمي البيانات بعد تأسيس الاتصال.",
+            "TLS Records بتنظم حماية البيانات.",
+            "تفاصيل Handshake بتختلف حسب إصدار TLS."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "question": "TLS stands for:",
+          "options": [
+            "Transport Layer Security",
+            "Transmission Link Socket",
+            "Transfer Login Service",
+            "Transport Local Server"
+          ],
+          "correctIndex": 0,
+          "explanation": "TLS = Transport Layer Security."
+        },
+        {
+          "question": "HTTPS traditionally uses:",
+          "options": [
+            "HTTP over TLS",
+            "HTTP over ARP",
+            "DNS over Ethernet only",
+            "ICMP over SMTP"
+          ],
+          "correctIndex": 0,
+          "explanation": "HTTPS بتستخدم TLS لحماية تبادل HTTP."
+        },
+        {
+          "question": "Why does a browser verify a server certificate?",
+          "options": [
+            "To authenticate the server",
+            "To increase WiFi range",
+            "To calculate a subnet mask",
+            "To replace TCP"
+          ],
+          "correctIndex": 0,
+          "explanation": "Certificate Verification بتساعد على التحقق من هوية السيرفر."
+        },
+        {
+          "question": "Which phase establishes secure session parameters?",
+          "options": [
+            "Handshake",
+            "HTML parsing",
+            "ARP learning",
+            "CRC padding"
+          ],
+          "correctIndex": 0,
+          "explanation": "Handshake بتجهز Session Keys والمعلومات الأمنية اللازمة."
+        },
+        {
+          "question": "Does HTTPS alone guarantee a website is trustworthy in every respect?",
+          "options": [
+            "No",
+            "Yes",
+            "Only when the port is 80",
+            "Only for IPv6"
+          ],
+          "correctIndex": 0,
+          "explanation": "HTTPS بتحمي الاتصال لكنها مش شهادة على سلامة كل محتوى الموقع أو سلوكه."
+        }
+      ]
+    },
+    "ipsec-vpn": {
+      "title": "8.7 — IPsec and Virtual Private Networks",
+      "introduction": "هننزل لمستوى Network Layer، ونشوف إزاي IPsec بتحمي IP Datagrams، وإزاي المؤسسات بتستخدم VPNs للاتصال الآمن عبر الإنترنت العام.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "What Is IPsec?"
+        },
+        {
+          "type": "paragraph",
+          "text": "IPsec هي مجموعة بروتوكولات وآليات بتوفر Security Services على Network Layer، وبتستخدم لحماية IP Traffic بين Hosts أو Routers أو Security Gateways."
+        },
+        {
+          "type": "heading",
+          "text": "IPsec Security Services"
+        },
+        {
+          "type": "table",
+          "headers": ["Service", "Purpose"],
+          "rows": [
+            ["Confidentiality", "تشفير البيانات عند استخدام الآلية المناسبة."],
+            ["Data Integrity", "الكشف عن التعديلات غير المصرح بها."],
+            ["Source Authentication", "التحقق من مصدر البيانات المحمية."],
+            ["Anti-Replay Protection", "المساعدة في اكتشاف Packets معاد إرسالها."]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "8.7.1 — Virtual Private Networks"
+        },
+        {
+          "type": "paragraph",
+          "text": "VPN اختصار Virtual Private Network. المؤسسة تقدر تستخدم الإنترنت العام لنقل حركة بيانات بين فروعها عبر اتصالات محمية، بدل إنشاء شبكة فيزيائية خاصة بالكامل بين كل موقعين."
+        },
+        {
+          "type": "example",
+          "title": "Site-to-Site VPN",
+          "text": "شركة ليها مقر في القاهرة وفرع في الإسكندرية. ممكن تستخدم IPsec VPN بين Security Gateways في المقرين، بحيث البيانات تتشفّر قبل المرور عبر الإنترنت العام وتتفك عند الطرف المقابل."
+        },
+        {
+          "type": "heading",
+          "text": "8.7.2 — AH and ESP"
+        },
+        {
+          "type": "table",
+          "headers": ["AH", "ESP"],
+          "rows": [
+            ["Authentication Header.", "Encapsulating Security Payload."],
+            ["بيوفر Integrity وAuthentication وحماية مناسبة من Replay.", "ممكن يوفر Confidentiality ومعها Integrity وAuthentication حسب الإعداد."],
+            ["مش بيوفر Encryption للمحتوى.", "يُستخدم على نطاق واسع عند الحاجة إلى تشفير IP Traffic."]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Transport Mode vs Tunnel Mode"
+        },
+        {
+          "type": "table",
+          "headers": ["Transport Mode", "Tunnel Mode"],
+          "rows": [
+            ["بيحمي Payload الخاصة بـIP Packet مع بقاء IP Header الأصلية الخارجية.", "بيغلف Original IP Packet داخل Packet جديدة."],
+            ["مناسب لبعض اتصالات Host-to-Host.", "شائع في Site-to-Site VPNs."],
+            ["لا يضيف Outer IP Header بنفس طريقة Tunnel Mode.", "بيستخدم Outer IP Header للتوجيه بين Tunnel Endpoints."]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "8.7.3 — Security Association"
+        },
+        {
+          "type": "paragraph",
+          "text": "Security Association أو SA بتحدد المعلومات اللازمة لحماية حركة بيانات في اتجاه معين، زي الخوارزميات والمفاتيح والمعلمات المستخدمة."
+        },
+        {
+          "type": "heading",
+          "text": "Security Parameter Index — SPI"
+        },
+        {
+          "type": "paragraph",
+          "text": "SPI قيمة بتساعد المستقبل يحدد Security Association المناسبة لمعالجة IPsec Packet، مع معلومات أخرى مرتبطة بالبروتوكول والوجهة."
+        },
+        {
+          "type": "heading",
+          "text": "SPD vs SAD"
+        },
+        {
+          "type": "table",
+          "headers": ["SPD", "SAD"],
+          "rows": [
+            ["Security Policy Database.", "Security Association Database."],
+            ["بتحدد أنواع الـTraffic اللي محتاجة حماية أو سماح أو منع.", "بتحفظ تفاصيل Security Associations."],
+            ["بتجاوب: What should happen?", "بتجاوب: How is protection applied?"]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "8.7.4 — IPsec Datagram"
+        },
+        {
+          "type": "paragraph",
+          "text": "في IPsec ESP Tunnel Mode، الـOriginal IP Datagram ممكن تتغلف داخل Outer IP Packet. ESP بتضيف معلومات تساعد في تحديد الـSA وحماية المحتوى والتحقق من سلامته حسب الخوارزميات المستخدمة."
+        },
+        {
+          "type": "heading",
+          "text": "ESP Processing Overview"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "تحديد Traffic المطلوب حمايتها باستخدام Security Policy.",
+            "اختيار Security Association المناسبة.",
+            "تطبيق Encapsulation وEncryption والحماية المطلوبة.",
+            "إضافة معلومات ESP مثل SPI وSequence Number.",
+            "إرسال Packet عبر الشبكة.",
+            "المستقبل تحدد SA وتتحقق من الحماية وAnti-Replay.",
+            "فك التشفير واستخراج البيانات الأصلية عند نجاح التحقق."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "8.7.5 — Internet Key Exchange"
+        },
+        {
+          "type": "paragraph",
+          "text": "IKE اختصار Internet Key Exchange. البروتوكول بيساعد IPsec Endpoints تتفاوض على إعدادات الأمان وتؤسس مفاتيح وSecurity Associations بشكل آلي بدل إدخال كل المفاتيح يدويًا."
+        },
+        {
+          "type": "note",
+          "title": "إصدارات IKE",
+          "text": "الكتاب بيشرح تصميم IKE باستخدام مراحل لتأسيس قناة تحكم محمية ثم إعداد IPsec SAs. التفاصيل وعدد التبادلات بتختلف حسب إصدار IKE والإعدادات الفعلية."
+        },
+        {
+          "type": "heading",
+          "text": "IPsec vs TLS"
+        },
+        {
+          "type": "table",
+          "headers": ["IPsec", "TLS"],
+          "rows": [
+            ["بتعمل على Network Layer.", "بتحمي الاتصالات المستخدمة من التطبيقات."],
+            ["ممكن تحمي أنواعًا متعددة من IP Traffic.", "بتحمي اتصالًا بين TLS Endpoints."],
+            ["من الاستخدامات الشائعة VPN.", "من الاستخدامات الشائعة HTTPS."]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "ملخص الدرس"
+        },
+        {
+          "type": "list",
+          "items": [
+            "IPsec بتقدم حماية على Network Layer.",
+            "VPN بتستخدم بنية اتصال عامة لإنشاء اتصال منطقي محمي.",
+            "AH لا توفر Confidentiality.",
+            "ESP بتوفر Encryption وخدمات أخرى حسب الإعداد.",
+            "SA بتحدد معلمات الحماية.",
+            "SPD للسياسات وSAD لتفاصيل الـSAs.",
+            "IKE بتساعد على تأسيس المفاتيح والـSAs."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "question": "IPsec operates primarily at:",
+          "options": [
+            "Network layer",
+            "Application layer only",
+            "Physical layer only",
+            "Presentation layer only"
+          ],
+          "correctIndex": 0,
+          "explanation": "IPsec بتوفر Network-Layer Security."
+        },
+        {
+          "question": "Which IPsec protocol can provide confidentiality?",
+          "options": [
+            "ESP",
+            "AH alone",
+            "ARP",
+            "ICMP Echo"
+          ],
+          "correctIndex": 0,
+          "explanation": "ESP بتدعم Encryption للمحتوى."
+        },
+        {
+          "question": "SA stands for:",
+          "options": [
+            "Security Association",
+            "Source Address",
+            "Secure Application",
+            "Service Allocation"
+          ],
+          "correctIndex": 0,
+          "explanation": "SA = Security Association."
+        },
+        {
+          "question": "Which database stores IPsec security policies?",
+          "options": [
+            "SPD",
+            "SAD only",
+            "DNS Cache",
+            "ARP Table"
+          ],
+          "correctIndex": 0,
+          "explanation": "SPD = Security Policy Database."
+        },
+        {
+          "question": "IKE is used for:",
+          "options": [
+            "Key management and SA establishment",
+            "Ethernet switching",
+            "HTTP rendering",
+            "DNS compression"
+          ],
+          "correctIndex": 0,
+          "explanation": "IKE بتساعد على التفاوض وتأسيس المفاتيح والـSecurity Associations."
+        }
+      ]
+    },
+    "wifi-security": {
+      "title": "8.8.1 — Wireless LAN Security",
+      "introduction": "Wireless Signals ممكن أي جهاز قريب يستقبلها، فإزاي نمنع التنصت ونضمن إن الموبايل متصل بالشبكة الصحيحة؟ هنفهم Authentication وKey Agreement في WiFi.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Why Is Wireless Security Important?"
+        },
+        {
+          "type": "paragraph",
+          "text": "في Wireless Network، الإشارة بتنتشر في الهواء داخل نطاق تغطيتها. ده بيخلي التنصت على الـFrames أو محاولة انتحال Access Point من التهديدات اللي لازم تصميم البروتوكول يتعامل معاها."
+        },
+        {
+          "type": "heading",
+          "text": "Main WiFi Security Goals"
+        },
+        {
+          "type": "table",
+          "headers": ["Goal", "Meaning"],
+          "rows": [
+            ["Mutual Authentication", "التحقق من هوية الأجهزة والشبكة بحسب نظام المصادقة."],
+            ["Encryption", "حماية بيانات المستخدم أثناء إرسالها لاسلكيًا."],
+            ["Key Agreement", "إنشاء أو اشتقاق مفاتيح تستخدم لحماية الاتصال."],
+            ["Message Integrity", "اكتشاف التعديلات غير المصرح بها."]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "802.11 Security Components"
+        },
+        {
+          "type": "table",
+          "headers": ["Component", "Function"],
+          "rows": [
+            ["Wireless Client", "الجهاز اللي بيطلب الاتصال."],
+            ["Access Point", "بتوفر Wireless Access وتمرر بعض رسائل المصادقة."],
+            ["Authentication Server", "تتحقق من بيانات اعتماد المستخدم أو الجهاز في Enterprise Designs."],
+            ["Session Keys", "بتستخدم لحماية تبادل بيانات الاتصال."]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Four Conceptual Phases"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "Discovery of Security Capabilities.",
+            "Authentication and derivation of shared key material.",
+            "Distribution or establishment of keys needed by AP and Client.",
+            "Protected communication over the wireless link."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Discovery"
+        },
+        {
+          "type": "paragraph",
+          "text": "AP بتعلن معلومات عن الشبكة والقدرات الأمنية المدعومة، والـClient تختار طريقة اتصال متوافقة مع إمكانيات الطرفين."
+        },
+        {
+          "type": "heading",
+          "text": "Authentication and Key Derivation"
+        },
+        {
+          "type": "paragraph",
+          "text": "في بعض Enterprise WiFi Designs، الجهاز بتتبادل Authentication Messages مع Authentication Server عن طريق الـAP. نتيجة المصادقة بتساعد على توفير Key Material تستخدم لاحقًا لحماية Wireless Link."
+        },
+        {
+          "type": "heading",
+          "text": "WPA and Enterprise Authentication"
+        },
+        {
+          "type": "paragraph",
+          "text": "الكتاب بيناقش Wireless Protected Access مع استخدام بروتوكولات Authentication مناسبة. في Enterprise Networks، ممكن تستخدم EAP مع خدمات زي RADIUS لتنظيم مصادقة المستخدمين والأجهزة."
+        },
+        {
+          "type": "heading",
+          "text": "WPA Personal vs Enterprise"
+        },
+        {
+          "type": "table",
+          "headers": ["Personal", "Enterprise"],
+          "rows": [
+            ["غالبًا بتعتمد على Password أو Shared Credential مناسبة.", "غالبًا بتعتمد على Authentication Server وهوية المستخدم أو الجهاز."],
+            ["مناسبة لسيناريوهات كثيرة من الشبكات المنزلية.", "مناسبة لإدارة مستخدمين كثيرين في مؤسسة."],
+            ["إدارة Credential المشتركة مهمة.", "إدارة الشهادات وAuthentication Policies مهمة."]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "The Role of Nonces"
+        },
+        {
+          "type": "paragraph",
+          "text": "Nonces بتستخدم داخل آليات Authentication وKey Agreement لمنع إعادة استخدام رسائل قديمة، وللمساعدة في اشتقاق مفاتيح مرتبطة بالجلسة الحالية."
+        },
+        {
+          "type": "heading",
+          "text": "Wireless Security Scenario"
+        },
+        {
+          "type": "example",
+          "title": "Connecting to University WiFi",
+          "text": "طالب بيحاول يتصل بشبكة الجامعة. الجهاز تكتشف AP، وتبدأ Authentication مناسبة باستخدام بيانات اعتماد الجامعة، وAuthentication Server تتحقق من صلاحية الدخول، وبعدها الاتصال يستخدم مفاتيح لحماية البيانات اللاسلكية."
+        },
+        {
+          "type": "heading",
+          "text": "Security Does Not End at WiFi"
+        },
+        {
+          "type": "note",
+          "title": "Link Encryption vs End-to-End Encryption",
+          "text": "WiFi Encryption بتحمي Wireless Link بين الجهاز والـAP وفق إعدادات الشبكة. لكنها مش بديل عن TLS لحماية الاتصال بين المتصفح والسيرفر البعيد."
+        },
+        {
+          "type": "heading",
+          "text": "ملخص الدرس"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Wireless Traffic محتاجة حماية من التنصت والتلاعب.",
+            "Authentication مهمة قبل السماح بالاتصال.",
+            "Session Keys بتحمي Wireless Frames.",
+            "EAP وRADIUS بيظهروا في Enterprise WiFi Designs.",
+            "Nonces بتساعد في Freshness وKey Establishment.",
+            "WiFi Encryption مش بديل عن HTTPS."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Why is wireless confidentiality important?",
+          "options": [
+            "Radio signals may be received within range",
+            "WiFi always uses cables",
+            "Frames cannot be intercepted",
+            "IP addresses are secret"
+          ],
+          "correctIndex": 0,
+          "explanation": "الإشارة اللاسلكية ممكن تُستقبل داخل نطاق انتشارها."
+        },
+        {
+          "question": "A RADIUS server is associated with:",
+          "options": [
+            "Network authentication",
+            "Ethernet CRC only",
+            "Image rendering",
+            "TCP sequence numbering"
+          ],
+          "correctIndex": 0,
+          "explanation": "RADIUS من الخدمات المستخدمة في Authentication."
+        },
+        {
+          "question": "Why are session keys needed?",
+          "options": [
+            "To protect communication",
+            "To replace SSIDs",
+            "To increase the number of IP addresses",
+            "To remove network adapters"
+          ],
+          "correctIndex": 0,
+          "explanation": "Session Keys بتستخدم في حماية البيانات."
+        },
+        {
+          "question": "Does WiFi link encryption replace TLS for remote HTTPS traffic?",
+          "options": [
+            "No",
+            "Yes",
+            "Only when the SSID is hidden",
+            "Only when using IPv4"
+          ],
+          "correctIndex": 0,
+          "explanation": "الاتنين بيحموا أجزاء مختلفة من الاتصال."
+        }
+      ]
+    },
+    "cellular-security": {
+      "title": "8.8.2 — Security in 4G and 5G Networks",
+      "introduction": "هنشوف إزاي شبكة الموبايل بتتأكد إن المشترك حقيقي، وإن الشبكة نفسها موثوقة، وإزاي SIM وHome Network بيشاركوا في Authentication وتأسيس المفاتيح.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Cellular Security Goals"
+        },
+        {
+          "type": "paragraph",
+          "text": "4G و5G محتاجين Mutual Authentication وحماية Radio Link، لأن الجهاز ممكن تتصل بشبكة Home أو Visited أثناء Roaming."
+        },
+        {
+          "type": "heading",
+          "text": "Main Components in the Book"
+        },
+        {
+          "type": "table",
+          "headers": ["Component", "Role"],
+          "rows": [
+            ["Mobile Device", "الجهاز أو UE اللي بتطلب الاتصال."],
+            ["SIM", "بتحتفظ بمعلومات اعتماد وSecret Material خاصة بالمشترك."],
+            ["Base Station", "نقطة الوصول اللاسلكية."],
+            ["MME", "بتشارك في Attachment وAuthentication داخل 4G LTE."],
+            ["HSS", "بتحتفظ بمعلومات المشترك في Home Network."]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Authentication and Key Agreement — AKA"
+        },
+        {
+          "type": "paragraph",
+          "text": "AKA اختصار Authentication and Key Agreement. هي عائلة إجراءات بتساعد الشبكة والجهاز يتحققوا من معلومات الاعتماد ويشتقوا مفاتيح لحماية الاتصال."
+        },
+        {
+          "type": "heading",
+          "text": "4G Authentication Overview"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "الجهاز تبعت Attach Request.",
+            "الشبكة تتواصل مع أنظمة المشترك المناسبة.",
+            "تُستخدم Authentication Information مرتبطة بالمشترك وSecret Material.",
+            "الجهاز والشبكة تتحققان من القيم المطلوبة وفق البروتوكول.",
+            "يتم اشتقاق Key Material مناسبة.",
+            "تُستخدم المفاتيح لحماية أجزاء من الاتصال."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Mutual Authentication"
+        },
+        {
+          "type": "paragraph",
+          "text": "الشبكة محتاجة تتحقق إن الجهاز مسموح لها باستخدام الخدمة، والجهاز محتاجة تتأكد إنها متصلة بشبكة شرعية وفق إجراءات المصادقة."
+        },
+        {
+          "type": "heading",
+          "text": "Why Authenticate the Network?"
+        },
+        {
+          "type": "example",
+          "title": "Rogue Base Station",
+          "text": "مهاجم ممكن يحاول تشغيل Base Station مزيفة عشان يخدع الأجهزة القريبة. Authentication المناسبة بتساعد على تقليل خطر قبول شبكة مش شرعية."
+        },
+        {
+          "type": "heading",
+          "text": "Home vs Visited Networks"
+        },
+        {
+          "type": "paragraph",
+          "text": "لو الجهاز بتستخدم Visited Network، لازم يحصل تعاون بين شبكة الزيارة وHome Network للمصادقة والسماح بالخدمات، وفق معمارية الجيل المستخدم."
+        },
+        {
+          "type": "heading",
+          "text": "4G vs 5G Security Concepts"
+        },
+        {
+          "type": "table",
+          "headers": ["4G", "5G"],
+          "rows": [
+            ["المرجع بيشرح دور MME وHSS في المصادقة.", "بيشرح تطور Architecture ووظائف المصادقة في 5G."],
+            ["AKA بتستخدم معلومات اعتماد مشتركة.", "بتحتفظ بمفاهيم AKA مع تطوير آليات إضافية."],
+            ["حماية هوية المشترك من القضايا المهمة.", "تصميم 5G بيضيف آليات أقوى لإخفاء الهوية الدائمة أثناء بعض إجراءات الاتصال."]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Protecting Subscriber Identity"
+        },
+        {
+          "type": "paragraph",
+          "text": "من أهداف تصميم 5G تقليل كشف Subscriber Identity الدائمة أثناء الاتصال، باستخدام آليات لحماية معلومات الهوية قبل إرسالها عبر الـRadio Interface."
+        },
+        {
+          "type": "note",
+          "title": "نطاق الشرح",
+          "text": "ده تلخيص تعليمي لآليات الأمان اللي بيناقشها الكتاب في 4G و5G. تفاصيل Authentication Flows والأسماء والمعايير بتختلف حسب الجيل والإصدار، ومش كل خطوة في 4G ينفع ننقلها حرفيًا إلى 5G."
+        },
+        {
+          "type": "heading",
+          "text": "ملخص الدرس"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Cellular Networks بتحتاج Mutual Authentication.",
+            "SIM بتحتفظ بمعلومات اعتماد مهمة.",
+            "4G AKA بتعتمد على التعاون بين مكونات الشبكة.",
+            "Session Keys بتحمي الاتصال اللاسلكي.",
+            "Roaming بتضيف تعاونًا بين Home وVisited Networks.",
+            "5G طورت آليات لحماية هوية المشترك وإدارة المصادقة."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "question": "AKA stands for:",
+          "options": [
+            "Authentication and Key Agreement",
+            "Automatic Kernel Access",
+            "Application Key Addressing",
+            "Advanced Kinetic Algorithm"
+          ],
+          "correctIndex": 0,
+          "explanation": "AKA = Authentication and Key Agreement."
+        },
+        {
+          "question": "Which component stores subscriber-related secret information?",
+          "options": [
+            "SIM",
+            "Ethernet cable",
+            "HTML page",
+            "DNS cache"
+          ],
+          "correctIndex": 0,
+          "explanation": "SIM بتحتفظ بمعلومات اعتماد مرتبطة بالمشترك."
+        },
+        {
+          "question": "HSS is associated with:",
+          "options": [
+            "Subscriber information",
+            "CRC generation",
+            "WiFi channel selection",
+            "HTTP methods"
+          ],
+          "correctIndex": 0,
+          "explanation": "HSS بتحتفظ بمعلومات المشتركين."
+        },
+        {
+          "question": "Why does a mobile device authenticate the network?",
+          "options": [
+            "To reduce the risk of rogue network impersonation",
+            "To calculate SNR",
+            "To replace IP",
+            "To format an e-mail"
+          ],
+          "correctIndex": 0,
+          "explanation": "Authentication بتساعد الجهاز تتأكد من الشبكة اللي بتتصل بيها."
+        }
+      ]
+    },
+    "firewalls": {
+      "title": "8.9.1 — Firewalls and Packet Filtering",
+      "introduction": "هنبدأ Operational Security. إزاي مسؤول الشبكة يحدد مين مسموح له يدخل، وأنهي Traffic تتمنع؟ هنفهم Firewalls وACLs والفرق بين Stateless وStateful Filtering.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "8.9 — Operational Security"
+        },
+        {
+          "type": "paragraph",
+          "text": "Operational Security بتركز على حماية الشبكات أثناء التشغيل. من الأدوات الأساسية Firewalls وIntrusion Detection Systems وIntrusion Prevention Systems."
+        },
+        {
+          "type": "heading",
+          "text": "What Is a Firewall?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Firewall هي Hardware أو Software أو مزيج بينهم، بتطبق Security Policies للتحكم في حركة المرور بين شبكات أو مناطق ثقة مختلفة."
+        },
+        {
+          "type": "heading",
+          "text": "Firewall Goals"
+        },
+        {
+          "type": "list",
+          "items": [
+            "تمرير Traffic المطلوبة عبر نقاط تحكم مناسبة.",
+            "السماح فقط بحركة المرور المصرح لها حسب الـPolicy.",
+            "تقليل فرص تجاوز سياسة الوصول.",
+            "مراقبة أو تسجيل أحداث مناسبة للمساعدة في الإدارة."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Packet Filtering"
+        },
+        {
+          "type": "paragraph",
+          "text": "Packet Filter بتتخذ قرارات Allow أو Deny اعتمادًا على معلومات في Packet Headers، زي Source IP وDestination IP وProtocol وPort Numbers."
+        },
+        {
+          "type": "heading",
+          "text": "Filtering Fields"
+        },
+        {
+          "type": "table",
+          "headers": ["Field", "Example"],
+          "rows": [
+            ["Source IP", "192.0.2.10"],
+            ["Destination IP", "198.51.100.20"],
+            ["Protocol", "TCP أو UDP"],
+            ["Source Port", "53000"],
+            ["Destination Port", "443"],
+            ["Action", "Allow أو Deny"]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Access Control List — ACL"
+        },
+        {
+          "type": "paragraph",
+          "text": "ACL عبارة عن مجموعة Rules بتحدد شروط السماح والمنع. ترتيب الـRules وطريقة تطبيقها مهمة، وكتير من السياسات بتستخدم Default Deny بعد القواعد المصرح بيها."
+        },
+        {
+          "type": "heading",
+          "text": "ACL Example"
+        },
+        {
+          "type": "table",
+          "headers": ["Rule", "Traffic", "Action"],
+          "rows": [
+            ["1", "Internal users to approved HTTPS destinations.", "Allow"],
+            ["2", "Authorized DNS queries.", "Allow"],
+            ["3", "Unsolicited inbound connections.", "Deny"],
+            ["4", "Other unauthorized traffic.", "Deny"]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Stateless Packet Filtering"
+        },
+        {
+          "type": "paragraph",
+          "text": "Stateless Filter بتفحص Packet بالاعتماد على المعلومات والقواعد المتاحة من غير الاحتفاظ بحالة كل Connection بنفس طريقة Stateful Firewall."
+        },
+        {
+          "type": "heading",
+          "text": "Stateful Packet Filtering"
+        },
+        {
+          "type": "paragraph",
+          "text": "Stateful Firewall بتتابع معلومات عن Connections أو Sessions، فتقدر تميز بين Reply مرتبطة باتصال مسموح وبين Traffic جديدة غير مصرح لها."
+        },
+        {
+          "type": "heading",
+          "text": "Stateless vs Stateful"
+        },
+        {
+          "type": "table",
+          "headers": ["Stateless", "Stateful"],
+          "rows": [
+            ["بتفحص Packet وفق قواعد مستقلة نسبيًا.", "بتراعي Connection State."],
+            ["ممكن تحتاج Rules أكثر للتعامل مع الردود.", "بتعرف إن ردًا معينًا يخص اتصالًا قائمًا."],
+            ["أبسط في بعض الاستخدامات.", "بتحتاج حفظ State Resources."]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Stateful Example"
+        },
+        {
+          "type": "example",
+          "title": "HTTPS Connection",
+          "text": "Client داخل الشركة تبدأ TCP Connection مع Web Server على Port 443. Stateful Firewall تسجل معلومات الاتصال المسموح، ولما Server ترد تقدر تتأكد إن الرد مرتبط بالـConnection دي بدل السماح لأي Packet مشابهة عشوائيًا."
+        },
+        {
+          "type": "heading",
+          "text": "Application Gateway"
+        },
+        {
+          "type": "paragraph",
+          "text": "Application Gateway بتتعامل مع معلومات على Application Layer، وممكن تطبق Security Policy أدق من مجرد IP Addresses وPorts، حسب الخدمة المستخدمة."
+        },
+        {
+          "type": "heading",
+          "text": "Firewall Limitations"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Firewall مش بتحمي من كل أنواع الهجمات.",
+            "Traffic المشفرة قد تحد من قدرة بعض أدوات الفحص على رؤية المحتوى.",
+            "قواعد خاطئة ممكن تسمح باتصالات غير مرغوبة.",
+            "هجمات من جهاز داخلي مُخترق ممكن تحتاج وسائل اكتشاف إضافية.",
+            "وجود Firewall لا يغني عن تحديث الأنظمة وإدارة الصلاحيات."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "ملخص الدرس"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Firewalls بتطبق Security Policies على Traffic.",
+            "Packet Filtering بتستخدم Header Fields.",
+            "ACL بتحدد Allow وDeny Rules.",
+            "Stateless Filtering لا تعتمد على تتبع الاتصال بالشكل نفسه.",
+            "Stateful Filtering بتراعي Connection State.",
+            "Application Gateway بتتعامل مع معلومات على مستوى التطبيقات."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "question": "A firewall primarily:",
+          "options": [
+            "Controls network traffic according to policy",
+            "Replaces all application software",
+            "Increases CPU clock speed",
+            "Generates IP addresses randomly"
+          ],
+          "correctIndex": 0,
+          "explanation": "Firewall بتتحكم في Traffic حسب Security Policy."
+        },
+        {
+          "question": "Which field can a packet filter inspect?",
+          "options": [
+            "Destination port",
+            "Monitor brightness",
+            "Keyboard layout",
+            "File icon color"
+          ],
+          "correctIndex": 0,
+          "explanation": "Packet Filters بتستخدم معلومات زي Ports وIP Addresses."
+        },
+        {
+          "question": "A stateful firewall tracks:",
+          "options": [
+            "Connection state",
+            "Only file names",
+            "Only monitor settings",
+            "Only DNS text"
+          ],
+          "correctIndex": 0,
+          "explanation": "Stateful Filtering بتتابع حالات الاتصالات."
+        },
+        {
+          "question": "ACL stands for:",
+          "options": [
+            "Access Control List",
+            "Application Code Layer",
+            "Address Compression Link",
+            "Automatic Connection Length"
+          ],
+          "correctIndex": 0,
+          "explanation": "ACL = Access Control List."
+        }
+      ]
+    },
+    "ids-ips": {
+      "title": "8.9.2 — Intrusion Detection and Prevention",
+      "introduction": "Firewall بتتحكم في المرور، لكن إزاي نعرف إن فيه Traffic مشبوهة؟ هنفهم IDS وIPS وSignature-Based Detection وAnomaly Detection، ونشوف Snort.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "What Is an IDS?"
+        },
+        {
+          "type": "paragraph",
+          "text": "IDS اختصار Intrusion Detection System. هي أداة بتحلل Network Traffic أو Events بحثًا عن مؤشرات نشاط مشبوه، وممكن تطلع Alerts عشان مسؤول الأمان يراجعها."
+        },
+        {
+          "type": "heading",
+          "text": "What Is an IPS?"
+        },
+        {
+          "type": "paragraph",
+          "text": "IPS اختصار Intrusion Prevention System. بتستخدم أساليب اكتشاف مشابهة، لكنها ممكن تتخذ إجراءات منع مثل Drop أو Block حسب الـPolicy."
+        },
+        {
+          "type": "heading",
+          "text": "IDS vs IPS"
+        },
+        {
+          "type": "table",
+          "headers": ["IDS", "IPS"],
+          "rows": [
+            ["Intrusion Detection System.", "Intrusion Prevention System."],
+            ["بتركز على Detection وAlerting.", "بتجمع Detection مع Prevention."],
+            ["ممكن تكون خارج مسار المرور المباشر.", "غالبًا لازم تكون قادرة على التأثير في المرور."]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Deep Packet Inspection"
+        },
+        {
+          "type": "paragraph",
+          "text": "Deep Packet Inspection أو DPI معناها إن النظام بتفحص معلومات تتجاوز مجرد Header Fields، وقد تشمل Application Payload أو أنماط سلسلة من Packets إذا كان المحتوى متاحًا للفحص."
+        },
+        {
+          "type": "heading",
+          "text": "Signature-Based Detection"
+        },
+        {
+          "type": "paragraph",
+          "text": "Signature-Based IDS بتقارن Traffic بمجموعة Rules أو Signatures لأنماط هجمات معروفة. لو البيانات تطابق Signature معينة، النظام تطلع Alert."
+        },
+        {
+          "type": "example",
+          "title": "Signature-Based Example",
+          "text": "لو نظام الكشف عنده Rule لنمط محدد من Traffic مرتبط بهجوم معروف، ومرور جديد طابق النمط، ممكن يولد Alert للمراجعة. التطابق مش دائمًا دليل قاطع على حصول اختراق فعلي."
+        },
+        {
+          "type": "heading",
+          "text": "Anomaly-Based Detection"
+        },
+        {
+          "type": "paragraph",
+          "text": "Anomaly-Based IDS بتبني تصورًا عن السلوك الطبيعي للشبكة، وبعدها تدور على تغيرات غير معتادة زي ارتفاع مفاجئ في Traffic أو تغير في أنماط الاتصال."
+        },
+        {
+          "type": "heading",
+          "text": "Signature vs Anomaly"
+        },
+        {
+          "type": "table",
+          "headers": ["Signature-Based", "Anomaly-Based"],
+          "rows": [
+            ["بتعتمد على أنماط معروفة.", "بتعتمد على مقارنة السلوك بالـBaseline."],
+            ["فعالة مع Signatures مناسبة لهجمات معروفة.", "ممكن تساعد في اكتشاف سلوك غير مألوف."],
+            ["قد تفوت هجمات جديدة.", "قد تطلع Alerts كثيرة لسلوك سليم لكنه غير معتاد."]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "False Positive and False Negative"
+        },
+        {
+          "type": "table",
+          "headers": ["Term", "Meaning"],
+          "rows": [
+            ["True Positive", "النظام اكتشفت نشاطًا ضارًا موجودًا فعلًا."],
+            ["False Positive", "النظام قالت إن فيه هجوم لكن النشاط سليم."],
+            ["True Negative", "النظام اعتبرت النشاط سليمًا وكان سليمًا."],
+            ["False Negative", "النظام فشلت في اكتشاف نشاط ضار."]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Detection Metrics"
+        },
+        {
+          "type": "note",
+          "title": "Important Formulas",
+          "text": "Precision = TP / (TP + FP). Recall = TP / (TP + FN). False Positive Rate = FP / (FP + TN). المعادلات دي إضافات تحليلية مفيدة لفهم تقييم أنظمة الكشف."
+        },
+        {
+          "type": "heading",
+          "text": "Solved Detection Example"
+        },
+        {
+          "type": "example",
+          "title": "Precision and Recall",
+          "text": "نظام عندها TP = 80 وFP = 20 وFN = 10. Precision = 80/(80+20) = 80%. Recall = 80/(80+10) ≈ 88.9%. يعني 80% من Alerts الإيجابية كانت صحيحة، واكتشفنا حوالي 88.9% من الحالات الضارة الفعلية."
+        },
+        {
+          "type": "heading",
+          "text": "Snort"
+        },
+        {
+          "type": "paragraph",
+          "text": "Snort مثال على Network Intrusion Detection and Prevention Technology. الكتاب بيستخدمها لشرح فكرة Traffic Analysis وRules المبنية على Signatures."
+        },
+        {
+          "type": "heading",
+          "text": "DMZ — Demilitarized Zone"
+        },
+        {
+          "type": "paragraph",
+          "text": "DMZ منطقة شبكية منفصلة نسبيًا عن الشبكة الداخلية الأكثر حساسية، وغالبًا بتُستخدم لاستضافة خدمات لازم تستقبل Traffic من الخارج مثل Public Web Servers."
+        },
+        {
+          "type": "heading",
+          "text": "Defense in Depth"
+        },
+        {
+          "type": "paragraph",
+          "text": "بدل الاعتماد على أداة واحدة، المؤسسات بتستخدم طبقات حماية: Firewalls وIDS/IPS وAccess Controls وMonitoring وتحديثات وإجراءات استجابة للحوادث."
+        },
+        {
+          "type": "note",
+          "title": "IDS Alert مش حكم نهائي",
+          "text": "Alert معناها إن النشاط يستحق المراجعة حسب قواعد النظام. لازم تحليل سياقها قبل الجزم إن فيه هجوم حقيقي."
+        },
+        {
+          "type": "heading",
+          "text": "ملخص الدرس"
+        },
+        {
+          "type": "list",
+          "items": [
+            "IDS بتكتشف وترسل Alerts.",
+            "IPS ممكن تمنع Traffic مشبوهة.",
+            "DPI بتفحص معلومات أعمق من Headers.",
+            "Signature-Based Detection بتستخدم أنماطًا معروفة.",
+            "Anomaly-Based Detection بتبحث عن سلوك غير طبيعي.",
+            "False Positives وFalse Negatives مهمين في التقييم.",
+            "Snort مثال مهم على Network IDS/IPS.",
+            "DMZ جزء من تصميم الحماية متعددة الطبقات."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "question": "IDS stands for:",
+          "options": [
+            "Intrusion Detection System",
+            "Internet Data Switch",
+            "Internal Domain Service",
+            "IP Distribution Socket"
+          ],
+          "correctIndex": 0,
+          "explanation": "IDS = Intrusion Detection System."
+        },
+        {
+          "question": "Which system can actively block suspicious traffic?",
+          "options": [
+            "IPS",
+            "Passive IDS only",
+            "DNS Cache",
+            "HTML Parser"
+          ],
+          "correctIndex": 0,
+          "explanation": "IPS بتضيف Prevention على Detection."
+        },
+        {
+          "question": "A false positive means:",
+          "options": [
+            "Benign activity was flagged as malicious",
+            "An attack was correctly detected",
+            "An attack was missed",
+            "A clean event was correctly ignored"
+          ],
+          "correctIndex": 0,
+          "explanation": "False Positive إنذار خاطئ على نشاط سليم."
+        },
+        {
+          "question": "Signature-based IDS depends on:",
+          "options": [
+            "Known detection patterns",
+            "Only random numbers",
+            "Only screen resolution",
+            "Only CSS files"
+          ],
+          "correctIndex": 0,
+          "explanation": "Signature-Based بتعتمد على أنماط محددة."
+        },
+        {
+          "question": "With TP = 80 and FP = 20, precision equals:",
+          "options": [
+            "20%",
+            "50%",
+            "80%",
+            "100%"
+          ],
+          "correctIndex": 2,
+          "explanation": "Precision = 80/(80+20) = 80%."
+        }
+      ]
+    },
+    "security-review": {
+      "title": "8.10 — Summary and Chapter Review",
+      "introduction": "وصلنا لنهاية Networking! هنراجع الأساسيات والقوانين والمقارنات، ونحل شوية مسائل، ونربط بين التشفير والبروتوكولات والأدوات اللي بتحمي الشبكات.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Chapter 8 — Big Picture"
+        },
+        {
+          "type": "paragraph",
+          "text": "Chapter 8 بتربط بين مفاهيم Encryption وAuthentication وIntegrity وبين البروتوكولات اللي بتستخدمها فعلًا، زي PGP وTLS وIPsec وتأمين الشبكات اللاسلكية، وبعدها حماية الشبكات أثناء التشغيل باستخدام Firewalls وIDS/IPS."
+        },
+        {
+          "type": "heading",
+          "text": "The Four Security Goals"
+        },
+        {
+          "type": "table",
+          "headers": ["Goal", "Purpose"],
+          "rows": [
+            ["Confidentiality", "الحفاظ على سرية البيانات."],
+            ["Message Integrity", "كشف التلاعب في الرسائل."],
+            ["End-Point Authentication", "التحقق من هوية الأطراف."],
+            ["Operational Security", "حماية الشبكات والخدمات أثناء التشغيل."]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Important Comparisons"
+        },
+        {
+          "type": "table",
+          "headers": ["Comparison", "Main Difference"],
+          "rows": [
+            ["Symmetric vs Asymmetric", "Shared Secret مقابل Public/Private Key Pair."],
+            ["Encryption vs Hashing", "حماية السرية مقابل حساب Digest."],
+            ["Hash vs MAC", "Digest بدون Secret مقابل Tag مرتبطة بمفتاح سري."],
+            ["MAC vs Digital Signature", "Shared Secret مقابل Private/Public Key Pair."],
+            ["Authentication vs Authorization", "إثبات الهوية مقابل تحديد الصلاحيات."],
+            ["TLS vs IPsec", "حماية الاتصال عند TLS Endpoints مقابل Network-Layer Security."],
+            ["AH vs ESP", "Authentication/Integrity مقابل دعم Encryption أيضًا."],
+            ["Transport vs Tunnel Mode", "حماية Payload مقابل تغليف Original IP Packet."],
+            ["Stateless vs Stateful Firewall", "فحص مستقل نسبيًا مقابل تتبع Connection State."],
+            ["IDS vs IPS", "كشف وتنبيه مقابل كشف وإمكانية منع."],
+            ["Signature vs Anomaly", "Known Patterns مقابل Unusual Behavior."]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Important Formulas"
+        },
+        {
+          "type": "table",
+          "headers": ["Topic", "Formula"],
+          "rows": [
+            ["Key Space", "2^n for an n-bit key"],
+            ["RSA Modulus", "n = p × q"],
+            ["RSA Totient in the basic example", "z = (p-1)(q-1)"],
+            ["RSA Public Exponent", "gcd(e,z) = 1"],
+            ["RSA Private Exponent", "e × d mod z = 1"],
+            ["RSA Encryption", "c = m^e mod n"],
+            ["RSA Decryption", "m = c^d mod n"],
+            ["Hash", "h = H(m)"],
+            ["Precision", "TP / (TP + FP)"],
+            ["Recall", "TP / (TP + FN)"],
+            ["False Positive Rate", "FP / (FP + TN)"]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Solved Problem 1 — Key Space"
+        },
+        {
+          "type": "example",
+          "title": "Brute-Force Possibilities",
+          "text": "Key Length = 10 bits. Number of possible keys = 2^10 = 1024. ده مثال على مساحة المفاتيح، مش تقدير كامل لأمان نظام تشفير فعلي."
+        },
+        {
+          "type": "heading",
+          "text": "Solved Problem 2 — RSA"
+        },
+        {
+          "type": "example",
+          "title": "RSA Encryption",
+          "text": "p = 5 وq = 11. إذن n = 55 وz = 40. نختار e = 3 وd = 27. لو m = 7، يبقى Ciphertext = 7^3 mod 55 = 13. وعند Decryption: 13^27 mod 55 = 7."
+        },
+        {
+          "type": "heading",
+          "text": "Solved Problem 3 — Integrity"
+        },
+        {
+          "type": "example",
+          "title": "Why Hash Alone Is Not Authentication",
+          "text": "Alice تبعت Message مع Hash. Attacker يقدر يبدل الرسالة ويحسب Hash جديدة لو مفيش Secret أو Signature مناسبة. لذلك بنحتاج MAC أو Digital Signature لتوثيق المحتوى."
+        },
+        {
+          "type": "heading",
+          "text": "Solved Problem 4 — Replay Attack"
+        },
+        {
+          "type": "example",
+          "title": "Nonce",
+          "text": "Bob تبعت Challenge فيها Nonce جديدة. Alice ترد بقيمة Authentication محسوبة من Nonce والمفتاح. تسجيل Response قديمة مش مفيد في التحدي التالي لما Nonce تختلف ويكون البروتوكول مصممًا بشكل صحيح."
+        },
+        {
+          "type": "heading",
+          "text": "Solved Problem 5 — TLS"
+        },
+        {
+          "type": "example",
+          "title": "HTTPS Connection",
+          "text": "المتصفح تتصل بسيرفر HTTPS وتتحقق من Certificate الخاصة به، وبعد تأسيس Session Keys يبدأ تبادل HTTP Data بصورة محمية باستخدام TLS."
+        },
+        {
+          "type": "heading",
+          "text": "Solved Problem 6 — IPsec"
+        },
+        {
+          "type": "example",
+          "title": "Site-to-Site VPN",
+          "text": "فرعان لشركة بيتواصلوا عبر الإنترنت. لو Security Gateways بتستخدم IPsec ESP Tunnel Mode، Original IP Datagrams ممكن تتغلف داخل Packets محمية وتنقل عبر الإنترنت ثم تتفك عند الطرف التاني."
+        },
+        {
+          "type": "heading",
+          "text": "Solved Problem 7 — Stateful Filtering"
+        },
+        {
+          "type": "example",
+          "title": "Connection State",
+          "text": "Client داخل الشركة بدأت اتصال HTTPS مسموحًا به، فالـFirewall حفظت Connection State. لما Server ترد، الـFirewall تقدر تربط Reply بالاتصال القائم بدل السماح لكل Packet تحمل Source Port = 443."
+        },
+        {
+          "type": "heading",
+          "text": "Solved Problem 8 — IDS Metrics"
+        },
+        {
+          "type": "example",
+          "title": "Precision and Recall",
+          "text": "TP = 80 وFP = 20 وFN = 10. Precision = 80/100 = 80%. Recall = 80/90 ≈ 88.9%."
+        },
+        {
+          "type": "heading",
+          "text": "Defense in Depth — Full Scenario"
+        },
+        {
+          "type": "paragraph",
+          "text": "تخيلي شركة عندها Web Server وموظفين بيشتغلوا من البيت. TLS بتحمي اتصال المستخدم بالموقع. IPsec VPN ممكن تحمي اتصال الموظف بالشبكة الداخلية. Firewall بتطبق قواعد المرور، وIDS بتراقب النشاط المشبوه، وAuthentication بتتحقق من هوية المستخدم قبل منحه صلاحيات."
+        },
+        {
+          "type": "heading",
+          "text": "Common Exam Mistakes"
+        },
+        {
+          "type": "list",
+          "items": [
+            "الخلط بين Confidentiality وIntegrity.",
+            "اعتبار Encryption هي نفسها Authentication.",
+            "الخلط بين Public Key وPrivate Key.",
+            "نسيان Modular Arithmetic في RSA.",
+            "اعتبار Hash وحدها دليلًا كافيًا على هوية المرسل.",
+            "الخلط بين Message Authentication Code وMedium Access Control.",
+            "اعتبار Digital Signature معناها إن الرسالة سرية.",
+            "نسيان أهمية Certificate Verification.",
+            "الاعتقاد إن Password مكشوفة آمنة طالما مكتوب اسم المستخدم.",
+            "نسيان دور Nonce في منع Replay.",
+            "الخلط بين PGP وTLS.",
+            "الخلط بين TLS وIPsec من ناحية طبقة الحماية.",
+            "الاعتقاد إن AH بتشفر البيانات.",
+            "الخلط بين SPD وSAD.",
+            "اعتبار WiFi Encryption بديلًا عن HTTPS.",
+            "الخلط بين Stateless وStateful Packet Filtering.",
+            "الخلط بين IDS وIPS.",
+            "الخلط بين False Positive وFalse Negative."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Practice Questions"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "Explain confidentiality, integrity and end-point authentication.",
+            "Compare passive and active network attacks.",
+            "Compare symmetric and asymmetric encryption.",
+            "Explain block ciphers and AES.",
+            "Calculate the number of possible keys for a given key length.",
+            "Solve an RSA example.",
+            "Explain collision resistance in cryptographic hash functions.",
+            "Compare CRC and cryptographic hashes.",
+            "Compare MACs and digital signatures.",
+            "Explain the role of a Certificate Authority.",
+            "Explain replay attacks and nonces.",
+            "Describe securing e-mail with encryption and signatures.",
+            "Explain the role of PGP.",
+            "Describe TLS handshake at a conceptual level.",
+            "Explain the purpose of IPsec VPNs.",
+            "Compare AH and ESP.",
+            "Compare Transport Mode and Tunnel Mode.",
+            "Explain SPI, SA, SPD and SAD.",
+            "Explain how IKE supports key management.",
+            "Describe WiFi authentication and key agreement.",
+            "Describe 4G AKA at a high level.",
+            "Compare stateless and stateful packet filtering.",
+            "Explain the role of an application gateway.",
+            "Compare IDS and IPS.",
+            "Compare signature-based and anomaly-based detection.",
+            "Calculate precision and recall."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Final Chapter Summary"
+        },
+        {
+          "type": "paragraph",
+          "text": "Security in Computer Networks مش مجرد Encryption. هي مجموعة طبقات دفاعية بتحمي سرية البيانات وسلامتها، وتتحقق من هوية الأطراف، وتراقب الشبكة وتتحكم في الوصول. من RSA وAES لحد TLS وIPsec وFirewalls وIDS، كل تقنية بتحل جزءًا مختلفًا من مشكلة الأمان."
+        },
+        {
+          "type": "heading",
+          "text": "Course Completion"
+        },
+        {
+          "type": "paragraph",
+          "text": "بإنهاء Chapter 8، تكوني خلصتي تسلسل الفصول الثمانية الأساسية من Computer Networking: A Top-Down Approach. الخطوة التعليمية التالية هي مراجعة المسائل والـLabs، وربط المفاهيم بين الفصول من Application Layer إلى Security."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which security goal protects secrecy?",
+          "options": [
+            "Confidentiality",
+            "Integrity only",
+            "Routing",
+            "Forwarding"
+          ],
+          "correctIndex": 0,
+          "explanation": "Confidentiality بتحافظ على سرية البيانات."
+        },
+        {
+          "question": "RSA is an example of:",
+          "options": [
+            "Asymmetric cryptography",
+            "Only symmetric cryptography",
+            "Packet switching",
+            "Error correction"
+          ],
+          "correctIndex": 0,
+          "explanation": "RSA بتستخدم Public/Private Key Pair."
+        },
+        {
+          "question": "A MAC normally relies on:",
+          "options": [
+            "Shared secret key",
+            "Only an IP address",
+            "Only a certificate name",
+            "No key"
+          ],
+          "correctIndex": 0,
+          "explanation": "Message Authentication Code بتستخدم Secret Key."
+        },
+        {
+          "question": "Which mechanism protects against replay in challenge-response authentication?",
+          "options": [
+            "Nonce",
+            "Subnet mask",
+            "MAC address learning",
+            "Ethernet padding"
+          ],
+          "correctIndex": 0,
+          "explanation": "Nonce جديدة بتساعد على إثبات Freshness."
+        },
+        {
+          "question": "TLS is commonly used to secure:",
+          "options": [
+            "HTTPS connections",
+            "Ethernet CRC only",
+            "WiFi channels only",
+            "IP routing tables only"
+          ],
+          "correctIndex": 0,
+          "explanation": "TLS بتحمي HTTPS في الاستخدام التقليدي."
+        },
+        {
+          "question": "Which IPsec protocol supports payload confidentiality?",
+          "options": [
+            "ESP",
+            "AH alone",
+            "ARP",
+            "DNS"
+          ],
+          "correctIndex": 0,
+          "explanation": "ESP بتدعم Encryption."
+        },
+        {
+          "question": "An IDS mainly:",
+          "options": [
+            "Detects suspicious activity and generates alerts",
+            "Always blocks every packet",
+            "Replaces HTTPS",
+            "Generates RSA keys"
+          ],
+          "correctIndex": 0,
+          "explanation": "IDS بتركز على Detection وAlerting."
+        },
+        {
+          "question": "Which firewall type tracks connection states?",
+          "options": [
+            "Stateful",
+            "Stateless only",
+            "Physical hub",
+            "DNS resolver"
+          ],
+          "correctIndex": 0,
+          "explanation": "Stateful Firewall بتحتفظ بـConnection Information."
+        },
+        {
+          "question": "With TP = 80 and FP = 20, precision is:",
+          "options": [
+            "20%",
+            "50%",
+            "80%",
+            "100%"
+          ],
+          "correctIndex": 2,
+          "explanation": "Precision = 80/(80+20) = 80%."
+        },
+        {
+          "question": "A complete security strategy should:",
+          "options": [
+            "Use multiple complementary controls",
+            "Depend on encryption alone",
+            "Depend on a firewall alone",
+            "Ignore authentication"
+          ],
+          "correctIndex": 0,
+          "explanation": "Defense in Depth بتجمع أكثر من آلية حماية."
+        }
+      ]
+    }
+  }
+}

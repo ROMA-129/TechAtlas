@@ -1,0 +1,1075 @@
+
+{
+  "id": "chapter-01",
+  "title": "Computer Networks and the Internet",
+  "reference": "Kurose and Ross — Computer Networking: A Top-Down Approach, 8th Edition, Chapter 1",
+  "lessons": {
+    "network-introduction": {
+      "title": "1.1 — What Is the Internet?",
+      "introduction": "قبل ما نفهم الشبكات بالتفصيل، لازم نعرف الإنترنت عبارة عن إيه، وإيه الأجهزة اللي بتكوّنه، وإزاي الأجهزة دي بتتواصل.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "يعني إيه Internet؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "تخيلي إن عندك كمبيوتر في البيت، وصاحبتك عندها كمبيوتر في مكان تاني، وعايزين تبعتوا بيانات لبعض. لازم يكون فيه طريقة تربط الجهازين وتنظم التواصل بينهم. لما نربط أجهزة كتير في شبكة، وبعدها نربط شبكات مختلفة ببعض، بنوصل لفكرة الـInternet: شبكة ضخمة مكوّنة من شبكات مترابطة."
+        },
+        {
+          "type": "heading",
+          "text": "1.1.1 — Nuts-and-Bolts Description"
+        },
+        {
+          "type": "paragraph",
+          "text": "أول طريقة نفهم بيها الإنترنت هي إننا نبص على مكوناته الفعلية: أجهزة المستخدمين، السيرفرات، وصلات الاتصال، أجهزة تحويل الحزم، والبروتوكولات اللي بتنظم التواصل."
+        },
+        {
+          "type": "table",
+          "headers": ["Component", "وظيفته"],
+          "rows": [
+            ["Host / End System", "جهاز بيشغل تطبيقات وبيبعت أو يستقبل بيانات."],
+            ["Server", "جهاز أو نظام بيقدم خدمة للعملاء، زي صفحات الويب."],
+            ["Communication Link", "وسيلة بتوصل الأجهزة ببعض وتنقل البيانات."],
+            ["Packet", "وحدة بيانات بتتنقل خلال الشبكة."],
+            ["Packet Switch", "جهاز بيساعد ينقل الحزم خلال الشبكة."],
+            ["Router", "بيوجّه الحزم بين الشبكات باستخدام معلومات الشبكة."],
+            ["ISP", "Internet Service Provider: جهة بتوفر الاتصال بالشبكة."],
+            ["Protocol", "قواعد بتحدد شكل الرسائل وترتيبها والتصرف عند إرسالها واستقبالها."]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "يعني إيه Packet؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "لو عندك رسالة كبيرة، الشبكة ممكن تقسّم البيانات لوحدات أصغر اسمها Packets. كل Packet بتتحرك خلال الشبكة طبقًا للبروتوكولات المستخدمة. عند الطرف المستقبل، النظام بيتعامل مع البيانات المستلمة عشان التطبيق يقدر يستخدمها."
+        },
+        {
+          "type": "heading",
+          "text": "1.1.2 — Services Description"
+        },
+        {
+          "type": "paragraph",
+          "text": "الطريقة التانية لفهم الإنترنت هي إننا نعتبره بنية تحتية بتقدم خدمات للتطبيقات. المتصفح، البريد الإلكتروني، المكالمات، والألعاب الجماعية كلها تطبيقات بتستفيد من خدمات الاتصال اللي الشبكة بتوفرها."
+        },
+        {
+          "type": "note",
+          "title": "فرق مهم",
+          "text": "Internet مش هو نفسه Web. الإنترنت هو بنية الاتصال اللي بتربط الشبكات، أما الـWorld Wide Web فهو خدمة بتستخدم الإنترنت عشان تعرض صفحات وموارد مترابطة."
+        },
+        {
+          "type": "heading",
+          "text": "1.1.3 — What Is a Protocol?"
+        },
+        {
+          "type": "paragraph",
+          "text": "الـProtocol عبارة عن قواعد للتواصل. بيحدد الرسائل بتتكتب إزاي، وتتبعت بترتيب إيه، والطرف التاني يعمل إيه لما يستقبلها. زي لما شخص يسلم عليكي، فتردي عليه. الاتنين ماشيين على خطوات مفهومة."
+        },
+        {
+          "type": "example",
+          "title": "مثال على بروتوكول",
+          "text": "لما المتصفح يتواصل مع Web Server، بيستخدم بروتوكولات مختلفة. HTTP مثلًا بينظم طلب موارد الويب والاستجابة ليها. وفي حالات الاتصال باستخدام TCP، بيتم إنشاء الاتصال قبل تبادل بيانات التطبيق."
+        },
+        {
+          "type": "heading",
+          "text": "ملخص الدرس"
+        },
+        {
+          "type": "list",
+          "items": [
+            "الإنترنت عبارة عن Network of Networks.",
+            "الـHosts أو End Systems موجودة عند أطراف الشبكة.",
+            "البيانات بتنتقل عبر Links وPacket Switches.",
+            "الـISP بيوفر الاتصال بالشبكات.",
+            "الـProtocol بينظم تبادل الرسائل.",
+            "الـWeb خدمة بتستخدم الإنترنت، مش اسم تاني ليه."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "question": "The Internet is best described as:",
+          "options": [
+            "A single computer",
+            "A network of networks",
+            "A programming language",
+            "A web browser"
+          ],
+          "correctIndex": 1,
+          "explanation": "الإنترنت بيجمع شبكات مختلفة مترابطة ببعض."
+        },
+        {
+          "question": "Which device is considered an end system?",
+          "options": [
+            "A smartphone",
+            "A communication cable",
+            "An optical connector",
+            "A passive splitter"
+          ],
+          "correctIndex": 0,
+          "explanation": "الموبايل بيشغل تطبيقات وبيبعت ويستقبل بيانات."
+        },
+        {
+          "question": "What does a network protocol define?",
+          "options": [
+            "Only the cable color",
+            "Only the screen resolution",
+            "Message formats, order and actions",
+            "Only computer prices"
+          ],
+          "correctIndex": 2,
+          "explanation": "البروتوكول بينظم شكل الرسائل وترتيبها والتصرفات المرتبطة بيها."
+        }
+      ]
+    },
+    "network-edge": {
+      "title": "1.2 — The Network Edge",
+      "introduction": "هنبدأ من طرف الشبكة: الأجهزة اللي بنستخدمها كل يوم، والطريقة اللي بتوصلها بالإنترنت.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "يعني إيه Network Edge؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "الـNetwork Edge هو الجزء اللي موجود فيه الـEnd Systems زي الكمبيوتر والموبايل والسيرفر. دي الأجهزة اللي التطبيقات بتشتغل عليها، واللي المستخدم بيتعامل معاها مباشرة."
+        },
+        {
+          "type": "heading",
+          "text": "Clients and Servers"
+        },
+        {
+          "type": "paragraph",
+          "text": "الـClient غالبًا بيطلب خدمة، والـServer بيقدمها. لما تفتحي موقع، المتصفح عندك بيشتغل كـClient وبيبعت طلب، والـWeb Server بيرجع البيانات المطلوبة. الجهاز الواحد ممكن يؤدي أدوار مختلفة حسب التطبيق."
+        },
+        {
+          "type": "example",
+          "title": "Client–Server Communication",
+          "text": "تخيلي إن المتصفح عايز صفحة ويب. الخطوات المبسطة: Client يرسل Request، وبعدها Server يعالج الطلب ويرجع Response. البروتوكولات المستخدمة بتحدد تفاصيل التواصل."
+        },
+        {
+          "type": "heading",
+          "text": "1.2.1 — Access Networks"
+        },
+        {
+          "type": "paragraph",
+          "text": "وجود جهاز في البيت مش معناه إنه متصل بالإنترنت تلقائيًا. محتاجين Access Network، وهي الجزء اللي بيربط الـEnd System بأول جهاز مناسب على طريق الاتصال بالشبكة الأوسع."
+        },
+        {
+          "type": "table",
+          "headers": ["Access Technology", "الفكرة"],
+          "rows": [
+            ["DSL", "اتصال واسع النطاق باستخدام بنية خطوط الهاتف النحاسية."],
+            ["Cable Internet", "بيستخدم بنية شبكات التلفزيون بالكابل، وغالبًا Hybrid Fiber Coax."],
+            ["FTTH", "Fiber To The Home: توصيل ألياف ضوئية لحد المنزل."],
+            ["Ethernet", "اتصال سلكي شائع داخل الشبكات المحلية."],
+            ["Wi-Fi", "اتصال لاسلكي محلي من خلال Access Point."],
+            ["Cellular Network", "اتصال محمول من خلال شبكة مشغل الاتصالات."]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "DSL vs Cable vs FTTH"
+        },
+        {
+          "type": "paragraph",
+          "text": "DSL بيستفيد من خطوط الهاتف الموجودة. Cable Internet بيستخدم بنية كابلات التلفزيون وغالبًا جزء من الوصلة بيكون مشترك بين عدد من المشتركين. FTTH بيوصل ألياف ضوئية قرب أو لحد بيت المستخدم، وده بيسمح بسعات عالية حسب التجهيزات والاشتراك."
+        },
+        {
+          "type": "note",
+          "title": "Shared Medium",
+          "text": "لو مجموعة مستخدمين بيشتركوا في نفس سعة وصلة معينة، الاستخدام المتزامن ممكن يأثر على الأداء اللي كل واحد بيشوفه. السرعة الفعلية مش بتتحدد باسم التكنولوجيا بس."
+        },
+        {
+          "type": "heading",
+          "text": "1.2.2 — Physical Media"
+        },
+        {
+          "type": "paragraph",
+          "text": "بعد ما عرفنا الأجهزة بتتصل إزاي، لازم نفهم الإشارة نفسها بتمشي فين. الـPhysical Media هي الوسائط اللي بتحمل الإشارة بين المرسل والمستقبل."
+        },
+        {
+          "type": "table",
+          "headers": ["Type", "Examples", "الوصف"],
+          "rows": [
+            ["Guided", "Twisted Pair", "أسلاك نحاسية ملتفة لتقليل التداخل."],
+            ["Guided", "Coaxial Cable", "كابل نحاسي بتركيب يسمح بحمل الإشارات."],
+            ["Guided", "Fiber Optics", "بينقل البيانات من خلال نبضات ضوئية."],
+            ["Unguided", "Radio Waves", "الإشارة بتنتشر في الهواء من غير كابل موجه."]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Bandwidth and Transmission Rate"
+        },
+        {
+          "type": "paragraph",
+          "text": "في مسائل الشبكات، غالبًا بنعبّر عن Transmission Rate بوحدة bits per second أو bps. مهم تفرقي بين bit وbyte: كل Byte فيه 8 bits. وكمان لازم تفرقي بين سرعة إرسال البيانات وسرعة انتشار الإشارة نفسها."
+        },
+        {
+          "type": "example",
+          "title": "تحويل الوحدات",
+          "text": "لو عندك ملف حجمه 2 MB، وبنستخدم الوحدات العشرية، يبقى الحجم = 2 × 1,000,000 Bytes = 16,000,000 bits. التحويل ده هيفيدنا جدًا لما نبدأ مسائل Transmission Delay."
+        },
+        {
+          "type": "heading",
+          "text": "ملخص الدرس"
+        },
+        {
+          "type": "list",
+          "items": [
+            "الـNetwork Edge بيحتوي على الأجهزة والتطبيقات.",
+            "الـClient بيطلب خدمة، والـServer بيقدمها.",
+            "الـAccess Network بتربط الجهاز بالشبكة.",
+            "وسائط النقل ممكن تكون Guided أو Unguided.",
+            "Transmission Rate غالبًا بنقيسه بالـbps."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which component is located at the network edge?",
+          "options": [
+            "End system",
+            "Only a backbone router",
+            "Only an ISP exchange point",
+            "Only an optical amplifier"
+          ],
+          "correctIndex": 0,
+          "explanation": "أجهزة المستخدمين والسيرفرات بتعتبر End Systems."
+        },
+        {
+          "question": "FTTH stands for:",
+          "options": [
+            "Fast Transfer Through Hosts",
+            "Fiber To The Home",
+            "File Transfer To Host",
+            "Frequency To The Hub"
+          ],
+          "correctIndex": 1,
+          "explanation": "FTTH بتعني توصيل الألياف الضوئية للمنزل."
+        },
+        {
+          "question": "Which of the following is unguided media?",
+          "options": [
+            "Coaxial cable",
+            "Twisted-pair cable",
+            "Optical fiber",
+            "Radio waves"
+          ],
+          "correctIndex": 3,
+          "explanation": "الموجات اللاسلكية بتنتشر من غير وسط سلكي موجه."
+        },
+        {
+          "question": "How many bits are in one byte?",
+          "options": ["2", "4", "8", "16"],
+          "correctIndex": 2,
+          "explanation": "الـByte الواحد = 8 bits."
+        }
+      ]
+    },
+    "network-core": {
+      "title": "1.3 — The Network Core",
+      "introduction": "عرفنا الأجهزة الموجودة عند أطراف الشبكة. دلوقتي هندخل لقلبها ونفهم إزاي البيانات بتتحرك من مكان لمكان.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "يعني إيه Network Core؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "الـNetwork Core عبارة عن مجموعة مترابطة من أجهزة تحويل الحزم ووصلات الاتصال اللي بتنقل البيانات خلال الشبكة. من أهم الأجهزة هنا الـRouters."
+        },
+        {
+          "type": "heading",
+          "text": "1.3.1 — Packet Switching"
+        },
+        {
+          "type": "paragraph",
+          "text": "في Packet Switching البيانات بتنتقل في شكل Packets. الحزم ممكن تشارك نفس الوصلات مع حزم مستخدمين تانيين، ومش لازم نحجز سعة ثابتة على طول المسار لكل مستخدم."
+        },
+        {
+          "type": "example",
+          "title": "تخيلي طريق عربيات",
+          "text": "العربيات من أماكن مختلفة ممكن تستخدم نفس الطريق. لو الطريق زحمة، العربيات تستنى. وبنفس الفكرة، Packets من مستخدمين مختلفين ممكن تشارك نفس الـLink، ولو فيه ازدحام تستنى في Queue."
+        },
+        {
+          "type": "heading",
+          "text": "Store-and-Forward Transmission"
+        },
+        {
+          "type": "paragraph",
+          "text": "في النموذج اللي بندرسه، الـRouter بيستقبل الـPacket كاملة الأول، وبعدها يبدأ يرسلها على الوصلة التالية. ده اسمه Store-and-Forward. أثناء الاستقبال والإرسال بيحصل تأخير بنحسبه ضمن مسائل الشبكات."
+        },
+        {
+          "type": "note",
+          "title": "القانون الأساسي",
+          "text": "Transmission Delay = L / R. الرمز L هو حجم الـPacket بالـbits، وR هو Transmission Rate بالـbits/second."
+        },
+        {
+          "type": "example",
+          "title": "مسألة: إرسال Packet واحدة",
+          "text": "Packet حجمها 1,000 bits، والـLink Rate = 1,000,000 bps. إذن Transmission Delay = 1,000 / 1,000,000 = 0.001 second = 1 ms."
+        },
+        {
+          "type": "example",
+          "title": "Store-and-Forward عبر رابطين",
+          "text": "لو عندنا Source → Router → Destination، والـPacket نفسها بتمر عبر رابطين، وكل رابط بنفس الـRate، ونهمل باقي أنواع التأخير: End-to-End Delay = 2 × L/R. في المثال السابق = 2 ms."
+        },
+        {
+          "type": "paragraph",
+          "text": "لو عندنا N روابط بنفس السرعة، ولـPacket واحدة مع Store-and-Forward، وبنهمل Processing وQueuing وPropagation: التأخير = N × L/R. أما لما نبعت Packets متعددة ورا بعض فممكن يحصل Pipelining."
+        },
+        {
+          "type": "heading",
+          "text": "Queuing Delay and Packet Loss"
+        },
+        {
+          "type": "paragraph",
+          "text": "لو Packet وصلت والـOutgoing Link مشغولة، بتستنى في Output Buffer. وقت الانتظار اسمه Queuing Delay. لو الـBuffer امتلأ ووصلت Packets جديدة، بعضها ممكن يتفقد؛ وده اسمه Packet Loss."
+        },
+        {
+          "type": "heading",
+          "text": "Forwarding vs Routing"
+        },
+        {
+          "type": "table",
+          "headers": ["Term", "Meaning"],
+          "rows": [
+            ["Forwarding", "نقل Packet من Input Interface إلى Output Interface مناسبة داخل الـRouter."],
+            ["Routing", "تحديد أو حساب المسارات اللي تساعد الحزم توصل لوجهتها خلال الشبكة."]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "1.3.2 — Circuit Switching"
+        },
+        {
+          "type": "paragraph",
+          "text": "في Circuit Switching بنحجز موارد اتصال على مسار معين لمدة Session. ده مختلف عن Packet Switching اللي الموارد فيه بتتشارك من غير حجز ثابت بالشكل نفسه. شبكات الهاتف التقليدية مثال معروف على Circuit Switching."
+        },
+        {
+          "type": "table",
+          "headers": ["Packet Switching", "Circuit Switching"],
+          "rows": [
+            ["الموارد بتستخدم حسب الحاجة.", "الموارد بتتحجز للجلسة."],
+            ["ممكن يحصل Queuing Delay.", "السعة المحجوزة بتكون مخصصة للاتصال."],
+            ["فعال لمشاركة الموارد مع حركة بيانات متغيرة.", "يوفر معدلًا مخصصًا بعد إنشاء الدائرة."],
+            ["الإنترنت مثال أساسي.", "الشبكات الهاتفية التقليدية مثال معروف."]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "FDM and TDM"
+        },
+        {
+          "type": "paragraph",
+          "text": "في Circuit Switching ممكن نقسم موارد الوصلة بطرق مختلفة. FDM بيقسم الطيف الترددي إلى نطاقات، وكل اتصال ياخد نطاقًا. TDM بيقسم الوقت إلى Time Slots، وكل اتصال ياخد Slots محددة تتكرر."
+        },
+        {
+          "type": "example",
+          "title": "Circuit Switching Capacity",
+          "text": "لو عندنا Link بسعة 8 Mbps ومتقسمة إلى 4 دوائر متساوية، كل دائرة ليها معدل مخصص = 8 / 4 = 2 Mbps."
+        },
+        {
+          "type": "heading",
+          "text": "1.3.3 — A Network of Networks"
+        },
+        {
+          "type": "paragraph",
+          "text": "الإنترنت مش شبكة واحدة تابعة لشركة واحدة. فيه Access ISPs وRegional ISPs وشبكات كبيرة بتربط الشبكات ببعض، وكمان Internet Exchange Points أو IXPs بتسمح لشبكات تتبادل الحركة، وContent Provider Networks بتخدم المستخدمين بمحتوى زي الفيديو والبحث."
+        },
+        {
+          "type": "heading",
+          "text": "ملخص الدرس"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Packet Switching بيشارك الوصلات بين الحزم.",
+            "Store-and-Forward بيستقبل الـPacket قبل تمريرها.",
+            "الحزم ممكن تستنى في Queue أو تتفقد لو الـBuffer ممتلئ.",
+            "Circuit Switching بيحجز موارد طول الجلسة.",
+            "FDM بيقسم التردد، وTDM بيقسم الوقت.",
+            "الإنترنت Network of Networks."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "question": "In store-and-forward switching, a router must:",
+          "options": [
+            "Transmit before receiving anything",
+            "Receive the entire packet before forwarding it",
+            "Reserve a circuit permanently",
+            "Ignore the destination"
+          ],
+          "correctIndex": 1,
+          "explanation": "في النموذج ده، الـRouter يستقبل الـPacket كاملة قبل ما يبدأ إرسالها."
+        },
+        {
+          "question": "A 1000-bit packet is sent over a 1 Mbps link. What is the transmission delay?",
+          "options": ["1 second", "100 ms", "1 ms", "0.001 ms"],
+          "correctIndex": 2,
+          "explanation": "1000 / 1,000,000 = 0.001 s = 1 ms."
+        },
+        {
+          "question": "Circuit switching typically:",
+          "options": [
+            "Reserves resources for a communication session",
+            "Never uses communication links",
+            "Requires every message to be broadcast",
+            "Eliminates all propagation delay"
+          ],
+          "correctIndex": 0,
+          "explanation": "Circuit Switching بيحجز موارد معينة للاتصال."
+        },
+        {
+          "question": "TDM divides a link's capacity using:",
+          "options": [
+            "Packet colors",
+            "Time slots",
+            "IP addresses only",
+            "File names"
+          ],
+          "correctIndex": 1,
+          "explanation": "Time Division Multiplexing بيقسم الوقت إلى Slots."
+        }
+      ]
+    },
+    "delay-loss-throughput": {
+      "title": "1.4 — Delay, Loss and Throughput",
+      "introduction": "ده من أهم أجزاء Chapter 1، لأننا هنحوّل الكلام النظري لمسائل وقوانين نقدر نحسب بيها أداء الشبكة.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "ليه البيانات بتتأخر؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "لما تبعتي Packet، مش بتظهر فورًا عند الطرف التاني. الجهاز محتاج يعالجها، وممكن تستنى في Queue، ومحتاج وقت عشان يرسل Bits على الـLink، وبعدها الإشارة نفسها محتاجة وقت عشان تنتشر."
+        },
+        {
+          "type": "heading",
+          "text": "1.4.1 — Four Types of Nodal Delay"
+        },
+        {
+          "type": "table",
+          "headers": ["Delay", "معناه"],
+          "rows": [
+            ["Processing Delay", "وقت فحص الـHeader ومعالجة الـPacket وتحديد الوجهة المناسبة."],
+            ["Queuing Delay", "وقت انتظار الـPacket قبل الإرسال على الـLink."],
+            ["Transmission Delay", "الوقت المطلوب لوضع كل Bits الخاصة بالـPacket على الوصلة."],
+            ["Propagation Delay", "وقت انتقال الإشارة فعليًا عبر المسافة بين طرفي الوصلة."]
+          ]
+        },
+        {
+          "type": "note",
+          "title": "Total Nodal Delay",
+          "text": "d_nodal = d_proc + d_queue + d_trans + d_prop"
+        },
+        {
+          "type": "heading",
+          "text": "Transmission Delay"
+        },
+        {
+          "type": "paragraph",
+          "text": "تخيلي إن عندك Packet حجمها كبير ووصلة سرعتها قليلة. طبيعي إرسال كل الـBits يحتاج وقت أكبر. لكن لو زودنا سرعة الوصلة، الزمن المطلوب للإرسال هيقل."
+        },
+        {
+          "type": "note",
+          "title": "Transmission Delay Formula",
+          "text": "d_trans = L / R حيث L حجم الـPacket بالـbits، وR معدل الإرسال بالـbps. الناتج بالثواني."
+        },
+        {
+          "type": "example",
+          "title": "مسألة 1 — Transmission Delay",
+          "text": "عندك Packet حجمها 1,500 Bytes، وسرعة الوصلة 2 Mbps. أولًا L = 1,500 × 8 = 12,000 bits. ثانيًا R = 2,000,000 bps. إذن d_trans = 12,000 / 2,000,000 = 0.006 s = 6 ms."
+        },
+        {
+          "type": "heading",
+          "text": "Propagation Delay"
+        },
+        {
+          "type": "paragraph",
+          "text": "هنا بنتكلم عن الوقت اللي الإشارة بتستغرقه وهي ماشية في الوسط نفسه. الزمن بيعتمد على المسافة وسرعة انتشار الإشارة، مش على حجم الـPacket مباشرة."
+        },
+        {
+          "type": "note",
+          "title": "Propagation Delay Formula",
+          "text": "d_prop = Distance / Propagation Speed"
+        },
+        {
+          "type": "example",
+          "title": "مسألة 2 — Propagation Delay",
+          "text": "لو المسافة 100 km وسرعة الانتشار 2 × 10^8 m/s: نحول المسافة لـ100,000 m، وبعدها d_prop = 100,000 / 200,000,000 = 0.0005 s = 0.5 ms."
+        },
+        {
+          "type": "heading",
+          "text": "Transmission vs Propagation"
+        },
+        {
+          "type": "table",
+          "headers": ["Transmission", "Propagation"],
+          "rows": [
+            ["بيعتمد على حجم الـPacket ومعدل الإرسال.", "بيعتمد على المسافة وسرعة انتشار الإشارة."],
+            ["L / R", "d / s"],
+            ["وقت وضع الـBits على الـLink.", "وقت حركة الإشارة بين نقطتين."]
+          ]
+        },
+        {
+          "type": "example",
+          "title": "مسألة 3 — Total Nodal Delay",
+          "text": "لو Processing = 1 ms وQueuing = 3 ms وTransmission = 6 ms وPropagation = 0.5 ms، يبقى Total Nodal Delay = 1 + 3 + 6 + 0.5 = 10.5 ms."
+        },
+        {
+          "type": "heading",
+          "text": "1.4.2 — Queuing Delay and Packet Loss"
+        },
+        {
+          "type": "paragraph",
+          "text": "الـQueuing Delay مش ثابت؛ لأنه بيعتمد على عدد الحزم اللي وصلت، وسرعة خروجها، وشكل حركة البيانات. كل ما الحزم توصل أسرع من قدرة الوصلة على إرسالها، الـQueue تميل إنها تكبر."
+        },
+        {
+          "type": "note",
+          "title": "Traffic Intensity",
+          "text": "Traffic Intensity = L × a / R حيث a متوسط عدد الـPackets الواصلة في الثانية. لو المتوسط أكبر من 1، فمعدل وصول الـBits أعلى من قدرة الإرسال، وبالتالي الـQueue مش هتستقر في النموذج المستمر ده."
+        },
+        {
+          "type": "example",
+          "title": "مسألة 4 — Traffic Intensity",
+          "text": "لو L = 1,000 bits وa = 500 packets/s وR = 1,000,000 bps، إذن Traffic Intensity = (1,000 × 500) / 1,000,000 = 0.5. ده معناه إن متوسط معدل الوصول بيساوي نصف سعة الإرسال."
+        },
+        {
+          "type": "paragraph",
+          "text": "لو الـBuffer ممتلئ ووصلت حزمة جديدة، ممكن الـRouter يضطر يتخلص منها. دي Packet Loss. ولو التطبيق محتاج نقلًا موثوقًا، ممكن بروتوكولات أعلى تتعامل مع الفقد بإعادة الإرسال."
+        },
+        {
+          "type": "heading",
+          "text": "1.4.3 — End-to-End Delay"
+        },
+        {
+          "type": "paragraph",
+          "text": "لو البيانات بتمر على عدة Routers وLinks، لازم نحسب التأخيرات اللي بتحصل على طول المسار. لو كل الروابط متشابهة، ومع إهمال الانتظار والمعالجة والانتشار، نموذج Store-and-Forward لحزمة واحدة بيدينا N × L/R لعدد N روابط."
+        },
+        {
+          "type": "heading",
+          "text": "1.4.4 — Throughput"
+        },
+        {
+          "type": "paragraph",
+          "text": "الـThroughput هو المعدل الفعلي اللي البيانات بتتوصل بيه إلى المستقبل خلال فترة زمنية. ممكن يكون أقل من سرعة بعض الوصلات بسبب وجود Bottleneck أو بسبب مشاركة الشبكة مع مستخدمين تانيين."
+        },
+        {
+          "type": "note",
+          "title": "Bottleneck Link",
+          "text": "في مسار بسيط بدون حركة منافسة مؤثرة، الـEnd-to-End Throughput بيكون محدود بأبطأ وصلة: Throughput ≈ min(R1, R2, ..., Rn)."
+        },
+        {
+          "type": "example",
+          "title": "مسألة 5 — Throughput",
+          "text": "لو الملف بيعدي على 3 روابط بسرعات 10 Mbps و4 Mbps و8 Mbps، ومن غير منافسة من حركة بيانات تانية، فالـBottleneck هو رابط 4 Mbps، وبالتالي أقصى Throughput مستمر في النموذج المبسط حوالي 4 Mbps."
+        },
+        {
+          "type": "heading",
+          "text": "ملخص القوانين"
+        },
+        {
+          "type": "table",
+          "headers": ["Quantity", "Formula"],
+          "rows": [
+            ["Transmission Delay", "L / R"],
+            ["Propagation Delay", "Distance / Speed"],
+            ["Nodal Delay", "Processing + Queuing + Transmission + Propagation"],
+            ["Traffic Intensity", "L × a / R"],
+            ["Throughput — Simple Path", "min(R1, R2, ..., Rn)"]
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Transmission delay is calculated as:",
+          "options": ["R / L", "L / R", "Distance / Speed", "L × R"],
+          "correctIndex": 1,
+          "explanation": "زمن الإرسال = حجم الحزمة بالـbits / معدل الإرسال بالـbps."
+        },
+        {
+          "question": "A 12,000-bit packet is transmitted at 2 Mbps. What is d_trans?",
+          "options": ["6 ms", "0.6 ms", "60 ms", "2 ms"],
+          "correctIndex": 0,
+          "explanation": "12,000 / 2,000,000 = 0.006 second = 6 ms."
+        },
+        {
+          "question": "Propagation delay mainly depends on:",
+          "options": [
+            "Packet size only",
+            "Link distance and signal propagation speed",
+            "Number of web pages",
+            "Application name"
+          ],
+          "correctIndex": 1,
+          "explanation": "Propagation Delay = Distance / Propagation Speed."
+        },
+        {
+          "question": "If traffic intensity is persistently greater than 1:",
+          "options": [
+            "The queue always stays empty",
+            "Average arrivals exceed transmission capacity",
+            "There can be no packet loss",
+            "Transmission speed doubles"
+          ],
+          "correctIndex": 1,
+          "explanation": "متوسط البيانات الواصلة أعلى من قدرة الرابط على إرسالها."
+        },
+        {
+          "question": "A path has link rates of 10 Mbps, 4 Mbps and 8 Mbps. What is the simple bottleneck throughput?",
+          "options": ["10 Mbps", "8 Mbps", "4 Mbps", "22 Mbps"],
+          "correctIndex": 2,
+          "explanation": "أبطأ وصلة هي 4 Mbps، فهي اللي بتحدد المعدل في النموذج المبسط."
+        }
+      ]
+    },
+    "protocol-layers": {
+      "title": "1.5 — Protocol Layers and Service Models",
+      "introduction": "الشبكات معقدة جدًا، وعشان نفهمها ونبنيها بشكل منظم بنقسم وظائفها لطبقات، وكل طبقة ليها مسؤولية.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "ليه بنستخدم Layered Architecture؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "تخيلي شركة فيها أقسام: قسم يستقبل الطلبات، وقسم ينظم الشحن، وقسم ينقل الطلبات. كل قسم ليه وظيفة واضحة، ومش لازم يعرف كل التفاصيل الداخلية للأقسام التانية. في الشبكات بنستخدم فكرة مشابهة: Protocol Layers."
+        },
+        {
+          "type": "heading",
+          "text": "1.5.1 — Five-Layer Internet Protocol Stack"
+        },
+        {
+          "type": "table",
+          "headers": ["Layer", "Main Responsibility"],
+          "rows": [
+            ["Application", "بروتوكولات التطبيقات والخدمات زي HTTP وDNS."],
+            ["Transport", "نقل البيانات بين عمليات التطبيقات على الأجهزة، مثل TCP وUDP."],
+            ["Network", "نقل الـDatagrams عبر الشبكات، ومنها IP."],
+            ["Link", "نقل الـFrames بين عناصر متصلة عبر وصلة أو شبكة محلية."],
+            ["Physical", "نقل الـBits على الوسط الفيزيائي."]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Application Layer"
+        },
+        {
+          "type": "paragraph",
+          "text": "دي الطبقة اللي بتقدم بروتوكولات تستخدمها التطبيقات للتواصل. لما المتصفح يطلب صفحة ويب، HTTP واحد من بروتوكولات الطبقة دي. مش معنى كده إن كل تفاصيل التطبيق بتتم جوه طبقة واحدة."
+        },
+        {
+          "type": "heading",
+          "text": "Transport Layer"
+        },
+        {
+          "type": "paragraph",
+          "text": "الطبقة دي بتخدم التواصل بين عمليات التطبيقات. من أشهر بروتوكولاتها TCP وUDP. الـTCP بيوفر خدمات زي النقل الموثوق والمرتب للبيانات، أما UDP فهو أبسط ومش بيوفر نفس ضمانات TCP."
+        },
+        {
+          "type": "heading",
+          "text": "Network Layer"
+        },
+        {
+          "type": "paragraph",
+          "text": "بتتعامل مع توصيل الـDatagrams من جهاز المصدر إلى جهاز الوجهة عبر شبكات مختلفة، وIP بروتوكول أساسي في الطبقة دي. الـRouters بتشتغل على مستوى Network Layer."
+        },
+        {
+          "type": "heading",
+          "text": "Link and Physical Layers"
+        },
+        {
+          "type": "paragraph",
+          "text": "الـLink Layer بتتعامل مع نقل البيانات عبر وصلة أو شبكة محلية باستخدام Frames. والـPhysical Layer مسؤولة عن تمثيل وإرسال الـBits فعليًا باستخدام إشارات مناسبة للوسط."
+        },
+        {
+          "type": "heading",
+          "text": "TCP/IP Stack vs OSI Model"
+        },
+        {
+          "type": "table",
+          "headers": ["Internet Stack", "OSI Comparison"],
+          "rows": [
+            ["Application", "Application + Presentation + Session"],
+            ["Transport", "Transport"],
+            ["Network", "Network"],
+            ["Link", "Data Link"],
+            ["Physical", "Physical"]
+          ]
+        },
+        {
+          "type": "note",
+          "title": "مهم",
+          "text": "الـOSI Model بيتكون من 7 طبقات، بينما النموذج التعليمي المستخدم هنا للـInternet Protocol Stack فيه 5 طبقات. المقارنة للتقريب، مش معناها إن النموذجين متطابقين في كل التفاصيل."
+        },
+        {
+          "type": "heading",
+          "text": "1.5.2 — Encapsulation"
+        },
+        {
+          "type": "paragraph",
+          "text": "لما البيانات تنزل من طبقة للي تحتها، الطبقة السفلى بتضيف معلومات خاصة بيها، غالبًا في Header. العملية دي اسمها Encapsulation. عند الاستقبال، الطبقات بتتعامل مع الـHeaders وتوصل المحتوى لأعلى، وده اسمه Decapsulation."
+        },
+        {
+          "type": "table",
+          "headers": ["Layer", "Common Data Unit"],
+          "rows": [
+            ["Application", "Message"],
+            ["Transport", "Segment — في مثال TCP"],
+            ["Network", "Datagram"],
+            ["Link", "Frame"],
+            ["Physical", "Bits"]
+          ]
+        },
+        {
+          "type": "example",
+          "title": "تتبّع رسالة عبر الطبقات",
+          "text": "Application Message → Transport تضيف Header فيتكون Segment → Network تضيف Header فيتكون Datagram → Link تضيف معلومات التأطير فيتكون Frame → Physical تنقل الـBits. عند المستقبل الخطوات بتتم بالعكس."
+        },
+        {
+          "type": "heading",
+          "text": "إيه الطبقات اللي بيشتغل عليها كل جهاز؟"
+        },
+        {
+          "type": "table",
+          "headers": ["Device", "Typical Layers"],
+          "rows": [
+            ["End System", "Application, Transport, Network, Link, Physical"],
+            ["Router", "Network, Link, Physical"],
+            ["Link-Layer Switch", "Link, Physical"]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "ملخص الدرس"
+        },
+        {
+          "type": "list",
+          "items": [
+            "تقسيم وظائف الشبكة إلى Layers بيساعد على التنظيم.",
+            "الـInternet Stack التعليمي بيتكون من 5 طبقات.",
+            "كل طبقة بتستخدم خدمات الطبقة اللي تحتها.",
+            "Encapsulation بتضيف معلومات أثناء نزول البيانات عبر الطبقات.",
+            "الـRouters والـSwitches مش بيشغلوا بالضرورة كل طبقات الـHosts."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "question": "How many layers are in the five-layer Internet protocol stack?",
+          "options": ["3", "4", "5", "7"],
+          "correctIndex": 2,
+          "explanation": "Application, Transport, Network, Link, Physical."
+        },
+        {
+          "question": "Which layer includes IP?",
+          "options": ["Application", "Transport", "Network", "Physical"],
+          "correctIndex": 2,
+          "explanation": "IP بروتوكول من Network Layer."
+        },
+        {
+          "question": "Encapsulation means:",
+          "options": [
+            "Deleting all headers",
+            "Adding layer-specific information around data",
+            "Disconnecting the network",
+            "Changing a file into an image"
+          ],
+          "correctIndex": 1,
+          "explanation": "الطبقات بتضيف معلومات خاصة بيها أثناء تجهيز البيانات للإرسال."
+        },
+        {
+          "question": "Which layer sends bits over the physical medium?",
+          "options": ["Application", "Transport", "Network", "Physical"],
+          "correctIndex": 3,
+          "explanation": "Physical Layer مسؤولة عن الإشارات ونقل الـBits على الوسط."
+        }
+      ]
+    },
+    "networks-under-attack": {
+      "title": "1.6 — Networks Under Attack",
+      "introduction": "بعد ما فهمنا الشبكات بتشتغل إزاي، لازم نعرف بشكل تمهيدي المخاطر اللي ممكن تتعرض ليها، وليه Network Security مهم.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "ليه Network Security مهم؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "المؤسسات والأفراد بيعتمدوا على الإنترنت في خدمات مهمة. أي هجوم على الأجهزة أو الشبكات ممكن يسبب تعطيل خدمات أو كشف بيانات أو تغيير معلومات. عشان كده لازم نفكر في الحماية من البداية."
+        },
+        {
+          "type": "heading",
+          "text": "Malware"
+        },
+        {
+          "type": "paragraph",
+          "text": "Malware اسم عام للبرمجيات الخبيثة. ممكن توصل للجهاز عن طريق ملفات أو تطبيقات أو روابط غير آمنة. أنواع مختلفة منها ممكن تسرق بيانات أو تعطل الجهاز أو تستخدمه في نشاط ضار."
+        },
+        {
+          "type": "table",
+          "headers": ["Term", "الفكرة"],
+          "rows": [
+            ["Virus", "برمجية خبيثة بتصيب ملفات أو برامج وقد تنتشر مع تشغيلها."],
+            ["Worm", "برمجية ممكن تنتشر تلقائيًا بين الأنظمة مستغلة نقاط ضعف أو وسائل انتشار أخرى."],
+            ["Botnet", "مجموعة أجهزة مخترقة أو متحكم فيها لتنفيذ نشاط منسق."],
+            ["Spyware", "برمجيات بتراقب أو تجمع معلومات بدون تصريح مناسب."]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Denial-of-Service — DoS"
+        },
+        {
+          "type": "paragraph",
+          "text": "هدف هجوم DoS هو تعطيل خدمة أو تقليل قدرتها على الاستجابة للمستخدمين. وممكن يحصل الهجوم من مصادر متعددة، وساعتها بنتكلم عن Distributed Denial-of-Service أو DDoS."
+        },
+        {
+          "type": "example",
+          "title": "مثال توضيحي",
+          "text": "تخيلي خدمة عندها قدرة محدودة على استقبال الطلبات. لو كمية طلبات غير طبيعية استهلكت مواردها، المستخدمون الحقيقيون ممكن يلاقوا الخدمة بطيئة جدًا أو غير متاحة."
+        },
+        {
+          "type": "heading",
+          "text": "Packet Sniffing"
+        },
+        {
+          "type": "paragraph",
+          "text": "Packet Sniffing يعني التقاط وفحص حركة البيانات على الشبكة. ممكن يكون نشاطًا مشروعًا في إدارة الشبكات واستكشاف الأعطال بتصريح مناسب، وممكن يُستخدم بشكل ضار لاعتراض بيانات لا يحق للشخص الاطلاع عليها."
+        },
+        {
+          "type": "heading",
+          "text": "IP Spoofing"
+        },
+        {
+          "type": "paragraph",
+          "text": "IP Spoofing هو وضع عنوان IP مصدر مزيف داخل الحزم. الفكرة بتوضح إن عنوان المصدر وحده مش دليل كافي على هوية الطرف المرسل."
+        },
+        {
+          "type": "heading",
+          "text": "أساسيات الحماية"
+        },
+        {
+          "type": "list",
+          "items": [
+            "تحديث الأنظمة والبرامج وتقليل الثغرات المعروفة.",
+            "التحقق من هوية المستخدمين والأجهزة عند الحاجة.",
+            "استخدام التشفير لحماية البيانات أثناء النقل.",
+            "مراقبة حركة الشبكة بحثًا عن نشاط غير طبيعي.",
+            "تطبيق مبدأ أقل صلاحيات ممكنة.",
+            "تجهيز خطط للتعامل مع الأعطال والحوادث الأمنية."
+          ]
+        },
+        {
+          "type": "note",
+          "title": "ملحوظة تعليمية",
+          "text": "الدرس ده مقدمة لأنواع التهديدات المذكورة في Chapter 1، أما تفاصيل آليات الحماية والهجمات فتظهر بصورة أعمق في فصل Network Security."
+        },
+        {
+          "type": "heading",
+          "text": "ملخص الدرس"
+        },
+        {
+          "type": "paragraph",
+          "text": "الشبكات معرضة لمخاطر زي Malware وDoS وSniffing وSpoofing. فهم المخاطر بيساعدنا نختار وسائل حماية مناسبة، لكن لازم نستخدم أدوات تحليل الشبكات على أنظمة عندنا تصريح بفحصها."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What is the main objective of a DoS attack?",
+          "options": [
+            "Improve server performance",
+            "Disrupt service availability",
+            "Increase available bandwidth",
+            "Compress web pages"
+          ],
+          "correctIndex": 1,
+          "explanation": "DoS بيحاول يمنع الخدمة من الاستجابة بشكل طبيعي."
+        },
+        {
+          "question": "What is IP spoofing?",
+          "options": [
+            "Changing a screen resolution",
+            "Using a forged source IP address",
+            "Increasing a router's memory",
+            "Creating a new programming language"
+          ],
+          "correctIndex": 1,
+          "explanation": "في IP Spoofing عنوان المصدر داخل الحزمة بيكون مزيفًا."
+        },
+        {
+          "question": "Packet sniffing can be:",
+          "options": [
+            "Only a physical cable failure",
+            "Only a type of storage",
+            "A legitimate diagnostic activity or an unauthorized interception",
+            "A routing algorithm"
+          ],
+          "correctIndex": 2,
+          "explanation": "فحص الحزم ممكن يكون مشروعًا بإذن مناسب، أو ضارًا عند اعتراض بيانات الغير."
+        }
+      ]
+    },
+    "networking-history": {
+      "title": "1.7 — History of Computer Networking",
+      "introduction": "هنختم الفصل برحلة سريعة نفهم منها إزاي الشبكات اتطورت من مشروعات بحثية لأنظمة عالمية بتربط مليارات الأجهزة.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "ليه بندرس تاريخ الإنترنت؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "لأن التقنيات الحالية مش ظهرت مرة واحدة. كان فيه مشكلات واحتياجات دفعت الباحثين يطوروا طرق جديدة للاتصال، ومشاركة الموارد، وربط شبكات مختلفة ببعض."
+        },
+        {
+          "type": "heading",
+          "text": "1.7.1 — The Development of Packet Switching: 1961–1972"
+        },
+        {
+          "type": "paragraph",
+          "text": "خلال الستينيات بدأ الاهتمام بفكرة Packet Switching بدل الاعتماد الكامل على الاتصالات اللي بتحجز مسارًا مخصصًا. وظهرت مشروعات بحثية مبكرة مهمة منها ARPANET، اللي ساهمت في تطوير الشبكات المعتمدة على تبادل الحزم."
+        },
+        {
+          "type": "heading",
+          "text": "1.7.2 — Internetworking: 1972–1980"
+        },
+        {
+          "type": "paragraph",
+          "text": "مع ظهور شبكات متعددة، بقى فيه احتياج لطريقة تخلي الشبكات المختلفة تتواصل مع بعضها. من هنا تطورت أفكار Internetworking، وظهر العمل المؤثر لـVinton Cerf وRobert Kahn في تطوير أسس بروتوكولات الاتصال بين الشبكات."
+        },
+        {
+          "type": "heading",
+          "text": "1.7.3 — Network Growth: 1980–1990"
+        },
+        {
+          "type": "paragraph",
+          "text": "خلال الثمانينيات توسعت الشبكات الأكاديمية والبحثية، وأصبح TCP/IP جزءًا أساسيًا من بنية الإنترنت. ومن المحطات المهمة انتقال ARPANET رسميًا لاستخدام TCP/IP في 1 يناير 1983."
+        },
+        {
+          "type": "heading",
+          "text": "1.7.4 — Internet Explosion: The 1990s"
+        },
+        {
+          "type": "paragraph",
+          "text": "التسعينيات شهدت انتشار الـWorld Wide Web والمتصفحات، وبدأ الإنترنت يدخل حياة عدد أكبر من الناس والمؤسسات، مع توسع الخدمات التجارية والاتصال بشبكات الإنترنت."
+        },
+        {
+          "type": "heading",
+          "text": "1.7.5 — The New Millennium"
+        },
+        {
+          "type": "paragraph",
+          "text": "مع بداية الألفية الجديدة توسعت تقنيات Broadband والاتصال اللاسلكي، وزاد استخدام الأجهزة المحمولة والخدمات السحابية والفيديو والتطبيقات المعتمدة على الشبكات."
+        },
+        {
+          "type": "table",
+          "headers": ["Period", "Important Development"],
+          "rows": [
+            ["1960s–early 1970s", "Packet Switching research and early ARPANET development."],
+            ["1970s", "Internetworking ideas and early TCP/IP development."],
+            ["1980s", "TCP/IP adoption and expansion of academic networks."],
+            ["1990s", "Growth of the World Wide Web and commercial Internet."],
+            ["2000s onward", "Broadband, mobile networking, cloud services and connected devices."]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Chapter 1 — Final Summary"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Internet is a network of networks.",
+            "End Systems موجودة عند Network Edge.",
+            "Packet Switches بتنقل البيانات خلال Network Core.",
+            "Packet Switching وCircuit Switching طريقتان مختلفتان لتخصيص واستخدام موارد الشبكة.",
+            "Network Delay ليه أربعة مكونات أساسية.",
+            "Throughput بيتأثر بالـBottleneck ومشاركة الموارد.",
+            "Protocol Layers بتنظم وظائف الاتصال.",
+            "Encapsulation بتضيف معلومات كل طبقة للبيانات.",
+            "Network Security بيدرس التهديدات وطرق الحماية.",
+            "الإنترنت اتطور تدريجيًا نتيجة أبحاث وتقنيات متتابعة."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Chapter Review — Practice Questions"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "Explain the difference between an end system and a router.",
+            "Compare packet switching and circuit switching.",
+            "Explain store-and-forward transmission.",
+            "Calculate transmission delay for a packet of 20,000 bits over a 5 Mbps link.",
+            "Explain the four components of nodal delay.",
+            "Compare the five-layer Internet stack with the OSI model.",
+            "Describe the encapsulation process.",
+            "Explain the difference between packet sniffing and IP spoofing."
+          ]
+        },
+        {
+          "type": "note",
+          "title": "إجابات المسائل الأساسية",
+          "text": "السؤال الحسابي رقم 4: d_trans = L/R = 20,000 / 5,000,000 = 0.004 second = 4 ms. باقي الأسئلة يمكن مراجعة إجاباتها من شروحات الدروس السابقة."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which early network was important in the development of packet-switched networking?",
+          "options": [
+            "ARPANET",
+            "Bluetooth",
+            "Instagram",
+            "USB"
+          ],
+          "correctIndex": 0,
+          "explanation": "ARPANET من مشروعات الشبكات المبكرة المؤثرة في تطور الإنترنت."
+        },
+        {
+          "question": "ARPANET officially transitioned to TCP/IP on:",
+          "options": [
+            "January 1, 1983",
+            "January 1, 1999",
+            "December 31, 2005",
+            "January 1, 1960"
+          ],
+          "correctIndex": 0,
+          "explanation": "الانتقال الرسمي لبروتوكولات TCP/IP حصل في بداية يناير 1983."
+        },
+        {
+          "question": "The World Wide Web became widely influential during:",
+          "options": [
+            "The 1940s",
+            "The 1950s",
+            "The 1990s",
+            "The 1880s"
+          ],
+          "correctIndex": 2,
+          "explanation": "التسعينيات شهدت انتشار الويب والمتصفحات بصورة كبيرة."
+        },
+        {
+          "question": "Which statement about the Internet is correct?",
+          "options": [
+            "It was created in one day",
+            "It developed through several research and technology stages",
+            "It only supports web pages",
+            "It has no communication protocols"
+          ],
+          "correctIndex": 1,
+          "explanation": "الإنترنت نتيجة مراحل متعددة من البحث والتطوير والتوسع."
+        }
+      ]
+    }
+  }
+}

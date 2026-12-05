@@ -1,0 +1,349 @@
+
+/* TechAtlas — Curriculum UI */
+
+body[data-page="curriculum"] .learning-page.wrap {
+  width: min(1320px, 95%);
+}
+
+body[data-page="curriculum"] .curriculum-heading {
+  margin-bottom: 22px;
+}
+
+body[data-page="curriculum"] .curriculum-heading h2 {
+  margin-bottom: 7px;
+}
+
+body[data-page="curriculum"] .curriculum-heading p {
+  margin-bottom: 0;
+}
+
+body[data-page="curriculum"] .chapter-list {
+  gap: 14px;
+}
+
+body[data-page="curriculum"] .chapter {
+  overflow: hidden;
+  border-radius: 20px;
+}
+
+body[data-page="curriculum"] .chapter > summary.atlas-chapter-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 17px 23px;
+  list-style: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+body[data-page="curriculum"] .chapter > summary.atlas-chapter-summary::after {
+  content: none;
+}
+
+body[data-page="curriculum"] .chapter > summary.atlas-chapter-summary:hover {
+  background: var(--surface-secondary);
+}
+
+body[data-page="curriculum"] .chapter[open] > summary.atlas-chapter-summary {
+  border-bottom: 1px solid var(--border);
+}
+
+body[data-page="curriculum"] .atlas-chapter-heading {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  min-width: 0;
+  flex: 1;
+}
+
+body[data-page="curriculum"] .atlas-chapter-icon {
+  width: 49px;
+  height: 49px;
+  flex: 0 0 49px;
+  display: grid;
+  place-items: center;
+  border-radius: 15px;
+  background: var(--surface-secondary);
+  color: var(--primary);
+  font-size: 1.45rem;
+  font-weight: bold;
+}
+
+body[data-page="curriculum"] .atlas-chapter-info {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+  width: 100%;
+}
+
+body[data-page="curriculum"] .atlas-chapter-name {
+  color: var(--text);
+  font-size: 1.05rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+body[data-page="curriculum"] .atlas-chapter-caption {
+  color: var(--text-secondary);
+  font-size: 0.83rem;
+}
+
+body[data-page="curriculum"] .atlas-chapter-progress {
+  display: block;
+  width: min(260px, 100%);
+  height: 5px;
+  overflow: hidden;
+  border-radius: 100px;
+  background: var(--surface-secondary);
+  margin-top: 3px;
+}
+
+body[data-page="curriculum"] .atlas-chapter-progress-fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--primary);
+  transition: width 0.25s ease;
+}
+
+body[data-page="curriculum"] .atlas-chapter-chevron {
+  color: var(--primary);
+  font-size: 1.7rem;
+  line-height: 1;
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+body[data-page="curriculum"] .chapter[open] .atlas-chapter-chevron {
+  transform: rotate(180deg);
+}
+
+/* Lesson cards */
+
+body[data-page="curriculum"] .chapter .lesson-list {
+  display: grid;
+  gap: 6px;
+  padding: 12px 14px 15px;
+  border-top: 0;
+}
+
+body[data-page="curriculum"] .atlas-lesson-card {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-height: 72px;
+  min-width: 0;
+  padding: 11px 13px;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  background: transparent;
+  color: var(--text);
+  text-decoration: none;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+body[data-page="curriculum"] a.atlas-lesson-card:hover {
+  background: var(--surface-secondary);
+  border-color: var(--border);
+  transform: translateX(-2px);
+  text-decoration: none;
+}
+
+body[data-page="curriculum"] a.atlas-lesson-card:focus-visible {
+  outline: 3px solid var(--info);
+  outline-offset: 2px;
+}
+
+body[data-page="curriculum"] .atlas-lesson-icon {
+  width: 43px;
+  height: 43px;
+  flex: 0 0 43px;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  background: var(--surface-secondary);
+  color: var(--primary);
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+body[data-page="curriculum"] .atlas-lesson-copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+body[data-page="curriculum"] .atlas-lesson-name {
+  color: var(--text);
+  font-size: 0.96rem;
+  line-height: 1.5;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+body[data-page="curriculum"] .atlas-lesson-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+body[data-page="curriculum"] .atlas-lesson-number {
+  font-variant-numeric: tabular-nums;
+}
+
+body[data-page="curriculum"] .atlas-meta-dot {
+  opacity: 0.6;
+}
+
+body[data-page="curriculum"] .atlas-lesson-action {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--secondary-button-bg);
+  color: var(--secondary-button-text);
+  font-size: 0.83rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+body[data-page="curriculum"] .atlas-action-arrow {
+  font-size: 1.05rem;
+}
+
+/* Lesson states */
+
+body[data-page="curriculum"] .atlas-lesson-card.is-progress {
+  background: color-mix(
+    in srgb,
+    var(--primary) 6%,
+    var(--surface)
+  );
+}
+
+body[data-page="curriculum"] .is-progress .atlas-lesson-icon {
+  background: color-mix(
+    in srgb,
+    var(--primary) 17%,
+    var(--surface)
+  );
+}
+
+body[data-page="curriculum"] .is-completed .atlas-lesson-icon {
+  background: color-mix(
+    in srgb,
+    var(--success) 13%,
+    var(--surface)
+  );
+  color: var(--success);
+}
+
+body[data-page="curriculum"] .is-completed .atlas-lesson-action {
+  background: color-mix(
+    in srgb,
+    var(--success) 11%,
+    var(--surface)
+  );
+  color: var(--success);
+}
+
+body[data-page="curriculum"] .atlas-lesson-card.is-locked {
+  opacity: 0.65;
+}
+
+body[data-page="curriculum"] .is-locked .atlas-lesson-action {
+  background: transparent;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+/* Tablet */
+
+@media (max-width: 768px) {
+  body[data-page="curriculum"] .learning-page.wrap {
+    width: 94%;
+  }
+
+  body[data-page="curriculum"] .chapter > summary.atlas-chapter-summary {
+    padding: 15px;
+  }
+
+  body[data-page="curriculum"] .chapter .lesson-list {
+    padding: 9px;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 560px) {
+  body[data-page="curriculum"] .atlas-chapter-heading {
+    gap: 10px;
+  }
+
+  body[data-page="curriculum"] .atlas-chapter-icon {
+    width: 39px;
+    height: 39px;
+    flex-basis: 39px;
+    border-radius: 11px;
+    font-size: 1.2rem;
+  }
+
+  body[data-page="curriculum"] .atlas-chapter-name {
+    font-size: 0.94rem;
+  }
+
+  body[data-page="curriculum"] .atlas-lesson-card {
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr);
+    gap: 7px 10px;
+    padding: 11px;
+  }
+
+  body[data-page="curriculum"] .atlas-lesson-icon {
+    width: 40px;
+    height: 40px;
+    grid-column: 1;
+    grid-row: 1 / 3;
+    align-self: start;
+  }
+
+  body[data-page="curriculum"] .atlas-lesson-copy {
+    grid-column: 2;
+    min-width: 0;
+  }
+
+  body[data-page="curriculum"] .atlas-lesson-name {
+    font-size: 0.89rem;
+  }
+
+  body[data-page="curriculum"] .atlas-lesson-action {
+    grid-column: 2;
+    justify-self: start;
+    padding: 5px 9px;
+    font-size: 0.78rem;
+  }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  body[data-page="curriculum"] .atlas-lesson-card,
+  body[data-page="curriculum"] .atlas-chapter-chevron,
+  body[data-page="curriculum"] .atlas-chapter-progress-fill {
+    transition: none;
+    transform: none;
+  }
+}

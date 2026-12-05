@@ -1,0 +1,551 @@
+
+/* =========================================
+   TechAtlas — Global Styles
+   Founded by Mariam Said Hanafy
+   ========================================= */
+
+
+/* =========================================
+   1. LIGHT THEME
+   ========================================= */
+
+:root {
+  --background: #F0E9FA;
+  --surface: #FFFFFF;
+  --surface-secondary: #EAE4F7;
+
+  --primary: #6845C5;
+  --primary-hover: #5835B5;
+  --primary-contrast: #FFFFFF;
+
+  --text: #211B30;
+  --text-secondary: #625970;
+
+  --border: #DED5EC;
+
+  --shadow: 0 12px 34px rgba(57, 30, 120, 0.09);
+  --button-shadow: 0 6px 20px rgba(104, 69, 197, 0.20);
+
+  --secondary-button-bg: #EAE4F7;
+  --secondary-button-hover: #DED1F3;
+  --secondary-button-text: #5835B5;
+
+  --success: #26845F;
+  --error: #C64B62;
+  --info: #218B9C;
+
+  color-scheme: light;
+}
+
+
+/* =========================================
+   2. DARK THEME
+   ========================================= */
+
+html[data-theme="dark"] {
+  --background: #100D24;
+  --surface: #1B1729;
+  --surface-secondary: #302747;
+
+  --primary: #A78BFA;
+  --primary-hover: #C4B5FD;
+  --primary-contrast: #100D24;
+
+  --text: #F5F1FF;
+  --text-secondary: #C0B6D4;
+
+  --border: #403555;
+
+  --shadow: 0 12px 38px rgba(0, 0, 0, 0.23);
+  --button-shadow: 0 6px 24px rgba(167, 139, 250, 0.25);
+
+  --secondary-button-bg: #403258;
+  --secondary-button-hover: #59436F;
+  --secondary-button-text: #F5EFFF;
+
+  --success: #69C99B;
+  --error: #F08B9C;
+  --info: #42C9D9;
+
+  color-scheme: dark;
+}
+
+
+/* =========================================
+   3. GLOBAL RESET
+   ========================================= */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+
+  background: var(--background);
+  color: var(--text);
+
+  font-family: Tahoma, Arial, sans-serif;
+  line-height: 1.8;
+
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--info);
+  outline-offset: 3px;
+}
+
+img {
+  max-width: 100%;
+}
+
+::selection {
+  background: var(--primary);
+  color: var(--primary-contrast);
+}
+
+
+/* =========================================
+   4. LAYOUT
+   ========================================= */
+
+.wrap {
+  width: min(1100px, 92%);
+  margin-inline: auto;
+}
+
+main {
+  min-height: 55vh;
+}
+
+.section {
+  padding-block: 55px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(250px, 1fr)
+  );
+  gap: 20px;
+}
+
+
+/* =========================================
+   5. ACCESSIBILITY
+   ========================================= */
+
+.skip-link {
+  position: absolute;
+  top: -100px;
+  inset-inline-start: 12px;
+  z-index: 100;
+
+  padding: 10px 15px;
+
+  background: var(--surface);
+  color: var(--text);
+
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.skip-link:focus {
+  top: 8px;
+}
+
+
+/* =========================================
+   6. HEADER & NAVIGATION
+   ========================================= */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+
+  background: var(--surface);
+
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow);
+
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.navbar {
+  min-height: 76px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+
+/* =========================================
+   7. BRAND & LOGO
+   ========================================= */
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  color: var(--primary);
+
+  font-size: 1.2rem;
+  font-weight: bold;
+
+  flex-shrink: 0;
+}
+
+.brand img {
+  display: block;
+
+  width: 130px;
+  height: 65px;
+
+  object-fit: contain;
+}
+
+
+/* =========================================
+   8. NAVIGATION LINKS
+   ========================================= */
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.nav-links a {
+  font-weight: 600;
+
+  transition:
+    color 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--primary);
+}
+
+.nav-links a.active {
+  font-weight: 700;
+}
+
+
+/* =========================================
+   9. THEME TOGGLE
+   ========================================= */
+
+.theme-toggle {
+  width: 44px;
+  height: 44px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  border: 1px solid var(--border);
+  border-radius: 50%;
+
+  background: var(--surface-secondary);
+  color: var(--text);
+
+  font-size: 22px;
+
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.theme-toggle:hover {
+  background: var(--secondary-button-hover);
+  color: var(--primary);
+  transform: rotate(12deg);
+}
+
+
+/* =========================================
+   10. TYPOGRAPHY
+   ========================================= */
+
+h1,
+h2,
+h3 {
+  margin-top: 0;
+  line-height: 1.4;
+}
+
+h1 {
+  font-size: clamp(2rem, 4vw, 3rem);
+}
+
+h2 {
+  font-size: clamp(1.4rem, 2.5vw, 2rem);
+}
+
+p {
+  margin-top: 0;
+}
+
+.muted {
+  color: var(--text-secondary);
+}
+
+.eyebrow {
+  display: inline-block;
+
+  color: var(--primary);
+
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+
+/* =========================================
+   11. PRIMARY BUTTONS
+   ========================================= */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  padding: 12px 22px;
+
+  border: 1px solid transparent;
+  border-radius: 12px;
+
+  background: var(--primary);
+  color: var(--primary-contrast);
+
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s ease;
+}
+
+.btn:hover {
+  background: var(--primary-hover);
+  color: var(--primary-contrast);
+
+  transform: translateY(-2px);
+  box-shadow: var(--button-shadow);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+
+/* =========================================
+   12. SECONDARY BUTTONS
+   ========================================= */
+
+.btn.secondary {
+  background: var(--secondary-button-bg);
+  color: var(--secondary-button-text);
+
+  border-color: var(--border);
+}
+
+.btn.secondary:hover {
+  background: var(--secondary-button-hover);
+  color: var(--secondary-button-text);
+
+  border-color: var(--primary);
+
+  box-shadow: var(--button-shadow);
+}
+
+
+/* =========================================
+   13. DISABLED BUTTONS
+   ========================================= */
+
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: not-allowed;
+
+  transform: none;
+  box-shadow: none;
+}
+
+
+/* =========================================
+   14. PANELS & CARDS
+   ========================================= */
+
+.panel {
+  background: var(--surface);
+
+  border: 1px solid var(--border);
+  border-radius: 18px;
+
+  box-shadow: var(--shadow);
+
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.panel:hover {
+  border-color: var(--primary);
+}
+
+
+/* =========================================
+   15. TAGS
+   ========================================= */
+
+.tag {
+  display: inline-block;
+  width: fit-content;
+
+  padding: 4px 12px;
+
+  border-radius: 30px;
+
+  background: var(--surface-secondary);
+  color: var(--primary);
+
+  font-size: 0.85rem;
+}
+
+
+/* =========================================
+   16. NOTICES
+   ========================================= */
+
+.notice {
+  padding: 15px;
+
+  background: var(--surface-secondary);
+  color: var(--text);
+
+  border-inline-start: 4px solid var(--info);
+  border-radius: 10px;
+}
+
+.notice.error {
+  border-inline-start-color: var(--error);
+}
+
+
+/* =========================================
+   17. COMMON FORM ELEMENTS
+   ========================================= */
+
+input,
+select,
+textarea {
+  color: var(--text);
+  background: var(--surface);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--text-secondary);
+  opacity: 0.85;
+}
+
+
+/* =========================================
+   18. FOOTER
+   ========================================= */
+
+.site-footer {
+  margin-top: 60px;
+  padding: 32px 0;
+
+  background: var(--surface);
+  color: var(--text);
+
+  border-top: 1px solid var(--border);
+
+  text-align: center;
+
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.site-footer strong {
+  color: var(--primary);
+  font-size: 1.25rem;
+}
+
+.site-footer p {
+  margin: 8px 0;
+}
+
+.site-footer small {
+  color: var(--text-secondary);
+}
+
+
+/* =========================================
+   19. REDUCED MOTION
+   ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

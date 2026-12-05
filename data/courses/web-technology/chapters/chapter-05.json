@@ -1,0 +1,1708 @@
+
+{
+  "id": "chapter-05",
+  "title": "JavaScript Fundamentals",
+  "lessons": {
+    "js-introduction": {
+      "title": "5.1 — JavaScript: خلي الصفحة تتفاعل",
+      "introduction": "تخيل إن عندك موقع كورسات. المستخدم ضغط زرار، فظهرت رسالة، أو كتب اسم مادة، فنتائج البحث اتغيرت فورًا. إزاي الصفحة عرفت تتصرف؟ هنا بييجي دور JavaScript.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "HTML وCSS وJavaScript"
+        },
+        {
+          "type": "table",
+          "headers": ["Technology", "دورها"],
+          "rows": [
+            ["HTML", "بناء المحتوى وهيكل الصفحة."],
+            ["CSS", "ألوان الصفحة وتنسيقها وتوزيع العناصر."],
+            ["JavaScript", "تنفيذ المنطق والتفاعل مع المستخدم."]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "JavaScript بتعمل إيه؟"
+        },
+        {
+          "type": "list",
+          "items": [
+            "تستجيب لضغط الأزرار وإدخال البيانات.",
+            "تغيّر عناصر الصفحة باستخدام DOM.",
+            "تتحقق من مدخلات المستخدم.",
+            "تنفذ حسابات وتتعامل مع Arrays وObjects.",
+            "تتواصل مع خدمات الويب عند الحاجة.",
+            "تقدر تشتغل خارج المتصفح في بيئات زي Node.js."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "أول سطر JavaScript"
+        },
+        {
+          "type": "code",
+          "code": "console.log('Hello, TechAtlas!');"
+        },
+        {
+          "type": "paragraph",
+          "text": "console.log بتطبع رسالة في Console الخاصة بأدوات المطور، مش داخل الصفحة نفسها."
+        },
+        {
+          "type": "heading",
+          "text": "جرب بنفسك"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "افتح صفحة تجريبية من مشروعك.",
+            "اضغط F12 وافتح Console.",
+            "اكتب console.log('Hello!') واضغط Enter.",
+            "جرب 10 + 5 وشوف الناتج.",
+            "جرب typeof 42 وشوف نوع القيمة."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "JavaScript مش Java"
+        },
+        {
+          "type": "paragraph",
+          "text": "JavaScript وJava لغتين مختلفتين رغم تشابه أسمائهم. JavaScript ظهرت سنة 1995، واتطورت جدًا من وقتها. المعيار الأساسي للغة اسمه ECMAScript."
+        },
+        {
+          "type": "note",
+          "title": "قبل ما تبدأ",
+          "text": "JavaScript لغة برمجة حقيقية. مش بس لغة لتحريك أزرار HTML؛ فيها Variables وFunctions وObjects وControl Flow، وهنستخدمهم دلوقتي."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "أنهي تقنية مسؤولة عن إضافة منطق وتفاعل للصفحة؟",
+          "options": ["HTML", "CSS", "JavaScript", "PNG"],
+          "correctIndex": 2,
+          "explanation": "JavaScript بتنفذ سلوك الصفحة والمنطق البرمجي."
+        },
+        {
+          "question": "console.log بتعرض الناتج فين؟",
+          "options": ["في Console", "في عنوان الصفحة", "في ملف CSS", "في شريط العنوان"],
+          "correctIndex": 0,
+          "explanation": "console.log بتطبع داخل Developer Console."
+        },
+        {
+          "question": "هل JavaScript هي نفسها Java؟",
+          "options": ["أيوه", "لأ، لغتين مختلفتين", "JavaScript نوع CSS", "JavaScript برنامج صور"],
+          "correctIndex": 1,
+          "explanation": "اللغتين مختلفتين رغم تشابه الأسماء."
+        }
+      ]
+    },
+    "js-in-html": {
+      "title": "5.2 — Add JavaScript to Your Website",
+      "introduction": "كتبت كود JavaScript، بس هتشغله إزاي جوه صفحة HTML؟ فيه أكثر من طريقة، وهنجرب الأسهل والأفضل لتنظيم المشروع.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "JavaScript داخل HTML"
+        },
+        {
+          "type": "code",
+          "code": "<!DOCTYPE html>\n<html lang=\"ar\" dir=\"rtl\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>JavaScript Demo</title>\n</head>\n<body>\n  <h1>أول تجربة</h1>\n\n  <script>\n    console.log('JavaScript is running!');\n  </script>\n</body>\n</html>"
+        },
+        {
+          "type": "paragraph",
+          "text": "عنصر script بيخلّي المتصفح تنفذ JavaScript. في المثال ده الكود مكتوب داخل ملف HTML نفسه."
+        },
+        {
+          "type": "heading",
+          "text": "External JavaScript"
+        },
+        {
+          "type": "code",
+          "code": "js-lab/\n  index.html\n  app.js"
+        },
+        {
+          "type": "heading",
+          "text": "index.html"
+        },
+        {
+          "type": "code",
+          "code": "<!DOCTYPE html>\n<html lang=\"ar\" dir=\"rtl\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>My App</title>\n  <script src=\"app.js\" defer></script>\n</head>\n<body>\n  <h1 id=\"title\">Hello!</h1>\n</body>\n</html>"
+        },
+        {
+          "type": "heading",
+          "text": "app.js"
+        },
+        {
+          "type": "code",
+          "code": "const title = document.getElementById('title');\ntitle.textContent = 'Welcome to TechAtlas!';"
+        },
+        {
+          "type": "heading",
+          "text": "ليه defer مهمة؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "في Classic External Scripts، defer بتخلي المتصفح تحمل ملف JavaScript وتنفذه بعد تحليل HTML، وقبل DOMContentLoaded. كده عنصر title بيكون اتبنى قبل ما الكود يحاول يوصله."
+        },
+        {
+          "type": "heading",
+          "text": "المسار مهم"
+        },
+        {
+          "type": "paragraph",
+          "text": "src بتحدد مكان ملف JavaScript بالنسبة إلى صفحة HTML أو Base URL. لو كتبت app.js وهو موجود داخل فولدر js، لازم تعدّل المسار إلى js/app.js."
+        },
+        {
+          "type": "note",
+          "title": "أسلوب مناسب للمشاريع",
+          "text": "يفضل تحفظ JavaScript في ملفات .js منفصلة وتربطها باستخدام script وsrc. ومتستخدمش document.write كطريقة أساسية لبناء الصفحة؛ DOM APIs أنسب للتعديلات الحديثة."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "أنهي HTML Element بتستخدم لإضافة JavaScript؟",
+          "options": ["<style>", "<script>", "<link>", "<meta>"],
+          "correctIndex": 1,
+          "explanation": "script هي العنصر المستخدم لتشغيل JavaScript."
+        },
+        {
+          "question": "أنهي Attribute بتحدد ملف JavaScript خارجي؟",
+          "options": ["href", "alt", "src", "type فقط"],
+          "correctIndex": 2,
+          "explanation": "src بتحدد عنوان الملف."
+        },
+        {
+          "question": "ليه بنستخدم defer مع External Classic Script؟",
+          "options": ["لتغيير الألوان", "لتأجيل التنفيذ حتى اكتمال تحليل HTML", "لحذف الـDOM", "لتشغيل Python"],
+          "correctIndex": 1,
+          "explanation": "defer بتؤجل التنفيذ لحد ما HTML تتعملها Parsing."
+        }
+      ]
+    },
+    "js-variables": {
+      "title": "5.3 — Variables: let, const and var",
+      "introduction": "عايز تحفظ اسم الطالب، وعدد الدروس اللي خلصها، وهل نجح في اختبار؟ هنا هتحتاج Variables.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Variable يعني إيه؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "Variable هي اسم بنستخدمه للوصول إلى قيمة في البرنامج. ممكن تكون اسم أو رقم أو Boolean أو Object."
+        },
+        {
+          "type": "code",
+          "code": "let studentName = 'Mona';\nlet completedLessons = 3;\nlet passedQuiz = true;\n\nconsole.log(studentName);\nconsole.log(completedLessons);"
+        },
+        {
+          "type": "heading",
+          "text": "let"
+        },
+        {
+          "type": "code",
+          "code": "let score = 20;\nscore = 35;\n\nconsole.log(score); // 35"
+        },
+        {
+          "type": "paragraph",
+          "text": "let مناسبة لقيمة محتاج تغيّرها أثناء التشغيل."
+        },
+        {
+          "type": "heading",
+          "text": "const"
+        },
+        {
+          "type": "code",
+          "code": "const courseName = 'Web Technology';\n\nconsole.log(courseName);"
+        },
+        {
+          "type": "paragraph",
+          "text": "const بتمنع إعادة تعيين المتغير لقيمة جديدة. لكنها مش معناها إن Object محفوظة فيها ممنوع تغيير خصائصها."
+        },
+        {
+          "type": "heading",
+          "text": "var"
+        },
+        {
+          "type": "code",
+          "code": "var oldStyle = 'Hello';\n\nif (true) {\n  var message = 'Inside block';\n}\n\nconsole.log(message);"
+        },
+        {
+          "type": "paragraph",
+          "text": "var طريقة قديمة لكنها ما زالت مدعومة. مهمة تعرفها لأنك هتقابلها في أكواد كثيرة. الفرق الأساسي إن var ليها Function Scope، مش Block Scope زي let وconst."
+        },
+        {
+          "type": "heading",
+          "text": "Block Scope"
+        },
+        {
+          "type": "code",
+          "code": "if (true) {\n  let result = 100;\n  console.log(result); // 100\n}\n\n// console.log(result); // ReferenceError"
+        },
+        {
+          "type": "heading",
+          "text": "Global vs Local"
+        },
+        {
+          "type": "code",
+          "code": "const website = 'TechAtlas';\n\nfunction showCourse() {\n  const course = 'JavaScript';\n  console.log(website);\n  console.log(course);\n}\n\nshowCourse();"
+        },
+        {
+          "type": "paragraph",
+          "text": "website موجودة في النطاق الخارجي للدالة، فالدالة تقدر توصل لها. أما course فمعرّفة داخل الدالة ومش متاحة من خارجها."
+        },
+        {
+          "type": "table",
+          "headers": ["Keyword", "إعادة التعيين", "Scope"],
+          "rows": [
+            ["let", "ممكن", "Block"],
+            ["const", "مش ممكن", "Block"],
+            ["var", "ممكن", "Function أو Global"]
+          ]
+        },
+        {
+          "type": "note",
+          "title": "قاعدة عملية",
+          "text": "ابدأ بـconst، ولو محتاج تعيد تعيين القيمة استخدم let. واتعلم var عشان تفهم الأكواد الأقدم وتفرق بين أنواع الـScope."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "أنهي Keyword مناسبة لقيمة هتتغير؟",
+          "options": ["const", "let", "class", "return"],
+          "correctIndex": 1,
+          "explanation": "let بتسمح بإعادة تعيين القيمة."
+        },
+        {
+          "question": "هل var عندها Block Scope زي let؟",
+          "options": ["أيوه", "لأ", "بس داخل CSS", "بس في HTML"],
+          "correctIndex": 1,
+          "explanation": "var عندها Function Scope، وده مختلف عن let."
+        },
+        {
+          "question": "const بتمنع إيه؟",
+          "options": ["قراءة القيمة", "استخدام Objects", "إعادة تعيين المتغير", "استدعاء Functions"],
+          "correctIndex": 2,
+          "explanation": "const بتمنع Reassignment، لكنها مش بتجمّد Object تلقائيًا."
+        }
+      ]
+    },
+    "js-data-types": {
+      "title": "5.4 — JavaScript Data Types",
+      "introduction": "القيمة 25 مش زي النص '25'، حتى لو شكلهم شبه بعض. لو خلطت بينهم، النتائج ممكن تفاجئك. تعال نفهم أنواع البيانات.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "أهم الأنواع"
+        },
+        {
+          "type": "code",
+          "code": "const age = 20;\nconst name = 'Salma';\nconst active = true;\nconst empty = null;\nlet result;\n\nconsole.log(typeof age);     // number\nconsole.log(typeof name);    // string\nconsole.log(typeof active);  // boolean\nconsole.log(typeof result);  // undefined"
+        },
+        {
+          "type": "table",
+          "headers": ["Type", "مثال"],
+          "rows": [
+            ["number", "42 أو 3.14"],
+            ["string", "'Hello'"],
+            ["boolean", "true أو false"],
+            ["undefined", "متغير معرّف من غير قيمة"],
+            ["null", "قيمة تعبّر عن غياب متعمد للبيانات"],
+            ["bigint", "123n"],
+            ["symbol", "Symbol('id')"],
+            ["object", "Objects وArrays وغيرها"]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "typeof"
+        },
+        {
+          "type": "code",
+          "code": "console.log(typeof 10);       // number\nconsole.log(typeof '10');     // string\nconsole.log(typeof false);    // boolean\nconsole.log(typeof [1, 2]);   // object\nconsole.log(typeof null);     // object"
+        },
+        {
+          "type": "paragraph",
+          "text": "الناتج typeof null === 'object' تصرف تاريخي في JavaScript. مش معناه إن null Object تقدر تقرأ منها Properties."
+        },
+        {
+          "type": "heading",
+          "text": "JavaScript Dynamically Typed"
+        },
+        {
+          "type": "code",
+          "code": "let answer = 42;\nanswer = 'The answer is forty-two';\n\nconsole.log(typeof answer); // string"
+        },
+        {
+          "type": "paragraph",
+          "text": "المتغير يقدر يشير لقيم من أنواع مختلفة أثناء تشغيل البرنامج. نوع القيمة بيتحدد وقت التشغيل."
+        },
+        {
+          "type": "note",
+          "title": "جرب بنفسك",
+          "text": "اكتب 5 قيم مختلفة في Console واستخدم typeof مع كل واحدة. متنساش تجرب typeof null وtypeof [] وتشوف الفرق بين نوع القيمة وطبيعتها."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "typeof '25' نتيجتها إيه؟",
+          "options": ["number", "string", "boolean", "undefined"],
+          "correctIndex": 1,
+          "explanation": "القيمة بين علامات التنصيص String."
+        },
+        {
+          "question": "typeof true بتساوي إيه؟",
+          "options": ["boolean", "number", "object", "string"],
+          "correctIndex": 0,
+          "explanation": "true قيمة Boolean."
+        },
+        {
+          "question": "typeof null بترجع إيه في JavaScript؟",
+          "options": ["null", "undefined", "object", "number"],
+          "correctIndex": 2,
+          "explanation": "ده سلوك تاريخي معروف في JavaScript."
+        }
+      ]
+    },
+    "js-type-conversion": {
+      "title": "5.5 — Type Conversion and Truthy/Falsy",
+      "introduction": "إيه رأيك في دي: '37' + 7 بتطلع '377'، لكن '37' - 7 بتطلع 30! هل JavaScript بتخرف؟ لأ، فيه قواعد اسمها Type Conversion.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "شوف الفرق"
+        },
+        {
+          "type": "code",
+          "code": "console.log('37' + 7); // '377'\nconsole.log('37' - 7); // 30"
+        },
+        {
+          "type": "paragraph",
+          "text": "علامة + ممكن تستخدم لجمع الأرقام أو دمج Strings. لما واحد من الطرفين String في المثال الأول، حصل Concatenation. أما - فعملية حسابية وJavaScript حاولت تحويل النص إلى Number."
+        },
+        {
+          "type": "heading",
+          "text": "تحويل واضح بدل التخمين"
+        },
+        {
+          "type": "code",
+          "code": "const text = '37';\nconst number = Number(text);\n\nconsole.log(number + 7); // 44\nconsole.log(String(42)); // '42'"
+        },
+        {
+          "type": "heading",
+          "text": "Truthy and Falsy"
+        },
+        {
+          "type": "paragraph",
+          "text": "في Conditions، JavaScript بتقدر تفسّر قيمًا كثيرة كأنها true أو false. ده اسمه Truthiness."
+        },
+        {
+          "type": "table",
+          "headers": ["Falsy", "Truthy"],
+          "rows": [
+            ["false", "true"],
+            ["0 و -0", "الأرقام غير الصفرية"],
+            ["'' نص فاضي", "'Hello'"],
+            ["null", "[] مصفوفة حتى لو فاضية"],
+            ["undefined", "{} Object حتى لو فاضية"],
+            ["NaN", "'0' نص غير فارغ"]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "جرب Boolean"
+        },
+        {
+          "type": "code",
+          "code": "console.log(Boolean(0));       // false\nconsole.log(Boolean(''));      // false\nconsole.log(Boolean('0'));     // true\nconsole.log(Boolean([]));      // true\nconsole.log(Boolean(null));    // false"
+        },
+        {
+          "type": "heading",
+          "text": "parseInt وparseFloat"
+        },
+        {
+          "type": "code",
+          "code": "console.log(parseInt('24px', 10));  // 24\nconsole.log(parseFloat('3.5kg'));  // 3.5\nconsole.log(Number('24px'));       // NaN"
+        },
+        {
+          "type": "note",
+          "title": "خطأ شائع في Forms",
+          "text": "قيمة input.value بتكون String حتى لو الحقل type=number. لو محتاج تعمل عمليات حسابية، حوّل القيمة بشكل واضح وتأكد إنها صالحة."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "ناتج '5' + 2 إيه؟",
+          "options": ["7", "'52'", "NaN", "undefined"],
+          "correctIndex": 1,
+          "explanation": "علامة + هنا بتدمج String ورقم بعد تحويل الرقم لنص."
+        },
+        {
+          "question": "Boolean([]) نتيجتها إيه؟",
+          "options": ["false", "null", "true", "undefined"],
+          "correctIndex": 2,
+          "explanation": "الـArray الفاضية Object، والـObjects Truthy."
+        },
+        {
+          "question": "أنهي دالة بتحوّل String رقمية إلى Number؟",
+          "options": ["Number()", "String()", "Boolean()", "console.log()"],
+          "correctIndex": 0,
+          "explanation": "Number() بتحاول تحويل القيمة إلى رقم."
+        }
+      ]
+    },
+    "js-operators-control": {
+      "title": "5.6 — Operators, Conditions and Loops",
+      "introduction": "عايز الموقع يقول للطالب نجح ولا محتاج يعيد الاختبار؟ أو يكرر طباعة أسماء 10 كورسات من غير ما تكتب نفس السطر 10 مرات؟ هنا هتستخدم Operators وConditions وLoops.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Arithmetic Operators"
+        },
+        {
+          "type": "code",
+          "code": "console.log(10 + 3); // 13\nconsole.log(10 - 3); // 7\nconsole.log(10 * 3); // 30\nconsole.log(10 / 2); // 5\nconsole.log(10 % 3); // 1"
+        },
+        {
+          "type": "heading",
+          "text": "Comparison"
+        },
+        {
+          "type": "code",
+          "code": "console.log(5 > 3);      // true\nconsole.log(5 === '5');  // false\nconsole.log(5 == '5');   // true\nconsole.log(5 !== '5');  // true"
+        },
+        {
+          "type": "paragraph",
+          "text": "=== بتقارن من غير Type Coercion بالطريقة اللي == ممكن تعملها. عشان كده === و!== غالبًا أوضح في التطبيقات."
+        },
+        {
+          "type": "heading",
+          "text": "Logical Operators"
+        },
+        {
+          "type": "code",
+          "code": "const loggedIn = true;\nconst completed = false;\n\nconsole.log(loggedIn && completed); // false\nconsole.log(loggedIn || completed); // true\nconsole.log(!loggedIn);             // false"
+        },
+        {
+          "type": "heading",
+          "text": "if / else"
+        },
+        {
+          "type": "code",
+          "code": "const score = 72;\n\nif (score >= 50) {\n  console.log('Passed');\n} else {\n  console.log('Try again');\n}"
+        },
+        {
+          "type": "paragraph",
+          "text": "هنا 50 درجة مجرد معيار افتراضي للتجربة، مش نظام درجات رسمي."
+        },
+        {
+          "type": "heading",
+          "text": "switch"
+        },
+        {
+          "type": "code",
+          "code": "const level = 'beginner';\n\nswitch (level) {\n  case 'beginner':\n    console.log('Start with HTML');\n    break;\n  case 'intermediate':\n    console.log('Practice JavaScript');\n    break;\n  default:\n    console.log('Choose a level');\n}"
+        },
+        {
+          "type": "heading",
+          "text": "for Loop"
+        },
+        {
+          "type": "code",
+          "code": "for (let i = 1; i <= 5; i++) {\n  console.log('Lesson', i);\n}"
+        },
+        {
+          "type": "heading",
+          "text": "while Loop"
+        },
+        {
+          "type": "code",
+          "code": "let attempts = 0;\n\nwhile (attempts < 3) {\n  attempts++;\n  console.log('Attempt:', attempts);\n}"
+        },
+        {
+          "type": "note",
+          "title": "تحدي سريع",
+          "text": "اكتب Loop من 1 إلى 10 تطبع Even للأرقام الزوجية وOdd للفردية. استخدم % وif."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "ناتج 10 % 3 إيه؟",
+          "options": ["3", "1", "0", "10"],
+          "correctIndex": 1,
+          "explanation": "% بترجع باقي القسمة."
+        },
+        {
+          "question": "أنهي Operator بتقارن من غير التحويلات الضمنية اللي بتعملها ==؟",
+          "options": ["=", "==", "===", "!="],
+          "correctIndex": 2,
+          "explanation": "=== هي Strict Equality."
+        },
+        {
+          "question": "أنهي Loop مناسبة لما عارف عدد التكرارات؟",
+          "options": ["for", "try", "const", "return"],
+          "correctIndex": 0,
+          "explanation": "for مناسبة للتكرار باستخدام عداد محدد."
+        }
+      ]
+    },
+    "js-dialogs": {
+      "title": "5.7 — alert, confirm and prompt",
+      "introduction": "محتاج تعرض رسالة، أو تسأل المستخدم عن موافقته، أو تطلب منه يكتب اسمه؟ JavaScript فيها Dialogs جاهزة للتجارب السريعة.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "alert"
+        },
+        {
+          "type": "code",
+          "code": "alert('أهلًا في TechAtlas!');"
+        },
+        {
+          "type": "paragraph",
+          "text": "alert بتعرض رسالة في نافذة حوار. ملهاش قيمة إدخال ترجعها للمستخدم."
+        },
+        {
+          "type": "heading",
+          "text": "confirm"
+        },
+        {
+          "type": "code",
+          "code": "const answer = confirm('متأكد إنك عايز تمسح المهمة؟');\n\nconsole.log(answer);"
+        },
+        {
+          "type": "paragraph",
+          "text": "confirm بترجع true للموافقة وfalse للإلغاء في المتصفحات اللي بتعرض الحوار بالشكل المعتاد."
+        },
+        {
+          "type": "heading",
+          "text": "prompt"
+        },
+        {
+          "type": "code",
+          "code": "const name = prompt('اسمك إيه؟', 'طالب');\n\nif (name !== null) {\n  console.log('Welcome, ' + name);\n}"
+        },
+        {
+          "type": "paragraph",
+          "text": "prompt بتطلب إدخال نص وترجعه String، وممكن ترجع null لو المستخدم ألغى العملية."
+        },
+        {
+          "type": "heading",
+          "text": "مقارنة"
+        },
+        {
+          "type": "table",
+          "headers": ["Function", "بتعمل إيه؟", "النتيجة"],
+          "rows": [
+            ["alert", "عرض رسالة", "undefined"],
+            ["confirm", "طلب موافقة", "Boolean"],
+            ["prompt", "طلب نص", "String أو null"]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "هل دي أفضل واجهة للمستخدم؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "الـDialogs دي مفيدة للتعلم والتجارب، لكنها ممكن تقطع تجربة المستخدم. في التطبيقات الحقيقية، Form أو Dialog مصممة داخل الصفحة بتديك تحكم أكبر."
+        },
+        {
+          "type": "note",
+          "title": "تجربة",
+          "text": "اكتب كود يستخدم prompt لطلب اسم، وبعدها confirm للسؤال عن عرض رسالة ترحيب. اتأكد إنك بتتعامل مع حالة الإلغاء."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "أنهي Function بتطلب نصًا من المستخدم؟",
+          "options": ["alert", "confirm", "prompt", "console.log"],
+          "correctIndex": 2,
+          "explanation": "prompt بتطلب إدخال نص."
+        },
+        {
+          "question": "confirm بترجع إيه عادة؟",
+          "options": ["Number", "Boolean", "Array", "Date"],
+          "correctIndex": 1,
+          "explanation": "بترجع true أو false."
+        },
+        {
+          "question": "لو المستخدم ألغى prompt، ممكن ترجع إيه؟",
+          "options": ["null", "true دائمًا", "0 دائمًا", "[]"],
+          "correctIndex": 0,
+          "explanation": "prompt ممكن ترجع null عند الإلغاء."
+        }
+      ]
+    },
+    "js-arrays": {
+      "title": "5.8 — Arrays and Loops",
+      "introduction": "عندك 100 مادة دراسية. هل هتعمل 100 Variable عشان تحفظ أسمائهم؟ طبعًا لأ. Array بتخليك تجمع القيم في مكان واحد.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "أول Array"
+        },
+        {
+          "type": "code",
+          "code": "const courses = ['HTML', 'CSS', 'JavaScript'];\n\nconsole.log(courses[0]); // HTML\nconsole.log(courses[1]); // CSS\nconsole.log(courses.length); // 3"
+        },
+        {
+          "type": "paragraph",
+          "text": "Array Index بيبدأ من صفر. أول عنصر مكانه 0، والتاني 1، وهكذا."
+        },
+        {
+          "type": "heading",
+          "text": "إضافة وحذف"
+        },
+        {
+          "type": "code",
+          "code": "const courses = ['HTML', 'CSS'];\n\ncourses.push('JavaScript');\nconsole.log(courses); // ['HTML', 'CSS', 'JavaScript']\n\ncourses.pop();\nconsole.log(courses); // ['HTML', 'CSS']"
+        },
+        {
+          "type": "heading",
+          "text": "Loop على Array"
+        },
+        {
+          "type": "code",
+          "code": "const courses = ['HTML', 'CSS', 'JavaScript'];\n\nfor (let i = 0; i < courses.length; i++) {\n  console.log(courses[i]);\n}"
+        },
+        {
+          "type": "heading",
+          "text": "for...of"
+        },
+        {
+          "type": "code",
+          "code": "for (const course of courses) {\n  console.log(course);\n}"
+        },
+        {
+          "type": "heading",
+          "text": "for...in مختلفة"
+        },
+        {
+          "type": "code",
+          "code": "for (const index in courses) {\n  console.log(index, courses[index]);\n}"
+        },
+        {
+          "type": "paragraph",
+          "text": "for...in بتمر على أسماء الـEnumerable Properties، والـArrays غالبًا نستخدم معاها for...of أو for أو forEach حسب المطلوب."
+        },
+        {
+          "type": "heading",
+          "text": "مشكلة Extra Commas"
+        },
+        {
+          "type": "code",
+          "code": "const values = ['HTML', , 'CSS'];\n\nconsole.log(values.length); // 3\nconsole.log(1 in values);    // false"
+        },
+        {
+          "type": "paragraph",
+          "text": "الفاصلة الزائدة هنا عملت Empty Slot أو Hole، مش عنصرًا قيمته undefined بشكل صريح. الأفضل تتجنب النوع ده من المصفوفات."
+        },
+        {
+          "type": "note",
+          "title": "تحدي",
+          "text": "اعمل Array فيها درجات 5 طلاب. استخدم for...of لحساب مجموع الدرجات، وبعدها اقسم الناتج على عدد العناصر لحساب المتوسط."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "أول Index في Array كام؟",
+          "options": ["1", "-1", "0", "10"],
+          "correctIndex": 2,
+          "explanation": "Array Indexes بتبدأ من صفر."
+        },
+        {
+          "question": "أنهي Method بتضيف عنصرًا في نهاية Array؟",
+          "options": ["push()", "pop()", "shift()", "slice()"],
+          "correctIndex": 0,
+          "explanation": "push بتضيف عناصر في نهاية Array."
+        },
+        {
+          "question": "for...of على Array بتديك إيه عادة؟",
+          "options": ["أسماء Properties", "قيم العناصر", "اسم المتغير", "نوع السيرفر"],
+          "correctIndex": 1,
+          "explanation": "for...of بتكرر القيم الموجودة في Iterable."
+        }
+      ]
+    },
+    "js-strings": {
+      "title": "5.9 — Working with Strings",
+      "introduction": "مستخدم كتب اسمه بمسافات زيادة، أو عايز تعمل بحث عن كلمة داخل عنوان كورس. بدل التعامل مع النص كله يدويًا، Strings فيها Methods جاهزة.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "String"
+        },
+        {
+          "type": "code",
+          "code": "const course = 'JavaScript Basics';\n\nconsole.log(course.length);\nconsole.log(course.toUpperCase());\nconsole.log(course.toLowerCase());"
+        },
+        {
+          "type": "heading",
+          "text": "trim"
+        },
+        {
+          "type": "code",
+          "code": "const name = '  Mona  ';\n\nconsole.log(name.trim()); // 'Mona'"
+        },
+        {
+          "type": "heading",
+          "text": "includes وindexOf"
+        },
+        {
+          "type": "code",
+          "code": "const title = 'Learn JavaScript';\n\nconsole.log(title.includes('Java')); // true\nconsole.log(title.indexOf('Script')); // 10"
+        },
+        {
+          "type": "paragraph",
+          "text": "includes بترجع Boolean، أما indexOf بترجع موقع أول ظهور للنص أو -1 لو مش موجود."
+        },
+        {
+          "type": "heading",
+          "text": "slice وreplace وsplit"
+        },
+        {
+          "type": "code",
+          "code": "const word = 'JavaScript';\nconsole.log(word.slice(0, 4)); // Java\n\nconst text = 'Hello Student';\nconsole.log(text.replace('Student', 'Mona'));\n\nconst topics = 'HTML,CSS,JS';\nconsole.log(topics.split(','));"
+        },
+        {
+          "type": "heading",
+          "text": "Template Literals"
+        },
+        {
+          "type": "code",
+          "code": "const name = 'Mona';\nconst score = 90;\n\nconst message = `Welcome ${name}, your score is ${score}`;\nconsole.log(message);"
+        },
+        {
+          "type": "paragraph",
+          "text": "Template Literals بتتكتب باستخدام Backticks وبتسمح بإدخال Expressions داخل ${...}."
+        },
+        {
+          "type": "heading",
+          "text": "بحث بسيط"
+        },
+        {
+          "type": "code",
+          "code": "const courses = ['HTML', 'CSS', 'JavaScript'];\nconst keyword = 'script';\n\nconst matches = courses.filter(course =>\n  course.toLowerCase().includes(keyword.toLowerCase())\n);\n\nconsole.log(matches); // ['JavaScript']"
+        },
+        {
+          "type": "note",
+          "title": "ملاحظة",
+          "text": "فيه String Methods قديمة بتنشئ HTML شكلي، لكن الأفضل تستخدم CSS للتنسيق وDOM APIs لإنشاء عناصر الصفحة."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "أنهي Method بتشيل المسافات من أول وآخر String؟",
+          "options": ["split", "trim", "slice", "replace"],
+          "correctIndex": 1,
+          "explanation": "trim بتزيل Whitespace من الطرفين."
+        },
+        {
+          "question": "indexOf بترجع إيه لو النص مش موجود؟",
+          "options": ["0", "null", "-1", "true"],
+          "correctIndex": 2,
+          "explanation": "indexOf بترجع -1 لو مفيش تطابق."
+        },
+        {
+          "question": "أنهي صيغة بتسمح بـ${name} داخل String؟",
+          "options": ["Template Literal", "HTML Comment", "CSS Rule", "Array Index"],
+          "correctIndex": 0,
+          "explanation": "Template Literals بتدعم Interpolation."
+        }
+      ]
+    },
+    "js-functions": {
+      "title": "5.10 — Functions, Parameters and Return",
+      "introduction": "كل مرة محتاج تحسب متوسط درجات، هتكتب نفس معادلة الجمع والقسمة؟ الأفضل تعمل Function واحدة وتناديها كل ما تحتاج.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Function Declaration"
+        },
+        {
+          "type": "code",
+          "code": "function greet(name) {\n  return 'Hello, ' + name;\n}\n\nconsole.log(greet('Mona'));"
+        },
+        {
+          "type": "paragraph",
+          "text": "name هنا Parameter بتستقبل قيمة لما تنادي الدالة. والقيمة 'Mona' اسمها Argument. return بتحدد القيمة اللي الدالة ترجعها."
+        },
+        {
+          "type": "heading",
+          "text": "Function بتحسب متوسط"
+        },
+        {
+          "type": "code",
+          "code": "function average(a, b, c) {\n  return (a + b + c) / 3;\n}\n\nconst result = average(80, 90, 100);\nconsole.log(result); // 90"
+        },
+        {
+          "type": "heading",
+          "text": "من غير return"
+        },
+        {
+          "type": "code",
+          "code": "function sayHello() {\n  console.log('Hello!');\n}\n\nconst result = sayHello();\nconsole.log(result); // undefined"
+        },
+        {
+          "type": "paragraph",
+          "text": "لو Function خلصت من غير ما ترجع قيمة صريحة، الناتج الافتراضي بيكون undefined."
+        },
+        {
+          "type": "heading",
+          "text": "Recursive Function"
+        },
+        {
+          "type": "code",
+          "code": "function factorial(n) {\n  if (n === 0 || n === 1) {\n    return 1;\n  }\n\n  return n * factorial(n - 1);\n}\n\nconsole.log(factorial(4)); // 24"
+        },
+        {
+          "type": "paragraph",
+          "text": "Recursion معناها Function بتنادي نفسها. لازم يكون فيه Base Case توقف التكرار؛ وفي المثال ده بنفترض إن n عدد صحيح غير سالب."
+        },
+        {
+          "type": "heading",
+          "text": "Parameters افتراضية"
+        },
+        {
+          "type": "code",
+          "code": "function greet(name = 'Student') {\n  return `Welcome, ${name}`;\n}\n\nconsole.log(greet());"
+        },
+        {
+          "type": "note",
+          "title": "تحدي",
+          "text": "اكتب Function اسمها isPassed تستقبل درجة، وترجع true لو الدرجة أكبر من أو تساوي 50، وfalse في غير كده."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "إيه وظيفة return؟",
+          "options": ["طباعة CSS", "إرجاع قيمة من Function", "حذف Function", "تشغيل Server"],
+          "correctIndex": 1,
+          "explanation": "return بتوقف تنفيذ الدالة وتحدد القيمة المرجعة."
+        },
+        {
+          "question": "لو Function خلصت من غير return، بترجع إيه؟",
+          "options": ["0", "null دائمًا", "undefined", "false دائمًا"],
+          "correctIndex": 2,
+          "explanation": "القيمة المرجعة الافتراضية undefined."
+        },
+        {
+          "question": "Recursion بتحتاج إيه لتجنب الاستدعاء بلا نهاية؟",
+          "options": ["Base Case", "CSS", "Cookie", "HTML Table"],
+          "correctIndex": 0,
+          "explanation": "Base Case بتوقف الاستدعاءات المتكررة."
+        }
+      ]
+    },
+    "js-function-expressions": {
+      "title": "5.11 — Function Expressions and Arguments",
+      "introduction": "ممكن تكتب Function باسم عادي، أو تحفظ Function في Variable، أو تبعتها كقيمة لدالة تانية. تعال نشوف ليه Functions مرنة في JavaScript.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Function Expression"
+        },
+        {
+          "type": "code",
+          "code": "const multiply = function (a, b) {\n  return a * b;\n};\n\nconsole.log(multiply(3, 4)); // 12"
+        },
+        {
+          "type": "paragraph",
+          "text": "دي Function Expression محفوظة في متغير اسمه multiply. الدالة نفسها هنا Anonymous Function، لكن نقدر نناديها باستخدام اسم المتغير."
+        },
+        {
+          "type": "heading",
+          "text": "Arrow Function"
+        },
+        {
+          "type": "code",
+          "code": "const multiply = (a, b) => a * b;\n\nconsole.log(multiply(3, 4)); // 12"
+        },
+        {
+          "type": "paragraph",
+          "text": "Arrow Functions طريقة مختصرة لكتابة وظائف كثيرة. لكنها مش مطابقة تمامًا للـRegular Functions، خصوصًا في this وarguments."
+        },
+        {
+          "type": "heading",
+          "text": "عدد Arguments مختلف"
+        },
+        {
+          "type": "code",
+          "code": "function show(a, b) {\n  console.log(a);\n  console.log(b);\n}\n\nshow('HTML');\n// HTML\n// undefined"
+        },
+        {
+          "type": "paragraph",
+          "text": "لو ما بعتش قيمة لـParameter، هتكون undefined في الحالة المعتادة، ما لم تكن لها Default Value."
+        },
+        {
+          "type": "heading",
+          "text": "arguments"
+        },
+        {
+          "type": "code",
+          "code": "function showAll() {\n  for (let i = 0; i < arguments.length; i++) {\n    console.log(arguments[i]);\n  }\n}\n\nshowAll('HTML', 'CSS', 'JS');"
+        },
+        {
+          "type": "paragraph",
+          "text": "arguments متاحة داخل Regular Functions وبتحتوي القيم المرسلة. هي Array-like Object، مش Array حقيقية، ومش مرتبطة تلقائيًا بمتغيرات Arrow Function."
+        },
+        {
+          "type": "heading",
+          "text": "Rest Parameters"
+        },
+        {
+          "type": "code",
+          "code": "function sum(...numbers) {\n  return numbers.reduce((total, n) => total + n, 0);\n}\n\nconsole.log(sum(10, 20, 30)); // 60"
+        },
+        {
+          "type": "paragraph",
+          "text": "Rest Parameter بتجمع باقي القيم في Array حقيقية، ودي غالبًا أسهل في الأكواد الحديثة."
+        },
+        {
+          "type": "note",
+          "title": "جرب",
+          "text": "اكتب Function تستقبل أي عدد من درجات الطلاب باستخدام Rest Parameters وترجع مجموعهم."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Function محفوظة في Variable اسمها إيه؟",
+          "options": ["Function Expression", "CSS Selector", "HTML Element", "HTTP Response"],
+          "correctIndex": 0,
+          "explanation": "Function Expression ممكن تتخزن كقيمة في Variable."
+        },
+        {
+          "question": "arguments داخل Regular Function عبارة عن إيه؟",
+          "options": ["CSS Array", "Array-like Object", "String فقط", "DOM Element"],
+          "correctIndex": 1,
+          "explanation": "arguments بتحتوي قيم الاستدعاء في Object شبيهة بالـArray."
+        },
+        {
+          "question": "Rest Parameter بتجمع القيم في إيه؟",
+          "options": ["String", "Boolean", "Array", "HTML File"],
+          "correctIndex": 2,
+          "explanation": "...numbers بتجمع القيم في Array."
+        }
+      ]
+    },
+    "js-objects": {
+      "title": "5.12 — Objects and Properties",
+      "introduction": "لو عندك كورس وليه اسم ومستوى وعدد دروس، مش لازم تحفظ كل معلومة في Variable منفصلة. Object تقدر تجمع المعلومات دي كلها.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Object Literal"
+        },
+        {
+          "type": "code",
+          "code": "const course = {\n  title: 'JavaScript',\n  level: 'Beginner',\n  lessons: 18,\n  available: true\n};"
+        },
+        {
+          "type": "heading",
+          "text": "قراءة Properties"
+        },
+        {
+          "type": "code",
+          "code": "console.log(course.title);\nconsole.log(course['level']);\n\nconst key = 'lessons';\nconsole.log(course[key]); // 18"
+        },
+        {
+          "type": "paragraph",
+          "text": "Dot Notation مناسبة لو اسم Property معروف وصالح للاستخدام بعد النقطة. Bracket Notation مفيدة لما يكون الاسم داخل Variable أو مش مناسب لكتابة Dot Notation."
+        },
+        {
+          "type": "heading",
+          "text": "تعديل وإضافة"
+        },
+        {
+          "type": "code",
+          "code": "course.level = 'Intermediate';\ncourse.category = 'Web';\n\nconsole.log(course.category); // Web"
+        },
+        {
+          "type": "heading",
+          "text": "delete"
+        },
+        {
+          "type": "code",
+          "code": "delete course.available;\n\nconsole.log(course.available); // undefined"
+        },
+        {
+          "type": "paragraph",
+          "text": "delete بتطلب حذف Property من Object لو كانت قابلة للحذف. لكنها مش البديل المناسب عادة لحذف عنصر من Array مع الحفاظ على ترتيب العناصر."
+        },
+        {
+          "type": "heading",
+          "text": "in Operator"
+        },
+        {
+          "type": "code",
+          "code": "console.log('title' in course); // true\nconsole.log('price' in course); // false"
+        },
+        {
+          "type": "paragraph",
+          "text": "in بتتحقق من وجود Property على Object أو عبر Prototype Chain، مش من قيمة الـProperty."
+        },
+        {
+          "type": "heading",
+          "text": "Object فيها Method"
+        },
+        {
+          "type": "code",
+          "code": "const student = {\n  name: 'Mona',\n  greet() {\n    return `Welcome, ${this.name}`;\n  }\n};\n\nconsole.log(student.greet());"
+        },
+        {
+          "type": "paragraph",
+          "text": "this داخل Method العادية هنا بتشير للـObject اللي استُدعيت منه الدالة."
+        },
+        {
+          "type": "note",
+          "title": "أهم فرق",
+          "text": "Array مناسبة لقائمة مرتبة من القيم، وObject مناسبة لتجميع بيانات مسماة. وفي تطبيقات الويب بنستخدم Arrays of Objects كثيرًا."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "أنهي صيغة صحيحة للوصول إلى title داخل course؟",
+          "options": ["course->title", "course.title", "course:title", "course/title"],
+          "correctIndex": 1,
+          "explanation": "Dot Notation بتستخدم للوصول للـProperty."
+        },
+        {
+          "question": "أنهي Operator بتتحقق من وجود Property؟",
+          "options": ["in", "typeof", "void", "new"],
+          "correctIndex": 0,
+          "explanation": "in بتختبر وجود الـProperty."
+        },
+        {
+          "question": "delete course.level بتحاول تعمل إيه؟",
+          "options": ["تنسخ Object", "تشغّل Method", "تحذف Property", "تنشئ Array"],
+          "correctIndex": 2,
+          "explanation": "delete بتستخدم لحذف Object Property قابلة للحذف."
+        }
+      ]
+    },
+    "js-built-in-objects": {
+      "title": "5.13 — Math, Date and Built-in Objects",
+      "introduction": "محتاج تقرّب درجة، تجيب أكبر رقم، أو تعرف التاريخ الحالي؟ JavaScript فيها Objects وأدوات جاهزة بدل ما تكتب كل الحسابات بنفسك.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Math"
+        },
+        {
+          "type": "code",
+          "code": "console.log(Math.round(4.6)); // 5\nconsole.log(Math.floor(4.9)); // 4\nconsole.log(Math.ceil(4.1));  // 5\nconsole.log(Math.max(10, 30, 20)); // 30\nconsole.log(Math.min(10, 30, 20)); // 10"
+        },
+        {
+          "type": "heading",
+          "text": "Math.pow وMath.sqrt"
+        },
+        {
+          "type": "code",
+          "code": "console.log(Math.pow(2, 3)); // 8\nconsole.log(Math.sqrt(81));  // 9\nconsole.log(Math.PI);        // 3.14159..."
+        },
+        {
+          "type": "heading",
+          "text": "Math.random"
+        },
+        {
+          "type": "code",
+          "code": "const randomNumber = Math.floor(Math.random() * 6) + 1;\nconsole.log(randomNumber);"
+        },
+        {
+          "type": "paragraph",
+          "text": "المثال بيولد عددًا صحيحًا من 1 إلى 6، مناسب لمحاكاة رمية نرد. Math.random مش مصدرًا مناسبًا للأسرار الأمنية أو الرموز السرية."
+        },
+        {
+          "type": "heading",
+          "text": "Date"
+        },
+        {
+          "type": "code",
+          "code": "const now = new Date();\n\nconsole.log(now.getFullYear());\nconsole.log(now.getMonth());\nconsole.log(now.getDate());"
+        },
+        {
+          "type": "paragraph",
+          "text": "getMonth بترجع رقم الشهر من 0 إلى 11، فشهر يناير رقمه 0. أما getDate فبترجع اليوم من الشهر."
+        },
+        {
+          "type": "heading",
+          "text": "إضافة 7 أيام بطريقة صحيحة"
+        },
+        {
+          "type": "code",
+          "code": "const today = new Date();\nconst nextWeek = new Date(today);\n\nnextWeek.setDate(nextWeek.getDate() + 7);\n\nconsole.log(nextWeek.toDateString());"
+        },
+        {
+          "type": "paragraph",
+          "text": "متجمعش Number مباشرة على Date وتفترض إنك زودت أيام. استخدم Date Methods مناسبة للحساب المطلوب."
+        },
+        {
+          "type": "heading",
+          "text": "أدوات جاهزة أخرى"
+        },
+        {
+          "type": "table",
+          "headers": ["Object / API", "مثال استخدام"],
+          "rows": [
+            ["String", "التعامل مع النصوص."],
+            ["Array", "قوائم القيم."],
+            ["Math", "عمليات رياضية."],
+            ["Date", "التاريخ والوقت."],
+            ["Boolean", "قيم منطقية."],
+            ["Number", "قيم رقمية وتحويلات."]
+          ]
+        },
+        {
+          "type": "note",
+          "title": "تحدي",
+          "text": "اكتب Function تستقبل Array درجات، وتستخدم Math.max وMath.min لإظهار أكبر وأصغر درجة."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Math.floor(4.9) نتيجتها إيه؟",
+          "options": ["5", "4", "4.9", "0"],
+          "correctIndex": 1,
+          "explanation": "Math.floor بتقرّب لأسفل إلى أقرب عدد صحيح."
+        },
+        {
+          "question": "getMonth في Date بتبدأ من كام؟",
+          "options": ["1", "10", "0", "-1"],
+          "correctIndex": 2,
+          "explanation": "شهور JavaScript Date بتبدأ من 0."
+        },
+        {
+          "question": "إزاي تحصل على الجذر التربيعي لـ81؟",
+          "options": ["Math.sqrt(81)", "Math.root(81)", "Date.sqrt(81)", "Array.sqrt(81)"],
+          "correctIndex": 0,
+          "explanation": "Math.sqrt بترجع الجذر التربيعي."
+        }
+      ]
+    },
+    "js-browser-objects": {
+      "title": "5.14 — window, document and globalThis",
+      "introduction": "لما تكتب window أو document، أنت بتتعامل مع Objects المتصفح بتوفرها للصفحة. بس هل كل JavaScript لازم تشتغل داخل Browser؟",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "window"
+        },
+        {
+          "type": "code",
+          "code": "console.log(window.location.href);\nconsole.log(window.innerWidth);"
+        },
+        {
+          "type": "paragraph",
+          "text": "window في المتصفح بتمثل نافذة التصفح الحالية، وبتوفر APIs مرتبطة بالبيئة."
+        },
+        {
+          "type": "heading",
+          "text": "document"
+        },
+        {
+          "type": "code",
+          "code": "console.log(document.title);\nconsole.log(document.body);\nconsole.log(document.images.length);"
+        },
+        {
+          "type": "paragraph",
+          "text": "document بتوفر الوصول إلى مستند HTML وعناصره. في Chapter 3 استخدمناها للتعامل مع DOM."
+        },
+        {
+          "type": "heading",
+          "text": "Other Browser Objects"
+        },
+        {
+          "type": "table",
+          "headers": ["Object", "مثال استخدام"],
+          "rows": [
+            ["location", "معرفة أو تغيير عنوان الصفحة."],
+            ["history", "التعامل مع سجل التنقل المسموح."],
+            ["navigator", "معلومات وقدرات متاحة عن المتصفح."],
+            ["screen", "معلومات عن الشاشة."],
+            ["document", "التعامل مع محتوى الصفحة."]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "globalThis"
+        },
+        {
+          "type": "code",
+          "code": "console.log(globalThis === window); // true داخل نافذة المتصفح المعتادة\nconsole.log(typeof globalThis);     // object"
+        },
+        {
+          "type": "paragraph",
+          "text": "globalThis طريقة معيارية للوصول للـGlobal this Value عبر بيئات JavaScript مختلفة. في صفحة المتصفح المعتادة بترتبط بـwindow، لكن في Node.js أو Workers البيئة مختلفة."
+        },
+        {
+          "type": "heading",
+          "text": "Global Scope والـScript Types"
+        },
+        {
+          "type": "code",
+          "code": "// داخل Classic Script على مستوى الصفحة\nvar oldGlobal = 10;\nlet modernGlobal = 20;\n\nconsole.log(window.oldGlobal);    // 10\nconsole.log(window.modernGlobal); // undefined"
+        },
+        {
+          "type": "paragraph",
+          "text": "في Classic Script داخل المتصفح، var على المستوى العام ممكن تنشئ Property على window، لكن let وconst مش بيعملوا كده. Modules عندها قواعد Scope مختلفة."
+        },
+        {
+          "type": "heading",
+          "text": "ليه ده مهم؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "فهم Global Scope بيساعدك تتجنب تضارب أسماء المتغيرات بين الملفات. عشان كده تنظيم الكود داخل Modules أو Functions مفيد."
+        },
+        {
+          "type": "note",
+          "title": "جرب",
+          "text": "افتح Console في صفحة تجريبية وجرب document.title وlocation.pathname وwindow.innerWidth. لاحظ إن بعض Objects خاصة بالمتصفح ومش موجودة بنفس الشكل في Node.js."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "أنهي Object بتمثل مستند HTML؟",
+          "options": ["history", "document", "screen", "Math"],
+          "correctIndex": 1,
+          "explanation": "document بتمثل مستند الصفحة."
+        },
+        {
+          "question": "أنهي API معيارية للوصول إلى Global this Value؟",
+          "options": ["globalThis", "document.body", "Array", "CSS"],
+          "correctIndex": 0,
+          "explanation": "globalThis متاحة في بيئات JavaScript الحديثة."
+        },
+        {
+          "question": "هل window متاحة بنفس الشكل في Node.js؟",
+          "options": ["أيوه دائمًا", "هي نوع Array", "لأ", "هي Property في CSS"],
+          "correctIndex": 2,
+          "explanation": "window Browser-specific API."
+        }
+      ]
+    },
+    "js-form-validation": {
+      "title": "5.15 — Handle Forms with JavaScript",
+      "introduction": "المستخدم كتب اسمه وبريده وضغط إرسال. إزاي نقرأ المدخلات ونراجعها ونظهر له رسالة مفيدة من غير ما نعيد تحميل الصفحة؟",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "HTML Form"
+        },
+        {
+          "type": "code",
+          "code": "<form id=\"signup-form\">\n  <label for=\"username\">الاسم</label>\n  <input id=\"username\" name=\"username\" required>\n\n  <label for=\"email\">البريد</label>\n  <input id=\"email\" name=\"email\" type=\"email\" required>\n\n  <button type=\"submit\">تجربة التسجيل</button>\n</form>\n\n<p id=\"result\" aria-live=\"polite\"></p>"
+        },
+        {
+          "type": "heading",
+          "text": "JavaScript"
+        },
+        {
+          "type": "code",
+          "code": "const form = document.getElementById('signup-form');\nconst result = document.getElementById('result');\n\nform.addEventListener('submit', event => {\n  event.preventDefault();\n\n  const name = document.getElementById('username').value.trim();\n  const email = document.getElementById('email').value.trim();\n\n  if (!name || !email) {\n    result.textContent = 'من فضلك املأ كل الحقول.';\n    return;\n  }\n\n  result.textContent = `أهلًا ${name}! بياناتك اتقرت بنجاح.`;\n});"
+        },
+        {
+          "type": "heading",
+          "text": "إيه اللي حصل؟"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "المستخدم دخل بيانات.",
+            "submit Event اتنفذت.",
+            "preventDefault منعت الإرسال الافتراضي.",
+            "JavaScript قرأت قيم Inputs.",
+            "trim شالت المسافات الزائدة.",
+            "if تحققت من المدخلات.",
+            "textContent عرضت النتيجة كنص."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "فرق بين value وtextContent"
+        },
+        {
+          "type": "table",
+          "headers": ["Property", "تستخدمها في"],
+          "rows": [
+            ["value", "قراءة أو تعديل القيمة الحالية لعنصر Input."],
+            ["textContent", "قراءة أو تعديل النص الموجود داخل عنصر."]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Form Properties"
+        },
+        {
+          "type": "paragraph",
+          "text": "Input Elements فيها Properties زي value وmaxLength وreadOnly وname. تقدر تقرأ بعضها أو تعدلها من JavaScript حسب الحاجة."
+        },
+        {
+          "type": "code",
+          "code": "const username = document.getElementById('username');\nusername.maxLength = 30;\nusername.readOnly = false;"
+        },
+        {
+          "type": "note",
+          "title": "مهم للأمان",
+          "text": "الكود ده Demo محلية ومش بيحفظ بيانات ولا بينشئ حسابًا. ولو عندك Backend، لازم تعمل Validation على السيرفر أيضًا، لأن Client-Side Validation ممكن تجاوزها."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "أنهي Property بتقرأ القيمة الحالية من Input؟",
+          "options": ["textContent دائمًا", "value", "innerHTML", "nodeType"],
+          "correctIndex": 1,
+          "explanation": "input.value بتقرأ القيمة الحالية للحقل."
+        },
+        {
+          "question": "ليه استخدمنا preventDefault في Form؟",
+          "options": ["عشان نمنع الإرسال الافتراضي", "عشان نغير لون الزرار", "عشان ننشئ Database", "عشان نحذف HTML"],
+          "correctIndex": 0,
+          "explanation": "بتمنع Default Form Submission."
+        },
+        {
+          "question": "هل Frontend Validation وحدها كافية لحماية بيانات Backend؟",
+          "options": ["أيوه دائمًا", "لو عندك HTML5 فقط", "لأ", "لو الصفحة صغيرة"],
+          "correctIndex": 2,
+          "explanation": "لازم التحقق على السيرفر لما يستقبل بيانات."
+        }
+      ]
+    },
+    "js-errors": {
+      "title": "5.16 — Errors, try/catch and Safe JavaScript",
+      "introduction": "كلنا بنكتب كود فيه أخطاء. المهم مش إنك تمنع كل Error من أول مرة، المهم تعرف تقرأها وتتعامل معاها من غير ما التطبيق كله يبوظ.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "أنواع مشاكل شائعة"
+        },
+        {
+          "type": "table",
+          "headers": ["Error", "مثال"],
+          "rows": [
+            ["SyntaxError", "قوس ناقص أو كود مكتوب بصيغة غير صحيحة."],
+            ["ReferenceError", "استخدام اسم متغير غير معروف."],
+            ["TypeError", "تنفيذ عملية غير مناسبة على قيمة."]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "try / catch"
+        },
+        {
+          "type": "code",
+          "code": "try {\n  const data = JSON.parse('{invalid json}');\n  console.log(data);\n} catch (error) {\n  console.log('حصلت مشكلة:', error.message);\n}"
+        },
+        {
+          "type": "paragraph",
+          "text": "لو العملية رمت Exception أثناء التنفيذ، catch بتسمحلك تتعامل مع الخطأ بدل ما يوقف مسار الكود الحالي من غير معالجة."
+        },
+        {
+          "type": "heading",
+          "text": "throw"
+        },
+        {
+          "type": "code",
+          "code": "function divide(a, b) {\n  if (b === 0) {\n    throw new Error('القسمة على صفر غير مسموحة هنا');\n  }\n\n  return a / b;\n}\n\ntry {\n  console.log(divide(10, 0));\n} catch (error) {\n  console.log(error.message);\n}"
+        },
+        {
+          "type": "heading",
+          "text": "finally"
+        },
+        {
+          "type": "code",
+          "code": "try {\n  console.log('Starting...');\n} catch (error) {\n  console.log(error.message);\n} finally {\n  console.log('Finished');\n}"
+        },
+        {
+          "type": "paragraph",
+          "text": "finally غالبًا بتتنفذ سواء حصل Exception أو لا، وبتستخدم لتنفيذ أعمال إنهاء أو تنظيف مناسبة."
+        },
+        {
+          "type": "heading",
+          "text": "ليه بنبعد عن eval؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "eval بتفسر String على إنها JavaScript Code. استخدام نصوص غير موثوقة معاها ممكن يسمح بتنفيذ كود خطير، وكمان بيصعّب التحليل والصيانة."
+        },
+        {
+          "type": "code",
+          "code": "// بدل تنفيذ نص باستخدام eval:\nconst rawScore = '85';\nconst score = Number(rawScore);\n\nif (Number.isFinite(score)) {\n  console.log(score);\n}"
+        },
+        {
+          "type": "heading",
+          "text": "Debugging"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "افتح Console في Developer Tools.",
+            "اقرأ اسم الـError ورقم السطر.",
+            "راجع قيم المتغيرات باستخدام console.log أو Breakpoints.",
+            "شوف Stack Trace لمعرفة مكان استدعاء الكود.",
+            "صلّح السبب بدل ما تحط كل الكود داخل try/catch وخلاص."
+          ]
+        },
+        {
+          "type": "note",
+          "title": "قاعدة مهمة",
+          "text": "مش كل خطأ يحتاج try/catch. بعض الأخطاء لازم تصلّح منطق الكود نفسه، وtry/catch مش هتصلح SyntaxError يمنع الملف من التحليل أصلًا."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "أنهي Keyword بتتعامل مع Exception ناتجة داخل try؟",
+          "options": ["switch", "catch", "const", "delete"],
+          "correctIndex": 1,
+          "explanation": "catch بتتعامل مع Exceptions."
+        },
+        {
+          "question": "ليه eval خطيرة مع مدخلات غير موثوقة؟",
+          "options": ["بتشغل CSS", "بتحذف HTML", "ممكن تنفذ JavaScript غير موثوقة", "بتحوّل String لصورة"],
+          "correctIndex": 2,
+          "explanation": "eval بتفسّر النص ككود قابل للتنفيذ."
+        },
+        {
+          "question": "أنهي أداة بتساعدك تشوف مكان الخطأ في المتصفح؟",
+          "options": ["DevTools Console", "Image Editor", "File Explorer فقط", "CSS Color Picker"],
+          "correctIndex": 0,
+          "explanation": "Console وDebugger بيساعدوا في التشخيص."
+        }
+      ]
+    },
+    "js-prototypes": {
+      "title": "5.17 — Constructors, Classes and Prototypes",
+      "introduction": "تخيل عندك 100 طالب، وكل طالب ليه اسم ودرجة وMethod تطلع نتيجته. بدل تكرر نفس شكل Object كل مرة، نقدر نستخدم Constructors أو Classes.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Constructor Function"
+        },
+        {
+          "type": "code",
+          "code": "function Student(name, score) {\n  this.name = name;\n  this.score = score;\n}\n\nconst student1 = new Student('Mona', 90);\nconst student2 = new Student('Ali', 75);\n\nconsole.log(student1.name);"
+        },
+        {
+          "type": "paragraph",
+          "text": "لما تستخدم new مع Constructor Function مناسبة، JavaScript بتنشيء Object جديدة وthis بتشير للكائن الجديد أثناء التهيئة."
+        },
+        {
+          "type": "heading",
+          "text": "Prototype"
+        },
+        {
+          "type": "code",
+          "code": "Student.prototype.passed = function () {\n  return this.score >= 50;\n};\n\nconsole.log(student1.passed()); // true\nconsole.log(student2.passed()); // true"
+        },
+        {
+          "type": "paragraph",
+          "text": "إضافة Method للـPrototype بتخلي Instances المربوطة بنفس Prototype تقدر تستخدمها بدل إنشاء نسخة مستقلة من الـFunction لكل طالب."
+        },
+        {
+          "type": "heading",
+          "text": "instanceof"
+        },
+        {
+          "type": "code",
+          "code": "console.log(student1 instanceof Student); // true\nconsole.log(student1 instanceof Array);   // false"
+        },
+        {
+          "type": "paragraph",
+          "text": "instanceof بتختبر وجود prototype الخاصة بالـConstructor في Prototype Chain للكائن عادة، مش مجرد مقارنة اسم الكائن."
+        },
+        {
+          "type": "heading",
+          "text": "Modern Class Syntax"
+        },
+        {
+          "type": "code",
+          "code": "class Course {\n  constructor(title, lessons) {\n    this.title = title;\n    this.lessons = lessons;\n  }\n\n  describe() {\n    return `${this.title}: ${this.lessons} lessons`;\n  }\n}\n\nconst course = new Course('JavaScript', 18);\nconsole.log(course.describe());"
+        },
+        {
+          "type": "paragraph",
+          "text": "class Syntax أسلوب حديث وأسهل في قراءة تعريف الكائنات، لكن JavaScript ما زالت تعتمد على Prototype-Based Inheritance تحت النظام ده."
+        },
+        {
+          "type": "heading",
+          "text": "Constructor vs Class"
+        },
+        {
+          "type": "table",
+          "headers": ["Constructor Function", "Class"],
+          "rows": [
+            ["function Student(...) مع new", "class Student مع constructor"],
+            ["ممكن تضيف Methods عبر prototype", "Methods بتتعرف داخل Class Body"],
+            ["مفيدة لفهم الكود الأقدم والـPrototypes", "مناسبة لتنظيم كود OOP الحديث"]
+          ]
+        },
+        {
+          "type": "note",
+          "title": "تحدي",
+          "text": "اعمل Class اسمها Book فيها title وpages، وMethod اسمها isLong ترجع true لو عدد الصفحات أكبر من 300."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "أنهي Keyword بتُستخدم لإنشاء Instance من Class؟",
+          "options": ["typeof", "new", "delete", "in"],
+          "correctIndex": 1,
+          "explanation": "new بتنشئ Instance باستخدام Constructor مناسب."
+        },
+        {
+          "question": "Prototype مرتبطة بإيه؟",
+          "options": ["ألوان CSS", "HTTP Headers", "وراثة ومشاركة Properties في JavaScript", "HTML Tags فقط"],
+          "correctIndex": 2,
+          "explanation": "Prototype Chain جزء أساسي من وراثة JavaScript."
+        },
+        {
+          "question": "student1 instanceof Student بتختبر إيه؟",
+          "options": ["علاقة الكائن بالـPrototype Chain المرتبطة بـStudent", "عدد الـProperties", "لون العنصر", "عنوان الصفحة"],
+          "correctIndex": 0,
+          "explanation": "instanceof بتفحص علاقة Prototype Chain بالـConstructor."
+        }
+      ]
+    },
+    "js-mini-project": {
+      "title": "5.18 — Build a Student Grade Calculator",
+      "introduction": "جه وقت التطبيق! هنبني Grade Calculator بسيطة يدخل فيها الطالب 3 درجات، والموقع تحسب المتوسط وتعرض النتيجة. هنستخدم Variables وFunctions وArrays وConditions وForms وDOM.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "المشروع"
+        },
+        {
+          "type": "paragraph",
+          "text": "المستخدم يدخل درجات HTML وCSS وJavaScript من 0 إلى 100. عند الضغط على Calculate نحسب المتوسط ونعرض Passed لو المتوسط 50 أو أكثر، وNeeds Practice لو أقل. معيار 50 هنا للتدريب فقط."
+        },
+        {
+          "type": "heading",
+          "text": "Folder Structure"
+        },
+        {
+          "type": "code",
+          "code": "grade-calculator/\n  index.html\n  style.css\n  app.js"
+        },
+        {
+          "type": "heading",
+          "text": "الملف الأول: index.html"
+        },
+        {
+          "type": "code",
+          "code": "<!DOCTYPE html>\n<html lang=\"ar\" dir=\"rtl\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>Grade Calculator</title>\n  <link rel=\"stylesheet\" href=\"style.css\">\n  <script src=\"app.js\" defer></script>\n</head>\n<body>\n  <main class=\"app\">\n    <h1>حاسبة الدرجات</h1>\n    <p>اكتب درجاتك من 0 إلى 100.</p>\n\n    <form id=\"grade-form\">\n      <label for=\"html-score\">HTML</label>\n      <input id=\"html-score\" type=\"number\" min=\"0\" max=\"100\" step=\"any\" required>\n\n      <label for=\"css-score\">CSS</label>\n      <input id=\"css-score\" type=\"number\" min=\"0\" max=\"100\" step=\"any\" required>\n\n      <label for=\"js-score\">JavaScript</label>\n      <input id=\"js-score\" type=\"number\" min=\"0\" max=\"100\" step=\"any\" required>\n\n      <button type=\"submit\">احسب النتيجة</button>\n    </form>\n\n    <div id=\"result\" class=\"result\" role=\"status\" aria-live=\"polite\"></div>\n  </main>\n</body>\n</html>"
+        },
+        {
+          "type": "heading",
+          "text": "الملف الثاني: style.css"
+        },
+        {
+          "type": "code",
+          "code": "* { box-sizing: border-box; }\n\nbody {\n  margin: 0;\n  min-height: 100vh;\n  background: #f0e9fa;\n  color: #211b30;\n  font-family: Tahoma, Arial, sans-serif;\n  display: grid;\n  place-items: center;\n  padding: 20px;\n}\n\n.app {\n  width: min(460px, 100%);\n  background: white;\n  padding: 28px;\n  border-radius: 20px;\n  box-shadow: 0 12px 30px rgba(57, 30, 120, 0.12);\n}\n\nh1 { color: #6845c5; }\n\nform {\n  display: grid;\n  gap: 12px;\n}\n\ninput, button {\n  width: 100%;\n  padding: 12px;\n  border-radius: 10px;\n  font: inherit;\n}\n\ninput { border: 1px solid #ded5ec; }\n\ninput:focus-visible, button:focus-visible {\n  outline: 3px solid #a78bfa;\n  outline-offset: 2px;\n}\n\nbutton {\n  background: #6845c5;\n  color: white;\n  border: 0;\n  cursor: pointer;\n  font-weight: bold;\n}\n\n.result {\n  margin-top: 20px;\n  line-height: 1.9;\n  font-weight: bold;\n  overflow-wrap: anywhere;\n}\n\n@media (prefers-color-scheme: dark) {\n  body { background: #100d24; color: #f5f1ff; }\n  .app { background: #1b1729; }\n  h1 { color: #a78bfa; }\n  input { background: #302747; color: white; border-color: #403555; }\n  button { background: #a78bfa; color: #100d24; }\n}"
+        },
+        {
+          "type": "heading",
+          "text": "الملف الثالث: app.js"
+        },
+        {
+          "type": "code",
+          "code": "const form = document.getElementById('grade-form');\nconst result = document.getElementById('result');\n\nfunction calculateAverage(scores) {\n  const total = scores.reduce((sum, score) => sum + score, 0);\n  return total / scores.length;\n}\n\nfunction readScore(id) {\n  const raw = document.getElementById(id).value.trim();\n  if (raw === '') return NaN;\n  return Number(raw);\n}\n\nform.addEventListener('submit', event => {\n  event.preventDefault();\n\n  const scores = [\n    readScore('html-score'),\n    readScore('css-score'),\n    readScore('js-score')\n  ];\n\n  const valid = scores.every(score =>\n    Number.isFinite(score) && score >= 0 && score <= 100\n  );\n\n  if (!valid) {\n    result.textContent = 'اكتب درجات صحيحة من 0 إلى 100.';\n    return;\n  }\n\n  const average = calculateAverage(scores);\n  const status = average >= 50 ? 'Passed' : 'Needs Practice';\n\n  result.textContent = `المتوسط: ${average.toFixed(2)} / 100 — ${status}`;\n});"
+        },
+        {
+          "type": "heading",
+          "text": "إزاي الكود شغال؟"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "الطالب يدخل 3 درجات.",
+            "submit Event بتشتغل لما يضغط الزرار.",
+            "preventDefault بتمنع إعادة تحميل الصفحة.",
+            "readScore بتحول كل Input إلى Number.",
+            "بنحفظ الدرجات في Array.",
+            "every بتتأكد إن كل الدرجات أرقام صالحة في المدى المطلوب.",
+            "reduce بتجمع الدرجات.",
+            "calculateAverage بتحسب المتوسط.",
+            "Conditional Operator بتحدد حالة النتيجة.",
+            "textContent بتعرض النتيجة بشكل آمن."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "اختبر المشروع"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "افتح index.html باستخدام Live Server.",
+            "جرب الدرجات 80 و90 و100؛ المتوسط المتوقع 90.",
+            "جرب 20 و40 و60؛ المتوسط المتوقع 40.",
+            "جرب قيمة أقل من صفر أو أكبر من 100.",
+            "امسح إحدى القيم وجرب إرسال Form.",
+            "افتح DevTools وتأكد إن مفيش JavaScript Errors."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Level Up — تحديات إضافية"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "أضف Input لاسم الطالب واعرضه مع النتيجة.",
+            "أضف زرار Reset.",
+            "اعرض أعلى درجة باستخدام Math.max.",
+            "اعرض أقل درجة باستخدام Math.min.",
+            "اعرض عدد المواد اللي درجاتها 50 أو أكثر.",
+            "احفظ آخر نتيجة باستخدام localStorage.",
+            "حاول تعمل نفس المشروع باستخدام Class اسمها Student."
+          ]
+        },
+        {
+          "type": "note",
+          "title": "مهم",
+          "text": "المشروع للتعلم فقط. لا يمثل نظام درجات رسميًا ولا بيخزن بيانات على Server. كل الحسابات بتحصل داخل المتصفح."
+        },
+        {
+          "type": "heading",
+          "text": "مبروك!"
+        },
+        {
+          "type": "paragraph",
+          "text": "دلوقتي تقدر تكتب JavaScript فيها Variables وConditions وArrays وFunctions وObjects، وتربطها بـForm حقيقية. وده أساس ممتاز لأي تطبيق ويب تفاعلي."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "في المشروع، الدرجات اتحفظت في أنهي Data Structure؟",
+          "options": ["Array", "CSS Rule", "HTML Tag", "Cookie"],
+          "correctIndex": 0,
+          "explanation": "بنستخدم Array لتجميع الدرجات."
+        },
+        {
+          "question": "ليه استخدمنا Number.isFinite؟",
+          "options": ["لتغيير الألوان", "للتحقق إن القيمة رقم محدود وصالح", "لإنشاء HTML", "لحفظ النتيجة"],
+          "correctIndex": 1,
+          "explanation": "Number.isFinite بتساعدنا نتحقق من صحة الأرقام."
+        },
+        {
+          "question": "أنهي Method استخدمناها لجمع عناصر Array؟",
+          "options": ["push", "slice", "reduce", "pop"],
+          "correctIndex": 2,
+          "explanation": "reduce بتجمع قيم Array في نتيجة واحدة وفق Callback."
+        },
+        {
+          "question": "لو الدرجات 80 و90 و100، المتوسط كام؟",
+          "options": ["80", "85", "100", "90"],
+          "correctIndex": 3,
+          "explanation": "(80 + 90 + 100) / 3 = 90."
+        }
+      ]
+    }
+  }
+}

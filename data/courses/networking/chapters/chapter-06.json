@@ -1,0 +1,2315 @@
+
+{
+  "id": "chapter-06",
+  "title": "The Link Layer and LANs",
+  "reference": "Computer Networking: A Top-Down Approach — Kurose and Ross, 8th Edition, Chapter 6",
+  "lessons": {
+    "link-intro": {
+      "title": "6.1 — Introduction to the Link Layer",
+      "introduction": "في الفصول اللي فاتت فهمنا إزاي الـPackets بتتنقل بين الأجهزة. دلوقتي هنركز على خطوة أصغر: إزاي البيانات بتعدي من جهاز للجهاز المجاور له عبر Link واحدة؟",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "What Is the Link Layer?"
+        },
+        {
+          "type": "paragraph",
+          "text": "الـLink Layer أو Layer 2 مسؤولة عن نقل البيانات بين Nodes متجاورة على نفس الـLink. الـNetwork Layer بتتعامل مع رحلة الـDatagram من المصدر للوجهة، لكن Link Layer بتتعامل مع كل وصلة في الرحلة على حدة."
+        },
+        {
+          "type": "heading",
+          "text": "Nodes and Links"
+        },
+        {
+          "type": "table",
+          "headers": ["Term", "Meaning"],
+          "rows": [
+            ["Node", "جهاز بيشغل Link-Layer Protocol، زي Host أو Router أو Switch."],
+            ["Link", "قناة اتصال بين Nodes متجاورة."],
+            ["Frame", "وحدة البيانات في Link Layer."],
+            ["Datagram", "وحدة بيانات Network Layer اللي ممكن تتغلف داخل Frame."]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Frames and Encapsulation"
+        },
+        {
+          "type": "paragraph",
+          "text": "عند الإرسال، الـNode بتحط Network-Layer Datagram داخل Link-Layer Frame، وتضيف معلومات زي MAC Addresses وError Detection حسب البروتوكول. عند الاستقبال، الـNode تفحص الـFrame وتستخرج الـDatagram."
+        },
+        {
+          "type": "example",
+          "title": "رحلة Packet",
+          "text": "Laptop → Ethernet Switch → Router → Router → Server. الرحلة الكاملة بتخص Network Layer، لكن كل سهم فيها عبارة عن Link ممكن تستخدم Link-Layer Protocol مختلف. الـFrame المستخدمة على وصلة ممكن تتغير عند الانتقال لوصلة تانية."
+        },
+        {
+          "type": "heading",
+          "text": "Point-to-Point vs Broadcast Links"
+        },
+        {
+          "type": "table",
+          "headers": ["Point-to-Point", "Broadcast"],
+          "rows": [
+            ["Link بين طرفين.", "قناة مشتركة بين عدة Nodes."],
+            ["مشكلة مشاركة الوسط أبسط.", "محتاجة تنظيم للوصول للقناة."],
+            ["مثال: وصلة مباشرة بين Routerين.", "مثال: بعض Wireless LANs أو Shared-Medium Networks."]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "6.1.1 — Link-Layer Services"
+        },
+        {
+          "type": "table",
+          "headers": ["Service", "Function"],
+          "rows": [
+            ["Framing", "تغليف الـDatagram داخل Frame."],
+            ["Link Access", "تحديد إمتى الجهاز يقدر يرسل على الـLink."],
+            ["Reliable Delivery", "بعض البروتوكولات بتستخدم ACKs وإعادة إرسال محلية."],
+            ["Error Detection", "اكتشاف بعض الأخطاء اللي حصلت في الـBits."],
+            ["Error Correction", "تحديد الأخطاء وتصحيحها عند دعم الآلية."]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "6.1.2 — Where Is the Link Layer Implemented?"
+        },
+        {
+          "type": "paragraph",
+          "text": "جزء كبير من Link Layer بيتنفذ في Network Adapter أو NIC، ومعاه Software Drivers في نظام التشغيل. الـAdapter بتتعامل مع Framing وLink Access وError Detection، وSoftware بتكمل الوظائف المطلوبة."
+        },
+        {
+          "type": "heading",
+          "text": "NIC — Network Interface Controller"
+        },
+        {
+          "type": "paragraph",
+          "text": "الـNIC هي مكوّن الاتصال الشبكي في الجهاز. ممكن تكون شريحة مدمجة على Motherboard أو Adapter منفصلة، وبتتعامل مع الوظائف القريبة من الـPhysical Layer والـLink Layer."
+        },
+        {
+          "type": "note",
+          "title": "مهم",
+          "text": "مش كل Link-Layer Protocol بتقدم Reliable Delivery. مثلًا Ethernet العادية بتكشف بعض أخطاء الـFrames باستخدام CRC، لكنها مش بتعمل إعادة إرسال للـFrames التالفة على مستوى Ethernet نفسها."
+        },
+        {
+          "type": "heading",
+          "text": "ملخص الدرس"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Link Layer مسؤولة عن نقل Frame بين Nodes متجاورة.",
+            "Network Layer مسؤولة عن المسار الأوسع بين المصدر والوجهة.",
+            "Frames بتغلف Datagrams.",
+            "Link-Layer Services بتختلف حسب البروتوكول.",
+            "NIC وDrivers بيشتركوا في تنفيذ وظائف Link Layer."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "question": "The link layer primarily provides communication between:",
+          "options": ["Adjacent nodes", "Only DNS servers", "All Internet hosts directly", "Application processes only"],
+          "correctIndex": 0,
+          "explanation": "Link Layer بتتعامل مع نقل البيانات عبر Link واحدة."
+        },
+        {
+          "question": "The link-layer data unit is called:",
+          "options": ["Segment", "Frame", "HTTP Request", "Socket"],
+          "correctIndex": 1,
+          "explanation": "Frame هي وحدة بيانات Link Layer."
+        },
+        {
+          "question": "Which component implements many link-layer functions?",
+          "options": ["NIC", "Web browser only", "DNS resolver", "Text editor"],
+          "correctIndex": 0,
+          "explanation": "Network Adapter أو NIC بتنفذ جزءًا كبيرًا من وظائف الطبقة."
+        },
+        {
+          "question": "Does every link-layer protocol guarantee reliable delivery?",
+          "options": ["Yes", "No", "Only when using IPv4", "Only with DNS"],
+          "correctIndex": 1,
+          "explanation": "Reliable Delivery خدمة اختيارية بتختلف من بروتوكول لآخر."
+        }
+      ]
+    },
+    "parity-checksum": {
+      "title": "6.2.1–6.2.2 — Parity and Checksumming",
+      "introduction": "هندرس إزاي نكتشف إن Bit اتغيرت أثناء النقل، وهنحل أمثلة على Even Parity وTwo-Dimensional Parity وInternet Checksum.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "6.2 — Error Detection and Correction"
+        },
+        {
+          "type": "paragraph",
+          "text": "الـBits ممكن تتغير أثناء انتقالها نتيجة Noise أو مشاكل في الإشارة. عشان المستقبل يكتشف بعض الأخطاء، المرسل بيضيف Extra Bits اسمها Error-Detection and Correction Bits أو EDC."
+        },
+        {
+          "type": "heading",
+          "text": "Error Detection vs Error Correction"
+        },
+        {
+          "type": "table",
+          "headers": ["Error Detection", "Error Correction"],
+          "rows": [
+            ["اكتشاف وجود خطأ محتمل.", "اكتشاف مكان الخطأ وإصلاحه."],
+            ["مثال: Single Parity Bit.", "مثال: تصحيح Single-Bit Error باستخدام Two-Dimensional Parity."],
+            ["مش بالضرورة تعرف الـBit الغلط.", "بتحتاج معلومات كافية لتحديد الخطأ."]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "6.2.1 — Single Parity Bit"
+        },
+        {
+          "type": "paragraph",
+          "text": "Parity Bit هي Bit إضافية بنختارها بحيث عدد الـOnes في البيانات ومعاها الـParity يحقق شرط معين. في Even Parity لازم العدد النهائي للـOnes يكون زوجي، وفي Odd Parity يكون فردي."
+        },
+        {
+          "type": "heading",
+          "text": "Even Parity — Solved Example"
+        },
+        {
+          "type": "example",
+          "title": "Step 1 — Count Ones",
+          "text": "Data = 1011001. عدد الـOnes = 4، وهو عدد زوجي."
+        },
+        {
+          "type": "example",
+          "title": "Step 2 — Choose Parity Bit",
+          "text": "بما إننا بنستخدم Even Parity والعدد بالفعل زوجي، Parity Bit = 0. البيانات بعد الإضافة = 10110010، بافتراض إضافة الـParity في النهاية."
+        },
+        {
+          "type": "example",
+          "title": "Step 3 — Detect Error",
+          "text": "لو Bit واحدة اتقلبت أثناء الإرسال، عدد الـOnes النهائي هيبقى فردي. المستقبل يكتشف إن فيه مشكلة لأن شرط Even Parity اتكسر."
+        },
+        {
+          "type": "heading",
+          "text": "Odd Parity Example"
+        },
+        {
+          "type": "example",
+          "title": "Odd Parity",
+          "text": "Data = 1011001 فيها 4 Ones. عشان نستخدم Odd Parity لازم Parity Bit = 1، وبكده العدد النهائي = 5 Ones."
+        },
+        {
+          "type": "heading",
+          "text": "Single Parity Limitation"
+        },
+        {
+          "type": "paragraph",
+          "text": "Single Parity تقدر تكتشف أي عدد فردي من الـBit Flips، لكن لو عدد زوجي من الـBits اتقلب، ممكن الخطأ يعدي من غير اكتشاف. عشان كده مش آلية كاملة لكشف جميع الأخطاء."
+        },
+        {
+          "type": "heading",
+          "text": "Two-Dimensional Parity"
+        },
+        {
+          "type": "paragraph",
+          "text": "بدل ما نحط Parity واحدة لكل البيانات، بنرتب الـBits في Rows وColumns، ونحسب Parity لكل Row ولكل Column. لو Bit واحدة اتغيرت، الـRow والـColumn اللي فيها الغلط هيفشلوا في اختبار الـParity."
+        },
+        {
+          "type": "table",
+          "headers": ["Row", "Bit 1", "Bit 2", "Bit 3", "Row Parity"],
+          "rows": [
+            ["Row 1", "1", "0", "1", "0"],
+            ["Row 2", "0", "1", "1", "0"],
+            ["Row 3", "1", "1", "0", "0"],
+            ["Column Parity", "0", "0", "0", "0"]
+          ]
+        },
+        {
+          "type": "example",
+          "title": "Correcting a Single-Bit Error",
+          "text": "لو Bit 2 في Row 2 اتغيرت من 1 إلى 0، Row 2 وColumn 2 هيفشلوا في الـParity. تقاطعهم يحدد مكان الـBit الغلط، فنقدر نقلبها تاني."
+        },
+        {
+          "type": "note",
+          "title": "Forward Error Correction — FEC",
+          "text": "FEC معناها إن المستقبل يقدر يصحح بعض الأخطاء بدون طلب إعادة إرسال. Two-Dimensional Parity مثال تعليمي على تصحيح خطأ واحد."
+        },
+        {
+          "type": "heading",
+          "text": "6.2.2 — Checksumming Methods"
+        },
+        {
+          "type": "paragraph",
+          "text": "في Checksumming بنقسم البيانات إلى Words بطول ثابت، ونجمعها بطريقة معينة. Internet Checksum بيستخدم كلمات 16-bit وOne's Complement Arithmetic."
+        },
+        {
+          "type": "heading",
+          "text": "Internet Checksum Steps"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "قسّمي البيانات إلى 16-bit Words.",
+            "اجمعي الـWords باستخدام One's Complement Addition.",
+            "لو فيه Carry خارج 16 bits رجّعيه للمجموع.",
+            "اقلبي كل الـ16 Bits للحصول على Checksum.",
+            "عند الاستقبال، اجمعي البيانات والـChecksum وتحققي من النتيجة."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Solved Checksum Example"
+        },
+        {
+          "type": "example",
+          "title": "Step 1 — Add",
+          "text": "Word 1 = 0x1234 وWord 2 = 0x1111. المجموع = 0x2345. مفيش Carry خارج 16 bits في المثال ده."
+        },
+        {
+          "type": "example",
+          "title": "Step 2 — Complement",
+          "text": "One's Complement لـ0x2345 هي 0xDCBA. إذن Checksum = 0xDCBA."
+        },
+        {
+          "type": "example",
+          "title": "Step 3 — Receiver Check",
+          "text": "0x1234 + 0x1111 + 0xDCBA = 0xFFFF. في عدم وجود خطأ مكتشف، المجموع النهائي بيكون كله Ones، أو Complement المجموع = 0x0000."
+        },
+        {
+          "type": "note",
+          "title": "Checksumming vs CRC",
+          "text": "Internet Checksum بسيطة ومناسبة للتنفيذ البرمجي، لكن CRC غالبًا أقوى في اكتشاف أنماط معينة من الأخطاء، وبتُستخدم بكثرة في Link Layer."
+        },
+        {
+          "type": "heading",
+          "text": "ملخص الدرس"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Parity بتستخدم Extra Bit لاكتشاف بعض الأخطاء.",
+            "Even Parity تتطلب عددًا زوجيًا من Ones.",
+            "Two-Dimensional Parity ممكن تصحح Single-Bit Error.",
+            "Internet Checksum تستخدم 16-bit Words وOne's Complement.",
+            "ولا طريقة Error Detection بتضمن اكتشاف كل الأخطاء الممكنة."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Data 1011001 has four ones. Its even parity bit is:",
+          "options": ["0", "1", "Both", "Undefined"],
+          "correctIndex": 0,
+          "explanation": "العدد زوجي بالفعل، فبنضيف 0."
+        },
+        {
+          "question": "A single parity bit may fail to detect:",
+          "options": ["One-bit errors", "An even number of bit flips", "All odd-numbered errors", "Any error"],
+          "correctIndex": 1,
+          "explanation": "عدد زوجي من الـBit Flips ممكن يخلي الـParity تفضل صحيحة."
+        },
+        {
+          "question": "Two-dimensional parity can locate and correct:",
+          "options": ["A single-bit error", "Any number of errors", "A lost router", "A DNS failure"],
+          "correctIndex": 0,
+          "explanation": "Row وColumn اللي اتغيروا بيحددوا مكان خطأ واحد."
+        },
+        {
+          "question": "The one's complement of 0x2345 is:",
+          "options": ["0xFFFF", "0xDCBA", "0x2345", "0x0000"],
+          "correctIndex": 1,
+          "explanation": "بنقلب الـ16 Bits للحصول على 0xDCBA."
+        },
+        {
+          "question": "The standard Internet checksum is based on:",
+          "options": ["16-bit words", "MAC addresses only", "HTTP cookies", "64-bit frame numbers only"],
+          "correctIndex": 0,
+          "explanation": "بتستخدم 16-bit One's Complement Addition."
+        }
+      ]
+    },
+    "crc": {
+      "title": "6.2.3 — Cyclic Redundancy Check",
+      "introduction": "درس CRC مهم جدًا في الحسابات. هنفهم XOR Division ونحل مثال الكتاب الأساسي خطوة بخطوة، ونشوف المستقبل بيكشف الخطأ إزاي.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "What Is CRC?"
+        },
+        {
+          "type": "paragraph",
+          "text": "CRC اختصار Cyclic Redundancy Check. هي تقنية Error Detection بتتعامل مع البيانات على هيئة Binary Polynomial، وبتستخدم Modulo-2 Division لحساب Bits إضافية اسمها CRC أو Remainder."
+        },
+        {
+          "type": "heading",
+          "text": "Important Symbols"
+        },
+        {
+          "type": "table",
+          "headers": ["Symbol", "Meaning"],
+          "rows": [
+            ["D", "الـData Bits الأصلية."],
+            ["G", "Generator Bit Pattern المتفق عليه."],
+            ["r", "عدد CRC Bits، ويساوي طول G ناقص 1."],
+            ["R", "الـRemainder الناتجة من Modulo-2 Division."]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Modulo-2 Arithmetic"
+        },
+        {
+          "type": "paragraph",
+          "text": "في CRC بنستخدم XOR بدل الطرح العادي، ومفيش Carry أو Borrow. الـXOR ترجع 1 لو الـBits مختلفة، و0 لو متساوية."
+        },
+        {
+          "type": "table",
+          "headers": ["A", "B", "A XOR B"],
+          "rows": [
+            ["0", "0", "0"],
+            ["0", "1", "1"],
+            ["1", "0", "1"],
+            ["1", "1", "0"]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "CRC Formula"
+        },
+        {
+          "type": "note",
+          "title": "Key Formula",
+          "text": "R = remainder of (D × 2^r) divided by G using Modulo-2 Division. والـTransmitted Bits = D followed by R."
+        },
+        {
+          "type": "heading",
+          "text": "Solved Example — Book's CRC Pattern"
+        },
+        {
+          "type": "example",
+          "title": "Given",
+          "text": "D = 101110، وG = 1001. طول G = 4 Bits، إذن r = 3. هنضيف 3 أصفار للـData قبل القسمة."
+        },
+        {
+          "type": "example",
+          "title": "Step 1 — Append Zeros",
+          "text": "D = 101110. بعد إضافة 3 أصفار: 101110000."
+        },
+        {
+          "type": "heading",
+          "text": "Step 2 — Modulo-2 Long Division"
+        },
+        {
+          "type": "code",
+          "code": "Data:       101110\nGenerator:  1001\nr:          3\n\nDividend:  101110000\n\n1011 XOR 1001 = 0010\nBring next bit 1  -> 0101\nLeading bit 0    -> bring next bit 0\nNow 1010 XOR 1001 = 0011\nBring next bit 0  -> 0110\nLeading bit 0    -> bring next bit 0\nNow 1100 XOR 1001 = 0101\nBring next bit 0  -> 1010\n1010 XOR 1001 = 0011\n\nFinal remainder: 011"
+        },
+        {
+          "type": "example",
+          "title": "Step 3 — Final CRC",
+          "text": "R = 011. إذن الـTransmitted Bit Pattern = 101110011."
+        },
+        {
+          "type": "heading",
+          "text": "Step 4 — Receiver Verification"
+        },
+        {
+          "type": "paragraph",
+          "text": "المستقبل تستقبل 101110011 وتقسمها على Generator نفسها 1001 باستخدام XOR Division. لو Remainder = 000، يبقى مفيش خطأ مكتشف. لو Remainder مختلفة عن صفر، يبقى فيه خطأ تم اكتشافه."
+        },
+        {
+          "type": "note",
+          "title": "CRC مش ضمان مطلق",
+          "text": "Zero Remainder مش ضمان رياضي إن مفيش أي خطأ حصل، لكنه معناه إن CRC ما اكتشفتش خطأ. قوة الاكتشاف بتعتمد على الـGenerator ونوع الأخطاء."
+        },
+        {
+          "type": "heading",
+          "text": "Why Is CRC Used in Link Layer?"
+        },
+        {
+          "type": "paragraph",
+          "text": "CRC بتقدر تكتشف أنماط مهمة من الأخطاء، ومنها Burst Errors كثيرة، وممكن تنفيذ عملياتها بكفاءة عالية في Hardware الخاصة بالـNetwork Adapters."
+        },
+        {
+          "type": "heading",
+          "text": "Practice"
+        },
+        {
+          "type": "list",
+          "items": [
+            "راجعي ليه r = طول G - 1.",
+            "تأكدي إن الـRemainder نفس عدد r Bits.",
+            "كرري قسمة 101110000 على 1001 باستخدام XOR.",
+            "اتحققي إن 101110011 تقبل القسمة على 1001 من غير Remainder.",
+            "جربي تغيير Bit واحدة في الرسالة المرسلة وإعادة الفحص."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "ملخص الدرس"
+        },
+        {
+          "type": "list",
+          "items": [
+            "CRC تعتمد على Modulo-2 Division.",
+            "عملية الطرح فيها مكافئة لـXOR.",
+            "عدد CRC Bits يساوي Generator Length - 1.",
+            "المرسل تلحق Remainder بالبيانات.",
+            "المستقبل تعيد القسمة لفحص الأخطاء."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "question": "CRC stands for:",
+          "options": ["Cyclic Redundancy Check", "Central Routing Control", "Code Recovery Channel", "Carrier Rate Calculation"],
+          "correctIndex": 0,
+          "explanation": "CRC = Cyclic Redundancy Check."
+        },
+        {
+          "question": "CRC arithmetic uses:",
+          "options": ["Ordinary decimal subtraction", "XOR without carries", "Only multiplication by 10", "IP addresses"],
+          "correctIndex": 1,
+          "explanation": "Modulo-2 Subtraction بتساوي XOR."
+        },
+        {
+          "question": "If the generator is 1001, how many CRC bits are added?",
+          "options": ["2", "3", "4", "5"],
+          "correctIndex": 1,
+          "explanation": "طول G = 4، إذن r = 3."
+        },
+        {
+          "question": "For D = 101110 and G = 1001, the CRC remainder is:",
+          "options": ["000", "011", "101", "111"],
+          "correctIndex": 1,
+          "explanation": "قسمة 101110000 على 1001 باستخدام XOR تدي R = 011."
+        },
+        {
+          "question": "A nonzero CRC remainder at the receiver indicates:",
+          "options": ["A detected error", "Guaranteed correct data", "A DNS failure", "A TCP connection"],
+          "correctIndex": 0,
+          "explanation": "Nonzero Remainder معناها إن CRC اكتشفت خطأ."
+        }
+      ]
+    },
+    "channel-partitioning": {
+      "title": "6.3.1 — Channel Partitioning Protocols",
+      "introduction": "لو عدة أجهزة عايزة تستخدم قناة واحدة، إزاي نقسمها بينهم؟ هنفهم TDM وFDM وCDMA ونحل مسألة Bandwidth Sharing.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "6.3 — Multiple Access Links"
+        },
+        {
+          "type": "paragraph",
+          "text": "في Broadcast Channel، عدة Nodes ممكن تشترك في نفس الوسط. لو جهازين أرسلوا في الوقت نفسه، ممكن يحصل Collision، فتضيع الـFrames في النموذج اللي بندرسه."
+        },
+        {
+          "type": "heading",
+          "text": "Multiple Access Protocols"
+        },
+        {
+          "type": "paragraph",
+          "text": "Multiple Access Protocol بتحدد قواعد مشاركة قناة الاتصال بين الأجهزة. الكتاب بيقسمها إلى Channel Partitioning وRandom Access وTaking-Turns."
+        },
+        {
+          "type": "heading",
+          "text": "Channel Partitioning"
+        },
+        {
+          "type": "paragraph",
+          "text": "الفكرة إننا نقسم القناة إلى أجزاء، ونخصص أجزاء منها للمستخدمين بدل ما الكل يحاول يرسل عشوائيًا على نفس الموارد."
+        },
+        {
+          "type": "heading",
+          "text": "TDM — Time Division Multiplexing"
+        },
+        {
+          "type": "paragraph",
+          "text": "TDM بتقسم الزمن إلى Time Slots، وكل Node ليها Slot معينة. بالتالي الأجهزة بتستخدم القناة في أوقات مختلفة وفق الجدول."
+        },
+        {
+          "type": "example",
+          "title": "TDM Example",
+          "text": "لو 4 Nodes بيشاركوا قناة سعتها 12 Mbps، وكل واحدة ليها Slot متساوية، فمتوسط نصيب كل Node = 12/4 = 3 Mbps بافتراض تجاهل الـOverhead."
+        },
+        {
+          "type": "heading",
+          "text": "FDM — Frequency Division Multiplexing"
+        },
+        {
+          "type": "paragraph",
+          "text": "FDM بتقسم الموارد إلى Frequency Bands مختلفة، وكل Node أو اتصال يستخدم Band مخصصة، بدل تقسيم الزمن."
+        },
+        {
+          "type": "example",
+          "title": "FDM Example",
+          "text": "لو قناة بتتيح سعة إجمالية مثالية 20 Mbps واتقسمت إلى 5 أجزاء متساوية، فكل جزء نصيبه النظري 4 Mbps، مع تجاهل Guard Bands والتكاليف الإضافية."
+        },
+        {
+          "type": "heading",
+          "text": "CDMA — Code Division Multiple Access"
+        },
+        {
+          "type": "paragraph",
+          "text": "CDMA بتستخدم Codes مختلفة عشان تسمح بإرسال بيانات مستخدمين مختلفين على موارد مشتركة، مع إمكانية فصل الإشارات وفق الكود المستخدم. التفاصيل الرياضية هنتوسع فيها في Wireless Networks."
+        },
+        {
+          "type": "heading",
+          "text": "Comparison"
+        },
+        {
+          "type": "table",
+          "headers": ["TDM", "FDM", "CDMA"],
+          "rows": [
+            ["Time Slots", "Frequency Bands", "Different Codes"],
+            ["مستخدمين بيتناوبوا زمنيًا.", "مستخدمين على ترددات مختلفة.", "المستخدمون ممكن يتداخلوا في الوقت والتردد بكود مختلف."],
+            ["فيه انتظار للدور.", "فيه تخصيص ثابت للترددات.", "محتاجة أكواد وتصميم مناسب."]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Advantages and Drawbacks"
+        },
+        {
+          "type": "paragraph",
+          "text": "Channel Partitioning بتقلل Collisions الناتجة عن مشاركة الموارد، لكن التخصيص الثابت ممكن يهدر سعة لو بعض الأجهزة مش عندها بيانات ترسلها. وممكن جهاز يكون محتاج سعة أكتر لكن حصته ثابتة."
+        },
+        {
+          "type": "note",
+          "title": "Important Formula",
+          "text": "في نموذج تقسيم متساوٍ لقناة سعتها R بين N مستخدمين: Average Share = R / N. ده نموذج مبسط، ومش شرط كل الأنظمة الحقيقية تقسم السعة بنفس الشكل."
+        },
+        {
+          "type": "heading",
+          "text": "ملخص الدرس"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Multiple Access بتعالج مشكلة مشاركة Broadcast Channel.",
+            "TDM تقسم الزمن.",
+            "FDM تقسم التردد.",
+            "CDMA تستخدم أكواد مختلفة.",
+            "التقسيم الثابت ممكن يسبب هدر للموارد في فترات عدم النشاط."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "question": "TDM divides a channel by:",
+          "options": ["Time slots", "IP addresses", "MAC passwords", "File types"],
+          "correctIndex": 0,
+          "explanation": "TDM بتقسم الزمن."
+        },
+        {
+          "question": "FDM divides resources into:",
+          "options": ["Frequency bands", "TCP sockets", "DNS records", "HTML tags"],
+          "correctIndex": 0,
+          "explanation": "FDM بتستخدم Frequency Bands."
+        },
+        {
+          "question": "CDMA separates transmissions using:",
+          "options": ["Codes", "Ports only", "DNS", "CRC only"],
+          "correctIndex": 0,
+          "explanation": "CDMA بتستخدم أكواد مميزة."
+        },
+        {
+          "question": "In ideal equal sharing, 12 Mbps among four nodes gives each:",
+          "options": ["2 Mbps", "3 Mbps", "6 Mbps", "12 Mbps"],
+          "correctIndex": 1,
+          "explanation": "12 / 4 = 3 Mbps."
+        }
+      ]
+    },
+    "random-access": {
+      "title": "6.3.2 — Random Access: ALOHA and CSMA",
+      "introduction": "هنفهم إزاي الأجهزة بتبعت على قناة مشتركة من غير جدول ثابت، وهنقارن Slotted ALOHA وPure ALOHA وCSMA وCSMA/CD.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Random Access Protocols"
+        },
+        {
+          "type": "paragraph",
+          "text": "في Random Access، الأجهزة بتقدر تحاول الإرسال عند وجود بيانات بدل ما تنتظر حصة ثابتة. لكن ممكن يحصل Collision، وعشان كده البروتوكول بيحتاج طريقة للتعامل مع التصادمات وإعادة المحاولة."
+        },
+        {
+          "type": "heading",
+          "text": "Slotted ALOHA"
+        },
+        {
+          "type": "paragraph",
+          "text": "الزمن بيتقسم إلى Slots متساوية، والجهاز يبدأ الإرسال عند بداية Slot فقط. لو اتنين أرسلوا في نفس Slot، يحصل Collision. بعد التصادم، الأجهزة بتختار احتمالات مستقلة لإعادة الإرسال."
+        },
+        {
+          "type": "heading",
+          "text": "Slotted ALOHA Efficiency"
+        },
+        {
+          "type": "note",
+          "title": "Probability of a Successful Slot",
+          "text": "S = N × p × (1-p)^(N-1)، حيث N عدد الـNodes النشطة وp احتمال الإرسال لكل Node في Slot. بافتراض استقلال المحاولات."
+        },
+        {
+          "type": "example",
+          "title": "Solved Example",
+          "text": "لو N = 2 وp = 0.5، يبقى S = 2 × 0.5 × (1-0.5) = 0.5. يعني احتمال إن Slot يكون فيها إرسال ناجح واحد = 50%."
+        },
+        {
+          "type": "paragraph",
+          "text": "في النموذج المثالي ومع عدد كبير من المستخدمين، أقصى Efficiency للـSlotted ALOHA بتقترب من 1/e، أي حوالي 37%."
+        },
+        {
+          "type": "heading",
+          "text": "Pure ALOHA"
+        },
+        {
+          "type": "paragraph",
+          "text": "في Pure ALOHA مفيش Time Slots متزامنة. الـNode تقدر تبدأ الإرسال في أي لحظة، وده بيزود فرصة التصادم لأن الإرسالات ممكن تتداخل حتى لو بدأت في أوقات مختلفة."
+        },
+        {
+          "type": "note",
+          "title": "Pure ALOHA Efficiency",
+          "text": "أقصى Efficiency تقريبية مع عدد كبير من المستخدمين في النموذج المثالي = 1/(2e) ≈ 18.4%."
+        },
+        {
+          "type": "table",
+          "headers": ["Slotted ALOHA", "Pure ALOHA"],
+          "rows": [
+            ["بداية الإرسال عند حدود Slots.", "الإرسال ممكن يبدأ في أي وقت."],
+            ["بتحتاج Synchronization.", "مش بتحتاج نفس Synchronization."],
+            ["Maximum Efficiency ≈ 37%.", "Maximum Efficiency ≈ 18.4%."]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "CSMA — Carrier Sense Multiple Access"
+        },
+        {
+          "type": "paragraph",
+          "text": "CSMA بتستخدم فكرة Listen Before Talk. الجهاز تفحص حالة القناة قبل الإرسال؛ لو Busy تستنى، ولو Idle تبدأ الإرسال وفق قواعد البروتوكول."
+        },
+        {
+          "type": "heading",
+          "text": "Why Can Collisions Still Happen?"
+        },
+        {
+          "type": "paragraph",
+          "text": "بسبب Propagation Delay، ممكن جهاز A تبدأ الإرسال، لكن الإشارة لسه موصلتش لجهاز B. جهاز B تشوف القناة Idle وتبدأ ترسل، فيحصل Collision."
+        },
+        {
+          "type": "heading",
+          "text": "CSMA/CD"
+        },
+        {
+          "type": "paragraph",
+          "text": "CSMA with Collision Detection بتسمح للجهاز تراقب القناة أثناء الإرسال. لو اكتشفت Collision، توقف الإرسال وتنتظر فترة عشوائية قبل المحاولة من جديد."
+        },
+        {
+          "type": "heading",
+          "text": "CSMA/CD Steps"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "استلام Frame جاهزة للإرسال.",
+            "Listen للقناة.",
+            "لو القناة Busy ننتظر.",
+            "لو Idle نبدأ الإرسال.",
+            "نراقب وجود Collision أثناء الإرسال.",
+            "لو حصل Collision نوقف الإرسال.",
+            "نختار Random Backoff ونعيد المحاولة."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Binary Exponential Backoff"
+        },
+        {
+          "type": "paragraph",
+          "text": "بعد تكرار التصادمات، فترة الاختيار العشوائي بتكبر. الهدف تقليل احتمال إن نفس الأجهزة تتصادم مرة تانية."
+        },
+        {
+          "type": "note",
+          "title": "Backoff Formula",
+          "text": "بعد n Collisions في النموذج المعروض، بنختار K عشوائيًا من 0 إلى 2^n - 1، مع وجود حد أعلى لقيمة n المستخدمة في Ethernet التقليدية."
+        },
+        {
+          "type": "example",
+          "title": "Backoff Example",
+          "text": "بعد أول Collision: K ∈ {0,1}. بعد تاني Collision: K ∈ {0,1,2,3}. بعد تالت Collision: K ∈ {0,1,2,3,4,5,6,7}."
+        },
+        {
+          "type": "note",
+          "title": "مهم",
+          "text": "CSMA/CD مرتبط بالـShared Half-Duplex Ethernet التاريخية. في Full-Duplex Switched Ethernet الحديثة مش بنحتاج CSMA/CD لتفادي تصادمات على الوصلة بنفس الطريقة."
+        },
+        {
+          "type": "heading",
+          "text": "ملخص الدرس"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Random Access تسمح بمحاولات إرسال بدون تقسيم ثابت.",
+            "Slotted ALOHA تعتمد على Slots.",
+            "Pure ALOHA مش محتاجة Slots متزامنة.",
+            "CSMA بتفحص القناة قبل الإرسال.",
+            "CSMA/CD بتكتشف التصادم أثناء الإرسال.",
+            "Binary Exponential Backoff بتوسع مجال الانتظار مع التصادمات."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Maximum idealized efficiency of Slotted ALOHA is approximately:",
+          "options": ["18.4%", "37%", "75%", "100%"],
+          "correctIndex": 1,
+          "explanation": "1/e ≈ 37%."
+        },
+        {
+          "question": "Maximum idealized efficiency of Pure ALOHA is approximately:",
+          "options": ["18.4%", "37%", "50%", "100%"],
+          "correctIndex": 0,
+          "explanation": "1/(2e) ≈ 18.4%."
+        },
+        {
+          "question": "CSMA is based on:",
+          "options": ["Listen before transmitting", "Always transmit regardless of traffic", "Only DNS", "Only TCP"],
+          "correctIndex": 0,
+          "explanation": "Carrier Sensing بتخلي الجهاز تفحص القناة."
+        },
+        {
+          "question": "After three collisions, the classic binary exponential backoff range for K is:",
+          "options": ["0 to 1", "0 to 3", "0 to 7", "0 to 15"],
+          "correctIndex": 2,
+          "explanation": "2^3 - 1 = 7."
+        },
+        {
+          "question": "Why can CSMA still experience collisions?",
+          "options": ["Propagation delay", "DNS TTL", "HTML parsing", "IP version field"],
+          "correctIndex": 0,
+          "explanation": "الإشارة بتحتاج وقت عشان توصل لكل الأجهزة."
+        }
+      ]
+    },
+    "taking-turns-docsis": {
+      "title": "6.3.3–6.3.4 — Taking Turns and DOCSIS",
+      "introduction": "بعد التقسيم الثابت والإرسال العشوائي، هنتعلم طريقة ثالثة لتنظيم القناة: الأجهزة تاخد دورها، وبعدها نشوف مثال من Cable Internet.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "6.3.3 — Taking-Turns Protocols"
+        },
+        {
+          "type": "paragraph",
+          "text": "Taking-Turns Protocols بتحاول تجمع بين عدالة توزيع القناة وكفاءة استخدامها. بدل التصادمات المتكررة، الأجهزة بتاخد فرص منظمة للإرسال."
+        },
+        {
+          "type": "heading",
+          "text": "Polling"
+        },
+        {
+          "type": "paragraph",
+          "text": "في Polling، فيه Master Node بتسأل الأجهزة بالتتابع إذا كانت عايزة ترسل. كل جهاز ممكن تحصل على فرصة إرسال ثم ينتقل الدور لغيرها."
+        },
+        {
+          "type": "example",
+          "title": "Polling Example",
+          "text": "Master تسأل A، فتبعث A بياناتها. بعدها تسأل B، ثم C. لو B معندهاش بيانات، Master تكمل للجهاز اللي بعده."
+        },
+        {
+          "type": "heading",
+          "text": "Polling Drawbacks"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Polling Overhead بسبب رسائل تنظيم الدور.",
+            "Waiting Time أثناء المرور على الأجهزة.",
+            "فشل الـMaster ممكن يوقف النظام في التصميم المعتمد عليها."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Token Passing"
+        },
+        {
+          "type": "paragraph",
+          "text": "في Token Passing، فيه Frame خاصة اسمها Token بتتنقل بين الأجهزة بترتيب محدد. الجهاز اللي معاها Token تقدر ترسل وفق القواعد، وبعدها تسلمها للجهاز التالي."
+        },
+        {
+          "type": "example",
+          "title": "Token Example",
+          "text": "A عندها Token، فتبعت Frame. بعد كده تبعت Token إلى B. لو B معندهاش بيانات، تسلم Token إلى C."
+        },
+        {
+          "type": "heading",
+          "text": "Polling vs Token Passing"
+        },
+        {
+          "type": "table",
+          "headers": ["Polling", "Token Passing"],
+          "rows": [
+            ["فيه Master بتوزع الأدوار.", "Token بتتنقل بين الأجهزة."],
+            ["ممكن تكون نقطة فشل مركزية.", "ضياع الـToken أو فشل جهاز ممكن يسبب مشاكل."],
+            ["الأجهزة ترسل بإذن الـMaster.", "الجهاز ترسل لما تمتلك Token."]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "6.3.4 — DOCSIS"
+        },
+        {
+          "type": "paragraph",
+          "text": "DOCSIS اختصار Data Over Cable Service Interface Specifications. التقنية دي بتنظم اتصال Cable Modems بشبكة مزود الإنترنت عبر Cable Modem Termination System أو CMTS."
+        },
+        {
+          "type": "heading",
+          "text": "Upstream vs Downstream"
+        },
+        {
+          "type": "table",
+          "headers": ["Downstream", "Upstream"],
+          "rows": [
+            ["من CMTS إلى Cable Modems.", "من Cable Modems إلى CMTS."],
+            ["المحطة المركزية بتبعت البيانات للمشتركين.", "أجهزة المشتركين بتشارك موارد رفع البيانات."],
+            ["ممكن يتم استخدام قنوات ترددية مخصصة.", "بتحتاج تنظيم طلبات الإرسال والـSlots."]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "DOCSIS Access Mechanism"
+        },
+        {
+          "type": "paragraph",
+          "text": "المرجع بيوضح إن DOCSIS بتجمع أفكار من تقسيم القناة وتنظيم أدوار الإرسال. الـCMTS تقدر تخصص Minislots للـCable Modems، وبعض الفترات ممكن تستخدم لطلبات الحجز، ومعها آليات للتعامل مع احتمالات تصادم طلبات الإرسال."
+        },
+        {
+          "type": "heading",
+          "text": "ملخص الدرس"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Polling بتستخدم Master لتنظيم الأدوار.",
+            "Token Passing بتستخدم Token للتناوب.",
+            "DOCSIS تقنية شبكات Cable Internet.",
+            "CMTS بتنظم الاتصال مع Cable Modems.",
+            "DOCSIS بتستخدم آليات مشاركة متعددة بدل أسلوب واحد فقط."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Polling depends on:",
+          "options": ["A master node", "DNS only", "CRC remainder", "IP fragmentation"],
+          "correctIndex": 0,
+          "explanation": "Master بتنظم فرص إرسال الأجهزة."
+        },
+        {
+          "question": "Token passing allows transmission when a node:",
+          "options": ["Has the token", "Receives an HTTP cookie", "Changes its IP address", "Gets a DNS response"],
+          "correctIndex": 0,
+          "explanation": "الجهاز ترسل حسب القواعد لما تمتلك Token."
+        },
+        {
+          "question": "DOCSIS is associated with:",
+          "options": ["Cable Internet access", "SMTP email", "Web page styling", "IPv6 addressing only"],
+          "correctIndex": 0,
+          "explanation": "DOCSIS بتستخدم في Cable Access Networks."
+        },
+        {
+          "question": "CMTS stands for:",
+          "options": ["Cable Modem Termination System", "Central Mail Transfer Service", "Computer Memory Test System", "Carrier Message Timing Socket"],
+          "correctIndex": 0,
+          "explanation": "CMTS هي الوحدة المركزية في شبكة Cable Access."
+        }
+      ]
+    },
+    "arp": {
+      "title": "6.4.1 — Link-Layer Addressing and ARP",
+      "introduction": "هنا هنعرف الفرق الحقيقي بين IP Address وMAC Address، وإزاي جهازك يعرف عنوان الـMAC المناسب عشان يبعت Frame لجهاز تاني أو للـDefault Gateway.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "MAC Addresses"
+        },
+        {
+          "type": "paragraph",
+          "text": "في Ethernet الشائعة، MAC Address طولها 48 bits أو 6 Bytes، وبتستخدم لتمييز واجهة شبكية على مستوى Layer 2. بنكتبها عادة Hexadecimal."
+        },
+        {
+          "type": "example",
+          "title": "MAC Address Example",
+          "text": "02:11:22:33:44:55 مثال لشكل MAC Address. كل زوج Hexadecimal يمثل Byte واحدة."
+        },
+        {
+          "type": "heading",
+          "text": "MAC Address vs IP Address"
+        },
+        {
+          "type": "table",
+          "headers": ["MAC Address", "IP Address"],
+          "rows": [
+            ["Link-Layer Address.", "Network-Layer Address."],
+            ["غالبًا 48 bits في Ethernet.", "32 bits في IPv4 أو 128 bits في IPv6."],
+            ["تُستخدم لتوصيل Frames داخل النطاق المحلي المناسب.", "تُستخدم لتوجيه Datagrams عبر الشبكات."],
+            ["الـSwitch تستخدم MAC Table.", "الـRouter تستخدم معلومات IP Routing."]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Broadcast MAC Address"
+        },
+        {
+          "type": "paragraph",
+          "text": "Broadcast Address في Ethernet هي FF:FF:FF:FF:FF:FF، وبتستخدم لإرسال Frame لكل الأجهزة داخل الـBroadcast Domain المناسبة."
+        },
+        {
+          "type": "heading",
+          "text": "What Is ARP?"
+        },
+        {
+          "type": "paragraph",
+          "text": "ARP اختصار Address Resolution Protocol. في IPv4، بتساعد الجهاز يعرف MAC Address المقابلة لعنوان IPv4 موجود على نفس الـLink أو الـSubnet المناسبة."
+        },
+        {
+          "type": "heading",
+          "text": "ARP Table"
+        },
+        {
+          "type": "paragraph",
+          "text": "الجهاز بتحتفظ بـARP Cache أو Table فيها ربط بين IPv4 Addresses وMAC Addresses، ومعها معلومات لصلاحية أو عمر المدخلات."
+        },
+        {
+          "type": "table",
+          "headers": ["IPv4 Address", "MAC Address"],
+          "rows": [
+            ["192.168.1.1", "02:11:22:33:44:55"],
+            ["192.168.1.20", "02:AA:BB:CC:DD:20"]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "ARP Request and Reply"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "Host A محتاجة تبعت لجهاز على نفس الـSubnet.",
+            "تبحث في ARP Table عن MAC Address المطلوبة.",
+            "لو مش موجودة، تبعت ARP Request داخل Broadcast Ethernet Frame.",
+            "الجهاز صاحب الـIP المطلوبة يرد بـARP Reply.",
+            "Host A تحفظ الـMapping وتستخدم MAC Address في Ethernet Frame."
+          ]
+        },
+        {
+          "type": "example",
+          "title": "ARP Example",
+          "text": "Host A عنوانها 192.168.1.10 وعايزة تبعت لـ192.168.1.20. لو مش عارفة MAC، تبعت ARP Request تسأل عن 192.168.1.20. الجهاز المقصود يرد بعنوانه MAC، وبعدها A تقدر تبعت الـFrame."
+        },
+        {
+          "type": "heading",
+          "text": "Sending Outside the Subnet"
+        },
+        {
+          "type": "paragraph",
+          "text": "لو الـDestination IP خارج شبكة الجهاز المحلية، الـHost غالبًا هتبعت الـFrame إلى Default Gateway، مش مباشرة إلى MAC الجهاز البعيد. يعني ARP هتسأل عن MAC الخاصة بواجهة الـGateway المحلية."
+        },
+        {
+          "type": "example",
+          "title": "Default Gateway Example",
+          "text": "Laptop عنوانها 192.168.1.10 وعايزة تتصل بـ203.0.113.20. الـIP Destination في الـDatagram تفضل 203.0.113.20، لكن Ethernet Destination MAC في أول Hop تكون MAC الخاصة بالـDefault Gateway."
+        },
+        {
+          "type": "heading",
+          "text": "ARP vs DNS"
+        },
+        {
+          "type": "table",
+          "headers": ["ARP", "DNS"],
+          "rows": [
+            ["تحويل IPv4 محلية إلى MAC.", "ترجمة Hostnames إلى معلومات زي IP Addresses."],
+            ["بيعمل على النطاق المحلي المناسب.", "ممكن يخدم أسماء عبر الإنترنت."],
+            ["ARP Request غالبًا Broadcast.", "DNS Queries عادة تُرسل إلى Resolver."]
+          ]
+        },
+        {
+          "type": "note",
+          "title": "مهم",
+          "text": "ARP خاصة بحل عناوين IPv4 في هذا السياق. IPv6 بتستخدم Neighbor Discovery بدل ARP."
+        },
+        {
+          "type": "heading",
+          "text": "ملخص الدرس"
+        },
+        {
+          "type": "list",
+          "items": [
+            "MAC Address بتستخدم على Layer 2.",
+            "IP Address بتستخدم على Layer 3.",
+            "ARP بتحول IPv4 محلية إلى MAC.",
+            "ARP Request غالبًا Broadcast والـReply غالبًا Unicast.",
+            "للوجهات البعيدة بنستخدم MAC الخاصة بالـNext Hop."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "question": "An Ethernet MAC address is normally:",
+          "options": ["16 bits", "32 bits", "48 bits", "128 bits"],
+          "correctIndex": 2,
+          "explanation": "Ethernet MAC Address المعتادة = 48 bits."
+        },
+        {
+          "question": "ARP stands for:",
+          "options": ["Address Resolution Protocol", "Application Routing Process", "Automatic Router Port", "Address Recovery Packet"],
+          "correctIndex": 0,
+          "explanation": "ARP = Address Resolution Protocol."
+        },
+        {
+          "question": "The Ethernet broadcast MAC address is:",
+          "options": ["00:00:00:00:00:00", "FF:FF:FF:FF:FF:FF", "127.0.0.1", "255.255.255.0"],
+          "correctIndex": 1,
+          "explanation": "Broadcast MAC فيها كل الـBits = 1."
+        },
+        {
+          "question": "When sending to an IP destination outside the local subnet, the first Ethernet frame typically uses:",
+          "options": ["The gateway MAC", "The remote server MAC", "The DNS name as MAC", "No destination MAC"],
+          "correctIndex": 0,
+          "explanation": "الـFirst Hop بتروح للـDefault Gateway."
+        },
+        {
+          "question": "IPv6 uses which mechanism instead of ARP?",
+          "options": ["Neighbor Discovery", "SMTP", "FTP", "HTTP"],
+          "correctIndex": 0,
+          "explanation": "IPv6 Neighbor Discovery بتؤدي وظائف حل عناوين الجيران."
+        }
+      ]
+    },
+    "ethernet": {
+      "title": "6.4.2 — Ethernet",
+      "introduction": "هنفهم أشهر تقنية Wired LAN، وشكل Ethernet Frame بالتفصيل، وأحجام الـFields، والفرق بين Hub وSwitch.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "What Is Ethernet?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Ethernet من أكثر تقنيات Wired Local Area Networks انتشارًا. بتحدد شكل الـFrames وآليات الاتصال عبر الوسائط المدعومة، وتطورت من شبكات مشتركة تعتمد على Coaxial Cables إلى Switched Ethernet."
+        },
+        {
+          "type": "heading",
+          "text": "Ethernet Evolution"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "Bus Ethernet باستخدام Shared Coaxial Cable.",
+            "Star Topology باستخدام Hubs.",
+            "Star Topology باستخدام Ethernet Switches.",
+            "Switched Full-Duplex Ethernet وروابط بسرعات أعلى."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Hub vs Switch"
+        },
+        {
+          "type": "table",
+          "headers": ["Hub", "Switch"],
+          "rows": [
+            ["Physical Layer Device.", "Link-Layer Device في النموذج التقليدي."],
+            ["بتعيد إرسال الـBits إلى باقي المنافذ.", "بتستخدم MAC Addresses لتحديد Forwarding."],
+            ["الـCollision Domain مشتركة في Hub Ethernet.", "كل Full-Duplex Switched Link مستقلة من ناحية التصادم."],
+            ["مش بتتعلم MAC Table.", "بتتعلم Source MAC Addresses."]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Ethernet Frame Structure"
+        },
+        {
+          "type": "table",
+          "headers": ["Field", "Size", "Function"],
+          "rows": [
+            ["Preamble + Start Frame Delimiter", "8 Bytes", "Synchronization وتحديد بداية الـFrame."],
+            ["Destination MAC", "6 Bytes", "عنوان الواجهة المستقبلة."],
+            ["Source MAC", "6 Bytes", "عنوان الواجهة المرسلة."],
+            ["EtherType", "2 Bytes", "تحديد البروتوكول الموجود داخل الـPayload."],
+            ["Data + Padding", "46–1500 Bytes", "حمل البيانات مع Padding عند الحاجة."],
+            ["FCS / CRC", "4 Bytes", "اكتشاف أخطاء في الـFrame."]
+          ]
+        },
+        {
+          "type": "note",
+          "title": "Ethernet Frame Sizes",
+          "text": "حجم Ethernet Frame التقليدية من Destination MAC إلى FCS هو من 64 إلى 1518 Bytes بدون VLAN Tag، ومن غير حساب الـPreamble. مع 8 Bytes Preamble وSFD يصبح طول الإرسال المقابل من 72 إلى 1526 Bytes قبل حساب Interframe Gap."
+        },
+        {
+          "type": "heading",
+          "text": "Preamble"
+        },
+        {
+          "type": "paragraph",
+          "text": "الـPreamble بتساعد المستقبل على مزامنة استقبال الـBits. في وصف الكتاب، أول 7 Bytes فيها نمط متكرر، والـByte الأخيرة بتساعد تحدد بداية الـFrame الفعلية."
+        },
+        {
+          "type": "heading",
+          "text": "EtherType"
+        },
+        {
+          "type": "table",
+          "headers": ["EtherType", "Protocol"],
+          "rows": [
+            ["0x0800", "IPv4"],
+            ["0x0806", "ARP"],
+            ["0x86DD", "IPv6"]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Ethernet Padding"
+        },
+        {
+          "type": "paragraph",
+          "text": "في Ethernet التقليدية، لو الـPayload أصغر من 46 Bytes، ممكن نحتاج Padding عشان نوصل للحد الأدنى لطول الـFrame."
+        },
+        {
+          "type": "example",
+          "title": "Padding Problem",
+          "text": "لو Data Length = 20 Bytes، فالـPadding المطلوبة = 46 - 20 = 26 Bytes. وبالتالي الـData Field بعد الـPadding حجمها 46 Bytes."
+        },
+        {
+          "type": "heading",
+          "text": "Frame Size Problem"
+        },
+        {
+          "type": "example",
+          "title": "Maximum Standard Frame",
+          "text": "Destination MAC = 6، Source MAC = 6، EtherType = 2، Data = 1500، FCS = 4. المجموع = 6+6+2+1500+4 = 1518 Bytes، بدون Preamble أو VLAN Tag."
+        },
+        {
+          "type": "heading",
+          "text": "Ethernet Service"
+        },
+        {
+          "type": "paragraph",
+          "text": "Ethernet بتقدم Connectionless Service. والـFCS بتكشف بعض الأخطاء، لكن Ethernet نفسها مش بتقدم ACK لكل Frame ولا إعادة إرسال مضمونة للـFrames التالفة."
+        },
+        {
+          "type": "heading",
+          "text": "ملخص الدرس"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Ethernet تقنية أساسية في Wired LANs.",
+            "Ethernet Frames بتستخدم Source وDestination MAC.",
+            "EtherType بتحدد نوع الـPayload.",
+            "FCS بتستخدم CRC لاكتشاف الأخطاء.",
+            "Ethernet Payload التقليدية من 46 إلى 1500 Bytes.",
+            "Switched Ethernet مختلفة عن Shared Hub Ethernet."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which device traditionally operates at Layer 1?",
+          "options": ["Hub", "Ethernet switch", "Router", "Firewall application"],
+          "correctIndex": 0,
+          "explanation": "Hub جهاز Physical Layer."
+        },
+        {
+          "question": "The Ethernet FCS is typically:",
+          "options": ["2 bytes", "4 bytes", "8 bytes", "20 bytes"],
+          "correctIndex": 1,
+          "explanation": "Ethernet FCS = 4 Bytes CRC."
+        },
+        {
+          "question": "The standard Ethernet payload maximum is:",
+          "options": ["64 bytes", "512 bytes", "1500 bytes", "9000 bytes"],
+          "correctIndex": 2,
+          "explanation": "Standard Ethernet MTU = 1500 Bytes."
+        },
+        {
+          "question": "A 20-byte payload requires how much padding to reach 46 bytes?",
+          "options": ["0", "20", "26", "46"],
+          "correctIndex": 2,
+          "explanation": "46 - 20 = 26 Bytes."
+        },
+        {
+          "question": "EtherType 0x0806 is used for:",
+          "options": ["IPv4", "ARP", "IPv6", "TCP"],
+          "correctIndex": 1,
+          "explanation": "0x0806 بتمثل ARP."
+        }
+      ]
+    },
+    "switches": {
+      "title": "6.4.3 — Link-Layer Switches",
+      "introduction": "هنفهم الـSwitches بتتعلم MAC Addresses إزاي، وفرق Forwarding عن Flooding، وهنحل مثال على بناء MAC Address Table.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "What Does a Switch Do?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Link-Layer Switch بتستقبل Ethernet Frames وبتحدد ترسلها على أي Port بناءً على Destination MAC Address، باستخدام Switch Table."
+        },
+        {
+          "type": "heading",
+          "text": "Switch Table"
+        },
+        {
+          "type": "table",
+          "headers": ["MAC Address", "Port", "Last Seen"],
+          "rows": [
+            ["02:AA:00:00:00:01", "1", "10:00"],
+            ["02:BB:00:00:00:02", "2", "10:01"],
+            ["02:CC:00:00:00:03", "3", "10:02"]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Filtering and Forwarding"
+        },
+        {
+          "type": "paragraph",
+          "text": "لو Destination MAC معروفة، الـSwitch بتعرف الـPort المقصودة. ولو الـFrame وصلت من نفس الـPort المرتبطة بالـDestination، ممكن تعمل Filtering بدل إرسالها لباقي المنافذ."
+        },
+        {
+          "type": "heading",
+          "text": "Unknown Destination — Flooding"
+        },
+        {
+          "type": "paragraph",
+          "text": "لو Destination MAC مش موجودة في الـTable، الـSwitch التقليدية ممكن تعمل Flooding للـFrame على كل المنافذ المناسبة داخل نفس الـVLAN، ما عدا الـPort اللي استقبلت منها الـFrame."
+        },
+        {
+          "type": "heading",
+          "text": "Self-Learning"
+        },
+        {
+          "type": "paragraph",
+          "text": "الـSwitch بتتعلم مكان الأجهزة من Source MAC، مش Destination MAC. كل Frame تدخل بتساعدها تعرف إن مصدر الـFrame متصل من خلال Port معينة."
+        },
+        {
+          "type": "heading",
+          "text": "Learning Steps"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "Switch تستقبل Frame على Port معينة.",
+            "تقرأ Source MAC.",
+            "تحفظ Source MAC مع Incoming Port والوقت المناسب.",
+            "تقرأ Destination MAC.",
+            "لو الوجهة معروفة، تعمل Forwarding أو Filtering.",
+            "لو غير معروفة، تعمل Flooding داخل النطاق المناسب."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Solved Switch Learning Example"
+        },
+        {
+          "type": "example",
+          "title": "Step 1 — A Sends to B",
+          "text": "Switch Table فاضية. Frame من A وصلت على Port 1 وDestination = B. الـSwitch تتعلم A → Port 1، وبما إن B غير معروفة، تعمل Flooding."
+        },
+        {
+          "type": "example",
+          "title": "Step 2 — B Replies",
+          "text": "Frame من B وصلت على Port 2 وDestination = A. الـSwitch تتعلم B → Port 2، وبما إن A معروفة على Port 1، ترسل الـFrame إلى Port 1 فقط."
+        },
+        {
+          "type": "example",
+          "title": "Step 3 — A Sends Again",
+          "text": "لما A تبعت تاني لـB، الـSwitch عارفة B → Port 2، فترسل الـFrame على Port 2 فقط بدل Flooding."
+        },
+        {
+          "type": "table",
+          "headers": ["MAC", "Learned Port"],
+          "rows": [
+            ["A", "1"],
+            ["B", "2"]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Aging"
+        },
+        {
+          "type": "paragraph",
+          "text": "الـSwitch ممكن تحذف MAC Entry بعد فترة عدم نشاط. ده بيساعدها تحدث معلوماتها لما الأجهزة تتنقل أو تختفي من الشبكة."
+        },
+        {
+          "type": "heading",
+          "text": "Switch vs Router"
+        },
+        {
+          "type": "table",
+          "headers": ["Layer-2 Switch", "Router"],
+          "rows": [
+            ["بتستخدم MAC Addresses.", "بتستخدم IP Addresses."],
+            ["بتربط LAN Segments داخل نطاق Layer 2.", "بتربط شبكات IP مختلفة."],
+            ["بتتعلم MAC Locations.", "بتستخدم Routing/Forwarding Information."],
+            ["Broadcast Frames ممكن تنتشر داخل VLAN.", "مش بتمرر Layer-2 Broadcasts بين الشبكات بشكل افتراضي."]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Broadcast Storms and Loops"
+        },
+        {
+          "type": "paragraph",
+          "text": "لو فيه Redundant Links بين Switches من غير آلية مناسبة لمنع Layer-2 Loops، Broadcast Frames ممكن تتكرر وتعمل مشكلة كبيرة. عشان كده شبكات Ethernet التقليدية بتستخدم آليات زي Spanning Tree لمنع الحلقات."
+        },
+        {
+          "type": "note",
+          "title": "نقطة مهمة",
+          "text": "Switches مش بتستخدم ARP عشان تتعلم MAC Table. هي بتتعلم من Source MAC الموجودة في الـFrames. ARP بروتوكول منفصل بيساعد IPv4 Hosts تعرف MAC الخاصة بالـNext Hop."
+        },
+        {
+          "type": "heading",
+          "text": "ملخص الدرس"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Switch بتوجه Ethernet Frames حسب MAC Table.",
+            "Self-Learning بتعتمد على Source MAC.",
+            "Unknown Unicast قد يؤدي إلى Flooding.",
+            "Known Destination بتسمح بـForwarding أدق.",
+            "MAC Entries بتخضع لـAging.",
+            "Layer-2 Loops ممكن تسبب Broadcast Storms."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "question": "A self-learning switch learns MAC addresses from:",
+          "options": ["Source MAC", "Destination IP only", "DNS", "HTTP headers"],
+          "correctIndex": 0,
+          "explanation": "Switch بتتعلم من Source MAC الخاصة بكل Frame مستقبلة."
+        },
+        {
+          "question": "When a destination MAC is unknown, a traditional switch may:",
+          "options": ["Flood the frame", "Always drop it", "Perform DNS resolution", "Create a TCP connection"],
+          "correctIndex": 0,
+          "explanation": "Unknown Unicast غالبًا يحصل لها Flooding داخل الـVLAN."
+        },
+        {
+          "question": "A Layer-2 switch primarily forwards using:",
+          "options": ["MAC addresses", "URL paths", "HTTP methods", "DNS TXT records"],
+          "correctIndex": 0,
+          "explanation": "Layer-2 Switching بتعتمد على MAC."
+        },
+        {
+          "question": "Which mechanism helps prevent traditional Layer-2 loops?",
+          "options": ["Spanning Tree", "SMTP", "POP3", "HTML"],
+          "correctIndex": 0,
+          "explanation": "Spanning Tree بتساعد في منع مسارات Layer-2 الحلقية."
+        }
+      ]
+    },
+    "vlans": {
+      "title": "6.4.4 — Virtual Local Area Networks",
+      "introduction": "هنفهم إزاي نقسم شبكة واحدة إلى شبكات افتراضية منفصلة، وإيه الفرق بين Access Port وTrunk Port، وليه VLANs مهمة.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "What Is a VLAN?"
+        },
+        {
+          "type": "paragraph",
+          "text": "VLAN اختصار Virtual Local Area Network. بتسمح بتقسيم بنية Switching واحدة إلى Broadcast Domains منطقية منفصلة، حتى لو الأجهزة موجودة على نفس الـPhysical Switch."
+        },
+        {
+          "type": "heading",
+          "text": "Why Use VLANs?"
+        },
+        {
+          "type": "list",
+          "items": [
+            "تقسيم Broadcast Traffic إلى نطاقات أصغر.",
+            "تنظيم الشبكات حسب الأقسام أو الاستخدامات.",
+            "مرونة في تغيير عضوية الأجهزة.",
+            "المساعدة في فصل بعض أنواع حركة البيانات."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Port-Based VLAN"
+        },
+        {
+          "type": "paragraph",
+          "text": "في Port-Based VLAN، الـAdministrator بتحدد كل Switch Port تابعة لأنهي VLAN. الأجهزة على VLAN واحدة تقدر تتواصل على Layer 2 حسب قواعد الشبكة، أما VLANs المختلفة فتحتاج Layer-3 Routing للتواصل بينها."
+        },
+        {
+          "type": "example",
+          "title": "Department VLAN Example",
+          "text": "Switch فيها Ports 1–8 مخصصة لـVLAN 10 لقسم IT، وPorts 9–16 مخصصة لـVLAN 20 لقسم HR. Broadcast من VLAN 10 مش المفروض توصل تلقائيًا إلى VLAN 20."
+        },
+        {
+          "type": "heading",
+          "text": "Access Port"
+        },
+        {
+          "type": "paragraph",
+          "text": "Access Port بتستخدم عادة لتوصيل End Device، وبتنتمي إلى VLAN واحدة في النموذج الشائع."
+        },
+        {
+          "type": "heading",
+          "text": "Trunk Port"
+        },
+        {
+          "type": "paragraph",
+          "text": "Trunk Port بتسمح بمرور Traffic تابعة لعدة VLANs بين الأجهزة الداعمة، باستخدام Tags لتحديد الـVLAN الخاصة بالـFrame."
+        },
+        {
+          "type": "table",
+          "headers": ["Access Port", "Trunk Port"],
+          "rows": [
+            ["تستخدم غالبًا لجهاز نهائي.", "تستخدم غالبًا لربط أجهزة Switching أو أجهزة داعمة للتقسيم."],
+            ["مرتبطة بـVLAN واحدة في الاستخدام المعتاد.", "ممكن تحمل Frames لعدة VLANs."],
+            ["Frames غالبًا Untagged للجهاز النهائي.", "Frames غالبًا Tagged حسب إعدادات الـTrunk."]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "IEEE 802.1Q"
+        },
+        {
+          "type": "paragraph",
+          "text": "802.1Q بتضيف VLAN Tag إلى Ethernet Frame لتحديد VLAN Membership على وصلات Trunk. الـTag المعتادة حجمها 4 Bytes."
+        },
+        {
+          "type": "heading",
+          "text": "802.1Q Tag"
+        },
+        {
+          "type": "table",
+          "headers": ["Field", "Size"],
+          "rows": [
+            ["TPID", "16 bits"],
+            ["PCP", "3 bits"],
+            ["DEI", "1 bit"],
+            ["VLAN ID", "12 bits"]
+          ]
+        },
+        {
+          "type": "note",
+          "title": "VLAN ID",
+          "text": "VLAN Identifier طولها 12 bits. القيم المعتادة للـVLAN IDs القابلة للاستخدام في IEEE 802.1Q هي 1 إلى 4094، مع وجود قيم محجوزة."
+        },
+        {
+          "type": "heading",
+          "text": "Inter-VLAN Routing"
+        },
+        {
+          "type": "paragraph",
+          "text": "لو Host على VLAN 10 عايزة تتواصل مع Host على VLAN 20 باستخدام IPv4، فغالبًا محتاجين Router أو Layer-3 Switch تعمل Routing بين الشبكتين، مع تطبيق الـPolicies المناسبة."
+        },
+        {
+          "type": "note",
+          "title": "VLAN مش حماية كاملة لوحدها",
+          "text": "VLAN بتساعد على Logical Segmentation، لكن مش بديل عن Firewall أو Access Control Policies، ومش ضمان تلقائي للأمان."
+        },
+        {
+          "type": "heading",
+          "text": "ملخص الدرس"
+        },
+        {
+          "type": "list",
+          "items": [
+            "VLANs بتقسم الـBroadcast Domains منطقيًا.",
+            "Access Port غالبًا لجهاز ضمن VLAN واحدة.",
+            "Trunk Port بتنقل عدة VLANs.",
+            "802.1Q بتضيف VLAN Tag.",
+            "التواصل بين VLANs عادة يحتاج Routing."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "question": "VLAN stands for:",
+          "options": ["Virtual Local Area Network", "Variable Link Address Number", "Video Local Application Node", "Virtual Layer Access Name"],
+          "correctIndex": 0,
+          "explanation": "VLAN = Virtual Local Area Network."
+        },
+        {
+          "question": "A trunk link typically carries:",
+          "options": ["Multiple VLANs", "Only one IP address", "Only DNS queries", "Only ARP replies"],
+          "correctIndex": 0,
+          "explanation": "Trunk بتسمح بنقل Frames تابعة لعدة VLANs."
+        },
+        {
+          "question": "The IEEE standard commonly used for VLAN tagging is:",
+          "options": ["802.1Q", "802.11 only", "HTTP/2", "RFC 793"],
+          "correctIndex": 0,
+          "explanation": "802.1Q هي VLAN Tagging Standard."
+        },
+        {
+          "question": "The common 802.1Q VLAN tag size is:",
+          "options": ["2 bytes", "4 bytes", "8 bytes", "16 bytes"],
+          "correctIndex": 1,
+          "explanation": "802.1Q Tag = 4 Bytes."
+        },
+        {
+          "question": "Communication between separate IP VLANs typically requires:",
+          "options": ["Layer-3 routing", "Only a hub", "Only a CRC", "Only DNS"],
+          "correctIndex": 0,
+          "explanation": "Inter-VLAN Communication عادة تحتاج Routing."
+        }
+      ]
+    },
+    "mpls": {
+      "title": "6.5 — Link Virtualization and MPLS",
+      "introduction": "هنا هنفهم فكرة إن شبكة كاملة ممكن تظهر كأنها Link واحدة، وإزاي MPLS بتستخدم Labels بدل الاعتماد على Destination IP في كل خطوة.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "6.5 — Link Virtualization"
+        },
+        {
+          "type": "paragraph",
+          "text": "Link Virtualization معناها إن بنية اتصال معقدة ممكن تظهر لطبقة أعلى على إنها مجرد Link بتربط بين نقطتين أو أكثر. البنية الداخلية ممكن تكون فيها Switches وروابط متعددة."
+        },
+        {
+          "type": "heading",
+          "text": "6.5.1 — Multiprotocol Label Switching"
+        },
+        {
+          "type": "paragraph",
+          "text": "MPLS اختصار Multiprotocol Label Switching. الفكرة إن بعض الـPackets تتحمل Labels، وتستخدم أجهزة MPLS هذه الـLabels لتحديد الـNext Hop والإجراءات المطلوبة، بدل الاعتماد فقط على Longest Prefix Matching في كل جهاز."
+        },
+        {
+          "type": "heading",
+          "text": "MPLS Header Placement"
+        },
+        {
+          "type": "paragraph",
+          "text": "في المثال اللي الكتاب بيعرضه، MPLS Label Stack Entry بتقع بين Ethernet Header وIP Header."
+        },
+        {
+          "type": "heading",
+          "text": "MPLS Label Stack Entry"
+        },
+        {
+          "type": "table",
+          "headers": ["Field", "Size"],
+          "rows": [
+            ["Label", "20 bits"],
+            ["Traffic Class", "3 bits"],
+            ["Bottom-of-Stack Flag", "1 bit"],
+            ["TTL", "8 bits"]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "المجموع = 20 + 3 + 1 + 8 = 32 bits = 4 Bytes لكل Label Stack Entry."
+        },
+        {
+          "type": "heading",
+          "text": "Label Switching"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "عند دخول MPLS Domain، الجهاز المناسبة تضيف Label.",
+            "MPLS Router تقرأ الـLabel.",
+            "تستخدم Label Forwarding Table.",
+            "ممكن تبدّل Label بقيمة تانية.",
+            "تمرر الـPacket إلى الـNext Hop.",
+            "عند الخروج، يمكن إزالة Label حسب التصميم."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Label Switched Path — LSP"
+        },
+        {
+          "type": "paragraph",
+          "text": "LSP هو المسار اللي الـPackets ذات Labels المناسبة بتتبعه خلال MPLS Network وفق قواعد الـForwarding."
+        },
+        {
+          "type": "example",
+          "title": "Label Swap Example",
+          "text": "Router A تستقبل Label = 10، وتستخدم Table تقول: Incoming 10 → Outgoing 20 على Port 2. فتبدل Label إلى 20 وترسل الـPacket على Port 2."
+        },
+        {
+          "type": "heading",
+          "text": "Why MPLS?"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Forwarding باستخدام Labels.",
+            "إمكانية تصميم مسارات حسب أهداف التشغيل.",
+            "المساعدة في Traffic Engineering.",
+            "ربط شبكات وخدمات باستخدام بنية Label Switching."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "MPLS vs IP Forwarding"
+        },
+        {
+          "type": "table",
+          "headers": ["Traditional IP Forwarding", "MPLS Forwarding"],
+          "rows": [
+            ["غالبًا تعتمد على Destination IP Prefix.", "تعتمد على Label في MPLS Domain."],
+            ["Longest Prefix Matching.", "Label Lookup وعمليات مثل Swap."],
+            ["تستخدم IP Routing Information.", "تتكامل مع IP Routing وLabel Distribution."]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "ملخص الدرس"
+        },
+        {
+          "type": "list",
+          "items": [
+            "MPLS بتستخدم Labels لتوجيه البيانات.",
+            "Label Stack Entry حجمها 4 Bytes.",
+            "LSP بتحدد مسار مرور البيانات.",
+            "MPLS بتتكامل مع IP بدل ما تستبدلها بالكامل.",
+            "MPLS بتفيد في تصميم وإدارة مسارات الشبكة."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "question": "MPLS stands for:",
+          "options": ["Multiprotocol Label Switching", "Multiple Port Local Server", "Managed Packet Link Service", "Maximum Protocol Layer Security"],
+          "correctIndex": 0,
+          "explanation": "MPLS = Multiprotocol Label Switching."
+        },
+        {
+          "question": "An MPLS label stack entry is:",
+          "options": ["2 bytes", "4 bytes", "8 bytes", "20 bytes"],
+          "correctIndex": 1,
+          "explanation": "32 bits = 4 Bytes."
+        },
+        {
+          "question": "MPLS forwarding primarily uses:",
+          "options": ["Labels", "HTML paths", "Email addresses", "DNS cookies"],
+          "correctIndex": 0,
+          "explanation": "MPLS بتستخدم Label Lookup."
+        },
+        {
+          "question": "LSP stands for:",
+          "options": ["Label Switched Path", "Local Socket Port", "Link Security Protocol", "Logical Server Packet"],
+          "correctIndex": 0,
+          "explanation": "LSP = Label Switched Path."
+        }
+      ]
+    },
+    "data-center": {
+      "title": "6.6 — Data Center Networking",
+      "introduction": "هنفهم إزاي مراكز البيانات الكبيرة بتوصل آلاف الـServers ببعض، وإيه دور Racks وTop-of-Rack Switches وLoad Balancers.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "What Is a Data Center?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Data Center مكان فيه Servers وStorage وأجهزة شبكة بتشغل خدمات وتطبيقات. الشبكة الداخلية لازم توفر اتصالًا عالي السعة بين الـServers، وكمان تربط الخدمات بالمستخدمين الخارجيين."
+        },
+        {
+          "type": "heading",
+          "text": "6.6.1 — Data Center Architectures"
+        },
+        {
+          "type": "table",
+          "headers": ["Component", "Purpose"],
+          "rows": [
+            ["Server", "تشغيل تطبيقات وخدمات ومعالجة بيانات."],
+            ["Rack", "مجموعة Servers داخل وحدة تنظيم مادية."],
+            ["Top-of-Rack Switch — ToR", "توصيل الـServers الموجودة في Rack."],
+            ["Aggregation Switches", "تجميع Traffic من مجموعات Racks."],
+            ["Border Router", "ربط Data Center بالشبكات الخارجية."],
+            ["Load Balancer", "توزيع طلبات المستخدمين على Servers مناسبة."]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Top-of-Rack Switching"
+        },
+        {
+          "type": "paragraph",
+          "text": "ToR Switch بتكون قريبة من مجموعة الـServers الموجودة في Rack. الـServers بتتصل بيها، وبعدها الـToR تتصل بالمستويات الأعلى من شبكة الـData Center."
+        },
+        {
+          "type": "heading",
+          "text": "Hierarchical Architecture"
+        },
+        {
+          "type": "paragraph",
+          "text": "النموذج الهرمي بيستخدم مستويات مختلفة من Switches وRouters عشان يوسع الشبكة. لكن لو Traffic بين Racks كثيرة بتعدي على Links قليلة مشتركة، ممكن تظهر Bottlenecks."
+        },
+        {
+          "type": "heading",
+          "text": "Bandwidth Bottleneck Problem"
+        },
+        {
+          "type": "example",
+          "title": "Solved Example",
+          "text": "Link مشتركة سعتها 100 Gbps، و40 Flows بيشاركوها بالتساوي في نموذج مثالي. معدل كل Flow = 100 / 40 = 2.5 Gbps، حتى لو وصلة الـServer نفسها أسرع من كده."
+        },
+        {
+          "type": "heading",
+          "text": "Multipath Connectivity"
+        },
+        {
+          "type": "paragraph",
+          "text": "لو وفرنا مسارات متعددة بين مجموعات الـSwitches، نقدر نوزع الـTraffic ونقلل الاعتماد على Link واحدة، وكمان نحسن قدرة الشبكة على الاستمرار عند تعطل بعض المكونات."
+        },
+        {
+          "type": "heading",
+          "text": "ECMP — Equal-Cost Multi-Path"
+        },
+        {
+          "type": "paragraph",
+          "text": "ECMP بتسمح باستخدام أكثر من Next Hop مناسب عند وجود عدة Paths متساوية في التكلفة. في تطبيقات شائعة، ممكن نستخدم Hashing لتوزيع الـFlows على المسارات."
+        },
+        {
+          "type": "heading",
+          "text": "6.6.2 — Trends in Data Center Networking"
+        },
+        {
+          "type": "list",
+          "items": [
+            "زيادة عدد الوصلات والمسارات لتقليل الـBottlenecks.",
+            "استخدام Virtualization وNetwork Automation.",
+            "تصميم شبكات تستجيب لاحتياجات تطبيقات Cloud Computing.",
+            "رفع Reliability عن طريق Redundancy.",
+            "تقليل التكلفة من خلال Hardware وSoftware Designs مناسبة."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "East-West vs North-South Traffic"
+        },
+        {
+          "type": "table",
+          "headers": ["East-West", "North-South"],
+          "rows": [
+            ["اتصال بين Servers داخل Data Center.", "اتصال بين Data Center وجهات خارجية."],
+            ["مهم في الخدمات الموزعة.", "مهم في تواصل المستخدمين مع التطبيقات."]
+          ]
+        },
+        {
+          "type": "note",
+          "title": "مصطلحات إضافية",
+          "text": "East-West وNorth-South مصطلحات تشغيلية شائعة لتوضيح اتجاهات الـTraffic. الأرقام والـTopologies اللي في الأمثلة التعليمية مش شرط تمثل تصميم كل Data Center حديثة."
+        },
+        {
+          "type": "heading",
+          "text": "ملخص الدرس"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Data Centers بتوصل أعدادًا كبيرة من Servers.",
+            "ToR Switches بتوصل Servers داخل Racks.",
+            "Hierarchical Designs ممكن تواجه Bottlenecks.",
+            "Multipath Connectivity بتساعد في توزيع الـTraffic.",
+            "Load Balancers بتوزع الطلبات على Servers.",
+            "Redundancy مهمة لاستمرارية الخدمة."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "question": "ToR stands for:",
+          "options": ["Top-of-Rack", "Time of Router", "Transfer over Radio", "Type of Route"],
+          "correctIndex": 0,
+          "explanation": "ToR = Top-of-Rack Switch."
+        },
+        {
+          "question": "A load balancer is used to:",
+          "options": ["Distribute requests among servers", "Replace Ethernet frames", "Eliminate IP addresses", "Disable routing"],
+          "correctIndex": 0,
+          "explanation": "Load Balancing بتوزع الطلبات."
+        },
+        {
+          "question": "A 100 Gbps link shared equally by 40 flows gives each approximately:",
+          "options": ["1 Gbps", "2.5 Gbps", "10 Gbps", "40 Gbps"],
+          "correctIndex": 1,
+          "explanation": "100 / 40 = 2.5 Gbps."
+        },
+        {
+          "question": "ECMP is associated with:",
+          "options": ["Multiple equal-cost paths", "CRC", "SMTP", "DHCP ports"],
+          "correctIndex": 0,
+          "explanation": "ECMP = Equal-Cost Multi-Path."
+        }
+      ]
+    },
+    "web-request": {
+      "title": "6.7 — A Day in the Life of a Web Page Request",
+      "introduction": "ده درس بيربط كل اللي اتعلمناه. هنمشي مع Laptop من أول ما تتصل بالشبكة لحد ما صفحة الويب تظهر، ونشوف دور DHCP وARP وDNS وRouting وTCP وHTTP.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "The Big Picture"
+        },
+        {
+          "type": "paragraph",
+          "text": "تخيلي إنك وصلتي Laptop بشبكة وفتحتي موقع لأول مرة. الموضوع مش مجرد HTTP Request؛ قبلها ممكن تحتاجي IP Configuration وDNS Resolution وARP وTCP Connection."
+        },
+        {
+          "type": "heading",
+          "text": "6.7.1 — Getting Started: DHCP"
+        },
+        {
+          "type": "paragraph",
+          "text": "في مثال الكتاب، الجهاز بتبدأ من غير IP Address مناسبة للشبكة. DHCP بتساعدها تحصل على عنوان وإعدادات زي Default Gateway وDNS Server."
+        },
+        {
+          "type": "heading",
+          "text": "DHCP Sequence"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "Laptop تتصل بالشبكة المحلية.",
+            "تبدأ DHCP Process للحصول على الإعدادات.",
+            "DHCP Messages بتتحمل داخل UDP وIP وEthernet حسب المرحلة.",
+            "الـDHCP Server بتقدم إعدادات مناسبة.",
+            "الجهاز تسجل IP Address وSubnet Mask وDefault Gateway وDNS Server."
+          ]
+        },
+        {
+          "type": "note",
+          "title": "DHCP DORA",
+          "text": "Discover → Offer → Request → ACK هي المراحل التقليدية للحصول على IPv4 Lease. الكتاب في المشهد التكاملي بيلخص بعض خطوات التبادل بدل إعادة شرح الأربع مراحل بالتفصيل."
+        },
+        {
+          "type": "heading",
+          "text": "6.7.2 — DNS and ARP"
+        },
+        {
+          "type": "paragraph",
+          "text": "المتصفح عندها Hostname، لكنها محتاجة IP Address. DNS بتساعدها تحصل على عنوان الوجهة. ولو DNS Server خارج الـSubnet، الـLaptop محتاجة MAC الخاصة بالـDefault Gateway عشان تبعت Ethernet Frame."
+        },
+        {
+          "type": "heading",
+          "text": "DNS Query"
+        },
+        {
+          "type": "paragraph",
+          "text": "الـDNS Query ممكن تتبعت باستخدام UDP على Destination Port 53، وداخل IP Datagram موجهة إلى DNS Server."
+        },
+        {
+          "type": "heading",
+          "text": "ARP for the Gateway"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "Laptop تعرف Default Gateway IP من DHCP.",
+            "تبحث عن Gateway MAC في ARP Table.",
+            "لو MAC غير معروفة، تبعت ARP Request.",
+            "Gateway ترد بـARP Reply.",
+            "Laptop تبعت Ethernet Frame إلى Gateway MAC."
+          ]
+        },
+        {
+          "type": "example",
+          "title": "Important Distinction",
+          "text": "لو DNS Server خارج الـSubnet، Destination IP داخل الـDatagram تكون IP الخاصة بـDNS Server، لكن Destination MAC في أول Ethernet Frame تكون MAC الخاصة بالـDefault Gateway."
+        },
+        {
+          "type": "heading",
+          "text": "6.7.3 — Routing to the DNS Server"
+        },
+        {
+          "type": "paragraph",
+          "text": "الـDefault Gateway تستقبل الـFrame، وتستخرج IP Datagram، وبعدها تستخدم Forwarding Table لاختيار الـNext Hop. الـDatagram تمر عبر Routers لحد ما توصل DNS Server، والـServer ترد بعنوان الـWeb Server."
+        },
+        {
+          "type": "heading",
+          "text": "6.7.4 — TCP and HTTP"
+        },
+        {
+          "type": "paragraph",
+          "text": "بعد الحصول على IP Address الخاصة بالموقع، المتصفح تقدر تبدأ اتصال TCP في سيناريو HTTP التقليدي المعروض بالكتاب. بعد اكتمال الاتصال، تبعت HTTP GET، والسيرفر يرجع HTTP Response."
+        },
+        {
+          "type": "heading",
+          "text": "TCP Three-Way Handshake"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "Client → Server: SYN.",
+            "Server → Client: SYN-ACK.",
+            "Client → Server: ACK.",
+            "بعدها يبدأ تبادل بيانات HTTP في المثال التقليدي."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "HTTP Request"
+        },
+        {
+          "type": "code",
+          "code": "GET / HTTP/1.1\nHost: example.com\nConnection: close\n\n"
+        },
+        {
+          "type": "paragraph",
+          "text": "السيرفر تستقبل الطلب وتكوّن HTTP Response فيها Status Line وHeaders والـBody. المتصفح تقرأ الـResponse وتبدأ عرض الصفحة."
+        },
+        {
+          "type": "heading",
+          "text": "Full Journey"
+        },
+        {
+          "type": "table",
+          "headers": ["Step", "Protocol", "Purpose"],
+          "rows": [
+            ["1", "DHCP", "الحصول على Network Configuration."],
+            ["2", "DNS", "معرفة IP Address للموقع."],
+            ["3", "ARP", "معرفة MAC الخاصة بالـNext Hop."],
+            ["4", "Ethernet", "نقل Frames محليًا."],
+            ["5", "IP / Routing", "نقل Datagram عبر الشبكات."],
+            ["6", "TCP", "إنشاء اتصال موثوق في المثال."],
+            ["7", "HTTP", "طلب صفحة الويب واستقبالها."]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Encapsulation Review"
+        },
+        {
+          "type": "paragraph",
+          "text": "في مثال HTTP over TCP over IPv4 over Ethernet: HTTP Message بتكون داخل TCP Segment، والـSegment داخل IP Datagram، والـDatagram داخل Ethernet Frame. وعند الاستقبال بتتفك الطبقات بالعكس."
+        },
+        {
+          "type": "note",
+          "title": "نطاق المثال",
+          "text": "ده سيناريو تعليمي مطابق لفكرة الفصل في الكتاب. مواقع HTTPS الحديثة ممكن تستخدم TLS، وبعض الاتصالات تستخدم HTTP/3 فوق QUIC بدل TCP، بالإضافة إلى تأثيرات Caching وNAT وغيرها."
+        },
+        {
+          "type": "heading",
+          "text": "ملخص الدرس"
+        },
+        {
+          "type": "list",
+          "items": [
+            "DHCP بتقدم Network Configuration.",
+            "DNS بتساعد في معرفة IP الخاصة بالموقع.",
+            "ARP بتحل MAC الخاصة بالـNext Hop.",
+            "Ethernet بتنقل Frames عبر Local Links.",
+            "Routers بتوجه IP Datagrams.",
+            "TCP وHTTP بيكملوا التفاعل في النموذج التقليدي."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which protocol typically provides initial IPv4 network configuration?",
+          "options": ["DHCP", "HTTP", "ARP", "SMTP"],
+          "correctIndex": 0,
+          "explanation": "DHCP بتقدم IP Configuration."
+        },
+        {
+          "question": "Which protocol helps resolve a hostname to an IP address?",
+          "options": ["DNS", "CRC", "Ethernet", "MPLS"],
+          "correctIndex": 0,
+          "explanation": "DNS بتقدم Name Resolution."
+        },
+        {
+          "question": "Which mechanism identifies the gateway MAC on an IPv4 LAN?",
+          "options": ["ARP", "HTTP", "TCP", "BGP"],
+          "correctIndex": 0,
+          "explanation": "ARP بتساعد الجهاز تعرف MAC الخاصة بالـGateway."
+        },
+        {
+          "question": "The traditional TCP handshake is:",
+          "options": ["SYN, SYN-ACK, ACK", "GET, POST, PUT", "Discover, Offer, Request", "ARP, DNS, ICMP"],
+          "correctIndex": 0,
+          "explanation": "TCP Three-Way Handshake بتستخدم SYN وSYN-ACK وACK."
+        },
+        {
+          "question": "When reaching a remote web server, the first Ethernet destination MAC is typically:",
+          "options": ["The local gateway MAC", "The remote web server MAC", "The DNS hostname", "The TCP port"],
+          "correctIndex": 0,
+          "explanation": "Ethernet Frame بتتوجه للـNext Hop المحلي."
+        }
+      ]
+    },
+    "link-review": {
+      "title": "6.8 — Summary and Chapter Review",
+      "introduction": "وصلنا لنهاية Chapter 6. هنراجع أهم المفاهيم والقوانين، ونحل مسائل متنوعة، ونعمل اختبار نهائي على Link Layer وLANs.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Chapter 6 — Big Picture"
+        },
+        {
+          "type": "paragraph",
+          "text": "الفصل بدأ بخدمات Link Layer، ثم Error Detection وMultiple Access، وبعدها Switched LANs وARP وEthernet وVLANs وMPLS، ثم Data Centers. وفي النهاية ربطنا كل الطبقات في رحلة Web Page Request."
+        },
+        {
+          "type": "heading",
+          "text": "Important Comparisons"
+        },
+        {
+          "type": "table",
+          "headers": ["Comparison", "Key Difference"],
+          "rows": [
+            ["Link vs Network Layer", "Adjacent Node Communication مقابل End-to-End Network Delivery."],
+            ["Error Detection vs Correction", "اكتشاف الخطأ مقابل إصلاحه."],
+            ["Parity vs CRC", "Parity أبسط، وCRC أقوى في اكتشاف أنماط مهمة من الأخطاء."],
+            ["TDM vs FDM", "تقسيم الزمن مقابل تقسيم التردد."],
+            ["Slotted vs Pure ALOHA", "Slots متزامنة مقابل إرسال غير متزامن."],
+            ["CSMA vs CSMA/CD", "استشعار القناة مقابل استشعارها مع اكتشاف التصادم."],
+            ["Polling vs Token Passing", "Master Control مقابل Token Circulation."],
+            ["IP vs MAC", "Network-Layer Address مقابل Link-Layer Address."],
+            ["Hub vs Switch", "إعادة إرسال Bits مقابل Forwarding باستخدام MAC."],
+            ["Access vs Trunk", "VLAN واحدة عادة مقابل عدة VLANs."],
+            ["IP Forwarding vs MPLS", "Prefix Lookup مقابل Label Lookup."]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Important Formulas"
+        },
+        {
+          "type": "table",
+          "headers": ["Topic", "Formula"],
+          "rows": [
+            ["Even Parity", "اختيار Parity Bit لجعل عدد Ones زوجيًا."],
+            ["CRC Bits", "r = Length(G) - 1"],
+            ["CRC Remainder", "R = (D × 2^r) mod G using XOR division"],
+            ["Equal Channel Share", "R / N"],
+            ["Slotted ALOHA Success", "N × p × (1-p)^(N-1)"],
+            ["Slotted ALOHA Maximum", "≈ 1/e ≈ 0.368"],
+            ["Pure ALOHA Maximum", "≈ 1/(2e) ≈ 0.184"],
+            ["Binary Backoff Range", "K ∈ {0, ..., 2^n - 1} within the defined limit"],
+            ["Ethernet Padding", "max(0, 46 - Payload Bytes)"],
+            ["Basic Ethernet Frame Length", "14 + Payload and Padding + 4"],
+            ["MPLS Label Stack Entry", "32 bits = 4 Bytes"]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Solved Problem 1 — Even Parity"
+        },
+        {
+          "type": "example",
+          "title": "Parity",
+          "text": "Data = 110101. عدد Ones = 4، وهو زوجي. إذن Even Parity Bit = 0."
+        },
+        {
+          "type": "heading",
+          "text": "Solved Problem 2 — Checksum"
+        },
+        {
+          "type": "example",
+          "title": "One's Complement",
+          "text": "0x1234 + 0x1111 = 0x2345، والـChecksum = 0xDCBA."
+        },
+        {
+          "type": "heading",
+          "text": "Solved Problem 3 — CRC"
+        },
+        {
+          "type": "example",
+          "title": "CRC Remainder",
+          "text": "D = 101110، G = 1001، r = 3. نضيف 000 ونقسم باستخدام XOR، فنحصل على R = 011. Transmitted Data = 101110011."
+        },
+        {
+          "type": "heading",
+          "text": "Solved Problem 4 — ALOHA"
+        },
+        {
+          "type": "example",
+          "title": "Slotted ALOHA Probability",
+          "text": "N = 2، p = 0.5. Probability of one successful transmission = 2 × 0.5 × 0.5 = 0.5 = 50%."
+        },
+        {
+          "type": "heading",
+          "text": "Solved Problem 5 — Backoff"
+        },
+        {
+          "type": "example",
+          "title": "Binary Exponential Backoff",
+          "text": "بعد n = 4 Collisions، بنختار K من 0 إلى 2^4 - 1 = 15، في النموذج الكلاسيكي قبل بلوغ الحد الأعلى."
+        },
+        {
+          "type": "heading",
+          "text": "Solved Problem 6 — Ethernet Padding"
+        },
+        {
+          "type": "example",
+          "title": "Padding",
+          "text": "Payload = 30 Bytes. Padding = 46 - 30 = 16 Bytes. الحد الأدنى للـEthernet Frame من Destination MAC إلى FCS = 64 Bytes."
+        },
+        {
+          "type": "heading",
+          "text": "Solved Problem 7 — Switch Learning"
+        },
+        {
+          "type": "example",
+          "title": "MAC Learning",
+          "text": "Frame من Host A وصلت للـSwitch على Port 3. الـSwitch بتسجل MAC(A) → Port 3. التعلم بيتم من Source MAC."
+        },
+        {
+          "type": "heading",
+          "text": "Solved Problem 8 — VLAN"
+        },
+        {
+          "type": "example",
+          "title": "VLAN Segmentation",
+          "text": "Host A على VLAN 10 وHost B على VLAN 20. في الحالة المعتادة، Layer-2 Switch مش هتمرر Unicast أو Broadcast مباشرة بين الـVLANs. التواصل بينهما يحتاج Layer-3 Routing."
+        },
+        {
+          "type": "heading",
+          "text": "Solved Problem 9 — Data Center"
+        },
+        {
+          "type": "example",
+          "title": "Bottleneck",
+          "text": "Link = 100 Gbps وعدد الـFlows = 40 مع مشاركة مثالية متساوية. نصيب الـFlow = 2.5 Gbps."
+        },
+        {
+          "type": "heading",
+          "text": "Common Exam Mistakes"
+        },
+        {
+          "type": "list",
+          "items": [
+            "الخلط بين Frame وDatagram.",
+            "الاعتقاد إن Error Detection معناها Error Correction.",
+            "نسيان إن CRC Division بتستخدم XOR بدون Carry.",
+            "نسيان إضافة r أصفار قبل حساب CRC.",
+            "الخلط بين Slotted وPure ALOHA.",
+            "الاعتقاد إن CSMA تمنع كل Collisions.",
+            "نسيان إن Switch بتتعلم Source MAC مش Destination MAC.",
+            "الخلط بين ARP وDNS.",
+            "اعتبار MAC Address هي نفسها IP Address.",
+            "الخلط بين Hub وSwitch.",
+            "نسيان إن VLANs بتفصل Broadcast Domains.",
+            "الخلط بين Access Port وTrunk Port.",
+            "نسيان إن MPLS بتستخدم Labels.",
+            "الخلط بين Destination IP وDestination MAC عند إرسال بيانات خارج الـSubnet."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Practice Questions"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "Explain services provided by the Link Layer.",
+            "Calculate even and odd parity bits.",
+            "Explain how two-dimensional parity corrects one error.",
+            "Calculate a 16-bit one's complement checksum.",
+            "Perform CRC modulo-2 division.",
+            "Compare TDM, FDM and CDMA.",
+            "Calculate Slotted ALOHA success probability.",
+            "Explain CSMA and CSMA/CD.",
+            "Trace binary exponential backoff.",
+            "Compare Polling and Token Passing.",
+            "Explain ARP Request and Reply.",
+            "Draw an Ethernet frame and identify its fields.",
+            "Calculate Ethernet padding.",
+            "Trace switch self-learning and forwarding.",
+            "Explain VLANs and trunking.",
+            "Explain MPLS Label Switching.",
+            "Describe Data Center network architecture.",
+            "Trace DHCP, DNS, ARP, TCP and HTTP in a webpage request."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Final Summary"
+        },
+        {
+          "type": "paragraph",
+          "text": "Chapter 6 كمل رحلتنا في Protocol Stack. بقينا فاهمين إزاي الـDatagrams بتتغلف في Frames، وإزاي الـNodes بتشارك الـLinks، وإزاي Ethernet وARP وSwitches وVLANs بتشتغل، وكمان إزاي MPLS وData Center Networks بتوسع إمكانيات الاتصال."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which technique uses XOR division?",
+          "options": ["CRC", "DNS", "DHCP", "SMTP"],
+          "correctIndex": 0,
+          "explanation": "CRC بتستخدم Modulo-2 XOR Division."
+        },
+        {
+          "question": "The maximum idealized Slotted ALOHA efficiency is approximately:",
+          "options": ["18.4%", "37%", "50%", "100%"],
+          "correctIndex": 1,
+          "explanation": "1/e ≈ 37%."
+        },
+        {
+          "question": "Which address is used by a traditional Layer-2 switch for forwarding?",
+          "options": ["MAC Address", "Domain Name", "HTTP Status", "File Path"],
+          "correctIndex": 0,
+          "explanation": "Layer-2 Switch تستخدم Destination MAC."
+        },
+        {
+          "question": "Which protocol resolves an IPv4 address to a local MAC address?",
+          "options": ["ARP", "DNS", "BGP", "HTTP"],
+          "correctIndex": 0,
+          "explanation": "ARP بتستخدم لحل عناوين IPv4 محليًا."
+        },
+        {
+          "question": "The usual Ethernet FCS is:",
+          "options": ["2 Bytes", "4 Bytes", "8 Bytes", "16 Bytes"],
+          "correctIndex": 1,
+          "explanation": "FCS = 4 Bytes."
+        },
+        {
+          "question": "Which Ethernet feature separates broadcast domains?",
+          "options": ["VLAN", "CRC", "Preamble", "EtherType alone"],
+          "correctIndex": 0,
+          "explanation": "VLAN بتحدد Broadcast Domain منفصلة."
+        },
+        {
+          "question": "MPLS forwarding primarily uses:",
+          "options": ["Labels", "Only DNS names", "HTTP headers", "Email subjects"],
+          "correctIndex": 0,
+          "explanation": "MPLS تعتمد على Label Lookup."
+        },
+        {
+          "question": "Which protocol typically provides initial IP configuration?",
+          "options": ["DHCP", "ARP", "CRC", "Ethernet FCS"],
+          "correctIndex": 0,
+          "explanation": "DHCP بتساعد الجهاز تحصل على Network Configuration."
+        },
+        {
+          "question": "What does a self-learning switch examine to learn a host's location?",
+          "options": ["Source MAC", "Destination IP only", "HTTP URL", "DNS TTL"],
+          "correctIndex": 0,
+          "explanation": "التعلم بيتم باستخدام Source MAC وIncoming Port."
+        },
+        {
+          "question": "In the classic webpage-request scenario, the final application request is:",
+          "options": ["HTTP GET", "ARP Reply", "DHCP Discover", "CRC Check"],
+          "correctIndex": 0,
+          "explanation": "بعد تجهيز الاتصال، المتصفح تبعت HTTP Request."
+        }
+      ]
+    }
+  }
+}

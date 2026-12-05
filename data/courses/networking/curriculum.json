@@ -1,0 +1,519 @@
+
+{
+  "id": "networking",
+  "code": "Computer Networks",
+  "description": "شرح شبكات الحاسوب بالتدريج، من طريقة عمل الإنترنت لحد البروتوكولات وطبقات الشبكات وأمنها.",
+  "level": "Beginner to Intermediate",
+  "language": "شرح بالمصري ومصطلحات إنجليزية",
+  "reference": "Computer Networking: A Top-Down Approach — Kurose and Ross, 8th Edition",
+  "objectives": [
+    "فهم مكونات الإنترنت وطريقة اتصال الأجهزة.",
+    "التمييز بين Network Edge وNetwork Core.",
+    "حل مسائل Network Delay وThroughput.",
+    "فهم Protocol Layers وEncapsulation.",
+    "دراسة بروتوكولات Application Layer.",
+    "فهم HTTP وEmail وDNS وP2P وStreaming.",
+    "فهم Transport Layer وخدمات TCP وUDP.",
+    "تطبيق Reliable Data Transfer وSliding Window.",
+    "حل مسائل RTT وFlow Control وCongestion Control."
+  ],
+  "chapters": [
+    {
+      "id": "chapter-01",
+      "file": "chapters/chapter-01.json",
+      "title": "Chapter 1 — Computer Networks and the Internet",
+      "lessons": [
+        {
+          "id": "network-introduction",
+          "title": "1.1 — What Is the Internet?",
+          "available": true
+        },
+        {
+          "id": "network-edge",
+          "title": "1.2 — The Network Edge",
+          "available": true
+        },
+        {
+          "id": "network-core",
+          "title": "1.3 — The Network Core",
+          "available": true
+        },
+        {
+          "id": "delay-loss-throughput",
+          "title": "1.4 — Delay, Loss and Throughput",
+          "available": true
+        },
+        {
+          "id": "protocol-layers",
+          "title": "1.5 — Protocol Layers and Service Models",
+          "available": true
+        },
+        {
+          "id": "networks-under-attack",
+          "title": "1.6 — Networks Under Attack",
+          "available": true
+        },
+        {
+          "id": "networking-history",
+          "title": "1.7 — History of Computer Networking",
+          "available": true
+        }
+      ]
+    },
+
+    {
+      "id": "chapter-02",
+      "file": "chapters/chapter-02.json",
+      "title": "Chapter 2 — Application Layer",
+      "lessons": [
+        {
+          "id": "application-layer-intro",
+          "title": "2.1 — Principles of Network Applications",
+          "available": true
+        },
+        {
+          "id": "http",
+          "title": "2.2 — The Web and HTTP",
+          "available": true
+        },
+        {
+          "id": "electronic-mail",
+          "title": "2.3 — Electronic Mail in the Internet",
+          "available": true
+        },
+        {
+          "id": "dns",
+          "title": "2.4 — DNS: The Internet's Directory Service",
+          "available": true
+        },
+        {
+          "id": "peer-to-peer",
+          "title": "2.5 — Peer-to-Peer File Distribution",
+          "available": true
+        },
+        {
+          "id": "video-streaming",
+          "title": "2.6 — Video Streaming and CDNs",
+          "available": true
+        },
+        {
+          "id": "socket-programming",
+          "title": "2.7 — Socket Programming: UDP and TCP",
+          "available": true
+        },
+        {
+          "id": "application-layer-review",
+          "title": "2.8 — Summary and Chapter Review",
+          "available": true
+        }
+      ]
+    },
+
+    {
+      "id": "chapter-03",
+      "file": "chapters/chapter-03.json",
+      "title": "Chapter 3 — Transport Layer",
+      "lessons": [
+        {
+          "id": "transport-intro",
+          "title": "3.1 — Introduction and Transport-Layer Services",
+          "available": true
+        },
+        {
+          "id": "multiplexing-demultiplexing",
+          "title": "3.2 — Multiplexing and Demultiplexing",
+          "available": true
+        },
+        {
+          "id": "udp",
+          "title": "3.3 — Connectionless Transport: UDP",
+          "available": true
+        },
+        {
+          "id": "reliable-data-transfer",
+          "title": "3.4 — Principles of Reliable Data Transfer",
+          "available": true
+        },
+        {
+          "id": "tcp",
+          "title": "3.5 — Connection-Oriented Transport: TCP",
+          "available": true
+        },
+        {
+          "id": "congestion-principles",
+          "title": "3.6 — Principles of Congestion Control",
+          "available": true
+        },
+        {
+          "id": "tcp-congestion-control",
+          "title": "3.7 — TCP Congestion Control",
+          "available": true
+        },
+        {
+          "id": "transport-evolution",
+          "title": "3.8 — Evolution of Transport-Layer Functionality",
+          "available": true
+        },
+        {
+          "id": "transport-review",
+          "title": "3.9 — Summary and Chapter Review",
+          "available": true
+        }
+      ]
+    },
+
+    {
+    "id": "chapter-04",
+    "file": "chapters/chapter-04.json",
+    "title": "Chapter 4 — The Network Layer: Data Plane",
+    "lessons": [
+        {
+        "id": "network-layer-overview",
+        "title": "4.1 — Overview of Network Layer",
+        "available": true
+        },
+        {
+        "id": "router-architecture",
+        "title": "4.2 — Router Architecture and Forwarding",
+        "available": true
+        },
+        {
+        "id": "router-queues",
+        "title": "4.2 — Queuing and Packet Scheduling",
+        "available": true
+        },
+        {
+        "id": "ipv4-datagram",
+        "title": "4.3.1 — IPv4 Datagram Format",
+        "available": true
+        },
+        {
+        "id": "ipv4-addressing",
+        "title": "4.3.2 — IPv4 Addressing, CIDR and DHCP",
+        "available": true
+        },
+        {
+        "id": "nat",
+        "title": "4.3.3 — Network Address Translation",
+        "available": true
+        },
+        {
+        "id": "ipv6",
+        "title": "4.3.4 — IPv6",
+        "available": true
+        },
+        {
+        "id": "generalized-forwarding",
+        "title": "4.4 — Generalized Forwarding and SDN",
+        "available": true
+        },
+        {
+        "id": "middleboxes",
+        "title": "4.5 — Middleboxes",
+        "available": true
+        },
+        {
+        "id": "data-plane-review",
+        "title": "4.6 — Summary and Chapter Review",
+        "available": true
+        }
+    ]
+    },
+
+    {
+    "id": "chapter-05",
+    "file": "chapters/chapter-05.json",
+    "title": "Chapter 5 — The Network Layer: Control Plane",
+    "lessons": [
+        {
+        "id": "control-plane",
+        "title": "5.1 — Introduction to the Control Plane",
+        "available": true
+        },
+        {
+        "id": "link-state-routing",
+        "title": "5.2.1 — Link-State Routing and Dijkstra's Algorithm",
+        "available": true
+        },
+        {
+        "id": "distance-vector-routing",
+        "title": "5.2.2 — Distance-Vector Routing",
+        "available": true
+        },
+        {
+        "id": "ospf",
+        "title": "5.3 — Intra-AS Routing: OSPF",
+        "available": true
+        },
+        {
+        "id": "bgp",
+        "title": "5.4 — Inter-AS Routing: BGP",
+        "available": true
+        },
+        {
+        "id": "sdn-control-plane",
+        "title": "5.5 — The SDN Control Plane",
+        "available": true
+        },
+        {
+        "id": "icmp",
+        "title": "5.6 — ICMP",
+        "available": true
+        },
+        {
+        "id": "network-management-snmp",
+        "title": "5.7 — Network Management and SNMP",
+        "available": true
+        },
+        {
+        "id": "netconf-yang",
+        "title": "5.7.3 — NETCONF and YANG",
+        "available": true
+        },
+        {
+        "id": "control-plane-review",
+        "title": "5.8 — Summary and Chapter Review",
+        "available": true
+        }
+    ]
+    },
+
+
+    {
+    "id": "chapter-06",
+    "file": "chapters/chapter-06.json",
+    "title": "Chapter 6 — The Link Layer and LANs",
+    "lessons": [
+        {
+        "id": "link-intro",
+        "title": "6.1 — Introduction to the Link Layer",
+        "available": true
+        },
+        {
+        "id": "parity-checksum",
+        "title": "6.2.1–6.2.2 — Parity and Checksumming",
+        "available": true
+        },
+        {
+        "id": "crc",
+        "title": "6.2.3 — Cyclic Redundancy Check",
+        "available": true
+        },
+        {
+        "id": "channel-partitioning",
+        "title": "6.3.1 — Channel Partitioning Protocols",
+        "available": true
+        },
+        {
+        "id": "random-access",
+        "title": "6.3.2 — Random Access: ALOHA and CSMA",
+        "available": true
+        },
+        {
+        "id": "taking-turns-docsis",
+        "title": "6.3.3–6.3.4 — Taking Turns and DOCSIS",
+        "available": true
+        },
+        {
+        "id": "arp",
+        "title": "6.4.1 — Link-Layer Addressing and ARP",
+        "available": true
+        },
+        {
+        "id": "ethernet",
+        "title": "6.4.2 — Ethernet",
+        "available": true
+        },
+        {
+        "id": "switches",
+        "title": "6.4.3 — Link-Layer Switches",
+        "available": true
+        },
+        {
+        "id": "vlans",
+        "title": "6.4.4 — Virtual Local Area Networks",
+        "available": true
+        },
+        {
+        "id": "mpls",
+        "title": "6.5 — Link Virtualization and MPLS",
+        "available": true
+        },
+        {
+        "id": "data-center",
+        "title": "6.6 — Data Center Networking",
+        "available": true
+        },
+        {
+        "id": "web-request",
+        "title": "6.7 — A Day in the Life of a Web Page Request",
+        "available": true
+        },
+        {
+        "id": "link-review",
+        "title": "6.8 — Summary and Chapter Review",
+        "available": true
+        }
+    ]
+    },
+
+
+    {
+    "id": "chapter-07",
+    "file": "chapters/chapter-07.json",
+    "title": "Chapter 7 — Wireless and Mobile Networks",
+    "lessons": [
+        {
+        "id": "wireless-introduction",
+        "title": "7.1 — Introduction to Wireless and Mobile Networks",
+        "available": true
+        },
+        {
+        "id": "wireless-links",
+        "title": "7.2 — Wireless Links and Network Characteristics",
+        "available": true
+        },
+        {
+        "id": "cdma",
+        "title": "7.2.1 — Code Division Multiple Access",
+        "available": true
+        },
+        {
+        "id": "wifi-architecture",
+        "title": "7.3.1 — IEEE 802.11 Wireless LAN Architecture",
+        "available": true
+        },
+        {
+        "id": "wifi-mac",
+        "title": "7.3.2 — CSMA/CA and the 802.11 MAC Protocol",
+        "available": true
+        },
+        {
+        "id": "wifi-frames",
+        "title": "7.3.3 — IEEE 802.11 Frames",
+        "available": true
+        },
+        {
+        "id": "wifi-roaming",
+        "title": "7.3.4–7.3.5 — WiFi Mobility and Advanced Features",
+        "available": true
+        },
+        {
+        "id": "bluetooth",
+        "title": "7.3.6 — Bluetooth and Personal Area Networks",
+        "available": true
+        },
+        {
+        "id": "lte",
+        "title": "7.4.1–7.4.5 — 4G LTE Cellular Networks",
+        "available": true
+        },
+        {
+        "id": "five-g",
+        "title": "7.4.6 — 5G Cellular Networks",
+        "available": true
+        },
+        {
+        "id": "mobility-principles",
+        "title": "7.5 — Mobility Management Principles",
+        "available": true
+        },
+        {
+        "id": "mobility-practice",
+        "title": "7.6 — Mobility Management in Practice",
+        "available": true
+        },
+        {
+        "id": "wireless-higher-layers",
+        "title": "7.7 — Impact on Higher-Layer Protocols",
+        "available": true
+        },
+        {
+        "id": "wireless-review",
+        "title": "7.8 — Summary and Chapter Review",
+        "available": true
+        }
+    ]
+    },
+
+
+    {
+    "id": "chapter-08",
+    "file": "chapters/chapter-08.json",
+    "title": "Chapter 8 — Security in Computer Networks",
+    "lessons": [
+        {
+        "id": "security-introduction",
+        "title": "8.1 — What Is Network Security?",
+        "available": true
+        },
+        {
+        "id": "symmetric-cryptography",
+        "title": "8.2.1 — Symmetric Key Cryptography",
+        "available": true
+        },
+        {
+        "id": "public-key-cryptography",
+        "title": "8.2.2 — Public Key Encryption and RSA",
+        "available": true
+        },
+        {
+        "id": "hashing-mac",
+        "title": "8.3.1–8.3.2 — Hash Functions and Message Authentication Codes",
+        "available": true
+        },
+        {
+        "id": "digital-signatures",
+        "title": "8.3.3 — Digital Signatures and Public Key Certification",
+        "available": true
+        },
+        {
+        "id": "endpoint-authentication",
+        "title": "8.4 — End-Point Authentication",
+        "available": true
+        },
+        {
+        "id": "secure-email",
+        "title": "8.5 — Securing E-Mail and PGP",
+        "available": true
+        },
+        {
+        "id": "tls",
+        "title": "8.6 — Securing TCP Connections: TLS",
+        "available": true
+        },
+        {
+        "id": "ipsec-vpn",
+        "title": "8.7 — IPsec and Virtual Private Networks",
+        "available": true
+        },
+        {
+        "id": "wifi-security",
+        "title": "8.8.1 — Wireless LAN Security",
+        "available": true
+        },
+        {
+        "id": "cellular-security",
+        "title": "8.8.2 — Security in 4G and 5G Networks",
+        "available": true
+        },
+        {
+        "id": "firewalls",
+        "title": "8.9.1 — Firewalls and Packet Filtering",
+        "available": true
+        },
+        {
+        "id": "ids-ips",
+        "title": "8.9.2 — Intrusion Detection and Prevention",
+        "available": true
+        },
+        {
+        "id": "security-review",
+        "title": "8.10 — Summary and Chapter Review",
+        "available": true
+        }
+    ]
+    }
+
+  ]
+}

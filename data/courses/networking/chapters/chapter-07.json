@@ -1,0 +1,2286 @@
+
+{
+  "id": "chapter-07",
+  "title": "Wireless and Mobile Networks",
+  "reference": "Computer Networking: A Top-Down Approach — Kurose and Ross, 8th Edition, Chapter 7",
+  "lessons": {
+    "wireless-introduction": {
+      "title": "7.1 — Introduction to Wireless and Mobile Networks",
+      "introduction": "إحنا اتعلمنا إزاي الأجهزة بتتواصل عبر الشبكات. دلوقتي هنشوف إزاي الاتصال بيشتغل لما نستغنى عن السلك، وإيه التحديات اللي بتظهر لما الجهاز يتحرك من مكان للتاني.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Wireless vs Mobility"
+        },
+        {
+          "type": "paragraph",
+          "text": "Wireless معناها إن الجهاز بيتواصل من غير وصلة سلكية مباشرة، غالبًا باستخدام موجات الراديو. أما Mobility فمعناها إن الجهاز بيغير مكانه أو نقطة اتصاله بالشبكة. ممكن يكون عندنا Wireless Device ثابتة، وممكن جهاز يتحرك من غير ما يحافظ على اتصال مستمر."
+        },
+        {
+          "type": "table",
+          "headers": ["Wireless", "Mobility"],
+          "rows": [
+            ["طريقة اتصال بدون سلك مباشر.", "قدرة الجهاز على تغيير نقطة الاتصال أثناء الحركة."],
+            ["بتواجه Interference وSignal Loss.", "بتواجه Handover وLocation Management."],
+            ["مثال: Laptop ثابتة متصلة بالـWiFi.", "مثال: هاتف ينتقل بين Cellular Cells أثناء مكالمة."]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Elements of a Wireless Network"
+        },
+        {
+          "type": "table",
+          "headers": ["Component", "Function"],
+          "rows": [
+            ["Wireless Host", "جهاز زي Smartphone أو Laptop أو IoT Sensor."],
+            ["Wireless Link", "قناة الاتصال اللاسلكية بين الأجهزة."],
+            ["Base Station", "بتساعد الأجهزة تتصل بباقي الشبكة."],
+            ["Network Infrastructure", "الشبكات والـRouters والخدمات اللي بتربط الأجهزة بالإنترنت."]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Base Stations"
+        },
+        {
+          "type": "paragraph",
+          "text": "Base Station بتبعت وتستقبل البيانات من Wireless Hosts داخل نطاق التغطية، وممكن تنظم استخدام القناة المشتركة. في WiFi بنسميها غالبًا Access Point أو AP، وفي الشبكات الخلوية بنستخدم Cellular Base Stations."
+        },
+        {
+          "type": "heading",
+          "text": "Infrastructure Mode"
+        },
+        {
+          "type": "paragraph",
+          "text": "في Infrastructure Mode، الـWireless Hosts بتتواصل عن طريق Access Point أو Base Station متصلة بشبكة أكبر. مثالها موبايل متصل براوتر البيت عبر WiFi."
+        },
+        {
+          "type": "heading",
+          "text": "Ad Hoc Networks"
+        },
+        {
+          "type": "paragraph",
+          "text": "في Ad Hoc Network، الأجهزة تقدر تتواصل مع بعضها من غير Access Point مركزية. الأجهزة نفسها بتتولى تنظيم الاتصال حسب البروتوكول المستخدم."
+        },
+        {
+          "type": "heading",
+          "text": "Single-Hop vs Multi-Hop"
+        },
+        {
+          "type": "table",
+          "headers": ["Single-Hop", "Multi-Hop"],
+          "rows": [
+            ["الجهاز تصل إلى نقطة الاتصال مباشرة.", "البيانات تمر عبر أجهزة وسيطة لاسلكية."],
+            ["مثال: هاتف يتصل بـWiFi AP.", "مثال: Wireless Mesh Network."]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Wireless Network Classification"
+        },
+        {
+          "type": "paragraph",
+          "text": "نقدر نصنف الشبكات حسب وجود Infrastructure أو عدمها، وحسب كون الاتصال Single-Hop أو Multi-Hop. التصنيف بيساعدنا نفهم مين المسؤول عن تنظيم الاتصال وتوجيه البيانات."
+        },
+        {
+          "type": "example",
+          "title": "صنفي الشبكة",
+          "text": "Laptop متصلة بـAccess Point والـAP متصلة براوتر الإنترنت: Infrastructure Single-Hop. أما أجهزة بتوصل البيانات عبر أجهزة لاسلكية وسيطة من غير AP مركزية، فهي مثال على Infrastructure-less Multi-Hop."
+        },
+        {
+          "type": "heading",
+          "text": "ملخص الدرس"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Wireless مش هي نفسها Mobility.",
+            "Wireless Host بتستخدم Wireless Link.",
+            "Base Station بتربط الأجهزة بالشبكة الأكبر.",
+            "Infrastructure Networks بتعتمد على نقطة اتصال.",
+            "Ad Hoc Networks ممكن تعمل من غير نقطة اتصال مركزية.",
+            "الشبكات ممكن تكون Single-Hop أو Multi-Hop."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Wireless networking primarily describes:",
+          "options": ["Communication without a direct cable", "Moving between countries", "Only cellular calls", "Only IP routing"],
+          "correctIndex": 0,
+          "explanation": "Wireless بتوصف وسيلة الاتصال، مش شرط حركة الجهاز."
+        },
+        {
+          "question": "Which is an example of a wireless host?",
+          "options": ["Smartphone", "Only a wired cable", "Only a DNS record", "Only a routing table"],
+          "correctIndex": 0,
+          "explanation": "Smartphone ممكن تكون Wireless Host."
+        },
+        {
+          "question": "An ad hoc wireless network:",
+          "options": ["Can operate without a central AP", "Always needs a cellular tower", "Cannot contain mobile devices", "Is the same as DNS"],
+          "correctIndex": 0,
+          "explanation": "Ad Hoc بتسمح باتصال الأجهزة من غير AP مركزية."
+        },
+        {
+          "question": "Mobility management becomes important when:",
+          "options": ["A device changes its network attachment point", "A cable is colored blue", "A file is renamed", "A browser loads CSS"],
+          "correctIndex": 0,
+          "explanation": "تغيير نقطة الاتصال أثناء استمرار التواصل هو تحدي Mobility."
+        }
+      ]
+    },
+    "wireless-links": {
+      "title": "7.2 — Wireless Links and Network Characteristics",
+      "introduction": "ليه الـWiFi بتضعف لما نبعد عن الراوتر؟ وليه الإشارة بتتأثر بالحوائط والتداخل؟ هنفهم Path Loss وInterference وMultipath وSNR وBER.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Why Are Wireless Links Different?"
+        },
+        {
+          "type": "paragraph",
+          "text": "في Wired Network الإشارة بتمر غالبًا في وسط موجه زي Cable. أما Wireless Signals فبتنتشر في البيئة، وبتتأثر بالمسافة والعوائق ومصادر الإشارات الأخرى."
+        },
+        {
+          "type": "heading",
+          "text": "Three Major Wireless Challenges"
+        },
+        {
+          "type": "table",
+          "headers": ["Problem", "Meaning"],
+          "rows": [
+            ["Path Loss", "قوة الإشارة بتقل مع المسافة ومرورها عبر مواد مختلفة."],
+            ["Interference", "إشارات أخرى أو Noise بتؤثر على استقبال البيانات."],
+            ["Multipath Propagation", "الإشارة بتوصل عبر مسارات مختلفة بسبب الانعكاسات."]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Path Loss"
+        },
+        {
+          "type": "paragraph",
+          "text": "لما تبعدي عن الـAccess Point، قوة الإشارة المستقبلة غالبًا بتقل. كمان الحوائط والأجسام ممكن تمتص أو تضعف جزءًا من الإشارة."
+        },
+        {
+          "type": "example",
+          "title": "Path Loss Example",
+          "text": "موبايل قريب من الراوتر عنده Signal قوية. لما يتحرك لغرفة بعيدة وورا حائطين، Received Signal Power ممكن تقل، وبالتالي معدل النقل أو استقرار الاتصال ممكن يتأثر."
+        },
+        {
+          "type": "heading",
+          "text": "Interference"
+        },
+        {
+          "type": "paragraph",
+          "text": "لما أجهزة مختلفة تستخدم Frequencies متقاربة، إشاراتها ممكن تتداخل. وممكن يحصل Interference من أجهزة أو مصادر Noise موجودة في البيئة."
+        },
+        {
+          "type": "heading",
+          "text": "Multipath Propagation"
+        },
+        {
+          "type": "paragraph",
+          "text": "موجة الراديو ممكن تنعكس على الحوائط أو الأرض أو أجسام أخرى، فتوصل للمستقبل عبر Paths مختلفة وفي أوقات مختلفة. الاختلاف ده ممكن يصعب استقبال الإشارة الأصلية."
+        },
+        {
+          "type": "heading",
+          "text": "Signal-to-Noise Ratio — SNR"
+        },
+        {
+          "type": "paragraph",
+          "text": "SNR بتقيس قوة الإشارة المستقبلة مقارنة بالـNoise. بشكل عام، كل ما SNR تزيد، بيكون أسهل على المستقبل يميز البيانات من التشويش."
+        },
+        {
+          "type": "note",
+          "title": "SNR Formula",
+          "text": "SNR(dB) = 10 × log10(Signal Power / Noise Power). لو استخدمنا Amplitudes تحت نفس شروط القياس: SNR(dB) = 20 × log10(Signal Amplitude / Noise Amplitude)."
+        },
+        {
+          "type": "example",
+          "title": "Solved SNR Example",
+          "text": "Signal Power = 100 mW وNoise Power = 1 mW. النسبة = 100. إذن SNR = 10 × log10(100) = 20 dB."
+        },
+        {
+          "type": "heading",
+          "text": "Bit Error Rate — BER"
+        },
+        {
+          "type": "paragraph",
+          "text": "BER بتعبر عن نسبة الـBits المستقبلة بصورة خاطئة. في قناة معينة ومع Modulation ثابتة، زيادة SNR غالبًا بتقلل BER."
+        },
+        {
+          "type": "example",
+          "title": "BER Example",
+          "text": "لو BER = 10^-3، فده معناه متوسط خطأ واحد تقريبًا لكل 1000 Bit في النموذج الاحتمالي. مش معناه إن كل مجموعة من 1000 Bit لازم يكون فيها خطأ بالظبط."
+        },
+        {
+          "type": "heading",
+          "text": "Modulation and Adaptive Rates"
+        },
+        {
+          "type": "paragraph",
+          "text": "Modulation بتحدد إزاي نمثل المعلومات بالإشارة. بعض طرق Modulation بتنقل Bits أكثر لكنها محتاجة Channel Conditions أفضل. عشان كده الشبكات اللاسلكية ممكن تغير Data Rate حسب جودة القناة."
+        },
+        {
+          "type": "heading",
+          "text": "Hidden Terminal Problem"
+        },
+        {
+          "type": "paragraph",
+          "text": "تخيلي جهازين A وC بعيدين عن بعض ومش قادرين يسمعوا إرسال بعض، لكن الاتنين يقدروا يتواصلوا مع جهاز B. لو A وC أرسلوا في نفس الوقت، الإشارتان ممكن يتداخلوا عند B."
+        },
+        {
+          "type": "example",
+          "title": "Hidden Terminal Scenario",
+          "text": "A → B وC → B. جهاز A مش سامع C، وجهاز C مش سامع A، لكن المستقبل B شايف الاتنين. بالتالي Carrier Sensing وحدها ممكن متمنعش التصادم."
+        },
+        {
+          "type": "heading",
+          "text": "ملخص الدرس"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Path Loss بتضعف الإشارة.",
+            "Interference بتؤثر على جودة الاستقبال.",
+            "Multipath بتنتج عن وصول الإشارة عبر مسارات مختلفة.",
+            "SNR بتقارن الإشارة بالـNoise.",
+            "BER بتقيس معدل الأخطاء.",
+            "Adaptive Modulation بتراعي حالة القناة.",
+            "Hidden Terminals ممكن تسبب Collisions."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which effect usually reduces signal strength with distance?",
+          "options": ["Path loss", "DNS resolution", "HTTP caching", "TCP multiplexing"],
+          "correctIndex": 0,
+          "explanation": "Path Loss بتسبب انخفاض قوة الإشارة."
+        },
+        {
+          "question": "Multipath propagation occurs when:",
+          "options": ["Signals follow different paths due to reflections", "Only one router exists", "All bits are encrypted", "IP addresses change"],
+          "correctIndex": 0,
+          "explanation": "الانعكاسات بتخلق مسارات مختلفة للإشارة."
+        },
+        {
+          "question": "Signal power is 100 times noise power. SNR is:",
+          "options": ["2 dB", "10 dB", "20 dB", "100 dB"],
+          "correctIndex": 2,
+          "explanation": "10 × log10(100) = 20 dB."
+        },
+        {
+          "question": "BER = 10^-3 means:",
+          "options": ["An average error probability of 0.001 per bit", "No possible errors", "One router per 1000 hosts", "1000 Mbps"],
+          "correctIndex": 0,
+          "explanation": "BER = 0.001، أي احتمال خطأ يساوي واحدًا في الألف."
+        },
+        {
+          "question": "The hidden terminal problem arises when:",
+          "options": ["Senders cannot hear each other but interfere at a receiver", "A DNS server disappears", "A switch forgets a MAC", "An application closes"],
+          "correctIndex": 0,
+          "explanation": "A وC ممكن يتداخلوا عند B رغم إنهم مش سامعين بعض."
+        }
+      ]
+    },
+    "cdma": {
+      "title": "7.2.1 — Code Division Multiple Access",
+      "introduction": "هنفهم CDMA، وإزاي جهازين ممكن يبعتوا في نفس الوقت وعلى نفس القناة باستخدام Codes مختلفة، ونحل مثال بأرقام +1 و-1.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "What Is CDMA?"
+        },
+        {
+          "type": "paragraph",
+          "text": "CDMA اختصار Code Division Multiple Access. الفكرة إن كل Sender تستخدم Code مختلفة لتمثيل Bits الخاصة بيها، وده يسمح لأكثر من Sender باستخدام الوسط المشترك في الوقت نفسه في النموذج المثالي."
+        },
+        {
+          "type": "heading",
+          "text": "CDMA vs TDM vs FDM"
+        },
+        {
+          "type": "table",
+          "headers": ["TDM", "FDM", "CDMA"],
+          "rows": [
+            ["تقسيم الزمن.", "تقسيم التردد.", "استخدام Codes مميزة."],
+            ["المستخدمون يتناوبون على Time Slots.", "المستخدمون يستخدمون Frequency Bands.", "يمكن إرسال إشارات متزامنة وفصلها باستخدام Codes."]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Chips and Codes"
+        },
+        {
+          "type": "paragraph",
+          "text": "بدل إرسال Bit كقيمة واحدة، CDMA ممكن تمثل الـBit باستخدام سلسلة من Chips. كل Sender ليها Code، والمستقبل يستخدم الكود المناسب لاسترجاع البيانات."
+        },
+        {
+          "type": "heading",
+          "text": "Orthogonal Codes"
+        },
+        {
+          "type": "paragraph",
+          "text": "في النموذج المثالي، لو Codes متعامدة، حاصل ضرب العناصر المناظرة وجمعها بين Code مختلفة بيساوي صفر. ده بيساعد المستقبل يفصل الإشارات عن بعضها."
+        },
+        {
+          "type": "heading",
+          "text": "Solved CDMA Example"
+        },
+        {
+          "type": "paragraph",
+          "text": "هنستخدم مثال تعليمي صغير. نفترض وجود Sender A وSender B، وكود كل واحدة طولها 4 Chips، مع تزامن مثالي ومن غير Noise."
+        },
+        {
+          "type": "table",
+          "headers": ["Sender", "Code", "Data Symbol"],
+          "rows": [
+            ["A", "[1, 1, 1, 1]", "+1"],
+            ["B", "[1, -1, 1, -1]", "-1"]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Step 1 — Encode A"
+        },
+        {
+          "type": "example",
+          "title": "Sender A",
+          "text": "Data Symbol A = +1. نضرب كل Chip في +1، فنحصل على [1, 1, 1, 1]."
+        },
+        {
+          "type": "heading",
+          "text": "Step 2 — Encode B"
+        },
+        {
+          "type": "example",
+          "title": "Sender B",
+          "text": "Data Symbol B = -1. نضرب Code B في -1، فنحصل على [-1, 1, -1, 1]."
+        },
+        {
+          "type": "heading",
+          "text": "Step 3 — Combine Signals"
+        },
+        {
+          "type": "example",
+          "title": "Combined Channel Signal",
+          "text": "[1,1,1,1] + [-1,1,-1,1] = [0,2,0,2]. دي الإشارة المركبة اللي المستقبل بيشوفها في نموذج جمع الإشارات المثالي."
+        },
+        {
+          "type": "heading",
+          "text": "Step 4 — Decode A"
+        },
+        {
+          "type": "example",
+          "title": "Recover A",
+          "text": "نضرب الإشارة المركبة في Code A ونجمع: 0+2+0+2=4. نقسم على 4 Chips فنحصل على +1، وبالتالي رجعنا Data Symbol الخاصة بـA."
+        },
+        {
+          "type": "heading",
+          "text": "Step 5 — Decode B"
+        },
+        {
+          "type": "example",
+          "title": "Recover B",
+          "text": "نضرب [0,2,0,2] في [1,-1,1,-1] ونجمع: 0-2+0-2=-4. نقسم على 4 فنحصل على -1، وبالتالي رجعنا Data Symbol الخاصة بـB."
+        },
+        {
+          "type": "note",
+          "title": "Important",
+          "text": "المثال بيفترض Codes متعامدة وتزامنًا مثاليًا. في الشبكات الحقيقية، Noise واختلاف توقيت الإشارات وقوتها ممكن يؤثروا على القدرة على فصل البيانات."
+        },
+        {
+          "type": "heading",
+          "text": "ملخص الدرس"
+        },
+        {
+          "type": "list",
+          "items": [
+            "CDMA بتستخدم Codes بدل تخصيص Time Slot منفصلة لكل مستخدم.",
+            "Chips هي عناصر الكود المستخدم لتمثيل الـBit.",
+            "Orthogonal Codes بتساعد على فصل الإشارات.",
+            "التشفير في المثال بيتم بضرب Data Symbol في Code.",
+            "الاسترجاع بيتم باستخدام Correlation مع Code المرسل."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "question": "CDMA stands for:",
+          "options": ["Code Division Multiple Access", "Central Data Management Algorithm", "Channel Delay Measurement Access", "Computer Data Modulation Address"],
+          "correctIndex": 0,
+          "explanation": "CDMA = Code Division Multiple Access."
+        },
+        {
+          "question": "CDMA distinguishes users using:",
+          "options": ["Codes", "Only DNS names", "Only IP addresses", "Only HTTP ports"],
+          "correctIndex": 0,
+          "explanation": "كل مستخدم بيستخدم Code."
+        },
+        {
+          "question": "In the solved example, the combined signal is:",
+          "options": ["[0,2,0,2]", "[1,1,1,1]", "[2,2,2,2]", "[0,0,0,0]"],
+          "correctIndex": 0,
+          "explanation": "جمع الإشارتين يعطي [0,2,0,2]."
+        },
+        {
+          "question": "The decoded symbol for Sender B is:",
+          "options": ["+1", "-1", "+4", "0"],
+          "correctIndex": 1,
+          "explanation": "Correlation مع Code B ثم القسمة على 4 تعطي -1."
+        }
+      ]
+    },
+    "wifi-architecture": {
+      "title": "7.3.1 — IEEE 802.11 Wireless LAN Architecture",
+      "introduction": "هنفهم تركيب شبكة WiFi، ومعنى AP وBSS وSSID وAssociation، وإزاي جهازك بيدور على الشبكات المتاحة ويتصل بيها.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "IEEE 802.11 and WiFi"
+        },
+        {
+          "type": "paragraph",
+          "text": "IEEE 802.11 هي عائلة Standards للشبكات المحلية اللاسلكية. WiFi بتعتمد على مجموعة من معايير 802.11، وليها أجيال مختلفة من حيث معدلات النقل والـPhysical Layer Features."
+        },
+        {
+          "type": "heading",
+          "text": "WiFi Generations Covered in the Book"
+        },
+        {
+          "type": "table",
+          "headers": ["Standard", "Common Name"],
+          "rows": [
+            ["802.11n", "WiFi 4"],
+            ["802.11ac", "WiFi 5"],
+            ["802.11ax", "WiFi 6"]
+          ]
+        },
+        {
+          "type": "note",
+          "title": "عن المرجع",
+          "text": "الأجيال الموجودة في الجدول هي اللي بتركز عليها النسخة الثامنة من الكتاب المنشورة سنة 2020. ده وصف لمحتوى المرجع، مش قائمة بكل أجيال WiFi الموجودة حاليًا."
+        },
+        {
+          "type": "heading",
+          "text": "Basic Service Set — BSS"
+        },
+        {
+          "type": "paragraph",
+          "text": "BSS هي وحدة أساسية في بنية 802.11. في Infrastructure Mode، بتشمل Access Point وWireless Stations المرتبطة بيها."
+        },
+        {
+          "type": "heading",
+          "text": "Access Point — AP"
+        },
+        {
+          "type": "paragraph",
+          "text": "الـAP بتربط الأجهزة اللاسلكية بالشبكة، وبتساعد في إرسال واستقبال الـFrames بين Wireless Stations وباقي الـNetwork Infrastructure."
+        },
+        {
+          "type": "heading",
+          "text": "SSID"
+        },
+        {
+          "type": "paragraph",
+          "text": "SSID اختصار Service Set Identifier، وهي اسم الشبكة اللاسلكية اللي بيظهر للمستخدم في قائمة WiFi Networks."
+        },
+        {
+          "type": "heading",
+          "text": "WiFi Channels"
+        },
+        {
+          "type": "paragraph",
+          "text": "WiFi بتستخدم Channels في نطاقات ترددية مختلفة. اختيار الـChannel مهم لأنه بيؤثر على Interference مع الشبكات الأخرى."
+        },
+        {
+          "type": "note",
+          "title": "2.4 GHz Channels",
+          "text": "الكتاب بيستخدم مثال Channels 1 و6 و11 باعتبارها مجموعة غير متداخلة في إعدادات 2.4 GHz ذات القنوات التقليدية المناسبة. الترتيب المتاح فعليًا بيعتمد على البلد وعرض القناة."
+        },
+        {
+          "type": "heading",
+          "text": "Association"
+        },
+        {
+          "type": "paragraph",
+          "text": "قبل ما Wireless Station تتبادل Data Frames عبر AP في Infrastructure Mode، لازم ترتبط بالـAP المناسبة باستخدام Association Process."
+        },
+        {
+          "type": "heading",
+          "text": "Passive Scanning"
+        },
+        {
+          "type": "paragraph",
+          "text": "في Passive Scanning، الجهاز بتستمع لـBeacon Frames اللي الـAPs بتبعتها دوريًا عشان تعلن عن وجودها ومعلومات الشبكة."
+        },
+        {
+          "type": "heading",
+          "text": "Active Scanning"
+        },
+        {
+          "type": "paragraph",
+          "text": "في Active Scanning، الجهاز بتبعت Probe Request، والـAPs المناسبة ممكن ترد بـProbe Response، وبعدها الجهاز تختار الشبكة اللي عايزة ترتبط بيها."
+        },
+        {
+          "type": "heading",
+          "text": "Connection Sequence"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "الجهاز تكتشف الشبكات باستخدام Scanning.",
+            "تختار AP مناسبة.",
+            "تتم عمليات Authentication المطلوبة حسب إعدادات الشبكة.",
+            "تتم Association باستخدام Frames مناسبة.",
+            "بعد الاتصال، الجهاز ممكن تستخدم DHCP للحصول على IP Configuration."
+          ]
+        },
+        {
+          "type": "example",
+          "title": "Connecting to Campus WiFi",
+          "text": "Laptop تلاقي أكثر من AP لنفس الشبكة في الجامعة. برنامج الـWiFi يختار AP مناسبة حسب الإشارة ومعايير أخرى، ويكمل Authentication وAssociation، وبعدها تبدأ الشبكة في توفير الاتصال."
+        },
+        {
+          "type": "heading",
+          "text": "ملخص الدرس"
+        },
+        {
+          "type": "list",
+          "items": [
+            "IEEE 802.11 عائلة معايير WiFi.",
+            "BSS فيها Wireless Stations وAP في Infrastructure Mode.",
+            "SSID هي اسم الشبكة.",
+            "Passive Scanning تعتمد على Beacon Frames.",
+            "Active Scanning تستخدم Probe Requests.",
+            "Association بتربط الجهاز بالـAP."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "question": "BSS stands for:",
+          "options": ["Basic Service Set", "Binary Signal System", "Base Socket Server", "Broadcast Security Service"],
+          "correctIndex": 0,
+          "explanation": "BSS = Basic Service Set."
+        },
+        {
+          "question": "SSID identifies:",
+          "options": ["A wireless network name", "An IP packet length", "A TCP sequence number", "An Ethernet FCS"],
+          "correctIndex": 0,
+          "explanation": "SSID بتعرّف اسم الشبكة."
+        },
+        {
+          "question": "Passive scanning uses:",
+          "options": ["Beacon frames", "HTTP GET", "TCP SYN", "ARP Reply"],
+          "correctIndex": 0,
+          "explanation": "الجهاز بتستقبل Beacon Frames."
+        },
+        {
+          "question": "Active scanning commonly begins with:",
+          "options": ["Probe Request", "DNS Query", "ICMP Error", "BGP Update"],
+          "correctIndex": 0,
+          "explanation": "Active Scanning بتستخدم Probe Request."
+        },
+        {
+          "question": "802.11ac is commonly branded:",
+          "options": ["WiFi 4", "WiFi 5", "WiFi 6", "Bluetooth"],
+          "correctIndex": 1,
+          "explanation": "802.11ac = WiFi 5."
+        }
+      ]
+    },
+    "wifi-mac": {
+      "title": "7.3.2 — CSMA/CA and the 802.11 MAC Protocol",
+      "introduction": "ليه WiFi بتستخدم Collision Avoidance بدل Collision Detection؟ وإزاي Backoff وACK وRTS/CTS بيساعدوا في مشاركة القناة؟",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "The Wireless Multiple Access Problem"
+        },
+        {
+          "type": "paragraph",
+          "text": "أجهزة WiFi كتير ممكن تشترك في نفس الـWireless Channel. لو أجهزة حاولت ترسل في وقت متداخل، ممكن يحصل Collision أو Interference يمنع الاستقبال الصحيح."
+        },
+        {
+          "type": "heading",
+          "text": "CSMA/CA"
+        },
+        {
+          "type": "paragraph",
+          "text": "CSMA/CA اختصار Carrier Sense Multiple Access with Collision Avoidance. الجهاز بتحاول تتحقق من حالة القناة، وتستخدم Waiting وRandom Backoff لتقليل احتمالات التصادم."
+        },
+        {
+          "type": "heading",
+          "text": "CSMA/CD vs CSMA/CA"
+        },
+        {
+          "type": "table",
+          "headers": ["CSMA/CD", "CSMA/CA"],
+          "rows": [
+            ["Collision Detection.", "Collision Avoidance."],
+            ["استُخدمت في Shared Half-Duplex Ethernet.", "تُستخدم في WiFi 802.11."],
+            ["يمكن إيقاف الإرسال عند اكتشاف Collision.", "تحاول تقليل فرص التصادم قبل الإرسال."],
+            ["مش معتمدة على Link-Layer ACK لكل Frame في Ethernet العادية.", "بتستخدم ACK وإعادة إرسال لبعض Frames."]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Why Not Collision Detection?"
+        },
+        {
+          "type": "paragraph",
+          "text": "في Wireless، إرسال واستقبال الإشارات في نفس اللحظة مع القدرة على اكتشاف تصادم صعب، خصوصًا بسبب فرق قوة الإشارات وHidden Terminals. عشان كده 802.11 بتعتمد على Collision Avoidance بدل إيقاف Frame بعد اكتشاف تصادم."
+        },
+        {
+          "type": "heading",
+          "text": "DIFS and SIFS"
+        },
+        {
+          "type": "table",
+          "headers": ["DIFS", "SIFS"],
+          "rows": [
+            ["Distributed Inter-Frame Space.", "Short Inter-Frame Space."],
+            ["انتظار مرتبط بمحاولات إرسال البيانات في النموذج الأساسي.", "انتظار أقصر قبل ردود زي ACK."],
+            ["أطول من SIFS في النموذج المعروض.", "بتدي أولوية زمنية لردود مرتبطة بإرسال سابق."]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "CSMA/CA Steps"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "Station عندها Frame عايزة تبعتها.",
+            "تفحص حالة الـWireless Channel.",
+            "لو القناة كانت Idle وفق شروط البروتوكول، يمكن الإرسال بعد فترة الانتظار المناسبة.",
+            "لو القناة Busy، تستخدم Random Backoff.",
+            "الـBackoff Counter بيقل أثناء فترات Idle وبيتوقف مؤقتًا أثناء Busy.",
+            "عند انتهاء العد تبدأ إرسال الـFrame.",
+            "المستقبل ترد بـACK لو استقبلت الـFrame بنجاح وكان ACK مطلوبًا.",
+            "لو الـACK متوصلتش، الجهاز ممكن تعيد المحاولة وفق حدود البروتوكول."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Random Backoff Example"
+        },
+        {
+          "type": "example",
+          "title": "Two Stations",
+          "text": "Station A اختارت Backoff = 2 Slots وStation B اختارت Backoff = 5 Slots. لو القناة فضلت Idle، A تخلص العد الأول وتبدأ الإرسال. B لما تكتشف إن القناة بقت Busy توقف العد مؤقتًا."
+        },
+        {
+          "type": "heading",
+          "text": "Link-Layer ACK"
+        },
+        {
+          "type": "paragraph",
+          "text": "802.11 بتستخدم Acknowledgments لأن أخطاء الـWireless Link أكثر احتمالًا. بعد استقبال Data Frame صحيحة، المستقبل ممكن تبعت ACK بعد SIFS. عدم وصول ACK بيؤدي لمحاولة إعادة إرسال وفق قواعد البروتوكول."
+        },
+        {
+          "type": "heading",
+          "text": "RTS and CTS"
+        },
+        {
+          "type": "paragraph",
+          "text": "RTS اختصار Request To Send، وCTS اختصار Clear To Send. هما Control Frames اختياريتان بيساعدوا في حجز القناة لفترة وتقليل مشاكل Hidden Terminals."
+        },
+        {
+          "type": "heading",
+          "text": "RTS/CTS Sequence"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "Sender ترسل RTS.",
+            "Receiver أو AP ترد CTS.",
+            "Stations اللي تسمع CTS تعرف إن القناة محجوزة للفترة المعلنة.",
+            "Sender تبعت DATA.",
+            "Receiver ترد ACK عند الاستقبال الصحيح."
+          ]
+        },
+        {
+          "type": "example",
+          "title": "Hidden Terminal Solution",
+          "text": "A وC مش سامعين بعض، لكن الاتنين سامعين AP. لما A تبعت RTS والـAP ترد CTS، C تقدر تسمع CTS وتؤجل الإرسال، فتقل فرصة التصادم عند AP."
+        },
+        {
+          "type": "note",
+          "title": "هل RTS/CTS بتُستخدم دائمًا؟",
+          "text": "لأ. RTS/CTS بتضيف Overhead، وممكن تكون اختيارية أو تُستخدم حسب RTS Threshold وطول الـFrame وإعدادات الشبكة. كمان هي بتقلل احتمالات التصادم لكنها مش بتضمن انعدامها."
+        },
+        {
+          "type": "heading",
+          "text": "ملخص الدرس"
+        },
+        {
+          "type": "list",
+          "items": [
+            "WiFi تعتمد على CSMA/CA.",
+            "Collision Avoidance مختلفة عن Collision Detection.",
+            "Random Backoff بتقلل فرص التصادم.",
+            "SIFS أقصر من DIFS.",
+            "ACK بتساعد في إعادة إرسال Frames عند الحاجة.",
+            "RTS/CTS بتخفف Hidden Terminal Problem."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "question": "802.11 WiFi primarily uses:",
+          "options": ["CSMA/CA", "CSMA/CD only", "BGP", "SMTP"],
+          "correctIndex": 0,
+          "explanation": "802.11 بتستخدم Collision Avoidance."
+        },
+        {
+          "question": "Which inter-frame spacing is shorter?",
+          "options": ["SIFS", "DIFS", "They are always equal", "Neither exists"],
+          "correctIndex": 0,
+          "explanation": "SIFS أقصر من DIFS."
+        },
+        {
+          "question": "RTS stands for:",
+          "options": ["Request To Send", "Reliable Transfer Socket", "Router Time Signal", "Radio Traffic Server"],
+          "correctIndex": 0,
+          "explanation": "RTS = Request To Send."
+        },
+        {
+          "question": "What does a station do with its backoff counter while the channel is busy?",
+          "options": ["Freezes it", "Always resets it to zero", "Doubles it every microsecond", "Ignores the channel"],
+          "correctIndex": 0,
+          "explanation": "Backoff Counter بتتوقف أثناء Busy."
+        },
+        {
+          "question": "RTS/CTS is particularly useful for:",
+          "options": ["Hidden terminal scenarios", "DNS compression", "IP addressing", "HTML rendering"],
+          "correctIndex": 0,
+          "explanation": "RTS/CTS بتخفف مشكلة Hidden Terminals."
+        }
+      ]
+    },
+    "wifi-frames": {
+      "title": "7.3.3 — IEEE 802.11 Frames",
+      "introduction": "هنفتح الـWiFi Frame ونفهم ليه ممكن يكون فيها 3 أو 4 MAC Addresses، وإزاي توصل Frames من جهاز لاسلكي إلى شبكة Ethernet.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "802.11 Frame Structure"
+        },
+        {
+          "type": "paragraph",
+          "text": "IEEE 802.11 Frames فيها حقول لإدارة الاتصال اللاسلكي، وتحديد المرسل والمستقبل، والتحكم في تسلسل الـFrames وإعادة الإرسال. بعض الحقول بتكون اختيارية حسب نوع الـFrame."
+        },
+        {
+          "type": "heading",
+          "text": "Important Fields"
+        },
+        {
+          "type": "table",
+          "headers": ["Field", "Function"],
+          "rows": [
+            ["Frame Control", "بتحدد نوع الـFrame وخصائص التحكم."],
+            ["Duration", "معلومات مرتبطة بالوقت المحجوز للقناة."],
+            ["Address Fields", "بتحدد MAC Addresses حسب اتجاه المرور."],
+            ["Sequence Control", "تساعد في تمييز Frames وإعادة الإرسال."],
+            ["Payload", "البيانات المحمولة داخل الـFrame."],
+            ["CRC / FCS", "بتساعد في اكتشاف أخطاء الاستقبال."]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Why Multiple MAC Addresses?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Ethernet Frame التقليدية بتستخدم Source وDestination MAC. في WiFi Infrastructure Network، الـFrame ممكن تنتقل بين Wireless Station وAP، وفي نفس الوقت يكون عندها Sender أو Destination نهائية داخل شبكة تانية. عشان كده 802.11 بتحتاج حقول عناوين إضافية."
+        },
+        {
+          "type": "heading",
+          "text": "From Wireless Station to AP"
+        },
+        {
+          "type": "example",
+          "title": "Address Mapping",
+          "text": "لو Laptop بتبعت Frame عبر AP إلى Router متصلة بالشبكة السلكية: Address 1 = MAC الخاصة بالـAP، Address 2 = MAC الخاصة بالـLaptop، Address 3 = MAC الخاصة بالـRouter في النموذج الشائع للاتجاه ده."
+        },
+        {
+          "type": "heading",
+          "text": "From AP to Wireless Station"
+        },
+        {
+          "type": "example",
+          "title": "Reverse Direction",
+          "text": "لو Router بتبعت بيانات إلى Laptop عبر AP: Address 1 = MAC الخاصة بالـLaptop، Address 2 = MAC الخاصة بالـAP، Address 3 = MAC الخاصة بالـRouter المرسلة في المثال."
+        },
+        {
+          "type": "heading",
+          "text": "The Fourth Address"
+        },
+        {
+          "type": "paragraph",
+          "text": "Address 4 ممكن تُستخدم في بعض أوضاع نقل الـFrames عبر Wireless Distribution System. مش كل 802.11 Data Frame بتحتاج الأربع Addresses."
+        },
+        {
+          "type": "heading",
+          "text": "Frame Types"
+        },
+        {
+          "type": "table",
+          "headers": ["Type", "Examples"],
+          "rows": [
+            ["Management Frames", "Beacon وAssociation Frames."],
+            ["Control Frames", "RTS وCTS وACK."],
+            ["Data Frames", "Frames اللي بتحمل بيانات المستخدم."]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Sequence Number"
+        },
+        {
+          "type": "paragraph",
+          "text": "بسبب احتمالية فقد ACK وإعادة إرسال نفس الـFrame، Sequence Number بتساعد المستقبل تميز Frames الجديدة من النسخ المعاد إرسالها."
+        },
+        {
+          "type": "heading",
+          "text": "Duration Field"
+        },
+        {
+          "type": "paragraph",
+          "text": "Duration Field ممكن تعلن الوقت المطلوب لاستكمال عملية إرسال معينة، وده بيساعد أجهزة أخرى تؤجل إرسالها في آليات حجز الوسط."
+        },
+        {
+          "type": "heading",
+          "text": "Frame Control"
+        },
+        {
+          "type": "paragraph",
+          "text": "Frame Control بتحتوي Subfields لتحديد Type وSubtype واتجاه البيانات وبعض Flags الخاصة بالمعالجة. معاني الـAddress Fields بتتغير حسب اتجاه المرور ووضع التشغيل."
+        },
+        {
+          "type": "note",
+          "title": "مهم",
+          "text": "متفترضيـش إن Address 1 هي دائمًا Destination النهائية على مستوى الشبكة. في Infrastructure WiFi، Address 1 غالبًا بتشير إلى الـImmediate Wireless Receiver، ومعاني بقية الحقول بتعتمد على To DS وFrom DS."
+        },
+        {
+          "type": "heading",
+          "text": "ملخص الدرس"
+        },
+        {
+          "type": "list",
+          "items": [
+            "802.11 Frame مختلفة عن Ethernet Frame التقليدية.",
+            "يمكن أن تحتوي عدة Address Fields.",
+            "Frame Control بتحدد نوع وخصائص الـFrame.",
+            "Sequence Number تساعد في معالجة Retransmissions.",
+            "Duration Field تساعد في تنظيم مشاركة القناة.",
+            "Management وControl وData أنواع مهمة من Frames."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which field helps identify retransmitted frames?",
+          "options": ["Sequence Control", "SSID", "IP TTL", "DNS Name"],
+          "correctIndex": 0,
+          "explanation": "Sequence Numbers تساعد في تمييز النسخ المعاد إرسالها."
+        },
+        {
+          "question": "An 802.11 frame can contain:",
+          "options": ["Multiple MAC address fields", "Only an IP address", "Only one address in all cases", "No control fields"],
+          "correctIndex": 0,
+          "explanation": "802.11 ممكن تستخدم أكثر من MAC Address Field."
+        },
+        {
+          "question": "Which is a management frame?",
+          "options": ["Beacon", "HTTP GET", "TCP SYN", "IP Fragment"],
+          "correctIndex": 0,
+          "explanation": "Beacon من Management Frames."
+        },
+        {
+          "question": "Which are control frames?",
+          "options": ["RTS and CTS", "DNS and DHCP", "TCP and UDP", "HTTP and HTTPS"],
+          "correctIndex": 0,
+          "explanation": "RTS وCTS من Control Frames."
+        }
+      ]
+    },
+    "wifi-roaming": {
+      "title": "7.3.4–7.3.5 — WiFi Mobility and Advanced Features",
+      "introduction": "لو اتحركتي من قاعة لقاعة في الجامعة واتصلتي بـAccess Point مختلفة، إزاي الاتصال ممكن يستمر؟ وهنشوف كمان Rate Adaptation وPower Management.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "7.3.4 — Mobility in the Same IP Subnet"
+        },
+        {
+          "type": "paragraph",
+          "text": "في بعض الشبكات الكبيرة، بيكون فيه أكثر من Access Point داخل نفس IP Subnet. الجهاز ممكن تنتقل من AP لأخرى وتحتفظ بعنوان IP نفسه، وبالتالي يكون أسهل الحفاظ على الاتصالات الجارية."
+        },
+        {
+          "type": "heading",
+          "text": "WiFi Roaming Scenario"
+        },
+        {
+          "type": "example",
+          "title": "From AP1 to AP2",
+          "text": "Laptop متصلة بـAP1 داخل نفس IP Subnet. لما تبعد وتلاقي AP2 بإشارة أفضل، ممكن تعمل Reassociation مع AP2 من غير تغيير IP Address، بشرط إن تصميم الشبكة يدعم ده."
+        },
+        {
+          "type": "heading",
+          "text": "Why Does the Switch Need an Update?"
+        },
+        {
+          "type": "paragraph",
+          "text": "قبل انتقال الجهاز، الـSwitch ممكن تكون متعلمة إن MAC الخاصة بالـLaptop موجودة عبر Port المتصلة بـAP1. بعد الانتقال، لازم معلومات الـForwarding تتحدث بحيث Frames توصل عبر AP2."
+        },
+        {
+          "type": "heading",
+          "text": "Same Subnet vs Different Subnet"
+        },
+        {
+          "type": "table",
+          "headers": ["Same Subnet", "Different Subnet"],
+          "rows": [
+            ["الجهاز ممكن تحتفظ بنفس IP.", "قد تحتاج IP مختلفة أو Mobility Mechanism إضافية."],
+            ["الحركة ممكن تتعامل معاها Layer 2 بدرجة كبيرة.", "الموضوع ممكن يحتاج Network-Layer Mobility Management."],
+            ["استمرار الاتصالات أسهل.", "الحفاظ على الاتصالات الجارية أكثر تعقيدًا."]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "7.3.5 — Rate Adaptation"
+        },
+        {
+          "type": "paragraph",
+          "text": "WiFi ممكن تغير Data Rate حسب جودة الاتصال. لو الـChannel Conditions كويسة، الجهاز تقدر تستخدم Modulation أسرع. ولو الإشارة ضعفت أو زادت الأخطاء، ممكن تنخفض Data Rate للحصول على إرسال أكثر استقرارًا."
+        },
+        {
+          "type": "example",
+          "title": "Rate Adaptation Example",
+          "text": "جهاز قريبة من AP ومعدل الأخطاء منخفض، فتستخدم Rate مرتفعة. لما تبعد وتقل SNR، ممكن تنتقل إلى Rate أقل أو Modulation أكثر تحملًا للأخطاء."
+        },
+        {
+          "type": "heading",
+          "text": "Power Management"
+        },
+        {
+          "type": "paragraph",
+          "text": "أجهزة Wireless بتحتاج تحافظ على البطارية. 802.11 بتوفر آليات تخلي الجهاز تنتقل بين Active وSleep States، مع تنسيق مناسب مع الـAccess Point."
+        },
+        {
+          "type": "heading",
+          "text": "WiFi Power Saving"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "Station تبلغ AP إنها هتدخل Power-Save Mode.",
+            "AP ممكن تحتفظ ببعض Frames الخاصة بالجهاز مؤقتًا.",
+            "Station تستيقظ في أوقات مناسبة لمتابعة Beacon Information.",
+            "لو فيه Buffered Frames، يتم طلبها أو استلامها وفق الآلية المدعومة.",
+            "Station ترجع Sleep لتقليل استهلاك الطاقة."
+          ]
+        },
+        {
+          "type": "note",
+          "title": "Power Saving Tradeoff",
+          "text": "تقليل وقت التشغيل اللاسلكي بيوفر Battery، لكنه ممكن يضيف Delay لبعض Frames. عشان كده فيه موازنة بين استهلاك الطاقة وسرعة الاستجابة."
+        },
+        {
+          "type": "heading",
+          "text": "ملخص الدرس"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Roaming داخل نفس Subnet ممكن يحافظ على IP Address.",
+            "Switch Tables لازم تعكس مكان الجهاز الجديد.",
+            "تغيير الـSubnet بيعقد Mobility Management.",
+            "Rate Adaptation بتغير سرعة الإرسال حسب حالة القناة.",
+            "Power Management بتقلل استهلاك البطارية."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "question": "When moving between APs in the same subnet, a host may:",
+          "options": ["Keep its IP address", "Always change its IP address", "Lose its MAC address permanently", "Stop using Layer 2"],
+          "correctIndex": 0,
+          "explanation": "الـIP ممكن تفضل ثابتة عند الانتقال داخل نفس Subnet."
+        },
+        {
+          "question": "Rate adaptation responds to:",
+          "options": ["Wireless channel conditions", "Only HTML content", "Only DNS names", "Only file names"],
+          "correctIndex": 0,
+          "explanation": "معدل النقل بيتعدل حسب حالة الـWireless Channel."
+        },
+        {
+          "question": "Wireless power management mainly aims to:",
+          "options": ["Reduce battery consumption", "Increase cable length", "Remove all IP headers", "Replace DNS"],
+          "correctIndex": 0,
+          "explanation": "Sleep States بتساعد في توفير الطاقة."
+        },
+        {
+          "question": "A sleeping wireless station may have frames buffered by:",
+          "options": ["Its AP", "The HTML parser", "The keyboard", "The CPU fan"],
+          "correctIndex": 0,
+          "explanation": "AP ممكن تحتفظ بـFrames لحين استعداد الجهاز لاستقبالها."
+        }
+      ]
+    },
+    "bluetooth": {
+      "title": "7.3.6 — Bluetooth and Personal Area Networks",
+      "introduction": "هنفهم إزاي Bluetooth بتوصل أجهزة قريبة، وإيه Piconet وFrequency Hopping، وإزاي مشاركة القناة بتختلف عن WiFi.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "What Is Bluetooth?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Bluetooth تقنية Wireless قصيرة المدى بتُستخدم لتوصيل أجهزة زي سماعات الأذن والماوس والكيبورد والهواتف والأجهزة القابلة للارتداء."
+        },
+        {
+          "type": "heading",
+          "text": "Wireless Personal Area Network — WPAN"
+        },
+        {
+          "type": "paragraph",
+          "text": "WPAN شبكة لاسلكية قصيرة المدى بتربط أجهزة قريبة من شخص أو مكان صغير. Bluetooth من أشهر الأمثلة عليها."
+        },
+        {
+          "type": "heading",
+          "text": "Bluetooth Frequency Band"
+        },
+        {
+          "type": "paragraph",
+          "text": "Bluetooth بتستخدم نطاق 2.4 GHz ISM غير المرخص. وبما إن أجهزة كثيرة بتستخدم النطاق نفسه، لازم البروتوكول يتعامل مع احتمال التداخل."
+        },
+        {
+          "type": "heading",
+          "text": "Frequency-Hopping Spread Spectrum — FHSS"
+        },
+        {
+          "type": "paragraph",
+          "text": "الفكرة إن الجهاز تغير Frequency Channel المستخدمة بين فترات الإرسال وفق Sequence متفق عليها. ده بيقلل تأثير استمرار التداخل على Frequency واحدة."
+        },
+        {
+          "type": "heading",
+          "text": "Classic Bluetooth Example"
+        },
+        {
+          "type": "example",
+          "title": "Frequency Hopping",
+          "text": "في نموذج Bluetooth Classic اللي الكتاب بيشرحه، القناة بتستخدم Time Slots طول الواحدة 625 Microseconds، والتردد بيتغير عبر قنوات مختلفة وفق Hop Sequence."
+        },
+        {
+          "type": "heading",
+          "text": "Piconet"
+        },
+        {
+          "type": "paragraph",
+          "text": "Piconet في النموذج الكلاسيكي بتتكون من جهاز Master ومجموعة Clients أو Slaves حسب مصطلحات المرجع. الـMaster بتساعد في تحديد التوقيت وFrequency Hopping Sequence وتنظيم الاتصال."
+        },
+        {
+          "type": "heading",
+          "text": "Classic Piconet Structure"
+        },
+        {
+          "type": "table",
+          "headers": ["Role", "Function"],
+          "rows": [
+            ["Master", "تنظيم التوقيت وتبادل الأدوار داخل Piconet."],
+            ["Active Client", "جهاز مشارك في تبادل البيانات."],
+            ["Parked Device", "جهاز مرتبط لكنه مش من الأجهزة النشطة في اللحظة نفسها."]
+          ]
+        },
+        {
+          "type": "note",
+          "title": "Classic Bluetooth",
+          "text": "الكتاب بيشرح Classic Bluetooth Piconet بحد يصل إلى 8 Active Devices: Master و7 Clients. ده يخص النموذج الكلاسيكي اللي في المرجع، ومش وصفًا لكل أوضاع Bluetooth الحديثة."
+        },
+        {
+          "type": "heading",
+          "text": "Bluetooth vs WiFi"
+        },
+        {
+          "type": "table",
+          "headers": ["Bluetooth", "WiFi"],
+          "rows": [
+            ["مصممة غالبًا لاتصالات شخصية قصيرة المدى.", "مصممة للشبكات المحلية اللاسلكية."],
+            ["بتستخدم تقنيات مثل Frequency Hopping.", "تعتمد على IEEE 802.11 MAC وPHY Mechanisms."],
+            ["مناسبة لأجهزة Peripherals وWearables.", "مناسبة لتوصيل أجهزة بشبكة محلية وإنترنت."]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "ملخص الدرس"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Bluetooth تقنية قصيرة المدى.",
+            "WPAN معناها Wireless Personal Area Network.",
+            "Bluetooth Classic تستخدم Frequency Hopping.",
+            "Piconet بتنظم مجموعة أجهزة قريبة.",
+            "النموذج الكلاسيكي في الكتاب بيستخدم Master لتنسيق الاتصال."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Bluetooth commonly operates in:",
+          "options": ["2.4 GHz ISM band", "Only 60 GHz", "Only visible light", "Only fiber optics"],
+          "correctIndex": 0,
+          "explanation": "Bluetooth بتستخدم 2.4 GHz ISM Band."
+        },
+        {
+          "question": "FHSS stands for:",
+          "options": ["Frequency-Hopping Spread Spectrum", "Fast HTTP Secure Session", "Frame Header Switching System", "Frequency Host Socket Service"],
+          "correctIndex": 0,
+          "explanation": "FHSS = Frequency-Hopping Spread Spectrum."
+        },
+        {
+          "question": "A classic Bluetooth piconet can have up to:",
+          "options": ["2 active devices", "8 active devices", "1000 active devices", "Unlimited active devices"],
+          "correctIndex": 1,
+          "explanation": "النموذج الكلاسيكي في المرجع: Master و7 Clients."
+        },
+        {
+          "question": "Bluetooth is commonly classified as:",
+          "options": ["WPAN", "WAN-only fiber protocol", "BGP protocol", "DNS protocol"],
+          "correctIndex": 0,
+          "explanation": "Bluetooth مثال على Wireless Personal Area Network."
+        }
+      ]
+    },
+    "lte": {
+      "title": "7.4.1–7.4.5 — 4G LTE Cellular Networks",
+      "introduction": "هنفهم بنية شبكة 4G LTE من أول الهاتف لحد الإنترنت، ووظائف eNodeB وMME وHSS وS-GW وP-GW، وبعدها LTE Protocol Stack وRadio Resource Scheduling.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "What Is LTE?"
+        },
+        {
+          "type": "paragraph",
+          "text": "LTE اختصار Long-Term Evolution. هي تقنية Cellular Network من عائلة 4G، وبتستخدم بنية تعتمد على IP لتوصيل الأجهزة المحمولة بالشبكات والخدمات."
+        },
+        {
+          "type": "heading",
+          "text": "7.4.1 — LTE Architecture"
+        },
+        {
+          "type": "paragraph",
+          "text": "LTE بتقسم الشبكة إلى Radio Access Network عند الطرف اللاسلكي، وCore Network بتدير حركة البيانات والاتصال والخدمات."
+        },
+        {
+          "type": "heading",
+          "text": "LTE Network Elements"
+        },
+        {
+          "type": "table",
+          "headers": ["Element", "Role"],
+          "rows": [
+            ["UE — User Equipment", "الهاتف أو الجهاز المتصل بشبكة LTE."],
+            ["eNodeB", "4G Base Station مسؤولة عن الوصول اللاسلكي."],
+            ["MME", "Mobility Management Entity، من وظائف Control Plane."],
+            ["HSS", "Home Subscriber Server، قاعدة بيانات معلومات المشتركين."],
+            ["S-GW", "Serving Gateway على مسار بيانات المستخدم."],
+            ["P-GW", "Packet Data Network Gateway تربط شبكة LTE بشبكات بيانات خارجية."]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Radio Access Network"
+        },
+        {
+          "type": "paragraph",
+          "text": "UE بتتواصل لاسلكيًا مع eNodeB. الـBase Station بتنظم استخدام Radio Resources وبتربط الاتصال بالشبكة الأساسية."
+        },
+        {
+          "type": "heading",
+          "text": "Control Plane Elements"
+        },
+        {
+          "type": "paragraph",
+          "text": "MME بتشارك في Attachment وAuthentication Signaling وإدارة معلومات Mobility وإنشاء الـTunnels. HSS بتحتفظ بمعلومات عن المشتركين وتساعد في عمليات Authentication."
+        },
+        {
+          "type": "heading",
+          "text": "User Data Path"
+        },
+        {
+          "type": "example",
+          "title": "LTE Data Path",
+          "text": "في نموذج LTE الأساسي: UE → eNodeB → Serving Gateway → PDN Gateway → Internet. فيه Control Signaling بتساعد في تجهيز الاتصال، لكن الـMME نفسها مش على مسار كل IP Datagram للمستخدم."
+        },
+        {
+          "type": "heading",
+          "text": "7.4.2 — LTE Protocol Stacks"
+        },
+        {
+          "type": "paragraph",
+          "text": "LTE بتستخدم طبقات بروتوكولات مختلفة، خصوصًا على Wireless Link. الكتاب بيركز على PDCP وRLC وMAC، وعلى استخدام Tunneling داخل الشبكة."
+        },
+        {
+          "type": "table",
+          "headers": ["Sublayer", "Function"],
+          "rows": [
+            ["PDCP", "وظائف مثل Header Compression وCiphering وفق الإعدادات."],
+            ["RLC", "Segmentation وReassembly وآليات ARQ حسب وضع التشغيل."],
+            ["MAC", "Scheduling وMultiplexing ووظائف Error Handling مناسبة."]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "GTP Tunneling"
+        },
+        {
+          "type": "paragraph",
+          "text": "GPRS Tunneling Protocol أو GTP بتستخدم لتغليف حركة بيانات المستخدم بين بعض عناصر Core Network. Tunnel Endpoint Identifier أو TEID بيساعد على تمييز التدفّقات والـTunnels المناسبة."
+        },
+        {
+          "type": "heading",
+          "text": "7.4.3 — LTE Radio Access Network"
+        },
+        {
+          "type": "paragraph",
+          "text": "LTE بتستخدم تقنيات Multiplexing وScheduling لتقسيم موارد الراديو بين المستخدمين. الكتاب بيشرح OFDM، واستخدام Time-Frequency Resources وتعديلها حسب حالة الاتصال."
+        },
+        {
+          "type": "heading",
+          "text": "OFDM"
+        },
+        {
+          "type": "paragraph",
+          "text": "OFDM اختصار Orthogonal Frequency Division Multiplexing. بتقسم مورد التردد إلى Subcarriers متعامدة تسمح بكفاءة في استخدام الطيف وتقليل التداخل بينها عند التصميم الصحيح."
+        },
+        {
+          "type": "heading",
+          "text": "Radio Resource Scheduling"
+        },
+        {
+          "type": "paragraph",
+          "text": "الـBase Station بتحدد موارد إرسال مناسبة لكل مستخدم حسب Channel Conditions وحركة البيانات وأولويات التشغيل. ممكن مستخدم يحصل على موارد أكثر لتحقيق Data Rate أعلى لو الظروف تسمح."
+        },
+        {
+          "type": "example",
+          "title": "Scheduling Example",
+          "text": "عندنا User A بإشارة ممتازة وUser B بإشارة أضعف. الـScheduler ممكن توزع Time-Frequency Resources وفق سياسة تراعي جودة القناة والعدالة وأولويات الخدمة، مش شرط المستخدمين ياخدوا نفس الموارد دائمًا."
+        },
+        {
+          "type": "heading",
+          "text": "7.4.4 — Network Attachment"
+        },
+        {
+          "type": "paragraph",
+          "text": "لما هاتف يبدأ الاتصال بـLTE، بيبحث عن Base Station، وبيكمل Signaling وAuthentication، وبعدها الشبكة بتجهز الموارد والمسار المناسبين لتبادل البيانات."
+        },
+        {
+          "type": "heading",
+          "text": "LTE Attachment Overview"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "البحث عن Cell وSynchronization Signals.",
+            "اختيار Base Station والبدء في الاتصال.",
+            "تنفيذ Authentication وإجراءات Signaling المطلوبة.",
+            "تجهيز Resources وBearers أو Tunnels المناسبة.",
+            "البدء في تبادل User Data."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "LTE Power Management"
+        },
+        {
+          "type": "paragraph",
+          "text": "أجهزة LTE بتستخدم حالات وإجراءات تساعد على تقليل الطاقة المستهلكة. تقليل أوقات التشغيل اللاسلكي مع الحفاظ على القدرة على استقبال التنبيهات أو العودة للاتصال من التحديات المهمة."
+        },
+        {
+          "type": "heading",
+          "text": "7.4.5 — Global Cellular Network"
+        },
+        {
+          "type": "paragraph",
+          "text": "شبكات Cellular Providers مترابطة مع بعضها ومع الإنترنت. كل مشترك مرتبط بـHome Network، وممكن يستخدم خدمات شبكة مختلفة عند Roaming من خلال تعاون أنظمة التشغيل والإدارة بين الشبكات."
+        },
+        {
+          "type": "heading",
+          "text": "ملخص الدرس"
+        },
+        {
+          "type": "list",
+          "items": [
+            "LTE من تقنيات 4G Cellular.",
+            "UE بتتصل بـeNodeB لاسلكيًا.",
+            "MME وHSS مهمين في Control Plane.",
+            "S-GW وP-GW مرتبطين بمسار User Data.",
+            "PDCP وRLC وMAC من طبقات LTE المهمة.",
+            "OFDM وScheduling بتنظم موارد الراديو.",
+            "Roaming بتحتاج تعاون بين شبكات مقدمي الخدمة."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "question": "LTE stands for:",
+          "options": ["Long-Term Evolution", "Local Transfer Ethernet", "Link Transmission Engine", "Logical Transport Entry"],
+          "correctIndex": 0,
+          "explanation": "LTE = Long-Term Evolution."
+        },
+        {
+          "question": "The LTE base station is called:",
+          "options": ["eNodeB", "DNS Root", "Home Agent only", "Ethernet Hub"],
+          "correctIndex": 0,
+          "explanation": "eNodeB هي LTE Base Station."
+        },
+        {
+          "question": "Which LTE entity belongs to the control plane?",
+          "options": ["MME", "P-GW data forwarding path", "Ethernet cable", "Web browser"],
+          "correctIndex": 0,
+          "explanation": "MME مسؤولة عن وظائف Signaling وMobility Management."
+        },
+        {
+          "question": "HSS stores information about:",
+          "options": ["Subscribers", "HTML layouts", "Ethernet preambles only", "DNS cache entries only"],
+          "correctIndex": 0,
+          "explanation": "Home Subscriber Server تحتفظ بمعلومات المشتركين."
+        },
+        {
+          "question": "GTP is used for:",
+          "options": ["Tunneling user traffic in cellular networks", "Styling web pages", "Replacing WiFi SSIDs", "Only sending email"],
+          "correctIndex": 0,
+          "explanation": "GTP بتستخدم لتغليف البيانات في Tunnels."
+        },
+        {
+          "question": "OFDM is associated with:",
+          "options": ["Frequency division using orthogonal subcarriers", "DNS name resolution", "MAC address learning", "TCP port allocation"],
+          "correctIndex": 0,
+          "explanation": "OFDM بتستخدم Orthogonal Subcarriers."
+        }
+      ]
+    },
+    "five-g": {
+      "title": "7.4.6 — 5G Cellular Networks",
+      "introduction": "هنفهم الفرق بين 4G و5G في المرجع، ومفاهيم eMBB وURLLC وmMTC، ودور Millimeter Waves وMIMO و5G Core.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "What Is 5G?"
+        },
+        {
+          "type": "paragraph",
+          "text": "5G هي الجيل الخامس من الشبكات الخلوية، وبتستهدف دعم معدلات نقل أعلى وزمن استجابة أقل وكثافة أكبر من الأجهزة، حسب نوع الخدمة والتقنية المستخدمة."
+        },
+        {
+          "type": "heading",
+          "text": "5G NR"
+        },
+        {
+          "type": "paragraph",
+          "text": "5G NR اختصار New Radio، وهي تقنية Radio Access أساسية في شبكات 5G ضمن معايير 3GPP."
+        },
+        {
+          "type": "heading",
+          "text": "5G Service Categories"
+        },
+        {
+          "type": "table",
+          "headers": ["Category", "Goal", "Example"],
+          "rows": [
+            ["eMBB", "Enhanced Mobile Broadband.", "High-Data-Rate Video وRich Media."],
+            ["URLLC", "Ultra-Reliable Low-Latency Communications.", "Factory Automation وتطبيقات حساسة للتأخير."],
+            ["mMTC", "Massive Machine-Type Communications.", "مجموعات كبيرة من Sensors وIoT Devices."]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "eMBB"
+        },
+        {
+          "type": "paragraph",
+          "text": "eMBB بتركز على توفير Broadband Capacity أعلى لتطبيقات محتاجة بيانات كثيرة، زي High-Resolution Streaming."
+        },
+        {
+          "type": "heading",
+          "text": "URLLC"
+        },
+        {
+          "type": "paragraph",
+          "text": "URLLC بتستهدف Reliability عالية وLatency منخفضة جدًا لتطبيقات حساسة للتوقيت. القيم الفعلية المتحققة بتعتمد على التصميم والتنفيذ والشبكة."
+        },
+        {
+          "type": "heading",
+          "text": "mMTC"
+        },
+        {
+          "type": "paragraph",
+          "text": "mMTC بتستهدف دعم أعداد كبيرة من الأجهزة اللي ممكن تبعت بيانات صغيرة أو متقطعة، زي أجهزة القياس والاستشعار."
+        },
+        {
+          "type": "heading",
+          "text": "Frequency Ranges"
+        },
+        {
+          "type": "paragraph",
+          "text": "الكتاب بيفرق بين Frequency Ranges أقل نسبيًا وبين نطاقات Millimeter Wave أعلى ترددًا. الاختيار بينهم بيؤثر على التغطية والسعة ومدى تأثر الإشارة بالعوائق."
+        },
+        {
+          "type": "heading",
+          "text": "Millimeter Waves"
+        },
+        {
+          "type": "paragraph",
+          "text": "Millimeter-Wave Frequencies ممكن توفر Bandwidth كبيرة، لكن التغطية أصعب في بعض البيئات بسبب العوائق وضعف الاختراق والحاجة إلى شبكات خلايا مناسبة."
+        },
+        {
+          "type": "heading",
+          "text": "MIMO and Beamforming"
+        },
+        {
+          "type": "paragraph",
+          "text": "MIMO بتستخدم Multiple Antennas للإرسال والاستقبال. Beamforming بتساعد في توجيه الطاقة اللاسلكية بصورة أنسب نحو المستخدم بدل توزيعها بلا تمييز في كل الاتجاهات."
+        },
+        {
+          "type": "heading",
+          "text": "Capacity Factors"
+        },
+        {
+          "type": "note",
+          "title": "Conceptual Capacity Model",
+          "text": "Capacity per Area = Cell Density × Available Spectrum × Spectral Efficiency. ده نموذج مفاهيمي بيوضح طرق زيادة السعة، مش معادلة تحسب الأداء الفعلي لأي شبكة من غير افتراضات إضافية."
+        },
+        {
+          "type": "example",
+          "title": "Capacity Example",
+          "text": "لو زودنا Cell Density للضعف، وفضل Spectrum وSpectral Efficiency ثابتين في النموذج، السعة لكل وحدة مساحة هتتضاعف نظريًا."
+        },
+        {
+          "type": "heading",
+          "text": "5G Core Network"
+        },
+        {
+          "type": "paragraph",
+          "text": "5G Core معمولة لدعم فصل وظائف التحكم عن تمرير البيانات، وتقديم خدمات متنوعة عن طريق Network Functions. الكتاب بيركز على AMF وSMF وUPF."
+        },
+        {
+          "type": "table",
+          "headers": ["Network Function", "Role"],
+          "rows": [
+            ["AMF", "Access and Mobility Management Function."],
+            ["SMF", "Session Management Function."],
+            ["UPF", "User Plane Function المسؤولة عن وظائف تمرير بيانات المستخدم."]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Network Slicing"
+        },
+        {
+          "type": "paragraph",
+          "text": "Network Slicing بتسمح بتصميم خدمات شبكية منطقية مختلفة فوق بنية مشتركة، بحيث يمكن دعم متطلبات متباينة مثل Broadband أو IoT أو تطبيقات ذات Latency منخفضة."
+        },
+        {
+          "type": "note",
+          "title": "سياق النسخة الثامنة",
+          "text": "الكتاب منشور سنة 2020، وبيقدم 5G في سياق تقنيات كانت وقتها في مراحل نشر وتطوير مبكرة. الأهداف والتوقعات التاريخية الواردة فيه مش معناها إنها مضمونة في كل شبكة فعلية أو إنها وصف محدث لحالة الانتشار اليوم."
+        },
+        {
+          "type": "heading",
+          "text": "ملخص الدرس"
+        },
+        {
+          "type": "list",
+          "items": [
+            "5G NR من تقنيات Radio Access في الجيل الخامس.",
+            "eMBB للـBroadband Capacity.",
+            "URLLC للاتصالات الحساسة للتأخير والموثوقية.",
+            "mMTC للأعداد الكبيرة من الأجهزة.",
+            "Millimeter Waves بتقدم فرصًا ومشكلات في التغطية.",
+            "MIMO وBeamforming بتحسن استخدام الإشارة.",
+            "AMF وSMF وUPF وظائف مهمة داخل 5G Core."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "question": "5G NR stands for:",
+          "options": ["New Radio", "Network Router", "New Reliability", "Node Repeater"],
+          "correctIndex": 0,
+          "explanation": "NR = New Radio."
+        },
+        {
+          "question": "Which 5G service class targets enhanced broadband?",
+          "options": ["eMBB", "URLLC", "mMTC", "ARP"],
+          "correctIndex": 0,
+          "explanation": "eMBB = Enhanced Mobile Broadband."
+        },
+        {
+          "question": "Which category targets ultra-low-latency use cases?",
+          "options": ["URLLC", "DNS", "SMTP", "DHCP"],
+          "correctIndex": 0,
+          "explanation": "URLLC = Ultra-Reliable Low-Latency Communications."
+        },
+        {
+          "question": "Which function is associated with the 5G user plane?",
+          "options": ["UPF", "AMF only", "SSID", "ARP Cache"],
+          "correctIndex": 0,
+          "explanation": "UPF = User Plane Function."
+        },
+        {
+          "question": "A challenge of millimeter-wave frequencies is:",
+          "options": ["Limited range and blockage", "No ability to carry data", "No need for antennas", "Guaranteed infinite coverage"],
+          "correctIndex": 0,
+          "explanation": "العوائق والمدى القصير من التحديات."
+        }
+      ]
+    },
+    "mobility-principles": {
+      "title": "7.5 — Mobility Management Principles",
+      "introduction": "هنفهم إزاي جهاز يحتفظ باتصاله وهو بيتنقل بين الشبكات، والفرق بين Home Network وVisited Network وIndirect Routing وDirect Routing.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "7.5.1 — Device Mobility"
+        },
+        {
+          "type": "paragraph",
+          "text": "من منظور Network Layer، التحدي الحقيقي بيظهر لما جهاز يغير Network Attachment Point أثناء تبادل البيانات، خصوصًا لو مطلوب الحفاظ على اتصالات جارية."
+        },
+        {
+          "type": "heading",
+          "text": "Degrees of Mobility"
+        },
+        {
+          "type": "table",
+          "headers": ["Scenario", "Network Challenge"],
+          "rows": [
+            ["الجهاز مقفولة أثناء التنقل.", "مفيش اتصال جاري مطلوب الحفاظ عليه."],
+            ["الجهاز بتتحرك داخل نفس Access Network.", "غالبًا تحديات Layer 2 أو Radio Access."],
+            ["الجهاز بتتنقل بين Access Networks لنفس Provider.", "Mobility وHandover Coordination."],
+            ["الجهاز بتنتقل بين Providers مختلفة.", "تعاون بين Home وVisited Networks."]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "7.5.2 — Home and Visited Networks"
+        },
+        {
+          "type": "paragraph",
+          "text": "Home Network هي الشبكة اللي المشترك تابع ليها. Visited Network هي شبكة أخرى الجهاز بتستخدمها أثناء Roaming."
+        },
+        {
+          "type": "heading",
+          "text": "Home Network Responsibilities"
+        },
+        {
+          "type": "list",
+          "items": [
+            "الاحتفاظ بمعلومات عن المشترك.",
+            "المشاركة في Authentication والتصريح بالخدمات.",
+            "المساعدة في تتبع مكان الجهاز عند Roaming.",
+            "التنسيق مع Visited Network عند الحاجة."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Correspondent"
+        },
+        {
+          "type": "paragraph",
+          "text": "Correspondent هي الجهة اللي بتتواصل مع الجهاز المتحرك، سواء جهاز أو Server. التحدي إن البيانات توصل للجهاز حتى لو غيرت مكان اتصالها بالشبكة."
+        },
+        {
+          "type": "heading",
+          "text": "7.5.3 — Indirect Routing"
+        },
+        {
+          "type": "paragraph",
+          "text": "في Indirect Routing، البيانات الموجهة لجهاز متحرك ممكن تمر أولًا عبر Home Network، والـHome Network تعيد توجيهها إلى Visited Network المناسبة باستخدام Tunnel أو آلية مشابهة."
+        },
+        {
+          "type": "heading",
+          "text": "Indirect Routing Steps"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "Mobile Device تسجل وجودها في Visited Network.",
+            "يتم تحديث معلومات مكانها لدى Home Network.",
+            "Correspondent ترسل البيانات إلى عنوان أو نقطة ارتباط الجهاز المعروفة.",
+            "Home Network تحدد مكان الجهاز الحالي.",
+            "البيانات تتغلف في Tunnel إلى Visited Network.",
+            "Visited Network توصلها إلى Mobile Device."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Triangle Routing Problem"
+        },
+        {
+          "type": "paragraph",
+          "text": "لو Correspondent قريبة جدًا من Mobile Device الموجودة في Visited Network، لكن البيانات مضطرة تمر على Home Network البعيدة، المسار ممكن يبقى أطول من اللازم. ده مرتبط بمشكلة Triangle Routing."
+        },
+        {
+          "type": "example",
+          "title": "Triangle Routing Example",
+          "text": "شخص موجود في باريس وبيتصل بجهاز متحرك موجود في باريس برضو، لكن البيانات تروح أولًا إلى Home Network في بلد بعيدة وبعدها ترجع إلى باريس. ده ممكن يضيف Route غير ضرورية."
+        },
+        {
+          "type": "heading",
+          "text": "Direct Routing"
+        },
+        {
+          "type": "paragraph",
+          "text": "في Direct Routing، Correspondent تقدر تحصل على Location Information مناسبة وتبعت البيانات باتجاه Visited Network بصورة أكثر مباشرة، بدل المرور الإجباري على Home Gateway."
+        },
+        {
+          "type": "heading",
+          "text": "Direct vs Indirect Routing"
+        },
+        {
+          "type": "table",
+          "headers": ["Indirect Routing", "Direct Routing"],
+          "rows": [
+            ["بيستخدم Home Network كنقطة إعادة توجيه.", "بيحاول يتجه مباشرة إلى مكان الجهاز الحالي."],
+            ["إدارة الموقع متمركزة بدرجة أكبر في Home Network.", "Correspondent محتاجة تعرف معلومات مكان الجهاز."],
+            ["ممكن ينتج Triangle Routing.", "ممكن يقلل المسار لكنه يزيد تعقيد تحديث المواقع."]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Tunneling"
+        },
+        {
+          "type": "paragraph",
+          "text": "Tunneling بتسمح بتغليف Datagram داخل Datagram أخرى لإرسالها إلى Tunnel Endpoint. الطرف المستقبل يفك التغليف ويكمل توصيل البيانات الأصلية."
+        },
+        {
+          "type": "note",
+          "title": "Scalability",
+          "text": "مش عملي إن كل Router على الإنترنت تحدث جدولها كل مرة هاتف يتحرك بين شبكتين. عشان كده Mobility Management بتستخدم آليات خاصة لإدارة الموقع والتوجيه بدل الاعتماد على تحديث Routing Tables العالمية لكل جهاز."
+        },
+        {
+          "type": "heading",
+          "text": "ملخص الدرس"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Mobility Management بتحافظ على إمكانية الوصول للجهاز أثناء الحركة.",
+            "Home Network بتحتفظ بمعلومات المشترك.",
+            "Visited Network بتقدم اتصالًا أثناء Roaming.",
+            "Indirect Routing تمر عبر نقطة في Home Network.",
+            "Direct Routing ممكن تتجنب Triangle Routing.",
+            "Tunneling أداة مهمة في أنظمة Mobility."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "question": "A subscriber's registered cellular provider network is called:",
+          "options": ["Home Network", "Visited Network", "Ad Hoc Network", "Broadcast Domain"],
+          "correctIndex": 0,
+          "explanation": "Home Network هي شبكة المشترك الأصلية."
+        },
+        {
+          "question": "A network used while roaming is called:",
+          "options": ["Visited Network", "Only a LAN Switch", "Source Code Network", "DNS Cache"],
+          "correctIndex": 0,
+          "explanation": "Visited Network هي الشبكة المستخدمة أثناء Roaming."
+        },
+        {
+          "question": "Triangle routing is associated with:",
+          "options": ["Indirect routing through the home network", "Only a WiFi password", "CRC generation", "Ethernet frame padding"],
+          "correctIndex": 0,
+          "explanation": "المسار ممكن يلف عبر Home Network بدل الاتجاه المباشر."
+        },
+        {
+          "question": "Tunneling can transport:",
+          "options": ["An encapsulated datagram", "Only HTML text", "Only MAC passwords", "Only a DNS hostname"],
+          "correctIndex": 0,
+          "explanation": "Datagram ممكن تتغلف داخل Datagram أخرى."
+        }
+      ]
+    },
+    "mobility-practice": {
+      "title": "7.6 — Mobility Management in Practice",
+      "introduction": "هنطبق المبادئ على حركة هاتف بين Cellular Base Stations، ونفهم Handover وGTP Tunnels، وبعدها نتعرف على Mobile IP.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "7.6.1 — Mobility in 4G/5G Networks"
+        },
+        {
+          "type": "paragraph",
+          "text": "لما جهاز متصل بشبكة خلوية ويتحرك بين Cells، الشبكة محتاجة تحدد نقطة الاتصال الجديدة وتغيّر مسار توصيل البيانات بحيث يستمر الاتصال قدر الإمكان."
+        },
+        {
+          "type": "heading",
+          "text": "Network Attachment and Registration"
+        },
+        {
+          "type": "paragraph",
+          "text": "الجهاز بتبدأ بالاتصال بالشبكة المناسبة، وتتم عمليات Registration وAuthentication وإنشاء حالة الاتصال اللازمة. أثناء Roaming ممكن يكون فيه تعاون بين Visited Network وHome Network."
+        },
+        {
+          "type": "heading",
+          "text": "Handover"
+        },
+        {
+          "type": "paragraph",
+          "text": "Handover أو Handoff هي عملية نقل مسؤولية توصيل البيانات من Base Station قديمة إلى Base Station جديدة أثناء حركة الجهاز."
+        },
+        {
+          "type": "heading",
+          "text": "Source and Target Base Stations"
+        },
+        {
+          "type": "table",
+          "headers": ["Source Base Station", "Target Base Station"],
+          "rows": [
+            ["النقطة اللي الجهاز متصلة بيها قبل الحركة.", "النقطة الجديدة اللي الجهاز هتنتقل ليها."],
+            ["قد تنسق إرسال بيانات معلقة.", "تستعد لتخصيص موارد واستقبال الاتصال."]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Handover Process"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "الجهاز أو الشبكة تلاحظ تغير جودة الإشارة.",
+            "يتم تحديد Target Base Station مناسبة.",
+            "Source وTarget تنسقوا تجهيز الانتقال.",
+            "الجهاز تنتقل إلى Target Base Station.",
+            "مسار البيانات والـTunnels يتحدث حسب التصميم.",
+            "يتم تنظيف الموارد القديمة بعد اكتمال الانتقال."
+          ]
+        },
+        {
+          "type": "example",
+          "title": "Handover While Streaming",
+          "text": "هاتف بتشغل فيديو وهي في عربية. قبل الانتقال البيانات بتوصل عبر Base Station A. بعد الانتقال، الشبكة بتحدّث المسار عشان البيانات توصل عبر Base Station B. ممكن يحصل Delay بسيط أو فقد لبعض الـPackets أثناء التحويل."
+        },
+        {
+          "type": "heading",
+          "text": "Mobility Anchors and Tunnels"
+        },
+        {
+          "type": "paragraph",
+          "text": "في LTE، بعض Gateways بتعمل كنقاط ثابتة نسبيًا لمسار البيانات، بينما الجزء القريب من الجهاز بيتغير مع Handover. GTP Tunnels بتساعد في نقل User Data بين عناصر الشبكة."
+        },
+        {
+          "type": "heading",
+          "text": "7.6.2 — Mobile IP"
+        },
+        {
+          "type": "paragraph",
+          "text": "Mobile IP بروتوكول اتصمم لدعم Mobility على مستوى IP، بحيث الجهاز تقدر تحتفظ بعنوان Home Address مع وجودها في شبكة مختلفة. الكتاب بيعرضه كمثال معماري مهم، مع الإشارة إلى محدودية انتشاره عمليًا."
+        },
+        {
+          "type": "heading",
+          "text": "Mobile IP Components"
+        },
+        {
+          "type": "table",
+          "headers": ["Component", "Function"],
+          "rows": [
+            ["Mobile Node", "الجهاز المتحرك."],
+            ["Home Network", "الشبكة المرتبطة بالعنوان الدائم."],
+            ["Home Agent", "تساعد في إعادة توجيه البيانات نحو مكان الجهاز الحالي."],
+            ["Care-of Address", "عنوان مرتبط بموقع الجهاز الحالي."],
+            ["Foreign Agent", "عنصر في بعض أشكال Mobile IPv4 يساعد في الاتصال داخل Visited Network."]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Mobile IP Example"
+        },
+        {
+          "type": "example",
+          "title": "Home Address and Care-of Address",
+          "text": "جهاز عنوان Home Address بتاعها 192.0.2.10، وانتقلت لشبكة بتستخدم Care-of Address = 198.51.100.20. في النموذج المبسط، Home Agent تقدر تعيد توجيه Datagrams موجهة للعنوان الدائم إلى Care-of Address عبر Tunnel."
+        },
+        {
+          "type": "heading",
+          "text": "Mobile IP Steps"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "Mobile Node تنتقل إلى شبكة جديدة.",
+            "تحصل على Care-of Address مناسبة.",
+            "تسجل معلومات موقعها لدى Home Agent.",
+            "Home Agent تستقبل أو تعترض Datagrams الموجهة إلى Home Address.",
+            "تستخدم Tunneling لإيصالها إلى الموقع الحالي.",
+            "Mobile Node تستقبل البيانات عبر المسار الجديد."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Mobile IP vs Cellular Mobility"
+        },
+        {
+          "type": "table",
+          "headers": ["Mobile IP", "Cellular Mobility"],
+          "rows": [
+            ["حل معماري على مستوى IP.", "آليات متكاملة داخل شبكات Cellular Providers."],
+            ["يعتمد على Home Agent وCare-of Address.", "يعتمد على Core Network Functions وGateways وإجراءات Handover."],
+            ["انتشاره العملي محدود بحسب المرجع.", "Mobility جزء أساسي من تصميم الشبكات الخلوية."]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "ملخص الدرس"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Handover بتنقل الاتصال إلى Base Station جديدة.",
+            "تحديث Data Path مهم بعد الانتقال.",
+            "GTP Tunneling مستخدمة في LTE.",
+            "Mobile IP بتحافظ على مفهوم Home Address.",
+            "Care-of Address بتعبر عن مكان الجهاز الحالي.",
+            "Home Agent بتساعد في إعادة توجيه البيانات."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Handover means:",
+          "options": ["Moving a device's connection between base stations", "Changing an HTML title", "Creating a CRC", "Deleting an IP header"],
+          "correctIndex": 0,
+          "explanation": "Handover بتنقل مسؤولية الاتصال من Base Station لأخرى."
+        },
+        {
+          "question": "The base station before handover is:",
+          "options": ["Source Base Station", "Target Base Station", "DNS Server", "Home Agent"],
+          "correctIndex": 0,
+          "explanation": "Source هي نقطة الاتصال القديمة."
+        },
+        {
+          "question": "Mobile IP uses:",
+          "options": ["Home Address and Care-of Address", "Only DNS names", "Only HTTP ports", "Only Ethernet CRC"],
+          "correctIndex": 0,
+          "explanation": "Home Address عنوان دائم، وCare-of Address مرتبطة بالموقع الحالي."
+        },
+        {
+          "question": "Which Mobile IP component can tunnel packets toward a roaming node?",
+          "options": ["Home Agent", "Text Editor", "DNS Root only", "Ethernet Hub"],
+          "correctIndex": 0,
+          "explanation": "Home Agent بتساعد في إعادة توجيه الـDatagrams."
+        },
+        {
+          "question": "A possible consequence of handover is:",
+          "options": ["Temporary delay or packet loss", "Guaranteed zero delay", "Permanent removal of TCP", "Automatic destruction of the internet"],
+          "correctIndex": 0,
+          "explanation": "Handover ممكن يصاحبها Delay أو Loss مؤقت."
+        }
+      ]
+    },
+    "wireless-higher-layers": {
+      "title": "7.7 — Impact on Higher-Layer Protocols",
+      "introduction": "Wireless Links مش بتأثر على Layer 2 بس. هنفهم إزاي Loss وHandover ممكن يأثروا على TCP، وليه تطبيقات الموبايل لازم تراعي Bandwidth وLatency.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Wireless and Transport Layer"
+        },
+        {
+          "type": "paragraph",
+          "text": "Wireless Links بتواجه Bit Errors وتقلبات في جودة الإشارة، وMobility ممكن تسبب فقد أو تأخير لبعض البيانات أثناء Handover. ده بيأثر على Transport Protocols زي TCP."
+        },
+        {
+          "type": "heading",
+          "text": "TCP and Packet Loss"
+        },
+        {
+          "type": "paragraph",
+          "text": "TCP بتستخدم Retransmission وCongestion Control. في كثير من آليات TCP التقليدية، فقد البيانات ممكن يخلي Sender تقلل Sending Rate لأنها بتفسر الفقد باعتباره علامة على Congestion."
+        },
+        {
+          "type": "heading",
+          "text": "The Wireless Problem"
+        },
+        {
+          "type": "paragraph",
+          "text": "على Wireless Link، Packet Loss مش لازم يكون بسبب ازدحام الشبكة. ممكن يكون بسبب Bit Errors أو Handover. لو TCP قللت Congestion Window رغم إن مفيش ازدحام حقيقي، الأداء ممكن يتأثر."
+        },
+        {
+          "type": "example",
+          "title": "TCP Wireless Example",
+          "text": "جهاز بتستقبل ملف عبر WiFi. حصل Corruption في Frame بسبب تداخل لاسلكي، فالـSegment متوصلتش بنجاح. لو TCP تعاملت مع الفقد على إنه Congestion، ممكن تقلل Sending Rate رغم إن Routers مش مزدحمة."
+        },
+        {
+          "type": "heading",
+          "text": "Approach 1 — Local Recovery"
+        },
+        {
+          "type": "paragraph",
+          "text": "Local Recovery بتحاول تصلح الأخطاء قرب مكان حدوثها، زي استخدام Link-Layer ARQ وRetransmissions في WiFi، بدل الاعتماد على إعادة إرسال End-to-End لكل فقد."
+        },
+        {
+          "type": "heading",
+          "text": "Approach 2 — Wireless-Aware TCP"
+        },
+        {
+          "type": "paragraph",
+          "text": "في بعض المقترحات، Sender أو Transport Layer بتكون أكثر وعيًا بظروف Wireless Links، وتحاول تميّز بين Congestion Loss وWireless Loss عشان تستجيب بصورة أنسب."
+        },
+        {
+          "type": "heading",
+          "text": "Approach 3 — Split Connections"
+        },
+        {
+          "type": "paragraph",
+          "text": "Split-Connection Approaches بتقسم الاتصال إلى أجزاء مختلفة، مثل جزء لاسلكي وجزء سلكي، عشان يمكن استخدام آليات مناسبة لكل جزء. لكنها بتضيف تعقيدًا وممكن تؤثر على End-to-End Semantics."
+        },
+        {
+          "type": "table",
+          "headers": ["Approach", "Idea"],
+          "rows": [
+            ["Local Recovery", "إصلاح الخطأ قرب الـWireless Link."],
+            ["Wireless-Aware Transport", "تمييز أسباب الفقد واستجابة مناسبة."],
+            ["Split Connection", "تقسيم الاتصال إلى أجزاء تتعامل مع ظروف مختلفة."]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Application Layer Impact"
+        },
+        {
+          "type": "paragraph",
+          "text": "التطبيقات اللي بتشتغل على Wireless Networks لازم تراعي إن Bandwidth وLatency ممكن يتغيروا مع المكان والتداخل وحركة المستخدم. بعض التطبيقات بتستخدم Adaptation لتعديل جودة المحتوى أو سلوك الإرسال."
+        },
+        {
+          "type": "heading",
+          "text": "Adaptive Streaming"
+        },
+        {
+          "type": "example",
+          "title": "Video Streaming Example",
+          "text": "تطبيق فيديو ممكن يقلل جودة البث لما Available Throughput تنخفض، ويزودها لما الاتصال يتحسن. الهدف تقليل Buffering وتقديم تجربة أنسب للظروف الحالية."
+        },
+        {
+          "type": "heading",
+          "text": "Location-Aware Applications"
+        },
+        {
+          "type": "paragraph",
+          "text": "Mobility بتفتح الباب لتطبيقات بتستفيد من Location وContext، زي Navigation والخدمات المبنية على موقع الجهاز. لكن ده بيضيف اعتبارات تتعلق بالدقة والخصوصية واستهلاك الطاقة."
+        },
+        {
+          "type": "heading",
+          "text": "ملخص الدرس"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Wireless Loss مش لازم تكون Congestion Loss.",
+            "TCP التقليدية ممكن تقلل سرعتها عند الفقد.",
+            "Local Recovery بتحسن التعامل مع الأخطاء القريبة.",
+            "Wireless-Aware Mechanisms بتراعي طبيعة الاتصال.",
+            "Applications ممكن تتكيف مع Bandwidth وLatency المتغيرة.",
+            "Mobility بتدعم خدمات Location-Aware."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Wireless packet loss can result from:",
+          "options": ["Bit errors and handover", "Only router congestion", "Only HTML errors", "Only DNS names"],
+          "correctIndex": 0,
+          "explanation": "Loss ممكن تحصل بسبب Wireless Errors أو Handover."
+        },
+        {
+          "question": "Classic TCP may reduce its congestion window after:",
+          "options": ["Detecting packet loss", "Reading a CSS file", "Changing SSID text", "Updating a MAC label"],
+          "correctIndex": 0,
+          "explanation": "TCP بتستخدم Loss كإشارة محتملة على Congestion."
+        },
+        {
+          "question": "Local recovery attempts to:",
+          "options": ["Recover errors near where they occur", "Change all IP addresses", "Remove the application layer", "Replace DNS"],
+          "correctIndex": 0,
+          "explanation": "Local Recovery بتصلح أخطاء قريبة من Wireless Link."
+        },
+        {
+          "question": "Adaptive video streaming can respond to:",
+          "options": ["Changing available throughput", "Only MAC addresses", "Only Ethernet frame size", "Only CPU brand"],
+          "correctIndex": 0,
+          "explanation": "Video Quality ممكن تتغير حسب Throughput."
+        }
+      ]
+    },
+    "wireless-review": {
+      "title": "7.8 — Summary and Chapter Review",
+      "introduction": "خلصنا Chapter 7. دلوقتي هنراجع كل المفاهيم من WiFi لحد 5G وMobility، ونحل المسائل الأساسية ونتأكد من الفرق بين المصطلحات المتشابهة.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Chapter 7 — Big Picture"
+        },
+        {
+          "type": "paragraph",
+          "text": "الفصل ده شرح Wireless Communication من ناحية طبيعة الروابط والـMAC Protocols، وشرح Mobility من ناحية المحافظة على الاتصال أثناء انتقال الأجهزة بين الشبكات. بعد كده طبقنا المفاهيم على WiFi وBluetooth و4G و5G."
+        },
+        {
+          "type": "heading",
+          "text": "Important Comparisons"
+        },
+        {
+          "type": "table",
+          "headers": ["Comparison", "Key Difference"],
+          "rows": [
+            ["Wireless vs Mobility", "الاتصال بدون سلك مقابل تغيير نقطة الاتصال."],
+            ["Path Loss vs Interference", "انخفاض قوة الإشارة مقابل تداخل إشارات أو Noise."],
+            ["SNR vs BER", "نسبة الإشارة للتشويش مقابل معدل أخطاء الـBits."],
+            ["TDM vs CDMA", "Time Slots مقابل Codes."],
+            ["CSMA/CD vs CSMA/CA", "Collision Detection مقابل Collision Avoidance."],
+            ["DIFS vs SIFS", "فترة انتظار لمحاولة الإرسال مقابل فترة أقصر للردود."],
+            ["Passive vs Active Scanning", "Beacon Listening مقابل Probe Requests."],
+            ["Access Point vs Cellular Base Station", "WiFi Infrastructure مقابل Cellular Radio Access."],
+            ["WiFi vs Bluetooth", "Wireless LAN مقابل Wireless Personal Area Network."],
+            ["4G LTE vs 5G", "بنية LTE مقابل 5G NR و5G Core ووظائفها."],
+            ["Home vs Visited Network", "شبكة المشترك الأصلية مقابل شبكة Roaming."],
+            ["Direct vs Indirect Routing", "مسار نحو مكان الجهاز مقابل مرور عبر Home Network."],
+            ["Home Address vs Care-of Address", "عنوان دائم مقابل عنوان للموقع الحالي."],
+            ["Congestion Loss vs Wireless Loss", "ازدحام مقابل أخطاء لاسلكية أو Handover."]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Important Formulas"
+        },
+        {
+          "type": "table",
+          "headers": ["Topic", "Formula"],
+          "rows": [
+            ["SNR in dB", "10 × log10(Signal Power / Noise Power)"],
+            ["BER", "Bit Error Probability in the relevant channel model"],
+            ["CDMA Decoding", "Correlation with user's code / Number of Chips"],
+            ["Conceptual Cellular Capacity", "Cell Density × Available Spectrum × Spectral Efficiency"]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Solved Problem 1 — SNR"
+        },
+        {
+          "type": "example",
+          "title": "SNR Calculation",
+          "text": "Signal Power = 100 mW وNoise Power = 1 mW. SNR = 10 × log10(100/1) = 20 dB."
+        },
+        {
+          "type": "heading",
+          "text": "Solved Problem 2 — BER"
+        },
+        {
+          "type": "example",
+          "title": "Expected Bit Errors",
+          "text": "لو BER = 10^-4 وعدد الـBits = 100000، فالعدد المتوقع من أخطاء الـBits = 100000 × 10^-4 = 10، مع افتراض ثبات الاحتمال. ده Expected Value مش عددًا مضمونًا."
+        },
+        {
+          "type": "heading",
+          "text": "Solved Problem 3 — CDMA"
+        },
+        {
+          "type": "example",
+          "title": "Recover a CDMA Symbol",
+          "text": "Code A = [1,1,1,1] وReceived Signal = [0,2,0,2]. Correlation = (0+2+0+2)/4 = +1، إذن Symbol A المسترجعة = +1."
+        },
+        {
+          "type": "heading",
+          "text": "Solved Problem 4 — CSMA/CA"
+        },
+        {
+          "type": "example",
+          "title": "Backoff",
+          "text": "Station A اختارت Backoff = 2 Slots وStation B اختارت Backoff = 5 Slots. لو القناة فضلت Idle ومفيش عوامل أخرى، A بتبدأ الإرسال قبل B، وB توقف عدها لما تستشعر القناة Busy."
+        },
+        {
+          "type": "heading",
+          "text": "Solved Problem 5 — Hidden Terminal"
+        },
+        {
+          "type": "example",
+          "title": "RTS/CTS",
+          "text": "A وC مش سامعين بعض لكن الاتنين بيتواصلوا مع AP. A تبعت RTS، والـAP ترد CTS. لو C سمعت CTS، تؤجل إرسالها، فتقل فرصة التصادم."
+        },
+        {
+          "type": "heading",
+          "text": "Solved Problem 6 — Same-Subnet Roaming"
+        },
+        {
+          "type": "example",
+          "title": "Changing AP",
+          "text": "Laptop تتحرك من AP1 إلى AP2 داخل نفس IP Subnet. ممكن تحتفظ بعنوان IP نفسه، بينما الشبكة تحدث مسار وصول Ethernet Frames للـAP الجديدة."
+        },
+        {
+          "type": "heading",
+          "text": "Solved Problem 7 — LTE Data Path"
+        },
+        {
+          "type": "example",
+          "title": "Cellular Network Components",
+          "text": "UE ترسل بيانات عبر eNodeB، ثم Serving Gateway، ثم PDN Gateway باتجاه الإنترنت في نموذج LTE الأساسي. MME بتشارك في Control Functions مش في Forwarding لكل Packet."
+        },
+        {
+          "type": "heading",
+          "text": "Solved Problem 8 — Mobile IP"
+        },
+        {
+          "type": "example",
+          "title": "Routing to a Roaming Node",
+          "text": "Mobile Node انتقلت إلى Visited Network وعندها Care-of Address جديدة. Home Agent تقدر تستخدم المعلومات المسجلة لإعادة توجيه بيانات عنوانها الدائم من خلال Tunnel."
+        },
+        {
+          "type": "heading",
+          "text": "Common Exam Mistakes"
+        },
+        {
+          "type": "list",
+          "items": [
+            "اعتبار Wireless وMobility نفس المفهوم.",
+            "الخلط بين SNR وBER.",
+            "نسيان إن Hidden Terminals ممكن تسبب Collisions حتى مع Carrier Sensing.",
+            "الخلط بين CSMA/CD وCSMA/CA.",
+            "نسيان إن SIFS أقصر من DIFS.",
+            "اعتبار RTS/CTS عملية إجبارية لكل Frame.",
+            "الخلط بين Beacon وProbe Request.",
+            "اعتبار WiFi Frame لها دائمًا نفس عناوين Ethernet Frame.",
+            "نسيان إن الـSwitch تحتاج تحديث مسار الجهاز بعد Roaming.",
+            "الخلط بين MME وGateways داخل LTE.",
+            "اعتبار 5G مجرد زيادة في سرعة التحميل فقط.",
+            "الخلط بين Home Network وVisited Network.",
+            "الخلط بين Home Address وCare-of Address.",
+            "اعتبار كل Packet Loss بسبب Congestion."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Chapter Practice Questions"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "Explain Wireless vs Mobility.",
+            "Draw the elements of a wireless network.",
+            "Explain Path Loss, Interference and Multipath.",
+            "Calculate SNR in dB.",
+            "Explain BER and adaptive modulation.",
+            "Solve a simple CDMA encoding and decoding example.",
+            "Explain Infrastructure and Ad Hoc networks.",
+            "Explain BSS, AP and SSID.",
+            "Compare Passive and Active Scanning.",
+            "Explain CSMA/CA step by step.",
+            "Compare SIFS and DIFS.",
+            "Explain Hidden Terminals and RTS/CTS.",
+            "Identify IEEE 802.11 Frame Fields.",
+            "Explain WiFi roaming in the same IP subnet.",
+            "Explain Rate Adaptation and Power Management.",
+            "Describe Bluetooth Piconets and Frequency Hopping.",
+            "Draw the 4G LTE architecture.",
+            "Explain MME, HSS, S-GW and P-GW.",
+            "Compare eMBB, URLLC and mMTC.",
+            "Explain AMF, SMF and UPF.",
+            "Compare Direct and Indirect Routing.",
+            "Explain Handover and Mobile IP.",
+            "Discuss TCP performance over wireless networks."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Final Summary"
+        },
+        {
+          "type": "paragraph",
+          "text": "Chapter 7 خلانا نفهم طبيعة الاتصال اللاسلكي، وإزاي WiFi بتشارك القناة باستخدام CSMA/CA، وإزاي Bluetooth و4G و5G بتنظم اتصال الأجهزة، وبعدها إزاي Mobility Management بتحافظ على وصول البيانات أثناء الحركة. كده نكون جاهزين للانتقال إلى Chapter 8 — Security in Computer Networks."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Wireless networking differs from mobility because:",
+          "options": ["Wireless describes the link, mobility describes movement between attachment points", "They are always the same", "Mobility only means DNS", "Wireless requires IP changes"],
+          "correctIndex": 0,
+          "explanation": "Wireless بتوصف الاتصال، وMobility بتوصف الحركة وتغيير نقطة الاتصال."
+        },
+        {
+          "question": "The hidden terminal problem is associated with:",
+          "options": ["Wireless interference at a receiver", "DNS recursion", "HTTP caching", "TCP ports"],
+          "correctIndex": 0,
+          "explanation": "Senders مش سامعين بعض لكن بيتداخلوا عند المستقبل."
+        },
+        {
+          "question": "WiFi commonly uses:",
+          "options": ["CSMA/CA", "CSMA/CD only", "SMTP", "BGP"],
+          "correctIndex": 0,
+          "explanation": "802.11 تستخدم Collision Avoidance."
+        },
+        {
+          "question": "Which frame can be used for passive AP discovery?",
+          "options": ["Beacon", "TCP SYN", "ARP Reply", "DNS Response"],
+          "correctIndex": 0,
+          "explanation": "Beacon Frames بتساعد الأجهزة تكتشف الـAPs."
+        },
+        {
+          "question": "Bluetooth Classic commonly uses:",
+          "options": ["Frequency hopping", "Only fixed wired cables", "Only IP routing", "Only BGP"],
+          "correctIndex": 0,
+          "explanation": "Bluetooth Classic تستخدم FHSS."
+        },
+        {
+          "question": "Which is an LTE control-plane entity?",
+          "options": ["MME", "Ethernet Hub", "HTML Parser", "Keyboard Driver"],
+          "correctIndex": 0,
+          "explanation": "MME مسؤولة عن Control Functions."
+        },
+        {
+          "question": "Which 5G category supports massive numbers of IoT devices?",
+          "options": ["mMTC", "eMBB", "HTTP", "DNS"],
+          "correctIndex": 0,
+          "explanation": "mMTC = Massive Machine-Type Communications."
+        },
+        {
+          "question": "Which approach may suffer from triangle routing?",
+          "options": ["Indirect routing", "Local switching", "Ethernet CRC", "CDMA decoding"],
+          "correctIndex": 0,
+          "explanation": "Indirect Routing ممكن تمر بالـHome Network رغم وجود طريق أقصر."
+        },
+        {
+          "question": "Mobile IP uses a care-of address to represent:",
+          "options": ["The mobile node's current location", "An Ethernet preamble", "Only an application password", "Only a DNS hostname"],
+          "correctIndex": 0,
+          "explanation": "Care-of Address مرتبطة بالموقع الحالي للجهاز."
+        },
+        {
+          "question": "Wireless losses can negatively affect classic TCP because:",
+          "options": ["They may be interpreted as congestion", "TCP never retransmits", "Wireless links have no errors", "TCP only works on cables"],
+          "correctIndex": 0,
+          "explanation": "بعض آليات TCP بتستجيب للفقد بتقليل Congestion Window."
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,1195 @@
+{
+  "id": "chapter-11",
+  "title": "Django Templates & Dynamic Pages",
+  "lessons": {
+    "templates-introduction": {
+      "title": "11.1 — Django Templates: HTML بتتغير بالبيانات",
+      "introduction": "تخيلي صفحة طلاب واحدة بتعرض اسم كل طالب ومقرراته. هل هننشئ ملف HTML مختلف لكل طالب؟ لأ، هنكتب Template واحدة ونغيّر البيانات اللي بتدخلها.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "HTML الثابتة مقابل Template ديناميكية"
+        },
+        {
+          "type": "paragraph",
+          "text": "HTML الثابتة فيها محتوى محدد مسبقًا. Django Template هي HTML عادية مع Syntax خاصة Django بتفسرها على السيرفر عشان تعرض بيانات مختلفة."
+        },
+        {
+          "type": "code",
+          "code": "<!-- Static HTML -->\n<h1>Welcome Mona</h1>\n\n<!-- Django Template -->\n<h1>Welcome {{ student_name }}</h1>"
+        },
+        {
+          "type": "heading",
+          "text": "مين بيشوف {{ student_name }}؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "Django بتبدّل المتغير بقيمته قبل إرسال Response. المتصفح بيشوف HTML النهائية مش Django Template Tags."
+        },
+        {
+          "type": "code",
+          "code": "Browser GET /students/\n       |\nDjango URL -> View -> Context\n       |\nTemplate Engine renders HTML\n       |\nBrowser gets final HTML"
+        },
+        {
+          "type": "note",
+          "title": "افتكر",
+          "text": "Templates بتتولى العرض. الحسابات الكبيرة واستعلامات Database الأفضل تبقى في Python View أو Layer مناسبة."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "فين Django Templates بتتفسر؟",
+          "options": [
+            "داخل Browser",
+            "على السيرفر",
+            "في CSS",
+            "في ملف JSON فقط"
+          ],
+          "correctIndex": 1,
+          "explanation": "Django Template Engine بتعالج القالب على السيرفر."
+        },
+        {
+          "question": "المتصفح بيستقبل إيه في النهاية؟",
+          "options": [
+            "Django Tags خام",
+            "Python Code",
+            "HTML ناتجة من القالب",
+            "Migration Files"
+          ],
+          "correctIndex": 2,
+          "explanation": "الـResponse بتحتوي محتوى HTML الناتج."
+        }
+      ]
+    },
+    "templates-folders": {
+      "title": "11.2 — مكان Templates وإعدادات TEMPLATES",
+      "introduction": "لو Django مش لاقية صفحة HTML رغم إنها موجودة، ممكن المشكلة تكون في مكان الـTemplate أو إعدادات البحث عنها. خلينا نرتّب الملفات صح.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "App Template Layout"
+        },
+        {
+          "type": "code",
+          "code": "portal/\n  manage.py\n  portal/settings.py\n  students/\n    apps.py\n    views.py\n    templates/\n      students/\n        home.html"
+        },
+        {
+          "type": "paragraph",
+          "text": "إضافة اسم الـApp جوه templates بتقلل تعارض الأسماء. هنطلب القالب باسم students/home.html."
+        },
+        {
+          "type": "heading",
+          "text": "settings.py"
+        },
+        {
+          "type": "code",
+          "code": "# Keep the other settings Django generated.\nINSTALLED_APPS = [\n    # ... existing Django apps ...\n    'students.apps.StudentsConfig',\n]\n\n# In the existing TEMPLATES configuration:\n'APP_DIRS': True,"
+        },
+        {
+          "type": "paragraph",
+          "text": "لما APP_DIRS = True والـApp مسجّلة، DjangoTemplates Backend تقدر تلاقي Templates داخل فولدر templates لكل App. DIRS ممكن تستخدمها لفولدرات Templates مشتركة على مستوى المشروع."
+        },
+        {
+          "type": "heading",
+          "text": "Project-level templates اختياري"
+        },
+        {
+          "type": "code",
+          "code": "# settings.py example; BASE_DIR is defined by Django.\n'DIRS': [BASE_DIR / 'templates'],"
+        },
+        {
+          "type": "note",
+          "title": "ما تستبدلش settings.py",
+          "text": "السطرين دول أجزاء من إعدادات موجودة. ضيف المطلوب في مكانه، ومتستبدلش الملف كله."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "أنهي مسار أنسب لـApp اسمها students؟",
+          "options": [
+            "students/templates/students/home.html",
+            "students/css/home.html",
+            "manage.py/home.html",
+            "venv/home.html"
+          ],
+          "correctIndex": 0,
+          "explanation": "ده مسار واضح ومتوافق مع App Templates."
+        },
+        {
+          "question": "APP_DIRS = True بتساعد في إيه؟",
+          "options": [
+            "إنشاء Database",
+            "اكتشاف Templates داخل Apps",
+            "تغيير Port",
+            "إنشاء Views"
+          ],
+          "correctIndex": 1,
+          "explanation": "Django بتبحث في فولدرات Templates الخاصة بالتطبيقات المسجلة."
+        }
+      ]
+    },
+    "templates-render-context": {
+      "title": "11.3 — render() وContext Dictionary",
+      "introduction": "الـView بتحدد إيه اللي هيتعرض، والـTemplate بتحدد شكله. هنربط الاتنين باستخدام render().",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "views.py"
+        },
+        {
+          "type": "code",
+          "code": "from django.shortcuts import render\n\n\ndef welcome(request):\n    context = {\n        'student_name': 'Mona',\n        'level': 2,\n    }\n    return render(request, 'students/welcome.html', context)"
+        },
+        {
+          "type": "heading",
+          "text": "welcome.html"
+        },
+        {
+          "type": "code",
+          "code": "<!DOCTYPE html>\n<html lang=\"ar\" dir=\"rtl\">\n<body>\n  <h1>أهلًا {{ student_name }}</h1>\n  <p>المستوى: {{ level }}</p>\n</body>\n</html>"
+        },
+        {
+          "type": "heading",
+          "text": "يعني إيه Context؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "Context هي Dictionary. كل Key زي student_name اسم تقدر تستخدمه في Template، وValue هي البيانات اللي Django هتعرضها."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Part",
+            "Role"
+          ],
+          "rows": [
+            [
+              "request",
+              "الطلب القادم من المتصفح"
+            ],
+            [
+              "'students/welcome.html'",
+              "مكان Template"
+            ],
+            [
+              "context",
+              "البيانات المرسلة للقالب"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "title": "ملحوظة",
+          "text": "لو اسم Key في Template مختلف عن اللي في Context، القيمة غالبًا مش هتظهر بالشكل المتوقع. راجع الأسماء حرفيًا."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "render(request, template, context) بتعمل إيه؟",
+          "options": [
+            "تحذف الـApp",
+            "تجهز Template وترجع Response",
+            "تنشئ Table",
+            "تشغل JS"
+          ],
+          "correctIndex": 1,
+          "explanation": "render بتحمّل وتعرض القالب بالبيانات."
+        },
+        {
+          "question": "المفتاح student_name في Context بيظهر بإيه؟",
+          "options": [
+            "{{ student_name }}",
+            "${student_name}",
+            "<student_name>",
+            "{# student_name #}"
+          ],
+          "correctIndex": 0,
+          "explanation": "قيمة المتغير بتتعرض بـ{{ ... }}."
+        }
+      ]
+    },
+    "templates-variables-objects": {
+      "title": "11.4 — Variables وObject Attributes في Templates",
+      "introduction": "مش لازم Context تبقى أسماء Strings فقط؛ ممكن تبعت Dictionaries وObjects وList فيها بيانات طلاب.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "View ترسل Object"
+        },
+        {
+          "type": "code",
+          "code": "def profile(request):\n    student = {\n        'name': 'Ali',\n        'department': 'CS',\n        'level': 3,\n    }\n    return render(request, 'students/profile.html', {'student': student})"
+        },
+        {
+          "type": "heading",
+          "text": "Template تستخدم Dot Lookup"
+        },
+        {
+          "type": "code",
+          "code": "<h1>{{ student.name }}</h1>\n<p>{{ student.department }}</p>\n<p>Level: {{ student.level }}</p>"
+        },
+        {
+          "type": "paragraph",
+          "text": "Django Template Dot Lookup بتتعامل مع Dictionary Keys أو Attributes حسب القيمة وطريقة البحث. مش لازم تكتب Python Dictionary Indexing جوه HTML."
+        },
+        {
+          "type": "heading",
+          "text": "مثال على List of Dictionaries"
+        },
+        {
+          "type": "code",
+          "code": "students = [\n    {'name': 'Mona', 'level': 2},\n    {'name': 'Ali', 'level': 3},\n]\nreturn render(request, 'students/list.html', {'students': students})"
+        },
+        {
+          "type": "note",
+          "title": "Template مش Python",
+          "text": "ما تكتبش Python Statements عادية داخل {{ }}. Django Template Language ليها Syntax وأوامر محددة."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "أنهي Syntax مناسبة لعرض اسم داخل student Dictionary؟",
+          "options": [
+            "{{ student.name }}",
+            "${student.name}",
+            "{% student.name %}",
+            "student->name"
+          ],
+          "correctIndex": 0,
+          "explanation": "Dot Lookup مستخدمة في Templates."
+        },
+        {
+          "question": "ممكن نمرر List داخل Context؟",
+          "options": [
+            "لأ",
+            "أيوه",
+            "بس لو فيها HTML",
+            "بس لو فاضية"
+          ],
+          "correctIndex": 1,
+          "explanation": "Context ممكن تحتوي قوائم وكائنات مختلفة."
+        }
+      ]
+    },
+    "templates-loops": {
+      "title": "11.5 — for Loops و{% empty %}",
+      "introduction": "صفحة الطلاب محتاجة تعرض اسم كل طالب من نفس Template. هنكرر HTML باستخدام for بدل ما ننسخ السطر عشرات المرات.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Python View"
+        },
+        {
+          "type": "code",
+          "code": "students = [\n    {'name': 'Mona', 'level': 2},\n    {'name': 'Ali', 'level': 3},\n]\nreturn render(request, 'students/list.html', {'students': students})"
+        },
+        {
+          "type": "heading",
+          "text": "Template Loop"
+        },
+        {
+          "type": "code",
+          "code": "<ul>\n  {% for student in students %}\n    <li>{{ student.name }} — Level {{ student.level }}</li>\n  {% endfor %}\n</ul>"
+        },
+        {
+          "type": "heading",
+          "text": "لو List فاضية؟"
+        },
+        {
+          "type": "code",
+          "code": "<ul>\n  {% for student in students %}\n    <li>{{ student.name }}</li>\n  {% empty %}\n    <li>مفيش طلاب مسجلين لسه.</li>\n  {% endfor %}\n</ul>"
+        },
+        {
+          "type": "paragraph",
+          "text": "{% empty %} جزء اختياري من Django for Tag، بيوفر رسالة بديلة لو مفيش عناصر. مفيد لصفحات القوائم."
+        },
+        {
+          "type": "heading",
+          "text": "forloop.counter"
+        },
+        {
+          "type": "code",
+          "code": "{% for student in students %}\n  <p>{{ forloop.counter }}. {{ student.name }}</p>\n{% endfor %}"
+        },
+        {
+          "type": "note",
+          "title": "الفرق",
+          "text": "{% for %} بتكرر عنصر HTML. أما {% if %} بتقرر هل عنصر يظهر ولا لا."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "أنهي Tag بتكرر HTML لكل عنصر؟",
+          "options": [
+            "{% if %}",
+            "{% for %}",
+            "{% include %}",
+            "{% static %}"
+          ],
+          "correctIndex": 1,
+          "explanation": "for بتكرر الجزء الموجود بينها وبين endfor."
+        },
+        {
+          "question": "إيه اللي بيظهر لو القائمة فاضية مع {% empty %}؟",
+          "options": [
+            "404",
+            "Error دائمًا",
+            "الرسالة البديلة",
+            "أول عنصر"
+          ],
+          "correctIndex": 2,
+          "explanation": "empty بتعرض محتواها لو مفيش عناصر."
+        }
+      ]
+    },
+    "templates-conditions": {
+      "title": "11.6 — if وelif وelse داخل HTML",
+      "introduction": "لو درجة الطالب 80 نظهر نجاح، ولو أقل من 50 نظهر محتاج مراجعة. ده Conditional Rendering باستخدام Django Templates.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "شرط بسيط"
+        },
+        {
+          "type": "code",
+          "code": "{% if passed %}\n  <p>مبروك، نجحت!</p>\n{% else %}\n  <p>ذاكر أكتر وجرب تاني.</p>\n{% endif %}"
+        },
+        {
+          "type": "heading",
+          "text": "عدة شروط"
+        },
+        {
+          "type": "code",
+          "code": "{% if mark >= 85 %}\n  <strong>Excellent</strong>\n{% elif mark >= 50 %}\n  <strong>Passed</strong>\n{% else %}\n  <strong>Needs Practice</strong>\n{% endif %}"
+        },
+        {
+          "type": "paragraph",
+          "text": "mark وpassed مفروض ييجوا من الـView. القيم الحدودية دي افتراضية للتدريب."
+        },
+        {
+          "type": "heading",
+          "text": "فين نعمل الحسابات؟"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "في View",
+            "في Template"
+          ],
+          "rows": [
+            [
+              "جمع الدرجات وحساب المتوسط",
+              "إظهار Excellent أو Passed"
+            ],
+            [
+              "Database Queries",
+              "إظهار عناصر القائمة"
+            ],
+            [
+              "Validation المعقدة",
+              "عرض رسالة قصيرة حسب قيمة"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "title": "خلي المنطق بسيط",
+          "text": "Templates مكان العرض. الأفضل تجهز النتائج المحسوبة في Python، وتستخدم if للتنسيق والعرض فقط."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Tag إغلاق if في Django إيه؟",
+          "options": [
+            "{% endfor %}",
+            "{% endif %}",
+            "{% endblock %}",
+            "{% end %}"
+          ],
+          "correctIndex": 1,
+          "explanation": "كل if Tag لازم تتقفل بـendif."
+        },
+        {
+          "question": "حساب المتوسط من درجات كثيرة مكانه الأنسب فين؟",
+          "options": [
+            "View أو Layer منطق",
+            "داخل CSS",
+            "في URL نفسها",
+            "في HTML Comment"
+          ],
+          "correctIndex": 0,
+          "explanation": "الحسابات الأكبر تتعمل في Python."
+        }
+      ]
+    },
+    "templates-text-filters": {
+      "title": "11.7 — Text Filters وDefault Values",
+      "introduction": "المستخدم كاتب اسمه بحروف صغيرة أو الوصف طويل أوي. بدل تغيير البيانات الأصلية، ممكن ننسّق القيمة عند عرضها باستخدام Filters.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Filter Syntax"
+        },
+        {
+          "type": "code",
+          "code": "{{ student_name|upper }}\n{{ student_name|lower }}\n{{ student_name|title }}\n{{ student_name|capfirst }}"
+        },
+        {
+          "type": "paragraph",
+          "text": "الـPipe | معناها طبّق Filter على القيمة أثناء العرض."
+        },
+        {
+          "type": "heading",
+          "text": "اختصار النصوص"
+        },
+        {
+          "type": "code",
+          "code": "{{ description|truncatechars:45 }}\n{{ description|truncatewords:10 }}"
+        },
+        {
+          "type": "heading",
+          "text": "القيم الناقصة"
+        },
+        {
+          "type": "code",
+          "code": "{{ nickname|default:\"Guest\" }}\n{{ email|default_if_none:\"No email\" }}"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Filter",
+            "وظيفته"
+          ],
+          "rows": [
+            [
+              "upper / lower",
+              "حروف كبيرة / صغيرة"
+            ],
+            [
+              "title / capfirst",
+              "تنسيق بداية الكلمات أو النص"
+            ],
+            [
+              "truncatewords / truncatechars",
+              "اختصار نص طويل"
+            ],
+            [
+              "default",
+              "بديل للقيم الفارغة"
+            ],
+            [
+              "default_if_none",
+              "بديل لـNone تحديدًا"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "title": "فرق مهم",
+          "text": "default بيتعامل مع قيم Falsy أخرى، أما default_if_none بيستبدل None تحديدًا. متفترضش إنهم نفس النتيجة."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "أنهي Filter بتستخدم Pipe؟",
+          "options": [
+            "{{ name|upper }}",
+            "{{ name.upper() }}",
+            "{% upper name %}",
+            "${upper(name)}"
+          ],
+          "correctIndex": 0,
+          "explanation": "Django Filters بتُكتب باستخدام |."
+        },
+        {
+          "question": "أنهي Filter بتعرض بديل لو القيمة None تحديدًا؟",
+          "options": [
+            "lower",
+            "truncatewords",
+            "default_if_none",
+            "join"
+          ],
+          "correctIndex": 2,
+          "explanation": "default_if_none مخصصة لـNone."
+        }
+      ]
+    },
+    "templates-format-filters": {
+      "title": "11.8 — Dates, Lists, Numbers and Logic Filters",
+      "introduction": "لو بتعرض تاريخ تسجيل الطالب أو عدد المقررات أو قيمة Boolean، Filters هتساعدك تخلي البيانات مفهومة أكتر.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Dates and Times"
+        },
+        {
+          "type": "code",
+          "code": "{{ created_at|date:\"Y-m-d\" }}\n{{ created_at|time:\"H:i\" }}\n{{ created_at|timesince }}"
+        },
+        {
+          "type": "paragraph",
+          "text": "Filters التاريخ بتحتاج قيمة تاريخ أو وقت مناسبة في Context. التاريخ المعروض مجرد تنسيق للبيانات مش تاريخ جديد."
+        },
+        {
+          "type": "heading",
+          "text": "List Filters"
+        },
+        {
+          "type": "code",
+          "code": "{{ courses|length }}\n{{ courses|first }}\n{{ courses|last }}\n{{ courses|join:\", \" }}\n{{ courses|slice:\":3\" }}"
+        },
+        {
+          "type": "heading",
+          "text": "Numbers and Booleans"
+        },
+        {
+          "type": "code",
+          "code": "{{ average|floatformat:2 }}\n{{ is_active|yesno:\"Yes,No\" }}\n{{ count|pluralize }}\n{{ age|add:\"5\" }}"
+        },
+        {
+          "type": "paragraph",
+          "text": "بعض Filters زي add سلوكها بيتحدد بنوع القيم، مش بديل للحسابات المعقدة. pluralize بتساعد في الصيغ الإنجليزية، مش قواعد جمع اللغة العربية."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Type",
+            "Examples"
+          ],
+          "rows": [
+            [
+              "Text",
+              "upper, lower, truncatewords"
+            ],
+            [
+              "Date",
+              "date, time, timesince"
+            ],
+            [
+              "List",
+              "length, first, last, join, slice"
+            ],
+            [
+              "Numeric",
+              "floatformat, add"
+            ],
+            [
+              "Logical",
+              "yesno, pluralize"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "title": "تمرين",
+          "text": "مرّر List درجات وتاريخًا وBoolean من View، واعرض كل واحد باستخدام Filter مناسبة."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "أنهي Filter بتحدد عدد الأرقام العشرية في العرض؟",
+          "options": [
+            "floatformat",
+            "first",
+            "upper",
+            "safe"
+          ],
+          "correctIndex": 0,
+          "explanation": "floatformat بتنسق عرض الأرقام."
+        },
+        {
+          "question": "أنهي Filter بتعرض طول قائمة؟",
+          "options": [
+            "join",
+            "length",
+            "date",
+            "add"
+          ],
+          "correctIndex": 1,
+          "explanation": "length بترجع طول القيمة المناسبة."
+        }
+      ]
+    },
+    "templates-safety-comments": {
+      "title": "11.9 — Escaping وComments وأمان المخرجات",
+      "introduction": "لو مستخدم كتب عنوان فيه HTML، هل ينفع نعرضه كأنه كود داخل الصفحة؟ دي نقطة أمنية مهمة في أي Template ديناميكية.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Autoescaping"
+        },
+        {
+          "type": "code",
+          "code": "<!-- User-supplied content -->\n<p>{{ student_bio }}</p>"
+        },
+        {
+          "type": "paragraph",
+          "text": "Django Templates بتفعّل HTML Autoescaping افتراضيًا في السياق المعتاد، فالمتغيرات النصية غير الموثوقة لا تُفسر عادة كـHTML داخل عنصر نصي."
+        },
+        {
+          "type": "heading",
+          "text": "Filter safe"
+        },
+        {
+          "type": "code",
+          "code": "<!-- Dangerous with untrusted content: -->\n{{ student_bio|safe }}"
+        },
+        {
+          "type": "paragraph",
+          "text": "safe بتقول لـDjango تتعامل مع القيمة كـHTML موثوقة، وده ممكن يؤدي لـXSS لو النص جاي من مستخدم. ابعد عنها مع أي بيانات غير موثوقة."
+        },
+        {
+          "type": "heading",
+          "text": "escape وComments"
+        },
+        {
+          "type": "code",
+          "code": "{{ student_bio|escape }}\n\n{# تعليق صغير مش بيظهر في HTML النهائية #}\n\n{% comment %}\n  ملاحظة تطوير طويلة\n{% endcomment %}"
+        },
+        {
+          "type": "paragraph",
+          "text": "Template Comment بتتشال أثناء Rendering، بعكس HTML Comment اللي ممكن تظهر في Page Source."
+        },
+        {
+          "type": "note",
+          "title": "قاعدة أمان",
+          "text": "Autoescaping مش بديل عن Validation أو حماية JavaScript وURLs. ما تستخدمش بيانات غير موثوقة داخل JS أو CSS أو HTML Attributes من غير معالجة سياقية صحيحة."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "ليه استخدام safe مع Input غير موثوقة خطير؟",
+          "options": [
+            "بيسبب XSS محتمل",
+            "بيغير Port",
+            "بيحذف Database",
+            "بيوقف Django"
+          ],
+          "correctIndex": 0,
+          "explanation": "safe بتتجاوز Escaping للقيمة."
+        },
+        {
+          "question": "أنهي تعليق Django مش بيظهر في HTML النهائية؟",
+          "options": [
+            "<!-- note -->",
+            "{# note #}",
+            "<script>note</script>",
+            "<meta>"
+          ],
+          "correctIndex": 1,
+          "explanation": "Django Template Comment بتتشال وقت Rendering."
+        }
+      ]
+    },
+    "templates-inheritance": {
+      "title": "11.10 — Template Inheritance: extends وblock",
+      "introduction": "لو عندك 10 صفحات وكلهم نفس Navbar وFooter، التكرار هيبقى متعب. Template Inheritance بتخليك تعمل Base واحدة وكل صفحة تغيّر جزء منها.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Base Template"
+        },
+        {
+          "type": "code",
+          "code": "<!-- students/templates/students/base.html -->\n<!DOCTYPE html>\n<html lang=\"ar\" dir=\"rtl\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>{% block title %}Student Portal{% endblock %}</title>\n</head>\n<body>\n  <header><h1>Student Portal</h1></header>\n  <main>{% block content %}{% endblock %}</main>\n  <footer>All rights reserved</footer>\n</body>\n</html>"
+        },
+        {
+          "type": "heading",
+          "text": "Child Template"
+        },
+        {
+          "type": "code",
+          "code": "{% extends 'students/base.html' %}\n\n{% block title %}قائمة الطلاب{% endblock %}\n\n{% block content %}\n  <h2>الطلاب</h2>\n  <p>دي صفحة الطلاب داخل الـBase.</p>\n{% endblock %}"
+        },
+        {
+          "type": "paragraph",
+          "text": "extends بتحدد Parent Template. وblock بتسمّي مساحة تسمح للـChild باستبدالها. لو اتعدل Footer في Base، التغيير بيظهر في كل الصفحات اللي بتورث منها."
+        },
+        {
+          "type": "heading",
+          "text": "قواعد مهمة"
+        },
+        {
+          "type": "list",
+          "items": [
+            "حط extends في بداية Child Template كأول Template Tag.",
+            "استخدم أسماء Blocks مفهومة زي title وcontent وsidebar.",
+            "اقفل كل block بـendblock.",
+            "خلي Layout المشتركة داخل Base بدل تكرارها."
+          ]
+        },
+        {
+          "type": "note",
+          "title": "الفرق",
+          "text": "extends بتورث هيكل صفحة كاملة. include بتحط جزءًا صغيرًا متكررًا داخل الصفحة، وهناخدها في الدرس الجاي."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "أنهي Tag بتورث Base Template؟",
+          "options": [
+            "{% extends %}",
+            "{% include %}",
+            "{% load %}",
+            "{% comment %}"
+          ],
+          "correctIndex": 0,
+          "explanation": "extends بتربط Child بـParent."
+        },
+        {
+          "question": "أنهي Tag بتحدد جزءًا قابلًا للتبديل؟",
+          "options": [
+            "{% for %}",
+            "{% if %}",
+            "{% block %}",
+            "{% static %}"
+          ],
+          "correctIndex": 2,
+          "explanation": "block بتحدد منطقة قابلة للتخصيص."
+        }
+      ]
+    },
+    "templates-include": {
+      "title": "11.11 — Reusable Components باستخدام include",
+      "introduction": "تخيلي عندك شريط تنقل بيتكرر في صفحة الطلاب وصفحة الكورسات. مش محتاج تنسخي نفس HTML في كل Template.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Partial Template"
+        },
+        {
+          "type": "code",
+          "code": "<!-- students/templates/students/partials/navbar.html -->\n<nav aria-label=\"التنقل\">\n  <a href=\"/students/\">الطلاب</a>\n  <a href=\"/courses/\">الكورسات</a>\n</nav>"
+        },
+        {
+          "type": "heading",
+          "text": "ضمّن الجزء"
+        },
+        {
+          "type": "code",
+          "code": "{% include 'students/partials/navbar.html' %}\n\n<main>\n  <h2>Student Dashboard</h2>\n</main>"
+        },
+        {
+          "type": "paragraph",
+          "text": "include بتعمل Render لTemplate أصغر في المكان المطلوب. مفيدة لـNavbar أو Footer أو Alert أو Course Card."
+        },
+        {
+          "type": "heading",
+          "text": "include vs extends"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "extends",
+            "include"
+          ],
+          "rows": [
+            [
+              "ترث Layout عامة من Parent",
+              "تُدرج Template فرعية"
+            ],
+            [
+              "مناسبة لبنية الصفحة",
+              "مناسبة لمكوّن مكرر"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "title": "نصيحة",
+          "text": "استخدم Named URLs في الـNavbar بدل Hard-coded URLs لما تبقى Routes جاهزة، عشان ما تتكسرش الروابط بعد تعديل المسارات."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "أنهي Tag مناسبة لإضافة Navbar مشتركة؟",
+          "options": [
+            "{% include %}",
+            "{% block %}",
+            "{% if %}",
+            "{% now %}"
+          ],
+          "correctIndex": 0,
+          "explanation": "include بتدرج Template أخرى."
+        },
+        {
+          "question": "أي واحدة مناسبة لتوريث الصفحة بالكامل؟",
+          "options": [
+            "include",
+            "extends",
+            "upper",
+            "date"
+          ],
+          "correctIndex": 1,
+          "explanation": "extends للتوريث."
+        }
+      ]
+    },
+    "templates-static-files": {
+      "title": "11.12 — CSS وImages وStatic Files",
+      "introduction": "دلوقتي عندك Base Template، لكن عايز تخلي التصميم جميل باستخدام CSS وصور. Django بتتعامل مع النوع ده من الملفات باسم Static Files.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Folder Structure"
+        },
+        {
+          "type": "code",
+          "code": "students/\n  static/\n    students/\n      css/\n        style.css\n      images/\n        logo.png\n  templates/\n    students/\n      base.html"
+        },
+        {
+          "type": "heading",
+          "text": "استخدام static"
+        },
+        {
+          "type": "code",
+          "code": "{% load static %}\n<!DOCTYPE html>\n<html lang=\"ar\" dir=\"rtl\">\n<head>\n  <link rel=\"stylesheet\" href=\"{% static 'students/css/style.css' %}\">\n</head>\n<body>\n  <img src=\"{% static 'students/images/logo.png' %}\" alt=\"Logo\">\n</body>\n</html>"
+        },
+        {
+          "type": "heading",
+          "text": "style.css"
+        },
+        {
+          "type": "code",
+          "code": "body {\n  font-family: Tahoma, Arial, sans-serif;\n  background: #f5f0ff;\n  color: #251d35;\n}\nmain { max-width: 900px; margin: auto; }"
+        },
+        {
+          "type": "paragraph",
+          "text": "load static بتفعّل Tag Library. وstatic بتنتج URL مناسب لملف Static معروف في إعدادات Django."
+        },
+        {
+          "type": "note",
+          "title": "مهم للنشر",
+          "text": "runserver في وضع التطوير تقدر تخدم Static Files بالآليات المناسبة. Production بتحتاج إعدادًا مختلفًا لتجميع وخدمة Static Files، ومش هننشر الموقع بهذه الطريقة."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "أنهي Tag لازم تستخدمها قبل static عادة؟",
+          "options": [
+            "{% extends static %}",
+            "{% load static %}",
+            "{% if static %}",
+            "{% import static %}"
+          ],
+          "correctIndex": 1,
+          "explanation": "load static بتفعّل Tag Library."
+        },
+        {
+          "question": "أنهي مسار واضح لCSS خاصة بـstudents؟",
+          "options": [
+            "students/static/students/css/style.css",
+            "venv/style.css",
+            "models.py/style.css",
+            "db.sqlite3/style.css"
+          ],
+          "correctIndex": 0,
+          "explanation": "ده تنظيم App Static Files."
+        }
+      ]
+    },
+    "templates-named-links": {
+      "title": "11.13 — Named URLs وLinks ديناميكية",
+      "introduction": "لو غيرت مسار صفحة طالب، مش عايز تدور على اللينك في كل HTML. هنستخدم أسماء Routes بدل Hard-coded Paths.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "students/urls.py"
+        },
+        {
+          "type": "code",
+          "code": "from django.urls import path\nfrom . import views\n\napp_name = 'students'\nurlpatterns = [\n    path('', views.student_list, name='list'),\n    path('<int:student_id>/', views.student_detail, name='detail'),\n]"
+        },
+        {
+          "type": "heading",
+          "text": "لينك عادي بالاسم"
+        },
+        {
+          "type": "code",
+          "code": "<a href=\"{% url 'students:list' %}\">كل الطلاب</a>"
+        },
+        {
+          "type": "heading",
+          "text": "لينك ID متغيرة"
+        },
+        {
+          "type": "code",
+          "code": "{% for student in students %}\n  <a href=\"{% url 'students:detail' student.id %}\">\n    {{ student.name }}\n  </a>\n{% endfor %}"
+        },
+        {
+          "type": "paragraph",
+          "text": "Django بتعمل Reverse Routing بناءً على اسم Route والـArguments. لازم names والـView Parameters تكون متوافقة."
+        },
+        {
+          "type": "heading",
+          "text": "Tags إضافية مفيدة"
+        },
+        {
+          "type": "code",
+          "code": "{% now 'Y-m-d' %}\n{% firstof nickname username 'Guest' %}\n{% cycle 'odd' 'even' %}"
+        },
+        {
+          "type": "note",
+          "title": "جرب",
+          "text": "جرّب تغيّر اسم path من <int:student_id> إلى detail/<int:student_id>، واتأكد إن لينكات url Tag بتتحدث تلقائيًا."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "طريقة توليد URL باستخدام اسم Route داخل Template؟",
+          "options": [
+            "{% url %}",
+            "{{ path() }}",
+            "{% link %}",
+            "{% load url %}"
+          ],
+          "correctIndex": 0,
+          "explanation": "url Tag بتعمل Reverse Routing."
+        },
+        {
+          "question": "إيه اللي بتحتاجه URL ديناميكية؟",
+          "options": [
+            "CSS",
+            "Argument مطابقة لمتغيرات Route",
+            "Image",
+            "Database فقط"
+          ],
+          "correctIndex": 1,
+          "explanation": "لازم نبعث قيمة ID أو slug المطلوبة."
+        }
+      ]
+    },
+    "templates-debugging": {
+      "title": "11.14 — Common Errors وBest Practices",
+      "introduction": "لو صفحة Django ظهرت فاضية أو Error، متغيرش كل الملفات مرة واحدة. هنمشي بخطوات بسيطة تحدد مكان المشكلة.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "أشهر Errors"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "المشكلة",
+            "راجع إيه؟"
+          ],
+          "rows": [
+            [
+              "TemplateDoesNotExist",
+              "اسم الملف، folder structure، TEMPLATES وINSTALLED_APPS"
+            ],
+            [
+              "TemplateSyntaxError",
+              "الأقواس وأسماء Tags وإغلاق for/if/block"
+            ],
+            [
+              "NoReverseMatch",
+              "Route Name وapp_name والـArguments"
+            ],
+            [
+              "متغير مش ظاهر",
+              "Context Keys والـTemplate Variable"
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Debugging Checklist"
+        },
+        {
+          "type": "list",
+          "items": [
+            "اقرأ رسالة الخطأ والـTraceback.",
+            "افتح الملف الموجود في السطر المذكور.",
+            "راجع View هل بتستخدم render وبتبعث Context صحيحة؟",
+            "راجع {% endfor %} و{% endif %} و{% endblock %}.",
+            "راجع مسارات CSS داخل {% static %}.",
+            "جرب صفحة بسيطة أولًا قبل إضافة كل التصميم."
+          ],
+          "ordered": true
+        },
+        {
+          "type": "heading",
+          "text": "فصل المسؤوليات"
+        },
+        {
+          "type": "paragraph",
+          "text": "View تجمع البيانات وتحسب النتائج. Template تعرض القيم باستخدام Variables وLoops وConditions وFilters بسيطة. ده بيقلل تكرار الكود وبيسهّل الاختبار."
+        },
+        {
+          "type": "note",
+          "title": "تجربة",
+          "text": "اكتب {% for student in students %} من غير {% endfor %} في نسخة تدريبية، واقرأ TemplateSyntaxError. بعدها أصلحها."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "TemplateDoesNotExist معناها إيه غالبًا؟",
+          "options": [
+            "Django مش لاقية Template المطلوبة",
+            "الـDB ممتلئة",
+            "الـPort مفتوحة",
+            "CSS غلط"
+          ],
+          "correctIndex": 0,
+          "explanation": "الرسالة غالبًا بتشير لمشكلة Loader أو Path."
+        },
+        {
+          "question": "فين نحط Database Queries المعقدة؟",
+          "options": [
+            "داخل HTML Comment",
+            "داخل View أو Layer مناسبة",
+            "داخل CSS",
+            "داخل static Tag"
+          ],
+          "correctIndex": 1,
+          "explanation": "المنطق الكبير يفضل في Python."
+        }
+      ]
+    },
+    "templates-mini-project": {
+      "title": "11.15 — Build a Student Portal with Inheritance & Static CSS",
+      "introduction": "هنطبق كل الأساسيات في مشروع Django كامل: صفحة فيها جدول طلاب، وHeader وFooter مشتركين، وCSS خارجية، وحالة Empty List لو مفيش بيانات. كل البيانات لسه تجريبية داخل Python.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "1 — Project Setup (من فولدر تدريب مستقل)"
+        },
+        {
+          "type": "code",
+          "code": "python -m venv venv\n# Activate the environment using your OS command.\npython -m pip install Django\ndjango-admin startproject portal\ncd portal\npython manage.py startapp students"
+        },
+        {
+          "type": "heading",
+          "text": "2 — Folder Structure"
+        },
+        {
+          "type": "code",
+          "code": "portal/\n  manage.py\n  portal/\n    settings.py\n    urls.py\n  students/\n    apps.py\n    views.py\n    urls.py\n    templates/\n      students/\n        base.html\n        list.html\n        partials/\n          navbar.html\n    static/\n      students/\n        css/\n          style.css"
+        },
+        {
+          "type": "heading",
+          "text": "3 — settings.py: أضف App"
+        },
+        {
+          "type": "code",
+          "code": "# Add inside the existing INSTALLED_APPS list:\n'students.apps.StudentsConfig',"
+        },
+        {
+          "type": "heading",
+          "text": "4 — portal/urls.py كامل"
+        },
+        {
+          "type": "code",
+          "code": "from django.contrib import admin\nfrom django.urls import include, path\n\nurlpatterns = [\n    path('admin/', admin.site.urls),\n    path('students/', include('students.urls')),\n]"
+        },
+        {
+          "type": "heading",
+          "text": "5 — students/urls.py كامل"
+        },
+        {
+          "type": "code",
+          "code": "from django.urls import path\nfrom . import views\n\napp_name = 'students'\nurlpatterns = [\n    path('', views.student_list, name='list'),\n]"
+        },
+        {
+          "type": "heading",
+          "text": "6 — students/views.py كامل"
+        },
+        {
+          "type": "code",
+          "code": "from django.shortcuts import render\n\n\ndef student_list(request):\n    students = [\n        {'name': 'Mona', 'level': 2, 'department': 'CS'},\n        {'name': 'Ali', 'level': 3, 'department': 'IT'},\n        {'name': 'Sara', 'level': 1, 'department': 'AI'},\n    ]\n    context = {\n        'page_title': 'Student Portal',\n        'students': students,\n        'count': len(students),\n    }\n    return render(request, 'students/list.html', context)"
+        },
+        {
+          "type": "heading",
+          "text": "7 — students/templates/students/base.html كامل"
+        },
+        {
+          "type": "code",
+          "code": "{% load static %}\n<!DOCTYPE html>\n<html lang=\"ar\" dir=\"rtl\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>{% block title %}Student Portal{% endblock %}</title>\n  <link rel=\"stylesheet\" href=\"{% static 'students/css/style.css' %}\">\n</head>\n<body>\n  {% include 'students/partials/navbar.html' %}\n  <main class=\"container\">\n    {% block content %}{% endblock %}\n  </main>\n  <footer>TechAtlas Student Portal — Demo</footer>\n</body>\n</html>"
+        },
+        {
+          "type": "heading",
+          "text": "8 — students/templates/students/partials/navbar.html كامل"
+        },
+        {
+          "type": "code",
+          "code": "<nav class=\"navbar\" aria-label=\"القائمة الرئيسية\">\n  <a href=\"{% url 'students:list' %}\">الطلاب</a>\n</nav>"
+        },
+        {
+          "type": "heading",
+          "text": "9 — students/templates/students/list.html كامل"
+        },
+        {
+          "type": "code",
+          "code": "{% extends 'students/base.html' %}\n\n{% block title %}{{ page_title }}{% endblock %}\n\n{% block content %}\n  <h1>{{ page_title }}</h1>\n  <p>عدد الطلاب: {{ count }}</p>\n  <div class=\"table-wrap\">\n    <table>\n      <thead><tr><th>الاسم</th><th>المستوى</th><th>القسم</th></tr></thead>\n      <tbody>\n        {% for student in students %}\n          <tr>\n            <td>{{ student.name|title }}</td>\n            <td>{{ student.level }}</td>\n            <td>{{ student.department }}</td>\n          </tr>\n        {% empty %}\n          <tr><td colspan=\"3\">مفيش طلاب مسجلين.</td></tr>\n        {% endfor %}\n      </tbody>\n    </table>\n  </div>\n{% endblock %}"
+        },
+        {
+          "type": "heading",
+          "text": "10 — students/static/students/css/style.css كامل"
+        },
+        {
+          "type": "code",
+          "code": "* { box-sizing: border-box; }\nbody { margin: 0; background: #f3effb; color: #241a39; font-family: Tahoma, Arial, sans-serif; }\n.navbar { padding: 18px 6%; background: #6a49c8; }\n.navbar a { color: #fff; font-weight: bold; }\n.container { width: min(900px, 94%); margin: 36px auto; }\n.table-wrap { overflow-x: auto; background: white; padding: 12px; border-radius: 14px; }\ntable { width: 100%; border-collapse: collapse; }\nth, td { padding: 13px; text-align: right; border-bottom: 1px solid #e4ddef; }\nfooter { text-align: center; padding: 24px; }\na:focus-visible { outline: 3px solid #ffcd7a; outline-offset: 3px; }\n@media (prefers-color-scheme: dark) {\n  body { background: #151122; color: #f7f3ff; }\n  .table-wrap { background: #251e35; }\n  th, td { border-color: #423653; }\n}"
+        },
+        {
+          "type": "heading",
+          "text": "11 — شغّل واختبر"
+        },
+        {
+          "type": "code",
+          "code": "python manage.py check\npython manage.py migrate\npython manage.py runserver\n\n# Open in your browser:\n# http://127.0.0.1:8000/students/"
+        },
+        {
+          "type": "list",
+          "items": [
+            "اتأكد إن الـNavbar والجدول والـFooter ظهروا.",
+            "جرّب تخلي students = [] في View؛ المفروض تظهر رسالة Empty.",
+            "غيّر اسم طالب، وشوف HTML اتغيرت بعد Refresh.",
+            "راجع الـNetwork Tab وتأكد إن CSS اتحمّلت."
+          ],
+          "ordered": true
+        },
+        {
+          "type": "note",
+          "title": "حدود المشروع",
+          "text": "البيانات ثابتة في Python. الفصل الجاي هنحوّلها إلى Models في Database؛ لسه مفيش تسجيل دخول أو تعديلات من المستخدم."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "أين تعريف Layout المشتركة؟",
+          "options": [
+            "base.html",
+            "urls.py",
+            "models.py",
+            "db.sqlite3"
+          ],
+          "correctIndex": 0,
+          "explanation": "base.html فيها الهيكل المشترك."
+        },
+        {
+          "question": "إيه اللي بيكرر صفوف الجدول؟",
+          "options": [
+            "{% static %}",
+            "{% for %}",
+            "{% block title %}",
+            "HttpResponse"
+          ],
+          "correctIndex": 1,
+          "explanation": "for بتكرر الصف لكل طالب."
+        },
+        {
+          "question": "لو الطلاب List فاضية، أنهي Tag بتعرض رسالة؟",
+          "options": [
+            "{% empty %}",
+            "{% include %}",
+            "{% load %}",
+            "{% now %}"
+          ],
+          "correctIndex": 0,
+          "explanation": "empty بتعرض بديلًا للـLoop الفاضية."
+        }
+      ]
+    }
+  }
+}

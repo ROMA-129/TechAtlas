@@ -1,0 +1,1915 @@
+
+{
+  "id": "chapter-06",
+  "title": "Modern JavaScript & AJAX",
+  "lessons": {
+    "js-es5-strict": {
+      "title": "6.1 — Modern JavaScript and Strict Mode",
+      "introduction": "JavaScript اللي بنكتبها النهارده فيها مميزات كتير اتضافت مع الوقت. من أهم المحطات ES5 وES6، وبعدهم تحديثات ساعدتنا نكتب كود أقصر وأوضح.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "يعني إيه ECMAScript؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "ECMAScript هو المعيار اللي بيحدد لغة JavaScript. كل إصدار ممكن يضيف إمكانيات جديدة، لكن ده مش معناه إن كل إصدار بيكون لغة مختلفة."
+        },
+        {
+          "type": "heading",
+          "text": "ليه ES5 مهمة؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "ES5 أضافت مميزات مؤثرة زي Strict Mode وArray Methods وJSON.parse وJSON.stringify. ودي أدوات لسه بنستخدمها في تطبيقات حديثة."
+        },
+        {
+          "type": "heading",
+          "text": "Strict Mode"
+        },
+        {
+          "type": "code",
+          "code": "'use strict';\n\nlet score = 90;\nconsole.log(score);"
+        },
+        {
+          "type": "paragraph",
+          "text": "لما تكتب 'use strict' في بداية Classic Script أو Function مناسبة، بتفعّل قواعد أكثر صرامة وبتمنع بعض التصرفات اللي ممكن تسبب أخطاء صعبة."
+        },
+        {
+          "type": "heading",
+          "text": "متغير من غير Declaration"
+        },
+        {
+          "type": "code",
+          "code": "'use strict';\n\ntry {\n  score = 90;\n} catch (error) {\n  console.log(error.name); // ReferenceError\n}"
+        },
+        {
+          "type": "paragraph",
+          "text": "إحنا حاولنا نستخدم اسم مش متعرّف. بدل إنشاء Global Property بالخطأ في بعض حالات الوضع غير الصارم، Strict Mode بتسبب ReferenceError."
+        },
+        {
+          "type": "heading",
+          "text": "أداة قديمة لسه مفيدة"
+        },
+        {
+          "type": "code",
+          "code": "const name = '  JavaScript  ';\n\nconsole.log(name.trim()); // 'JavaScript'\nconsole.log(Date.now());"
+        },
+        {
+          "type": "paragraph",
+          "text": "trim بتشيل المسافات من طرفي النص. وDate.now بترجع عدد الـMilliseconds من بداية Unix Epoch."
+        },
+        {
+          "type": "note",
+          "title": "معلومة مهمة",
+          "text": "JavaScript Modules وClass Bodies بتشتغل في Strict Mode تلقائيًا. مش لازم تضيف التوجيه يدويًا في كل مكان."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "ECMAScript بتحدد إيه؟",
+          "options": [
+            "تصميم CSS",
+            "معيار لغة JavaScript",
+            "نوع قاعدة البيانات",
+            "بروتوكول HTTP"
+          ],
+          "correctIndex": 1,
+          "explanation": "ECMAScript هي المواصفة القياسية الأساسية للغة JavaScript."
+        },
+        {
+          "question": "Strict Mode بتساعد في إيه؟",
+          "options": [
+            "منع بعض التصرفات البرمجية الخطيرة أو المربكة",
+            "تغيير خلفية الصفحة",
+            "تشغيل Backend",
+            "تحميل الصور أسرع دائمًا"
+          ],
+          "correctIndex": 0,
+          "explanation": "Strict Mode بتفرض قواعد أكثر صرامة على تنفيذ JavaScript."
+        }
+      ]
+    },
+    "js-array-transform": {
+      "title": "6.2 — forEach and map: اشتغل على Arrays بذكاء",
+      "introduction": "عندك قائمة درجات وعايز تطبعها كلها، أو تعمل قائمة جديدة فيها كل درجة مضروبة في 2. بدل ما تكتب Loop طويلة كل مرة، فيه Methods جاهزة.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Array.isArray"
+        },
+        {
+          "type": "code",
+          "code": "const courses = ['HTML', 'CSS', 'JavaScript'];\n\nconsole.log(Array.isArray(courses)); // true\nconsole.log(Array.isArray('HTML')); // false"
+        },
+        {
+          "type": "paragraph",
+          "text": "Array.isArray بتتحقق هل القيمة Array فعلًا. ودي مفيدة لأن typeof [] بترجع object."
+        },
+        {
+          "type": "heading",
+          "text": "forEach"
+        },
+        {
+          "type": "code",
+          "code": "const courses = ['HTML', 'CSS', 'JavaScript'];\n\ncourses.forEach((course, index) => {\n  console.log(index + 1, course);\n});"
+        },
+        {
+          "type": "paragraph",
+          "text": "forEach بتنادي Callback على كل عنصر موجود في الـArray. مناسبة لما عايز تنفذ إجراء على العناصر، زي الطباعة."
+        },
+        {
+          "type": "heading",
+          "text": "map"
+        },
+        {
+          "type": "code",
+          "code": "const scores = [20, 30, 40];\n\nconst doubled = scores.map(score => score * 2);\n\nconsole.log(doubled); // [40, 60, 80]\nconsole.log(scores);  // [20, 30, 40]"
+        },
+        {
+          "type": "paragraph",
+          "text": "map بتنشئ Array جديدة اعتمادًا على القيم اللي Callback بترجعها. والـArray الأصلية مش بتتغير بمجرد استدعاء map."
+        },
+        {
+          "type": "heading",
+          "text": "تطبيق على أسماء الكورسات"
+        },
+        {
+          "type": "code",
+          "code": "const courses = ['HTML', 'CSS', 'JS'];\n\nconst labels = courses.map(course => `Course: ${course}`);\n\nconsole.log(labels);"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "forEach",
+            "map"
+          ],
+          "rows": [
+            [
+              "مناسبة لتنفيذ إجراء على العناصر.",
+              "مناسبة لإنشاء Array جديدة من نتائج التحويل."
+            ],
+            [
+              "القيمة المرجعة من forEach هي undefined.",
+              "بترجع Array جديدة."
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "title": "تمرين",
+          "text": "اعمل Array فيها أسعار 3 منتجات، واستخدم map لإنتاج Array جديدة بعد إضافة ضريبة افتراضية بنسبة 10%."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "أنهي Method بتنشئ Array جديدة من نتائج تحويل العناصر؟",
+          "options": [
+            "forEach",
+            "map",
+            "pop",
+            "push"
+          ],
+          "correctIndex": 1,
+          "explanation": "map بتبني Array جديدة من القيم المرجعة للـCallback."
+        },
+        {
+          "question": "Array.isArray([]) نتيجتها إيه؟",
+          "options": [
+            "true",
+            "false",
+            "undefined",
+            "null"
+          ],
+          "correctIndex": 0,
+          "explanation": "[] هي Array."
+        },
+        {
+          "question": "هل map بتغيّر الـArray الأصلية تلقائيًا؟",
+          "options": [
+            "أيوه دائمًا",
+            "لو فيها Strings بس",
+            "لأ",
+            "لو فيها 3 عناصر"
+          ],
+          "correctIndex": 2,
+          "explanation": "map بترجع Array جديدة، من غير تعديل الأصلية تلقائيًا."
+        }
+      ]
+    },
+    "js-array-search": {
+      "title": "6.3 — filter, find, every and some",
+      "introduction": "عندك درجات 50 طالب. عايز تعرف مين نجح، أو تلاقي أول درجة أكبر من 90، أو تتأكد إن كل الدرجات صحيحة. الأربع Methods دول هيساعدوك.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "filter — هات كل العناصر المطابقة"
+        },
+        {
+          "type": "code",
+          "code": "const scores = [45, 80, 30, 95, 60];\n\nconst passed = scores.filter(score => score >= 50);\n\nconsole.log(passed); // [80, 95, 60]"
+        },
+        {
+          "type": "paragraph",
+          "text": "filter بتختبر العناصر، وبترجع Array جديدة فيها العناصر اللي Callback رجّعت ليها قيمة Truthy."
+        },
+        {
+          "type": "heading",
+          "text": "find — هات أول عنصر مطابق"
+        },
+        {
+          "type": "code",
+          "code": "const scores = [45, 80, 30, 95, 60];\n\nconst excellent = scores.find(score => score > 90);\n\nconsole.log(excellent); // 95"
+        },
+        {
+          "type": "paragraph",
+          "text": "find بترجع أول قيمة تحقق الشرط، أو undefined لو مفيش تطابق."
+        },
+        {
+          "type": "heading",
+          "text": "every — هل الكل مطابق؟"
+        },
+        {
+          "type": "code",
+          "code": "const scores = [45, 80, 30, 95, 60];\n\nconst valid = scores.every(score =>\n  score >= 0 && score <= 100\n);\n\nconsole.log(valid); // true"
+        },
+        {
+          "type": "heading",
+          "text": "some — هل فيه واحد على الأقل؟"
+        },
+        {
+          "type": "code",
+          "code": "const scores = [45, 80, 30, 95, 60];\n\nconst hasExcellent = scores.some(score => score >= 90);\n\nconsole.log(hasExcellent); // true"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Method",
+            "النتيجة"
+          ],
+          "rows": [
+            [
+              "filter",
+              "Array بكل العناصر المطابقة."
+            ],
+            [
+              "find",
+              "أول عنصر مطابق أو undefined."
+            ],
+            [
+              "every",
+              "true لو كل العناصر اجتازت الاختبار."
+            ],
+            [
+              "some",
+              "true لو عنصر واحد على الأقل اجتاز الاختبار."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "تطبيق على بيانات كورسات"
+        },
+        {
+          "type": "code",
+          "code": "const courses = [\n  { title: 'HTML', available: true },\n  { title: 'CSS', available: true },\n  { title: 'Python', available: false }\n];\n\nconst available = courses.filter(course => course.available);\n\nconsole.log(available);"
+        },
+        {
+          "type": "note",
+          "title": "تحدي",
+          "text": "اعمل Array لطلاب، كل طالب عنده name وscore. استخدم filter لاستخراج الناجحين، وfind للوصول لأول طالب درجته 100."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "عايز كل الطلاب اللي درجاتهم فوق 50. تستخدم إيه؟",
+          "options": [
+            "find",
+            "filter",
+            "some",
+            "every"
+          ],
+          "correctIndex": 1,
+          "explanation": "filter بترجع جميع العناصر المطابقة."
+        },
+        {
+          "question": "عايز تتأكد إن كل الدرجات بين 0 و100. تستخدم إيه؟",
+          "options": [
+            "every",
+            "some",
+            "pop",
+            "join"
+          ],
+          "correctIndex": 0,
+          "explanation": "every بتتحقق إن كل القيم اجتازت الاختبار."
+        },
+        {
+          "question": "find بترجع إيه لو مفيش تطابق؟",
+          "options": [
+            "Array فاضية",
+            "false دائمًا",
+            "undefined",
+            "صفر"
+          ],
+          "correctIndex": 2,
+          "explanation": "find بترجع undefined لو مفيش عنصر مناسب."
+        }
+      ]
+    },
+    "js-array-reduce": {
+      "title": "6.4 — reduce, reduceRight and Array Search",
+      "introduction": "معاك قائمة درجات وعايز تطلع مجموعها، أو عندك قائمة منتجات وعايز إجمالي أسعارها. reduce بتساعدك تحول Array كاملة لنتيجة واحدة.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "reduce"
+        },
+        {
+          "type": "code",
+          "code": "const scores = [80, 90, 70];\n\nconst total = scores.reduce((sum, score) => {\n  return sum + score;\n}, 0);\n\nconsole.log(total); // 240"
+        },
+        {
+          "type": "paragraph",
+          "text": "sum هي Accumulator، يعني القيمة اللي بنجمّع فيها النتائج. بدأناها بصفر. وفي كل تكرار بنضيف الدرجة الحالية."
+        },
+        {
+          "type": "heading",
+          "text": "احسب المتوسط"
+        },
+        {
+          "type": "code",
+          "code": "const scores = [80, 90, 70];\n\nconst total = scores.reduce((sum, score) => sum + score, 0);\nconst average = total / scores.length;\n\nconsole.log(average); // 80"
+        },
+        {
+          "type": "heading",
+          "text": "reduceRight"
+        },
+        {
+          "type": "code",
+          "code": "const words = ['HTML', 'CSS', 'JS'];\n\nconst result = words.reduceRight((text, word) => {\n  return text + word + ' ';\n}, '');\n\nconsole.log(result); // 'JS CSS HTML '"
+        },
+        {
+          "type": "paragraph",
+          "text": "reduceRight بتبدأ من آخر عنصر وتتحرك للأول. الاتجاه مهم لو العملية مش تبادلية زي جمع الأرقام."
+        },
+        {
+          "type": "heading",
+          "text": "indexOf وlastIndexOf"
+        },
+        {
+          "type": "code",
+          "code": "const fruits = ['Apple', 'Orange', 'Apple'];\n\nconsole.log(fruits.indexOf('Apple'));     // 0\nconsole.log(fruits.lastIndexOf('Apple')); // 2\nconsole.log(fruits.indexOf('Mango'));     // -1"
+        },
+        {
+          "type": "paragraph",
+          "text": "indexOf بتجيب أول موقع مطابق، وlastIndexOf بتجيب آخر موقع مطابق. لو القيمة مش موجودة، النتيجة -1."
+        },
+        {
+          "type": "heading",
+          "text": "فرق سريع"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Method",
+            "وظيفتها"
+          ],
+          "rows": [
+            [
+              "reduce",
+              "تجميع العناصر من الشمال لليمين في قيمة واحدة."
+            ],
+            [
+              "reduceRight",
+              "تجميع العناصر من اليمين للشمال."
+            ],
+            [
+              "indexOf",
+              "البحث عن أول Index لقيمة."
+            ],
+            [
+              "lastIndexOf",
+              "البحث عن آخر Index لقيمة."
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "title": "نصيحة",
+          "text": "مرّر Initial Value مناسبة إلى reduce، خصوصًا لو الـArray ممكن تكون فاضية. ده بيخلي السلوك أوضح ويجنبك Error في الحالة دي."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "أنهي Method مناسبة لحساب مجموع Array؟",
+          "options": [
+            "filter",
+            "reduce",
+            "find",
+            "some"
+          ],
+          "correctIndex": 1,
+          "explanation": "reduce بتجمع القيم في نتيجة واحدة."
+        },
+        {
+          "question": "reduceRight بتبدأ منين؟",
+          "options": [
+            "من آخر عنصر",
+            "من أول عنصر",
+            "من العنصر الأوسط دائمًا",
+            "من Index عشوائي"
+          ],
+          "correctIndex": 0,
+          "explanation": "reduceRight بتتحرك من اليمين للشمال."
+        },
+        {
+          "question": "indexOf بترجع إيه لو القيمة مش موجودة؟",
+          "options": [
+            "null",
+            "false",
+            "-1",
+            "undefined"
+          ],
+          "correctIndex": 2,
+          "explanation": "indexOf بترجع -1 عند عدم وجود تطابق."
+        }
+      ]
+    },
+    "js-json": {
+      "title": "6.5 — JSON.parse and JSON.stringify",
+      "introduction": "فاكر ملفات المناهج اللي بتتحمل في المواقع التعليمية؟ كتير منها بيكون بصيغة JSON. تعال نفهم إزاي JavaScript بتحول البيانات من وإلى الصيغة دي.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "JSON يعني إيه؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "JSON اختصار JavaScript Object Notation. هي صيغة نصية لتبادل وتخزين البيانات المنظمة، وبتستخدم في تطبيقات ويب كثيرة."
+        },
+        {
+          "type": "heading",
+          "text": "JavaScript Object"
+        },
+        {
+          "type": "code",
+          "code": "const course = {\n  title: 'HTML',\n  lessons: 13,\n  available: true\n};"
+        },
+        {
+          "type": "heading",
+          "text": "JSON.stringify"
+        },
+        {
+          "type": "code",
+          "code": "const course = {\n  title: 'HTML',\n  lessons: 13,\n  available: true\n};\n\nconst jsonText = JSON.stringify(course);\n\nconsole.log(jsonText);"
+        },
+        {
+          "type": "paragraph",
+          "text": "JSON.stringify بتحول البيانات المتوافقة مع JSON إلى String. النص الناتج تقدر تخزنه أو تبعته لخدمة أو ملف عند الحاجة."
+        },
+        {
+          "type": "heading",
+          "text": "JSON.parse"
+        },
+        {
+          "type": "code",
+          "code": "const jsonText = '{\"title\":\"HTML\",\"lessons\":13}';\n\nconst course = JSON.parse(jsonText);\n\nconsole.log(course.title); // HTML\nconsole.log(course.lessons); // 13"
+        },
+        {
+          "type": "paragraph",
+          "text": "JSON.parse بتقرأ نص JSON صالح وترجعه كقيمة JavaScript، زي Object أو Array."
+        },
+        {
+          "type": "heading",
+          "text": "الفرق بين JSON وObject Literal"
+        },
+        {
+          "type": "code",
+          "code": "// JavaScript Object Literal\nconst data = { title: 'HTML', count: 3 };\n\n// JSON Text\nconst json = '{\"title\":\"HTML\",\"count\":3}';"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "JavaScript Object Literal",
+            "JSON"
+          ],
+          "rows": [
+            [
+              "ممكن تستخدم Single Quotes في قيم النصوص.",
+              "النصوص وأسماء الخصائص بتستخدم Double Quotes."
+            ],
+            [
+              "ممكن يكون فيه Functions أو undefined.",
+              "JSON مش بتدعم Functions أو undefined كقيم مباشرة."
+            ],
+            [
+              "Trailing Comma ممكن تكون صالحة.",
+              "Trailing Comma غير صالحة."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "اتعامل مع JSON غير صالحة"
+        },
+        {
+          "type": "code",
+          "code": "try {\n  const data = JSON.parse('{invalid}');\n  console.log(data);\n} catch (error) {\n  console.log('Invalid JSON:', error.message);\n}"
+        },
+        {
+          "type": "note",
+          "title": "فرق مهم",
+          "text": "JSON مش قاعدة بيانات ومش Backend. هي تنسيق للبيانات. ممكن ملف JSON ثابت يتقدم من Static Server، وممكن Server حقيقية ترجع JSON في Response."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "أنهي Method بتحول Object إلى JSON String؟",
+          "options": [
+            "JSON.parse",
+            "JSON.stringify",
+            "Array.map",
+            "Object.keys"
+          ],
+          "correctIndex": 1,
+          "explanation": "JSON.stringify بتحول القيم المتوافقة إلى JSON Text."
+        },
+        {
+          "question": "أنهي Method بتقرأ JSON String؟",
+          "options": [
+            "JSON.parse",
+            "Date.now",
+            "Math.round",
+            "String.trim"
+          ],
+          "correctIndex": 0,
+          "explanation": "JSON.parse بتحلل نص JSON."
+        },
+        {
+          "question": "هل Trailing Comma مسموحة في JSON؟",
+          "options": [
+            "أيوه دائمًا",
+            "في Arrays فقط",
+            "لأ",
+            "في Objects فقط"
+          ],
+          "correctIndex": 2,
+          "explanation": "JSON القياسية مش بتسمح بفاصلة إضافية بعد آخر عنصر."
+        }
+      ]
+    },
+    "js-es5-objects": {
+      "title": "6.6 — Getters, Setters and Object Properties",
+      "introduction": "عندك Object لطالب، وعايز تطلع اسمه الكامل من firstName وlastName، أو تتحكم في طريقة تعديل قيمة معينة. بدل ما تعمل Function منفصلة في كل مرة، تقدر تستخدم Getters وSetters.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Getter"
+        },
+        {
+          "type": "code",
+          "code": "const student = {\n  firstName: 'Mona',\n  lastName: 'Ali',\n\n  get fullName() {\n    return `${this.firstName} ${this.lastName}`;\n  }\n};\n\nconsole.log(student.fullName); // Mona Ali"
+        },
+        {
+          "type": "paragraph",
+          "text": "Getter بتخليك تقرأ نتيجة دالة كأنها Property عادية، من غير أقواس عند الاستدعاء."
+        },
+        {
+          "type": "heading",
+          "text": "Setter"
+        },
+        {
+          "type": "code",
+          "code": "const course = {\n  _level: 'Beginner',\n\n  get level() {\n    return this._level;\n  },\n\n  set level(value) {\n    if (typeof value === 'string' && value.trim()) {\n      this._level = value;\n    }\n  }\n};\n\ncourse.level = 'Intermediate';\nconsole.log(course.level);"
+        },
+        {
+          "type": "paragraph",
+          "text": "Setter بتنفذ كود لما حد يحاول يعيّن قيمة للـProperty. لكن ده مش بديل عن التحقق من البيانات في Backend لو التطبيق بيستقبل بيانات من المستخدمين."
+        },
+        {
+          "type": "heading",
+          "text": "Object.defineProperty"
+        },
+        {
+          "type": "code",
+          "code": "const settings = {};\n\nObject.defineProperty(settings, 'version', {\n  value: 1,\n  writable: false,\n  enumerable: true,\n  configurable: false\n});\n\nconsole.log(settings.version); // 1"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Descriptor",
+            "معناها"
+          ],
+          "rows": [
+            [
+              "writable",
+              "هل ممكن إعادة تعيين قيمة Data Property؟"
+            ],
+            [
+              "enumerable",
+              "هل Property تظهر في بعض عمليات تعداد الخصائص؟"
+            ],
+            [
+              "configurable",
+              "هل ممكن إعادة تعريف أو حذف Property وفق القيود؟"
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Property Access على Strings"
+        },
+        {
+          "type": "code",
+          "code": "const word = 'HELLO';\n\nconsole.log(word.charAt(0)); // H\nconsole.log(word[0]);       // H"
+        },
+        {
+          "type": "note",
+          "title": "معلومة عملية",
+          "text": "Getters وSetters وProperty Descriptors مفيدة لما تحتاج تتحكم في واجهة التعامل مع بيانات Object. لكن للبيانات البسيطة، Property عادية غالبًا كفاية."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Getter بتستخدم إزاي عند قراءة قيمتها؟",
+          "options": [
+            "كأنها Property",
+            "كأنها CSS Rule",
+            "باستخدام fetch فقط",
+            "باستخدام HTML Form"
+          ],
+          "correctIndex": 0,
+          "explanation": "Getter بتتقرأ مثل Object Property عادية."
+        },
+        {
+          "question": "writable: false معناها إيه في Data Property؟",
+          "options": [
+            "القيمة رقمية",
+            "لا يمكن إعادة تعيينها بالطريقة المعتادة",
+            "الـObject اتشالت",
+            "الـProperty عبارة عن Array"
+          ],
+          "correctIndex": 1,
+          "explanation": "writable بتتحكم في إمكانية إعادة التعيين."
+        }
+      ]
+    },
+    "js-es6-refresh": {
+      "title": "6.7 — ES6: Arrow Functions, Defaults and Rest",
+      "introduction": "اتعلمنا Functions قبل كده، لكن ES6 قدمت طرق تخلي استخدامها أبسط. خلينا نراجع المميزات دي في أمثلة سريعة.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Arrow Function"
+        },
+        {
+          "type": "code",
+          "code": "const multiply = (a, b) => a * b;\n\nconsole.log(multiply(4, 5)); // 20"
+        },
+        {
+          "type": "paragraph",
+          "text": "Arrow Function بتوفر صيغة مختصرة لكتابة Functions. لما جسم الدالة يكون Expression واحدة، ممكن ترجع النتيجة تلقائيًا."
+        },
+        {
+          "type": "heading",
+          "text": "Default Parameters"
+        },
+        {
+          "type": "code",
+          "code": "function greet(name = 'Student') {\n  return `Welcome, ${name}`;\n}\n\nconsole.log(greet());\nconsole.log(greet('Mona'));"
+        },
+        {
+          "type": "heading",
+          "text": "Rest Parameters"
+        },
+        {
+          "type": "code",
+          "code": "function sum(...numbers) {\n  return numbers.reduce((total, number) => total + number, 0);\n}\n\nconsole.log(sum(10, 20, 30)); // 60"
+        },
+        {
+          "type": "heading",
+          "text": "let vs var"
+        },
+        {
+          "type": "code",
+          "code": "let level = 'Beginner';\nlevel = 'Intermediate';\n\nconst website = 'TechAtlas';\n\nconsole.log(level);\nconsole.log(website);"
+        },
+        {
+          "type": "paragraph",
+          "text": "let وconst عندهم Block Scope، بعكس var اللي ليها Function Scope أو Global Scope."
+        },
+        {
+          "type": "heading",
+          "text": "Arrow Functions وthis"
+        },
+        {
+          "type": "paragraph",
+          "text": "Arrow Functions مش بتنشئ this خاصة بيها؛ بتستخدم this من النطاق المحيط. لذلك مش دايمًا مناسبة لتعريف Object Methods اللي محتاجة this تشير للكائن وقت الاستدعاء."
+        },
+        {
+          "type": "note",
+          "title": "إمتى تستخدم كل طريقة؟",
+          "text": "استخدم Arrow Functions لما تحتاج Callback قصيرة أو Function مش محتاجة this خاصة. واستخدم Function أو Method عادية لما سلوك this يكون مهم."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Rest Parameter بتتكتب باستخدام إيه؟",
+          "options": [
+            "...",
+            "&&",
+            "??",
+            "==="
+          ],
+          "correctIndex": 0,
+          "explanation": "Rest Parameter بتبدأ بـ..."
+        },
+        {
+          "question": "Arrow Functions ليها this خاصة بيها؟",
+          "options": [
+            "أيوه دائمًا",
+            "لأ",
+            "في Arrays فقط",
+            "لو مفيش Parameters"
+          ],
+          "correctIndex": 1,
+          "explanation": "Arrow Functions بتستخدم this من النطاق المحيط."
+        }
+      ]
+    },
+    "js-inheritance": {
+      "title": "6.8 — Classes, Inheritance, extends and super",
+      "introduction": "تخيل عندك نوع عام اسمه Course، وبعدها أنواع متخصصة زي VideoCourse. بدل ما تكرر الخصائص الأساسية في كل نوع، نقدر نستخدم Inheritance.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Class أساسية"
+        },
+        {
+          "type": "code",
+          "code": "class Course {\n  constructor(title, lessons) {\n    this.title = title;\n    this.lessons = lessons;\n  }\n\n  describe() {\n    return `${this.title}: ${this.lessons} lessons`;\n  }\n}"
+        },
+        {
+          "type": "heading",
+          "text": "extends"
+        },
+        {
+          "type": "code",
+          "code": "class VideoCourse extends Course {\n  constructor(title, lessons, duration) {\n    super(title, lessons);\n    this.duration = duration;\n  }\n\n  showDuration() {\n    return `${this.duration} hours`;\n  }\n}"
+        },
+        {
+          "type": "heading",
+          "text": "إنشاء Object"
+        },
+        {
+          "type": "code",
+          "code": "const course = new VideoCourse('JavaScript', 18, 12);\n\nconsole.log(course.describe());\nconsole.log(course.showDuration());"
+        },
+        {
+          "type": "paragraph",
+          "text": "VideoCourse ورثت من Course، فبقت تقدر تستخدم describe. وsuper داخل الـConstructor نادت Constructor الأب لتهيئة الخصائص المشتركة."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Keyword",
+            "وظيفتها"
+          ],
+          "rows": [
+            [
+              "class",
+              "تعريف Class."
+            ],
+            [
+              "constructor",
+              "تهيئة Instance جديدة."
+            ],
+            [
+              "extends",
+              "إنشاء Class مشتقة من Class أخرى."
+            ],
+            [
+              "super",
+              "الوصول لسلوك الـParent، ومنه استدعاء Constructor الأب."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "وراء Class فيه Prototypes"
+        },
+        {
+          "type": "paragraph",
+          "text": "JavaScript بتستخدم Prototype-Based Inheritance. صيغة class بتنظم التعامل مع الوراثة، لكنها مش نظام وراثة منفصل تمامًا عن Prototypes."
+        },
+        {
+          "type": "note",
+          "title": "جرب بنفسك",
+          "text": "اعمل Class اسمها Person، وبعدها Class اسمها Student ترث منها. خَلّي Student تضيف studentId وتستخدم Method من Person."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "أنهي Keyword بتستخدم للوراثة بين Classes؟",
+          "options": [
+            "new",
+            "extends",
+            "return",
+            "delete"
+          ],
+          "correctIndex": 1,
+          "explanation": "extends بتنشئ علاقة وراثة."
+        },
+        {
+          "question": "super داخل Constructor في Class مشتقة بتستخدم غالبًا ليه؟",
+          "options": [
+            "لحذف Parent",
+            "لتشغيل CSS",
+            "لاستدعاء Constructor الأب",
+            "لتحويل Class إلى JSON"
+          ],
+          "correctIndex": 2,
+          "explanation": "super(...) بتستدعي Constructor الأب."
+        }
+      ]
+    },
+    "js-promises": {
+      "title": "6.9 — Promises: لما النتيجة تتأخر",
+      "introduction": "تخيل إنك بتطلب بيانات كورسات من Server. الطلب ممكن ياخد وقت. هل الموقع المفروض يقف لحد ما البيانات توصل؟ لأ. هنا هنفهم Asynchronous JavaScript.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Synchronous vs Asynchronous"
+        },
+        {
+          "type": "paragraph",
+          "text": "في العمليات المتزامنة، الكود بيتنفذ بالترتيب. أما العمليات غير المتزامنة فممكن تبدأ عملية وتكمل شغل آخر، وبعدها تتعامل مع نتيجتها لما تكون جاهزة."
+        },
+        {
+          "type": "heading",
+          "text": "أول Promise"
+        },
+        {
+          "type": "code",
+          "code": "const request = new Promise((resolve, reject) => {\n  const success = true;\n\n  if (success) {\n    resolve('Data loaded');\n  } else {\n    reject(new Error('Loading failed'));\n  }\n});"
+        },
+        {
+          "type": "heading",
+          "text": "States of a Promise"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "State",
+            "معناها"
+          ],
+          "rows": [
+            [
+              "pending",
+              "العملية لسه مخلصتش."
+            ],
+            [
+              "fulfilled",
+              "العملية اكتملت بنجاح."
+            ],
+            [
+              "rejected",
+              "العملية فشلت."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "then وcatch"
+        },
+        {
+          "type": "code",
+          "code": "request\n  .then(message => {\n    console.log(message);\n  })\n  .catch(error => {\n    console.log(error.message);\n  });"
+        },
+        {
+          "type": "paragraph",
+          "text": "then بتتعامل مع النجاح، وcatch بتتعامل مع الـRejection أو أخطاء مناسبة في السلسلة."
+        },
+        {
+          "type": "heading",
+          "text": "Promise مع تأخير"
+        },
+        {
+          "type": "code",
+          "code": "const wait = new Promise(resolve => {\n  setTimeout(() => {\n    resolve('Finished after 1 second');\n  }, 1000);\n});\n\nwait.then(result => console.log(result));"
+        },
+        {
+          "type": "heading",
+          "text": "Promise Chaining"
+        },
+        {
+          "type": "code",
+          "code": "Promise.resolve(5)\n  .then(number => number * 2)\n  .then(number => number + 3)\n  .then(result => console.log(result)); // 13"
+        },
+        {
+          "type": "note",
+          "title": "افتكر",
+          "text": "Promise مش معناها Thread جديدة تلقائيًا. هي وسيلة لتمثيل نتيجة عملية غير متزامنة وإدارة الوصول إليها."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "أنهي State معناها إن Promise نجحت؟",
+          "options": [
+            "pending",
+            "fulfilled",
+            "rejected",
+            "deleted"
+          ],
+          "correctIndex": 1,
+          "explanation": "fulfilled معناها إن العملية اكتملت بنجاح."
+        },
+        {
+          "question": "أنهي Method بتُستخدم عادة لمعالجة فشل Promise؟",
+          "options": [
+            "catch",
+            "map",
+            "filter",
+            "push"
+          ],
+          "correctIndex": 0,
+          "explanation": "catch بتتعامل مع Rejection."
+        }
+      ]
+    },
+    "js-es7": {
+      "title": "6.10 — ES7: includes and Exponentiation",
+      "introduction": "ساعات بتحتاج تعرف هل قيمة موجودة في Array، أو تحسب رقم مرفوع لقوة. ES7 أضافت طريقتين مفيدتين جدًا.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Array.includes"
+        },
+        {
+          "type": "code",
+          "code": "const courses = ['HTML', 'CSS', 'JavaScript'];\n\nconsole.log(courses.includes('CSS'));    // true\nconsole.log(courses.includes('Python')); // false"
+        },
+        {
+          "type": "paragraph",
+          "text": "includes بترجع true لو القيمة موجودة في الـArray وfalse لو مش موجودة."
+        },
+        {
+          "type": "heading",
+          "text": "includes vs indexOf"
+        },
+        {
+          "type": "code",
+          "code": "const numbers = [10, NaN, 30];\n\nconsole.log(numbers.indexOf(NaN));  // -1\nconsole.log(numbers.includes(NaN)); // true"
+        },
+        {
+          "type": "paragraph",
+          "text": "includes بتقدر تلاقي NaN، بعكس indexOf. ودي واحدة من الاختلافات المهمة بينهم."
+        },
+        {
+          "type": "heading",
+          "text": "Exponentiation Operator"
+        },
+        {
+          "type": "code",
+          "code": "console.log(2 ** 3); // 8\nconsole.log(3 ** 4); // 81\n\nconsole.log(Math.pow(3, 4)); // 81"
+        },
+        {
+          "type": "paragraph",
+          "text": "علامة ** معناها رفع رقم لقوة. مثلًا 3 ** 4 معناها 3 مضروبة في نفسها 4 مرات."
+        },
+        {
+          "type": "heading",
+          "text": "تطبيق صغير"
+        },
+        {
+          "type": "code",
+          "code": "const allowedLevels = ['beginner', 'intermediate'];\nconst chosenLevel = 'beginner';\n\nif (allowedLevels.includes(chosenLevel)) {\n  console.log('Level accepted');\n}"
+        },
+        {
+          "type": "note",
+          "title": "تحدي",
+          "text": "اعمل Array فيها أسماء مستخدمين، وتحقق هل اسم معين موجود باستخدام includes. وبعدها احسب 5 أس 3 باستخدام **."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Array.includes بترجع إيه؟",
+          "options": [
+            "Boolean",
+            "Array جديدة دائمًا",
+            "Index",
+            "String"
+          ],
+          "correctIndex": 0,
+          "explanation": "includes بترجع true أو false."
+        },
+        {
+          "question": "ناتج 3 ** 4 كام؟",
+          "options": [
+            "12",
+            "64",
+            "81",
+            "7"
+          ],
+          "correctIndex": 2,
+          "explanation": "3 × 3 × 3 × 3 = 81."
+        }
+      ]
+    },
+    "js-string-padding": {
+      "title": "6.11 — padStart and padEnd",
+      "introduction": "عايز تعرض رقم فاتورة بالشكل 0007 بدل 7؟ أو تخلي أرقام الطلاب كلها بنفس طول النص؟ JavaScript فيها Methods بتساعدك تضيف حروف من البداية أو النهاية.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "padStart"
+        },
+        {
+          "type": "code",
+          "code": "const number = '7';\n\nconsole.log(number.padStart(4, '0')); // '0007'"
+        },
+        {
+          "type": "paragraph",
+          "text": "padStart بتضيف حروف في بداية النص لحد ما يوصل للطول المطلوب."
+        },
+        {
+          "type": "heading",
+          "text": "padEnd"
+        },
+        {
+          "type": "code",
+          "code": "const word = 'JS';\n\nconsole.log(word.padEnd(6, '.')); // 'JS....'"
+        },
+        {
+          "type": "heading",
+          "text": "ماذا لو النص أطول؟"
+        },
+        {
+          "type": "code",
+          "code": "console.log('JavaScript'.padStart(5, '0'));\n// 'JavaScript'"
+        },
+        {
+          "type": "paragraph",
+          "text": "لو النص بالفعل طوله أكبر من أو يساوي الطول المطلوب، القيمة مش بتتقص."
+        },
+        {
+          "type": "heading",
+          "text": "تطبيق على رقم طالب"
+        },
+        {
+          "type": "code",
+          "code": "function formatStudentId(id) {\n  return String(id).padStart(5, '0');\n}\n\nconsole.log(formatStudentId(42)); // '00042'"
+        },
+        {
+          "type": "note",
+          "title": "ملحوظة",
+          "text": "padStart وpadEnd بتتعامل مع Strings وبتنتج Strings جديدة. متعتبرش الرقم الناتج رقمًا حسابيًا لو أنت محتاج تحتفظ بالأصفار في بدايته."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "ناتج '5'.padStart(3, '0') إيه؟",
+          "options": [
+            "'500'",
+            "'005'",
+            "'050'",
+            "'5'"
+          ],
+          "correctIndex": 1,
+          "explanation": "padStart بتضيف من بداية String."
+        },
+        {
+          "question": "padEnd بتضيف الحروف فين؟",
+          "options": [
+            "بداية النص",
+            "منتصف النص",
+            "نهاية النص",
+            "داخل HTML فقط"
+          ],
+          "correctIndex": 2,
+          "explanation": "padEnd بتضيف في نهاية النص."
+        }
+      ]
+    },
+    "js-async-await": {
+      "title": "6.12 — Async/Await and Error Handling",
+      "introduction": "Promises مفيدة، لكن لو عندك أكتر من خطوة غير متزامنة، الكتابة باستخدام then ممكن تبقى طويلة. Async/Await بتساعدنا نكتب الكود بصورة أوضح.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "async Function"
+        },
+        {
+          "type": "code",
+          "code": "async function getMessage() {\n  return 'Hello!';\n}\n\ngetMessage().then(message => {\n  console.log(message);\n});"
+        },
+        {
+          "type": "paragraph",
+          "text": "أي async Function بترجع Promise، حتى لو رجّعت String عادية داخل الدالة."
+        },
+        {
+          "type": "heading",
+          "text": "await"
+        },
+        {
+          "type": "code",
+          "code": "function loadScore() {\n  return Promise.resolve(95);\n}\n\nasync function showScore() {\n  const score = await loadScore();\n  console.log(score);\n}\n\nshowScore();"
+        },
+        {
+          "type": "paragraph",
+          "text": "await بتوقف استمرار تنفيذ الـasync Function عند السطر ده لحد ما الـPromise تستقر، من غير ما تمنع بقية JavaScript من تنفيذ أعمال أخرى بالطريقة المعتادة."
+        },
+        {
+          "type": "heading",
+          "text": "Error Handling"
+        },
+        {
+          "type": "code",
+          "code": "async function loadData() {\n  try {\n    const result = await Promise.resolve('Loaded');\n    console.log(result);\n  } catch (error) {\n    console.log('Failed:', error.message);\n  }\n}\n\nloadData();"
+        },
+        {
+          "type": "heading",
+          "text": "الفرق في القراءة"
+        },
+        {
+          "type": "code",
+          "code": "// Promise chaining\ngetMessage().then(value => console.log(value));\n\n// Async/Await\nasync function display() {\n  const value = await getMessage();\n  console.log(value);\n}\n\ndisplay();"
+        },
+        {
+          "type": "note",
+          "title": "مهم",
+          "text": "await مش معناها إن كل Promise ناجحة. لو Promise اترفضت، await بترمي سبب الرفض. عشان كده try/catch مفيدة في العمليات اللي ممكن تفشل."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "async Function بترجع إيه؟",
+          "options": [
+            "Promise",
+            "HTML Element دائمًا",
+            "CSS Rule",
+            "undefined دائمًا"
+          ],
+          "correctIndex": 0,
+          "explanation": "async Function بترجع Promise."
+        },
+        {
+          "question": "أنهي تركيب مناسب لمعالجة Rejection مع await؟",
+          "options": [
+            "for/while",
+            "try/catch",
+            "switch/case فقط",
+            "HTML Form"
+          ],
+          "correctIndex": 1,
+          "explanation": "try/catch بتتعامل مع الأخطاء الناتجة عن await."
+        }
+      ]
+    },
+    "js-spread-finally": {
+      "title": "6.13 — Rest, Spread and Promise.finally",
+      "introduction": "تخيل Object فيها بيانات طالب وعايز تفصل age عن باقي الخصائص. أو عندك Array وعايز تعمل نسخة منها. علامة ... بتساعدك في الحالتين، لكن معناها بيتحدد حسب مكانها.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Object Rest"
+        },
+        {
+          "type": "code",
+          "code": "const student = {\n  name: 'Mona',\n  age: 20,\n  level: 'Beginner'\n};\n\nconst { age, ...other } = student;\n\nconsole.log(age);   // 20\nconsole.log(other); // { name: 'Mona', level: 'Beginner' }"
+        },
+        {
+          "type": "paragraph",
+          "text": "Rest هنا جمعت باقي الخصائص اللي ما استخرجناهاش في Object جديدة."
+        },
+        {
+          "type": "heading",
+          "text": "Object Spread"
+        },
+        {
+          "type": "code",
+          "code": "const original = { title: 'HTML', lessons: 10 };\n\nconst updated = {\n  ...original,\n  lessons: 13\n};\n\nconsole.log(updated);"
+        },
+        {
+          "type": "paragraph",
+          "text": "Spread بتساعدك تنسخ خصائص Object داخل Object أخرى. النسخ هنا Shallow Copy، مش نسخة عميقة لكل Objects الداخلية."
+        },
+        {
+          "type": "heading",
+          "text": "Array Spread"
+        },
+        {
+          "type": "code",
+          "code": "const frontend = ['HTML', 'CSS'];\nconst more = [...frontend, 'JavaScript'];\n\nconsole.log(more);"
+        },
+        {
+          "type": "heading",
+          "text": "Promise.finally"
+        },
+        {
+          "type": "code",
+          "code": "Promise.resolve('Done')\n  .then(result => console.log(result))\n  .catch(error => console.log(error.message))\n  .finally(() => {\n    console.log('Request finished');\n  });"
+        },
+        {
+          "type": "paragraph",
+          "text": "finally بتتنفذ عند استقرار Promise سواء نجحت أو فشلت، وده مناسب لتنفيذ أعمال مشتركة زي إخفاء Loading Indicator."
+        },
+        {
+          "type": "heading",
+          "text": "تخيل Loader"
+        },
+        {
+          "type": "code",
+          "code": "showLoading();\n\nloadCourses()\n  .then(showCourses)\n  .catch(showError)\n  .finally(hideLoading);\n\n// أسماء الدوال هنا افتراضية لتوضيح الفكرة."
+        },
+        {
+          "type": "note",
+          "title": "قاعدة",
+          "text": "استخدم Rest لما بتجمع باقي القيم، وSpread لما بتفرد أو تنسخ عناصر أو خصائص داخل تركيب جديد."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "في const { age, ...rest } = student، rest بتحتوي إيه؟",
+          "options": [
+            "باقي خصائص student غير المستخرجة",
+            "قيمة age فقط",
+            "Array فاضية دائمًا",
+            "اسم المتغير فقط"
+          ],
+          "correctIndex": 0,
+          "explanation": "Object Rest بتجمع الخصائص المتبقية."
+        },
+        {
+          "question": "Promise.finally بتتنفذ إمتى؟",
+          "options": [
+            "عند النجاح فقط",
+            "عند استقرار Promise سواء نجحت أو فشلت",
+            "عند الفشل فقط",
+            "قبل إنشاء Promise دائمًا"
+          ],
+          "correctIndex": 1,
+          "explanation": "finally بتتنفذ بعد Settlement."
+        }
+      ]
+    },
+    "js-modern-features": {
+      "title": "6.14 — flat, flatMap and Private Class Fields",
+      "introduction": "ساعات Arrays بتكون متداخلة جوا بعضها، أو عايز تخفي تفاصيل معينة جوه Class بحيث الكود الخارجي ما يقدرش يوصل لها مباشرة.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "flat"
+        },
+        {
+          "type": "code",
+          "code": "const groups = [\n  ['HTML', 'CSS'],\n  ['JavaScript', 'Python']\n];\n\nconsole.log(groups.flat());\n// ['HTML', 'CSS', 'JavaScript', 'Python']"
+        },
+        {
+          "type": "paragraph",
+          "text": "flat بتنتج Array جديدة بعد فرد مستوى أو أكثر من الـNested Arrays. القيمة الافتراضية للعمق هي 1."
+        },
+        {
+          "type": "heading",
+          "text": "flat مع عمق أكبر"
+        },
+        {
+          "type": "code",
+          "code": "const nested = [1, [2, [3, 4]]];\n\nconsole.log(nested.flat());  // [1, 2, [3, 4]]\nconsole.log(nested.flat(2)); // [1, 2, 3, 4]"
+        },
+        {
+          "type": "heading",
+          "text": "flatMap"
+        },
+        {
+          "type": "code",
+          "code": "const words = ['HTML CSS', 'JavaScript Python'];\n\nconst topics = words.flatMap(text => text.split(' '));\n\nconsole.log(topics);\n// ['HTML', 'CSS', 'JavaScript', 'Python']"
+        },
+        {
+          "type": "paragraph",
+          "text": "flatMap بتعمل Mapping ثم Flatten بمستوى واحد. مفيدة لما كل عنصر ممكن ينتج عنصرًا أو أكثر."
+        },
+        {
+          "type": "heading",
+          "text": "Private Class Fields"
+        },
+        {
+          "type": "code",
+          "code": "class Student {\n  #score = 0;\n\n  setScore(value) {\n    if (value >= 0 && value <= 100) {\n      this.#score = value;\n    }\n  }\n\n  getScore() {\n    return this.#score;\n  }\n}\n\nconst student = new Student();\nstudent.setScore(90);\nconsole.log(student.getScore());"
+        },
+        {
+          "type": "paragraph",
+          "text": "العلامة # بتعرّف Private Field داخل Class. الكود الخارجي ما يقدرش يوصل لها باستخدام student.#score."
+        },
+        {
+          "type": "note",
+          "title": "معلومة",
+          "text": "Private Fields بتحمي تفاصيل التنفيذ من الوصول المباشر في JavaScript، لكنها مش مكانًا لتخزين Secrets يفترض إنها مخفية عن أي شخص يقدر يشغّل كود الصفحة أو يفحصه."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "أنهي Method بتفرد Nested Array؟",
+          "options": [
+            "flat",
+            "find",
+            "some",
+            "trim"
+          ],
+          "correctIndex": 0,
+          "explanation": "flat بتعمل Flatten لمستويات من Array."
+        },
+        {
+          "question": "Private Field في Class بتبدأ بإيه؟",
+          "options": [
+            "@",
+            "#",
+            "$",
+            "%"
+          ],
+          "correctIndex": 1,
+          "explanation": "Private Fields بتبدأ بعلامة #."
+        }
+      ]
+    },
+    "ajax-introduction": {
+      "title": "6.15 — AJAX: حدّث الصفحة من غير Refresh",
+      "introduction": "تخيل إنك بتبحث عن كورس، ولما تضغط زرار تظهر بياناته من غير ما الصفحة كلها تعمل Refresh. دي واحدة من أهم الأفكار اللي AJAX بتساعدنا ننفذها.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "AJAX يعني إيه؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "AJAX اختصار Asynchronous JavaScript and XML. هي تقنية أو أسلوب للتواصل مع السيرفر من JavaScript وتحديث أجزاء من الصفحة، مش لغة برمجة مستقلة."
+        },
+        {
+          "type": "heading",
+          "text": "الفكرة القديمة"
+        },
+        {
+          "type": "code",
+          "code": "User Action\n    |\nFull Page Request\n    |\nServer Response\n    |\nEntire Page Navigation"
+        },
+        {
+          "type": "heading",
+          "text": "مع AJAX"
+        },
+        {
+          "type": "code",
+          "code": "User Click\n    |\nJavaScript Sends Request\n    |\nServer Returns Data\n    |\nJavaScript Updates One Section\n    |\nPage Stays Open"
+        },
+        {
+          "type": "paragraph",
+          "text": "الفكرة إن JavaScript تقدر تتواصل مع السيرفر وتستخدم الرد لتغيير جزء من DOM بدل ما تعمل تنقل كامل للصفحة."
+        },
+        {
+          "type": "heading",
+          "text": "هل لازم البيانات تكون XML؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "لأ. رغم الاسم التاريخي، AJAX ممكن تتعامل مع JSON أو Text أو أنواع بيانات أخرى. وJSON شائعة جدًا في تطبيقات الويب."
+        },
+        {
+          "type": "heading",
+          "text": "AJAX بتستخدم في إيه؟"
+        },
+        {
+          "type": "list",
+          "items": [
+            "تحميل قائمة كورسات عند الطلب.",
+            "إظهار نتائج بحث بدون تغيير الصفحة.",
+            "جلب بيانات من API.",
+            "إظهار تفاصيل إضافية بعد الضغط.",
+            "تحديث حالة بعض أجزاء الواجهة."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "AJAX Cycle"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "المستخدم يعمل Action، زي الضغط على زرار.",
+            "JavaScript تنشئ أو تبدأ Request.",
+            "الطلب يتبعت للسيرفر.",
+            "السيرفر ترجع Response.",
+            "JavaScript تتعامل مع البيانات.",
+            "جزء من الصفحة يتحدث باستخدام DOM."
+          ]
+        },
+        {
+          "type": "note",
+          "title": "مهم",
+          "text": "AJAX مش بتلغي الحاجة للسيرفر؛ هي طريقة التواصل معاه. وفي التجارب البسيطة ممكن تستخدم Static Server ترجع ملف JSON موجود بالفعل، من غير Backend مخصصة."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "AJAX عبارة عن إيه؟",
+          "options": [
+            "لغة برمجة",
+            "تقنية للتواصل غير المتزامن وتحديث أجزاء من الصفحة",
+            "نوع CSS",
+            "قاعدة بيانات"
+          ],
+          "correctIndex": 1,
+          "explanation": "AJAX أسلوب للتواصل مع السيرفر من JavaScript."
+        },
+        {
+          "question": "هل AJAX لازم تستخدم XML فقط؟",
+          "options": [
+            "أيوه",
+            "في الموبايل فقط",
+            "لأ، ممكن تستخدم JSON وغيرها",
+            "في Python فقط"
+          ],
+          "correctIndex": 2,
+          "explanation": "AJAX مش محصورة في XML."
+        }
+      ]
+    },
+    "ajax-xmlhttprequest": {
+      "title": "6.16 — XMLHttpRequest and AJAX Lifecycle",
+      "introduction": "قبل انتشار Fetch API، XMLHttpRequest كانت من أشهر الطرق اللي JavaScript بتستخدمها للتواصل مع السيرفر. خلينا نجربها عشان نفهم AJAX عمليًا.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "أول Request"
+        },
+        {
+          "type": "code",
+          "code": "const xhr = new XMLHttpRequest();\n\nxhr.open('GET', 'message.txt', true);\n\nxhr.onload = function () {\n  if (xhr.status === 200) {\n    console.log(xhr.responseText);\n  } else {\n    console.log('HTTP status:', xhr.status);\n  }\n};\n\nxhr.onerror = function () {\n  console.log('Network error');\n};\n\nxhr.send();"
+        },
+        {
+          "type": "paragraph",
+          "text": "الكود بيطلب ملف message.txt من نفس مكان الصفحة باستخدام HTTP GET. لما الرد يوصل، بنقرأ responseText."
+        },
+        {
+          "type": "heading",
+          "text": "open وsend"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Method",
+            "وظيفتها"
+          ],
+          "rows": [
+            [
+              "open",
+              "تجهيز Method والـURL وإعدادات الطلب."
+            ],
+            [
+              "send",
+              "بدء إرسال الطلب."
+            ],
+            [
+              "responseText",
+              "قراءة نص الرد."
+            ],
+            [
+              "status",
+              "قراءة HTTP Status Code."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "readyState"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Value",
+            "State"
+          ],
+          "rows": [
+            [
+              "0",
+              "UNSENT"
+            ],
+            [
+              "1",
+              "OPENED"
+            ],
+            [
+              "2",
+              "HEADERS_RECEIVED"
+            ],
+            [
+              "3",
+              "LOADING"
+            ],
+            [
+              "4",
+              "DONE"
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "onreadystatechange"
+        },
+        {
+          "type": "code",
+          "code": "const xhr = new XMLHttpRequest();\n\nxhr.onreadystatechange = function () {\n  if (xhr.readyState === 4) {\n    if (xhr.status === 200) {\n      console.log(xhr.responseText);\n    } else {\n      console.log('Request failed:', xhr.status);\n    }\n  }\n};\n\nxhr.open('GET', 'message.txt', true);\nxhr.send();"
+        },
+        {
+          "type": "paragraph",
+          "text": "onreadystatechange بتتنفذ عند تغير readyState. ولما الحالة تبقى 4، بنكون وصلنا لنهاية دورة الطلب، لكن لازم نراجع Status عشان نعرف هل الرد مناسب."
+        },
+        {
+          "type": "heading",
+          "text": "تجربة Local Server"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "اعمل فولدر جديد فيه index.html وmessage.txt.",
+            "اكتب داخل message.txt جملة: Hello from server.",
+            "شغّل الفولدر باستخدام Live Server.",
+            "نفذ كود XMLHttpRequest من Script في index.html.",
+            "افتح Network Tab وشوف الطلب والاستجابة.",
+            "غيّر اسم الملف المطلوب وجرب حالة 404."
+          ]
+        },
+        {
+          "type": "note",
+          "title": "نصيحة أمان",
+          "text": "لو هتعرض نصًا جاي من Response داخل الصفحة، استخدم textContent للنصوص العادية بدل تمريره مباشرة إلى innerHTML. وكمان Requests بتخضع لقواعد المتصفح الأمنية زي Same-Origin Policy وCORS."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "readyState = 4 معناها إيه؟",
+          "options": [
+            "الطلب لسه متبعتش",
+            "تم استلام Headers فقط",
+            "دورة الطلب اكتملت",
+            "بدأ إنشاء Object"
+          ],
+          "correctIndex": 2,
+          "explanation": "DONE قيمتها 4."
+        },
+        {
+          "question": "أنهي Method بتبدأ إرسال XMLHttpRequest؟",
+          "options": [
+            "open فقط",
+            "send",
+            "getElementById",
+            "parse"
+          ],
+          "correctIndex": 1,
+          "explanation": "send بتبدأ إرسال الطلب بعد تجهيزه."
+        },
+        {
+          "question": "أنهي Property بتعرض نص Response؟",
+          "options": [
+            "responseText",
+            "readyState",
+            "innerWidth",
+            "textContent"
+          ],
+          "correctIndex": 0,
+          "explanation": "responseText بتوفر نص الرد."
+        }
+      ]
+    },
+    "ajax-fetch": {
+      "title": "6.17 — Fetch API: الطريقة الحديثة لجلب البيانات",
+      "introduction": "بعد ما فهمنا XMLHttpRequest، تعال نتعلم طريقة أبسط وأوضح مستخدمة بكثرة في JavaScript الحديثة: Fetch API.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "أول fetch"
+        },
+        {
+          "type": "code",
+          "code": "fetch('message.txt')\n  .then(response => {\n    if (!response.ok) {\n      throw new Error(`HTTP ${response.status}`);\n    }\n    return response.text();\n  })\n  .then(text => {\n    console.log(text);\n  })\n  .catch(error => {\n    console.log(error.message);\n  });"
+        },
+        {
+          "type": "paragraph",
+          "text": "fetch بترجع Promise فيها Response. بعد كده بنقرأ Body باستخدام Method مناسبة، زي text أو json."
+        },
+        {
+          "type": "heading",
+          "text": "تحميل JSON"
+        },
+        {
+          "type": "code",
+          "code": "async function loadCourses() {\n  const response = await fetch('courses.json');\n\n  if (!response.ok) {\n    throw new Error(`HTTP ${response.status}`);\n  }\n\n  const data = await response.json();\n  console.log(data);\n}\n\nloadCourses().catch(console.error);"
+        },
+        {
+          "type": "heading",
+          "text": "response.text vs response.json"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Method",
+            "النتيجة"
+          ],
+          "rows": [
+            [
+              "response.text()",
+              "قراءة الـBody كنص."
+            ],
+            [
+              "response.json()",
+              "قراءة الـBody وتحليلها كـJSON."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "ليه response.ok مهمة؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "fetch مش بالضرورة ترفض Promise عند HTTP Error زي 404. لذلك لازم تفحص response.ok أو status وتقرر إزاي تتعامل مع الرد."
+        },
+        {
+          "type": "heading",
+          "text": "Fetch and Async/Await"
+        },
+        {
+          "type": "code",
+          "code": "async function loadMessage() {\n  try {\n    const response = await fetch('message.txt');\n\n    if (!response.ok) {\n      throw new Error(`HTTP ${response.status}`);\n    }\n\n    const message = await response.text();\n    document.getElementById('output').textContent = message;\n  } catch (error) {\n    document.getElementById('output').textContent = 'Failed to load message';\n    console.error(error);\n  }\n}"
+        },
+        {
+          "type": "heading",
+          "text": "Fetch vs XMLHttpRequest"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "XMLHttpRequest",
+            "Fetch"
+          ],
+          "rows": [
+            [
+              "بتتعامل مع Ready States وEvents.",
+              "بتستخدم Promises."
+            ],
+            [
+              "واجهة أقدم لكنها ما زالت مدعومة.",
+              "واجهة حديثة شائعة."
+            ],
+            [
+              "ممكن قراءة Response Text.",
+              "ممكن استخدام response.text وresponse.json."
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "title": "قبل التجربة",
+          "text": "شغّل ملفاتك من Local Server زي Live Server، مش عن طريق فتح index.html مباشرة باستخدام file://. والبيانات اللي راجعة من السيرفر لازم تتعامل معاها على إنها غير موثوقة، حتى لو كانت JSON."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "fetch بترجع إيه؟",
+          "options": [
+            "Promise",
+            "CSS File",
+            "HTML Element",
+            "Array دائمًا"
+          ],
+          "correctIndex": 0,
+          "explanation": "fetch بترجع Promise لاستجابة الطلب."
+        },
+        {
+          "question": "أنهي Method بتقرأ JSON من Response؟",
+          "options": [
+            "response.textContent",
+            "response.json()",
+            "response.map()",
+            "response.innerHTML"
+          ],
+          "correctIndex": 1,
+          "explanation": "response.json بتحلل جسم الاستجابة كـJSON."
+        },
+        {
+          "question": "هل fetch بترفض Promise تلقائيًا لأي HTTP 404؟",
+          "options": [
+            "أيوه دائمًا",
+            "لو الملف JSON",
+            "لأ",
+            "لو الطلب GET فقط"
+          ],
+          "correctIndex": 2,
+          "explanation": "لازم تفحص response.ok للتعامل مع أخطاء HTTP."
+        }
+      ]
+    },
+    "ajax-mini-project": {
+      "title": "6.18 — Build a Dynamic Course Explorer",
+      "introduction": "وصلنا للمشروع! هنعمل صفحة فيها زرار Load Courses. لما تضغط عليه، JavaScript هتقرأ بيانات من ملف JSON باستخدام fetch، وبعدها تعرض الكورسات داخل الصفحة من غير Refresh.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "هنبني إيه؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "هنعمل Dynamic Course Explorer فيه زرار لتحميل البيانات، وقائمة كورسات، ورسالة Loading، ورسالة Error لو الملف مش موجود. المشروع هيشتغل من Local Server ومن غير Backend مخصصة."
+        },
+        {
+          "type": "heading",
+          "text": "Folder Structure"
+        },
+        {
+          "type": "code",
+          "code": "ajax-lab/\n  index.html\n  style.css\n  app.js\n  courses.json"
+        },
+        {
+          "type": "heading",
+          "text": "الملف الأول: index.html"
+        },
+        {
+          "type": "code",
+          "code": "<!DOCTYPE html>\n<html lang=\"ar\" dir=\"rtl\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>Course Explorer</title>\n  <link rel=\"stylesheet\" href=\"style.css\">\n  <script src=\"app.js\" defer></script>\n</head>\n<body>\n  <main class=\"container\">\n    <h1>اكتشف الكورسات</h1>\n    <p>اضغط الزرار لتحميل بيانات الكورسات.</p>\n\n    <button id=\"load-btn\" type=\"button\">\n      Load Courses\n    </button>\n\n    <p id=\"status\" role=\"status\" aria-live=\"polite\"></p>\n    <section id=\"course-list\" class=\"grid\" aria-label=\"الكورسات\"></section>\n  </main>\n</body>\n</html>"
+        },
+        {
+          "type": "heading",
+          "text": "الملف الثاني: style.css"
+        },
+        {
+          "type": "code",
+          "code": ":root {\n  --background: #f0e9fa;\n  --surface: #ffffff;\n  --text: #211b30;\n  --muted: #625970;\n  --primary: #6845c5;\n  --border: #ded5ec;\n}\n\n* { box-sizing: border-box; }\n\nbody {\n  margin: 0;\n  background: var(--background);\n  color: var(--text);\n  font-family: Tahoma, Arial, sans-serif;\n  line-height: 1.8;\n}\n\n.container {\n  width: min(1000px, 92%);\n  margin: 50px auto;\n}\n\nh1 { color: var(--primary); }\n\nbutton {\n  padding: 12px 22px;\n  background: var(--primary);\n  color: white;\n  border: 0;\n  border-radius: 12px;\n  cursor: pointer;\n  font: inherit;\n  font-weight: bold;\n}\n\nbutton:disabled { opacity: 0.65; cursor: wait; }\nbutton:focus-visible { outline: 3px solid #42c9d9; outline-offset: 3px; }\n\n.grid {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));\n  gap: 18px;\n  margin-top: 25px;\n}\n\n.course-card {\n  padding: 22px;\n  border: 1px solid var(--border);\n  border-radius: 18px;\n  background: var(--surface);\n}\n\n.course-card h2 { margin-top: 0; }\n.course-card p { color: var(--muted); }\n\n@media (prefers-color-scheme: dark) {\n  :root {\n    --background: #100d24;\n    --surface: #1b1729;\n    --text: #f5f1ff;\n    --muted: #c0b6d4;\n    --primary: #a78bfa;\n    --border: #403555;\n  }\n\n  button { color: #100d24; }\n}"
+        },
+        {
+          "type": "heading",
+          "text": "الملف الثالث: courses.json"
+        },
+        {
+          "type": "code",
+          "code": "{\n  \"courses\": [\n    {\n      \"id\": \"html\",\n      \"title\": \"HTML\",\n      \"description\": \"اتعلم تبني هيكل صفحات الويب.\",\n      \"level\": \"Beginner\"\n    },\n    {\n      \"id\": \"css\",\n      \"title\": \"CSS\",\n      \"description\": \"اتعلم تصميم الصفحات والـResponsive Layout.\",\n      \"level\": \"Beginner\"\n    },\n    {\n      \"id\": \"javascript\",\n      \"title\": \"JavaScript\",\n      \"description\": \"خلي صفحات الويب تفاعلية.\",\n      \"level\": \"Intermediate\"\n    }\n  ]\n}"
+        },
+        {
+          "type": "heading",
+          "text": "الملف الرابع: app.js"
+        },
+        {
+          "type": "code",
+          "code": "const button = document.getElementById('load-btn');\nconst status = document.getElementById('status');\nconst list = document.getElementById('course-list');\n\nfunction createCard(course) {\n  const card = document.createElement('article');\n  card.className = 'course-card';\n\n  const title = document.createElement('h2');\n  title.textContent = course.title;\n\n  const description = document.createElement('p');\n  description.textContent = course.description;\n\n  const level = document.createElement('span');\n  level.textContent = `Level: ${course.level}`;\n\n  card.append(title, description, level);\n  return card;\n}\n\nasync function loadCourses() {\n  button.disabled = true;\n  status.textContent = 'جاري تحميل الكورسات...';\n  list.replaceChildren();\n\n  try {\n    const response = await fetch('courses.json');\n\n    if (!response.ok) {\n      throw new Error(`HTTP ${response.status}`);\n    }\n\n    const data = await response.json();\n\n    if (!data || !Array.isArray(data.courses)) {\n      throw new Error('Invalid course data');\n    }\n\n    const fragment = document.createDocumentFragment();\n\n    data.courses.forEach(course => {\n      if (\n        !course ||\n        typeof course.title !== 'string' ||\n        typeof course.description !== 'string' ||\n        typeof course.level !== 'string'\n      ) {\n        throw new Error('Invalid course item');\n      }\n\n      fragment.appendChild(createCard(course));\n    });\n\n    list.appendChild(fragment);\n    status.textContent = `تم تحميل ${data.courses.length} كورسات.`;\n  } catch (error) {\n    console.error(error);\n    status.textContent = 'حصلت مشكلة في تحميل الكورسات.';\n  } finally {\n    button.disabled = false;\n  }\n}\n\nbutton.addEventListener('click', loadCourses);"
+        },
+        {
+          "type": "heading",
+          "text": "جرب المشروع"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "اعمل فولدر ajax-lab.",
+            "أنشئ الملفات الأربعة بالأسماء المحددة.",
+            "انسخ الكود الخاص بكل ملف.",
+            "افتح index.html باستخدام Live Server.",
+            "اضغط Load Courses.",
+            "لاحظ ظهور Loading Message وبعدها Course Cards.",
+            "افتح Network Tab في DevTools ولاحظ طلب courses.json.",
+            "غيّر اسم courses.json مؤقتًا وجرب تتعامل مع Error.",
+            "ارجع اسم الملف الصحيح واختبر التحميل مرة تانية."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "إيه اللي استخدمناه؟"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Feature",
+            "Purpose"
+          ],
+          "rows": [
+            [
+              "fetch",
+              "تحميل ملف JSON عبر HTTP."
+            ],
+            [
+              "async/await",
+              "التعامل مع عملية التحميل غير المتزامنة."
+            ],
+            [
+              "response.ok",
+              "التحقق من HTTP Status."
+            ],
+            [
+              "response.json",
+              "قراءة البيانات."
+            ],
+            [
+              "Array.isArray",
+              "التحقق من شكل البيانات."
+            ],
+            [
+              "forEach",
+              "المرور على الكورسات."
+            ],
+            [
+              "createElement",
+              "إنشاء Course Cards."
+            ],
+            [
+              "textContent",
+              "عرض النصوص بدون تفسيرها كـHTML."
+            ],
+            [
+              "DocumentFragment",
+              "تجميع الكروت قبل إضافتها."
+            ],
+            [
+              "try/catch/finally",
+              "إدارة النجاح والفشل وإعادة تفعيل الزرار."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Level Up — تحديات إضافية"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "أضف Course رابعة داخل JSON.",
+            "أضف Search Input وفلتر الكورسات باستخدام filter.",
+            "أضف اختيار Level باستخدام select.",
+            "اعرض رسالة مناسبة لو البيانات فاضية.",
+            "أضف زرار Retry يظهر عند فشل التحميل.",
+            "أضف حالة Empty State عندما لا توجد نتائج.",
+            "جرّب استخدام XMLHttpRequest بدل fetch لتنفيذ نفس المشروع."
+          ]
+        },
+        {
+          "type": "note",
+          "title": "هل المشروع محتاج Backend؟",
+          "text": "لأ. التجربة بتستخدم Static JSON File وLocal Server. مفيش حسابات مستخدمين أو قاعدة بيانات أو API خاصة. بس لازم تشغّل الموقع من Server عشان طلب fetch يقدر يوصل للملف بالطريقة المعتادة."
+        },
+        {
+          "type": "heading",
+          "text": "مبروك!"
+        },
+        {
+          "type": "paragraph",
+          "text": "دلوقتي بقيت تعرف تستخدم Array Methods وتتعامل مع JSON وPromises وasync/await، وتفهم AJAX وXMLHttpRequest وFetch API. والأهم إنك بنيت صفحة بتطلب بيانات وتعرضها ديناميكيًا."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "المشروع بيقرأ الكورسات منين؟",
+          "options": [
+            "Static JSON File",
+            "CSS File",
+            "صورة",
+            "ملف Word"
+          ],
+          "correctIndex": 0,
+          "explanation": "الكورسات موجودة في courses.json."
+        },
+        {
+          "question": "أنهي Function بتستخدم لجلب الملف؟",
+          "options": [
+            "document.createElement",
+            "fetch",
+            "Math.random",
+            "Array.filter"
+          ],
+          "correctIndex": 1,
+          "explanation": "fetch بتبدأ HTTP Request."
+        },
+        {
+          "question": "ليه بنستخدم textContent لعرض أسماء الكورسات؟",
+          "options": [
+            "عشان نعمل Refresh",
+            "عشان نغير URL",
+            "عشان نعرض البيانات كنص بدون تفسيرها كـHTML",
+            "عشان ننشئ Server"
+          ],
+          "correctIndex": 2,
+          "explanation": "textContent بتتعامل مع المدخلات كنص."
+        },
+        {
+          "question": "لو courses.json مش موجود، الكود هيعمل إيه؟",
+          "options": [
+            "هيحفظ قاعدة بيانات",
+            "هيحوّل الملف إلى HTML",
+            "هيقفل المتصفح",
+            "هيعرض رسالة خطأ عن تحميل البيانات"
+          ],
+          "correctIndex": 3,
+          "explanation": "response.ok وcatch بيساعدوا في عرض رسالة خطأ."
+        }
+      ]
+    }
+  }
+}

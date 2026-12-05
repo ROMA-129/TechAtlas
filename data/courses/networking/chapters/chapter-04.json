@@ -1,0 +1,2065 @@
+
+{
+  "id": "chapter-04",
+  "title": "The Network Layer: Data Plane",
+  "reference": "Computer Networking: A Top-Down Approach — Kurose and Ross, 8th Edition, Chapter 4",
+  "lessons": {
+    "network-layer-overview": {
+      "title": "4.1 — Overview of Network Layer",
+      "introduction": "خلصنا Application Layer وTransport Layer. دلوقتي هندخل Network Layer، ونفهم إزاي الـRouters بتوصل الـPackets ناحية وجهتها.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "يعني إيه Network Layer؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "الـNetwork Layer مسؤولة عن نقل الـDatagrams من Host المصدر إلى Host الوجهة عبر شبكات وروابط مختلفة. الطبقة دي موجودة في الـEnd Systems، وأجهزة الـRouters بتستخدم وظائفها عشان تمرر البيانات نحو الوجهة المناسبة."
+        },
+        {
+          "type": "heading",
+          "text": "4.1.1 — Forwarding and Routing"
+        },
+        {
+          "type": "paragraph",
+          "text": "تخيلي إنك بتسافري من القاهرة للإسكندرية، وفي الطريق فيه تقاطعات. اختيار الطريق العام من البداية للنهاية شبه Routing، أما قرار تاخدي أنهي مخرج عند تقاطع معين فشبه Forwarding."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Forwarding",
+            "Routing"
+          ],
+          "rows": [
+            [
+              "نقل Packet من Input Interface إلى Output Interface مناسبة داخل Router.",
+              "تحديد المسارات اللي الـPackets هتسلكها عبر الشبكة."
+            ],
+            [
+              "عملية محلية داخل Router.",
+              "عملية على مستوى الشبكة."
+            ],
+            [
+              "من وظائف Data Plane.",
+              "من وظائف Control Plane."
+            ],
+            [
+              "بتستخدم Forwarding Table.",
+              "بتساعد في إنشاء وتحديث معلومات التوجيه."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Data Plane vs Control Plane"
+        },
+        {
+          "type": "paragraph",
+          "text": "Data Plane بتتعامل مع الـPackets نفسها أثناء مرورها داخل أجهزة الشبكة. أما Control Plane فمسؤولة عن القرارات والمنطق اللي يحدد إزاي البيانات هتتوجه، وبتساعد في بناء الـForwarding Tables."
+        },
+        {
+          "type": "example",
+          "title": "مثال على Forwarding Table",
+          "text": "لو Router عنده جدول بيقول إن الوجهات داخل 192.168.1.0/24 تخرج من Interface 2، ووصلت Packet عنوان وجهتها 192.168.1.50، فالـRouter يقدر يستخدم الجدول ويختار Interface 2، بشرط عدم وجود Route أكثر تحديدًا."
+        },
+        {
+          "type": "heading",
+          "text": "Traditional Control Plane"
+        },
+        {
+          "type": "paragraph",
+          "text": "في الأسلوب التقليدي، كل Router بيشارك في عمليات التحكم والتوجيه. الـRouting Protocols بتساعد الـRouters تتبادل المعلومات، ونتيجة الحسابات بتُستخدم لتحديد محتوى جداول الـForwarding."
+        },
+        {
+          "type": "heading",
+          "text": "SDN Control Plane"
+        },
+        {
+          "type": "paragraph",
+          "text": "في Software-Defined Networking أو SDN، ممكن جزء مهم من منطق التحكم يتنفذ في Controller منفصل منطقيًا عن أجهزة الـForwarding. الـController بيساعد في تحديد الـRules اللي الأجهزة تستخدمها لتمرير البيانات."
+        },
+        {
+          "type": "note",
+          "title": "مهم",
+          "text": "الـControl Plane هي اللي تحدد قواعد التوجيه، لكن الـData Plane هي اللي تطبق القواعد على الـPackets. مش معناه إن كل Packet لازم تروح للـController عشان يقرر مصيرها."
+        },
+        {
+          "type": "heading",
+          "text": "4.1.2 — Network Service Model"
+        },
+        {
+          "type": "paragraph",
+          "text": "ممكن نتخيل شبكة بتضمن وصول كل Packet، أو وصولها في وقت معين، أو بترتيب معين. لكن السؤال: هل الإنترنت بيقدم الضمانات دي على مستوى IP؟"
+        },
+        {
+          "type": "heading",
+          "text": "Best-Effort Service"
+        },
+        {
+          "type": "paragraph",
+          "text": "الـInternet Network Layer بتقدم Best-Effort Service. يعني بتحاول توصل الـDatagrams للوجهة، لكنها مش بتضمن وصولها، ولا ترتيبها، ولا أقصى Delay ثابت، ولا Minimum Bandwidth."
+        },
+        {
+          "type": "note",
+          "title": "خلي بالك",
+          "text": "عدم وجود Reliability Guarantee في IP مش معناه إن تطبيق نقل الملفات بالضرورة هيفقد بيانات. طبقات أعلى زي TCP ممكن تضيف آليات Reliability."
+        },
+        {
+          "type": "heading",
+          "text": "ملخص الدرس"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Network Layer بتنقل Datagrams بين الأجهزة عبر الشبكات.",
+            "Forwarding عملية محلية داخل Router.",
+            "Routing بيحدد المسارات خلال الشبكة.",
+            "Data Plane تنفذ قرارات تمرير الحزم.",
+            "Control Plane بتحدد وتوزع معلومات التوجيه.",
+            "Internet IP Service هي Best-Effort."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which function moves a packet from an input port to an output port?",
+          "options": [
+            "Routing",
+            "Forwarding",
+            "DNS",
+            "Encryption"
+          ],
+          "correctIndex": 1,
+          "explanation": "Forwarding عملية نقل الـPacket داخل الـRouter."
+        },
+        {
+          "question": "Routing belongs primarily to the:",
+          "options": [
+            "Control plane",
+            "Physical cable",
+            "Application process",
+            "Output buffer only"
+          ],
+          "correctIndex": 0,
+          "explanation": "Routing من وظائف Control Plane."
+        },
+        {
+          "question": "The Internet network layer provides:",
+          "options": [
+            "Guaranteed delivery",
+            "Guaranteed minimum bandwidth",
+            "Best-effort service",
+            "Guaranteed zero delay"
+          ],
+          "correctIndex": 2,
+          "explanation": "IP مش بتضمن الوصول أو الترتيب أو مدة ثابتة."
+        },
+        {
+          "question": "In an SDN architecture, forwarding rules may be determined by:",
+          "options": [
+            "A remote controller",
+            "The monitor",
+            "The DNS hostname alone",
+            "An HTML page"
+          ],
+          "correctIndex": 0,
+          "explanation": "SDN Controller ممكن تدير وتوزع الـForwarding Rules."
+        }
+      ]
+    },
+    "router-architecture": {
+      "title": "4.2 — Router Architecture and Forwarding",
+      "introduction": "هنفتح الـRouter من جوه بشكل نظري، ونفهم رحلة الـPacket من أول ما تدخل Interface لحد ما تخرج من Interface تانية.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "What's Inside a Router?"
+        },
+        {
+          "type": "paragraph",
+          "text": "الـRouter مش مجرد جهاز عنده مجموعة Ports. جواه مكونات مسؤولة عن استقبال البيانات، وفحص الـHeaders، وتحديد مكان خروج الـPacket، ونقلها بين الـInterfaces."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Component",
+            "Function"
+          ],
+          "rows": [
+            [
+              "Input Ports",
+              "استقبال الـPackets، ومعالجة Physical وLink Layers، وعمل Lookup."
+            ],
+            [
+              "Switching Fabric",
+              "نقل الـPackets داخليًا من Input Ports إلى Output Ports."
+            ],
+            [
+              "Output Ports",
+              "تخزين البيانات مؤقتًا وإرسالها على الوصلة الخارجة."
+            ],
+            [
+              "Routing Processor",
+              "تنفيذ وظائف Control Plane وإدارة معلومات التوجيه."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "4.2.1 — Input Port Processing"
+        },
+        {
+          "type": "paragraph",
+          "text": "لما Packet تدخل الـRouter، الـInput Port بتتعامل مع الإشارة والـLink-Layer Frame، وبعدها بتفحص معلومات الـIP Datagram وتعمل Lookup في Forwarding Table عشان تحدد الـOutput Interface المناسبة."
+        },
+        {
+          "type": "heading",
+          "text": "Destination-Based Forwarding"
+        },
+        {
+          "type": "paragraph",
+          "text": "في Destination-Based Forwarding، الـRouter بتعتمد على Destination IP Address عشان تختار الـNext Hop أو الـOutput Interface. لكن فيه مشكلة: عنوان IPv4 طوله 32 bits، فمش منطقي نخزن Entry منفصلة لكل عنوان ممكن."
+        },
+        {
+          "type": "heading",
+          "text": "Longest Prefix Matching"
+        },
+        {
+          "type": "paragraph",
+          "text": "بدل تخزين كل عنوان على حدة، Forwarding Table بتستخدم Address Prefixes. ممكن Destination IP تطابق أكتر من Prefix، وساعتها الـRouter تختار أطول Prefix مطابق، يعني الأكثر تحديدًا."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Prefix",
+            "Output Interface"
+          ],
+          "rows": [
+            [
+              "10.0.0.0/8",
+              "Interface 1"
+            ],
+            [
+              "10.1.0.0/16",
+              "Interface 2"
+            ],
+            [
+              "10.1.2.0/24",
+              "Interface 3"
+            ],
+            [
+              "0.0.0.0/0",
+              "Default Interface"
+            ]
+          ]
+        },
+        {
+          "type": "example",
+          "title": "Longest Prefix Match — مسألة محلولة",
+          "text": "وصلت Packet وجهتها 10.1.2.55. العنوان بيطابق 10.0.0.0/8، و10.1.0.0/16، و10.1.2.0/24. نختار /24 لأنها أطول Prefix، وبالتالي Output Interface = 3."
+        },
+        {
+          "type": "example",
+          "title": "مثال تاني",
+          "text": "لو Destination IP = 10.1.9.20، فهي تطابق /8 و/16 لكن مش /24 الموجودة في الجدول. نختار Interface 2."
+        },
+        {
+          "type": "note",
+          "title": "Default Route",
+          "text": "0.0.0.0/0 بتطابق أي IPv4 Address، لكنها أقل Route تحديدًا. تُستخدم لما مفيش Prefix أدق تنطبق على الوجهة."
+        },
+        {
+          "type": "heading",
+          "text": "4.2.2 — Switching Fabrics"
+        },
+        {
+          "type": "paragraph",
+          "text": "بعد ما نحدد الـOutput Port، لازم ننقل الـPacket داخليًا عبر Switching Fabric. الكتاب بيعرض ثلاث طرق رئيسية لتنفيذ النقل الداخلي."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Switching Technique",
+            "Description"
+          ],
+          "rows": [
+            [
+              "Switching via Memory",
+              "الـPacket بتتنقل من Input إلى Memory ثم إلى Output عبر عمليات الذاكرة."
+            ],
+            [
+              "Switching via Bus",
+              "الـInput Ports بتشارك Bus داخلية لنقل الـPackets."
+            ],
+            [
+              "Switching via Interconnection Network",
+              "بنية توصيل داخلية زي Crossbar تسمح بتزامن بعض عمليات النقل."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Shared Bus vs Crossbar"
+        },
+        {
+          "type": "paragraph",
+          "text": "Shared Bus بتسمح بعملية نقل واحدة عبر الـBus المشتركة في اللحظة نفسها، فممكن تبقى Bottleneck. أما Crossbar فتقدر تنقل Packets بالتوازي في بعض الحالات، بشرط عدم وجود تعارض على الموارد المستخدمة."
+        },
+        {
+          "type": "example",
+          "title": "Crossbar Example",
+          "text": "لو Packet من Input 1 رايحة Output 1، وPacket تانية من Input 2 رايحة Output 2، Crossbar مناسبة ممكن تسمح بمرور الاتنين في نفس الـTime Slot. لكن لو الاتنين عايزين نفس Output Port، يحصل Contention."
+        },
+        {
+          "type": "heading",
+          "text": "4.2.3 — Output Port Processing"
+        },
+        {
+          "type": "paragraph",
+          "text": "الـOutput Port بتستقبل الـPackets الخارجة من Switching Fabric، وبتخزنها لو لازم تستنى، وبعدها بتنفذ Link-Layer Processing وترسلها عبر الوصلة الفعلية."
+        },
+        {
+          "type": "heading",
+          "text": "End-to-End Router Processing"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "Packet تدخل Input Port.",
+            "تتم معالجة طبقات الاتصال المناسبة.",
+            "Input Port تعمل Forwarding Lookup.",
+            "يتم تحديد Output Port.",
+            "Packet تعبر Switching Fabric.",
+            "قد تنتظر في Output Queue.",
+            "Output Port ترسلها عبر الـLink التالية."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "ملخص الدرس"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Router بتتكوّن من Input Ports وSwitching Fabric وOutput Ports وRouting Processor.",
+            "Forwarding Table بتحدد الـInterface المناسبة.",
+            "Longest Prefix Match تختار الـRoute الأكثر تحديدًا.",
+            "Switching Fabric مسؤولة عن النقل الداخلي.",
+            "Shared Bus وCrossbar عندهم قدرات مختلفة على النقل المتوازي."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which router component transfers packets between input and output ports?",
+          "options": [
+            "Switching fabric",
+            "DNS server",
+            "Web cache",
+            "Application socket"
+          ],
+          "correctIndex": 0,
+          "explanation": "Switching Fabric بتنقل الـPackets داخليًا."
+        },
+        {
+          "question": "Destination 10.1.2.55 matches /8, /16 and /24 routes. Which one is selected?",
+          "options": [
+            "/8",
+            "/16",
+            "/24",
+            "None"
+          ],
+          "correctIndex": 2,
+          "explanation": "Longest Prefix Matching تختار /24."
+        },
+        {
+          "question": "What does 0.0.0.0/0 represent in an IPv4 forwarding table?",
+          "options": [
+            "Default route",
+            "A single host",
+            "A MAC address",
+            "A TCP port"
+          ],
+          "correctIndex": 0,
+          "explanation": "Default Route بتطابق الوجهات اللي مفيش ليها Route أكثر تحديدًا."
+        },
+        {
+          "question": "A shared switching bus generally allows:",
+          "options": [
+            "Unlimited simultaneous bus transfers",
+            "One transfer at a time on the shared bus",
+            "Only DNS traffic",
+            "No packet transfers"
+          ],
+          "correctIndex": 1,
+          "explanation": "الـShared Bus نفسها مورد مشترك."
+        }
+      ]
+    },
+    "router-queues": {
+      "title": "4.2 — Queuing and Packet Scheduling",
+      "introduction": "بعد ما فهمنا الـRouter، هنشوف إيه اللي بيحصل لما Packets كتير تحاول تمر في نفس الوقت، وإزاي الـRouter بتختار مين يخرج الأول.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "4.2.4 — Where Does Queuing Occur?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Queuing ممكن تحصل عند Input Port أو Output Port. وجود Buffer معناه إن الـPackets تقدر تستنى مؤقتًا، لكن الـBuffer لها سعة محدودة."
+        },
+        {
+          "type": "heading",
+          "text": "Input Queuing"
+        },
+        {
+          "type": "paragraph",
+          "text": "لو Switching Fabric مش قادرة تنقل كل الـPackets اللي وصلت في الوقت نفسه، بعض الـPackets هتستنى عند الـInput Ports. ده ممكن يحصل بسبب محدودية سرعة الـFabric أو وجود تعارض على Output Port."
+        },
+        {
+          "type": "heading",
+          "text": "Head-of-the-Line Blocking — HOL"
+        },
+        {
+          "type": "paragraph",
+          "text": "في Input Queue من نوع FIFO، أول Packet ممكن تمنع Packets وراها من العبور، حتى لو Packets اللي وراها متجهة لمخارج متاحة. الظاهرة دي اسمها Head-of-the-Line Blocking."
+        },
+        {
+          "type": "example",
+          "title": "HOL Blocking Example",
+          "text": "Input 1 فيها Packet A متجهة إلى Output X، وبعدها Packet B متجهة إلى Output Y. لو Output X مشغولة وA واقفة أول الـQueue، فإن B ممكن تتعطل رغم إن Output Y متاحة، لأن A واقفة قدامها في FIFO Queue."
+        },
+        {
+          "type": "heading",
+          "text": "Output Queuing"
+        },
+        {
+          "type": "paragraph",
+          "text": "لو Packets كتير عبرت Switching Fabric وكلها عايزة نفس Output Port، لكن الوصلة الخارجة أبطأ من معدل وصولها، هتتراكم في Output Buffer."
+        },
+        {
+          "type": "heading",
+          "text": "Packet Dropping"
+        },
+        {
+          "type": "paragraph",
+          "text": "لو الـBuffer امتلأت، الـRouter ممكن تضطر تسقط Packets. في Drop-Tail Policy، الـPackets الجديدة اللي مش لاقية مساحة بتتسقط. وفي Active Queue Management ممكن يحصل Drop أو Marking قبل الامتلاء الكامل للمساعدة في التحكم بالازدحام."
+        },
+        {
+          "type": "heading",
+          "text": "Bufferbloat"
+        },
+        {
+          "type": "paragraph",
+          "text": "وجود Buffer ضخمة مش معناه أداء أفضل دائمًا. لو البيانات فضلت واقفة فترة طويلة في الـQueue، الـDelay ممكن يزيد بشكل مؤثر على الألعاب ومكالمات الفيديو، وده مرتبط بمشكلة Bufferbloat."
+        },
+        {
+          "type": "heading",
+          "text": "4.2.5 — Packet Scheduling"
+        },
+        {
+          "type": "paragraph",
+          "text": "لو عندنا Packets كتير في Output Queue، مين يخرج الأول؟ الـPacket Scheduling هي السياسة اللي الـRouter بتستخدمها لاختيار الـPacket التالية."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Scheduling Policy",
+            "Mechanism"
+          ],
+          "rows": [
+            [
+              "FIFO / FCFS",
+              "أول Packet وصلت هي أول واحدة تخرج."
+            ],
+            [
+              "Priority Queuing",
+              "Packets ذات الأولوية الأعلى تتخدم قبل الأقل، وفق السياسة."
+            ],
+            [
+              "Round Robin",
+              "التناوب بين Traffic Classes."
+            ],
+            [
+              "Weighted Fair Queuing — WFQ",
+              "توزيع خدمة الرابط بين Classes حسب أوزان مختلفة."
+            ]
+          ]
+        },
+        {
+          "type": "example",
+          "title": "FIFO Example",
+          "text": "لو Packets وصلت بالترتيب A ثم B ثم C، وكلها في نفس الـFIFO Queue، ترتيب الخدمة يكون A ثم B ثم C."
+        },
+        {
+          "type": "example",
+          "title": "Priority Queuing Example",
+          "text": "عندنا Queue للـHigh Priority وأخرى للـLow Priority. لو الـScheduler بيفضل High Priority وفيه Packets جاهزة منها، هيختارها قبل Low Priority. لو الحمل عالي باستمرار، Low Priority ممكن تتأخر جدًا."
+        },
+        {
+          "type": "heading",
+          "text": "Weighted Fair Queuing Formula"
+        },
+        {
+          "type": "note",
+          "title": "WFQ — Idealized Bandwidth Share",
+          "text": "Class Share = Link Capacity × (Class Weight / Sum of Active Class Weights). النتيجة تقريب مثالي لتوزيع الخدمة عندما الـClasses لديها بيانات تنتظر الإرسال."
+        },
+        {
+          "type": "example",
+          "title": "WFQ Problem",
+          "text": "Link Capacity = 10 Mbps، وفيه Class A وزنها 3 وClass B وزنها 2. مجموع الأوزان = 5. نصيب A = 10 × 3/5 = 6 Mbps. نصيب B = 10 × 2/5 = 4 Mbps في النموذج المثالي."
+        },
+        {
+          "type": "note",
+          "title": "الفرق بين Buffering وScheduling",
+          "text": "Buffering معناها تخزين مؤقت للـPackets. Scheduling معناها اختيار أي Packet تتخدم بعد كده. الاتنين مرتبطين، لكن مش نفس الوظيفة."
+        },
+        {
+          "type": "heading",
+          "text": "ملخص الدرس"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Input Queuing بتحصل قبل عبور الـFabric.",
+            "Output Queuing بتحصل قبل إرسال الـPackets على الـLink الخارجة.",
+            "HOL Blocking ممكن يعطل Packet رغم إن المخرج المطلوب ليها متاح.",
+            "Buffer Overflow ممكن يسبب Packet Loss.",
+            "Scheduling Policies بتحدد ترتيب الخدمة.",
+            "WFQ بتقسم الموارد وفق أوزان الـClasses."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "question": "HOL blocking can occur when:",
+          "options": [
+            "A packet at the head prevents later packets from moving",
+            "DNS fails",
+            "An IP address is encrypted",
+            "A browser closes"
+          ],
+          "correctIndex": 0,
+          "explanation": "Packet في أول Input Queue ممكن تعطل اللي وراها."
+        },
+        {
+          "question": "FIFO means:",
+          "options": [
+            "First In, First Out",
+            "Fast Internet Forwarding Operation",
+            "File Input Format Output",
+            "First IP Frame Only"
+          ],
+          "correctIndex": 0,
+          "explanation": "أول Packet تدخل هي أول Packet تُخدم."
+        },
+        {
+          "question": "In idealized WFQ, a 10 Mbps link has weights 3 and 2. The first class receives:",
+          "options": [
+            "3 Mbps",
+            "4 Mbps",
+            "6 Mbps",
+            "10 Mbps"
+          ],
+          "correctIndex": 2,
+          "explanation": "10 × 3/(3+2) = 6 Mbps."
+        },
+        {
+          "question": "Bufferbloat is associated with:",
+          "options": [
+            "Excessive queuing delay",
+            "A larger IP address space",
+            "DNS aliases",
+            "HTTP redirects"
+          ],
+          "correctIndex": 0,
+          "explanation": "Persistent Queues كبيرة ممكن تزود التأخير بشكل مؤثر."
+        }
+      ]
+    },
+    "ipv4-datagram": {
+      "title": "4.3.1 — IPv4 Datagram Format",
+      "introduction": "هنفهم شكل IPv4 Datagram، ومعنى أهم الحقول الموجودة في الـHeader، وبعدها نحسب Fragmentation عمليًا.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "يعني إيه IPv4 Datagram؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "الـIPv4 Datagram هي وحدة البيانات اللي Network Layer بتتعامل معاها في IPv4. بتتكوّن من Header فيها معلومات التوجيه والمعالجة، وبعدها Payload اللي غالبًا بتحتوي على بيانات من طبقة أعلى."
+        },
+        {
+          "type": "heading",
+          "text": "IPv4 Header Fields"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Field",
+            "Function"
+          ],
+          "rows": [
+            [
+              "Version",
+              "رقم إصدار IP، وقيمته 4 في IPv4."
+            ],
+            [
+              "Header Length — IHL",
+              "طول الـHeader بوحدات 32-bit Words."
+            ],
+            [
+              "Type of Service / DS Field",
+              "معلومات تخص تصنيف الخدمة وإشارات الازدحام."
+            ],
+            [
+              "Total Length",
+              "طول الـDatagram بالكامل بالـBytes."
+            ],
+            [
+              "Identification",
+              "معرّف يساعد في تجميع الـFragments المرتبطة بنفس الـDatagram."
+            ],
+            [
+              "Flags",
+              "بيانات تحكم مرتبطة بالـFragmentation."
+            ],
+            [
+              "Fragment Offset",
+              "مكان بيانات الـFragment داخل الـDatagram الأصلية."
+            ],
+            [
+              "TTL",
+              "عدد الـHops المتبقية قبل التخلص من الـDatagram."
+            ],
+            [
+              "Protocol",
+              "يحدد البروتوكول الأعلى مثل TCP أو UDP."
+            ],
+            [
+              "Header Checksum",
+              "يساعد في اكتشاف أخطاء IPv4 Header."
+            ],
+            [
+              "Source and Destination IP",
+              "عناوين المصدر والوجهة."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "IPv4 Header Length"
+        },
+        {
+          "type": "paragraph",
+          "text": "الـHeader الأساسية في IPv4 حجمها 20 Bytes لو مفيش Options. قيمة IHL في الحالة دي بتكون 5، لأن الوحدة الواحدة تساوي 4 Bytes."
+        },
+        {
+          "type": "example",
+          "title": "IHL Calculation",
+          "text": "لو IHL = 6، يبقى Header Length = 6 × 4 = 24 Bytes."
+        },
+        {
+          "type": "heading",
+          "text": "TTL — Time To Live"
+        },
+        {
+          "type": "paragraph",
+          "text": "الـTTL بتساعد تمنع إن Datagram تفضل تلف بين Routers للأبد. كل Router بتقلل الـTTL أثناء الـForwarding، ولو وصلت للصفر يتم إسقاط الـDatagram."
+        },
+        {
+          "type": "heading",
+          "text": "IPv4 Fragmentation"
+        },
+        {
+          "type": "paragraph",
+          "text": "الـLink ممكن تكون ليها Maximum Transmission Unit أو MTU أصغر من حجم IPv4 Datagram. لو Datagram أكبر من الـMTU ومسموح بتقسيمها، ممكن تتقسم إلى Fragments، وكل Fragment ليها IP Header."
+        },
+        {
+          "type": "heading",
+          "text": "Important Fragmentation Fields"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Field",
+            "Meaning"
+          ],
+          "rows": [
+            [
+              "Identification",
+              "بتساعد الوجهة تجمع Fragments التابعة لنفس الـDatagram."
+            ],
+            [
+              "DF",
+              "Don't Fragment؛ لو مفعّل، الـRouter ما ينفعش تقسّم الـDatagram."
+            ],
+            [
+              "MF",
+              "More Fragments؛ قيمته 1 لو فيه Fragments بعدها."
+            ],
+            [
+              "Fragment Offset",
+              "مكان بيانات الجزء، بوحدات 8 Bytes."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Fragmentation — Solved Problem"
+        },
+        {
+          "type": "example",
+          "title": "المعطيات",
+          "text": "IPv4 Datagram طولها الكلي 4000 Bytes، وIP Header = 20 Bytes، وMTU = 1500 Bytes. نفترض إن Fragmentation مسموحة وإن مفيش Options."
+        },
+        {
+          "type": "example",
+          "title": "Step 1 — Original Data",
+          "text": "Original Payload = 4000 - 20 = 3980 Bytes."
+        },
+        {
+          "type": "example",
+          "title": "Step 2 — Maximum Fragment Data",
+          "text": "أقصى Data لكل Fragment = 1500 - 20 = 1480 Bytes. و1480 قابلة للقسمة على 8، فتنفع للأجزاء غير الأخيرة."
+        },
+        {
+          "type": "example",
+          "title": "Step 3 — Divide the Payload",
+          "text": "3980 = 1480 + 1480 + 1020. إذن هنحتاج 3 Fragments."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Fragment",
+            "Data",
+            "Total Length",
+            "Offset",
+            "MF"
+          ],
+          "rows": [
+            [
+              "1",
+              "1480",
+              "1500",
+              "0",
+              "1"
+            ],
+            [
+              "2",
+              "1480",
+              "1500",
+              "185",
+              "1"
+            ],
+            [
+              "3",
+              "1020",
+              "1040",
+              "370",
+              "0"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Offset الجزء الثاني = 1480 / 8 = 185. Offset الجزء الثالث = (1480 + 1480) / 8 = 370. آخر Fragment قيمة MF فيها = 0 لأنها آخر جزء."
+        },
+        {
+          "type": "note",
+          "title": "فكرة مهمة",
+          "text": "في IPv4 إعادة تجميع الـFragments بتحصل عند Destination Host، مش كل Router في الطريق. وكمان IPv4 Header Checksum بتغطي الـHeader مش الـPayload بالكامل."
+        },
+        {
+          "type": "heading",
+          "text": "ملخص الدرس"
+        },
+        {
+          "type": "list",
+          "items": [
+            "IPv4 الأساسية فيها Header حجمها 20 Bytes.",
+            "IHL تقيس طول الـHeader بوحدات 4 Bytes.",
+            "TTL تقل عند المرور عبر Routers.",
+            "Fragmentation بتقسّم Datagram حسب MTU لو مسموحة.",
+            "Fragment Offset بوحدات 8 Bytes.",
+            "MF = 0 في آخر Fragment."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "question": "The usual minimum IPv4 header size is:",
+          "options": [
+            "8 bytes",
+            "20 bytes",
+            "40 bytes",
+            "64 bytes"
+          ],
+          "correctIndex": 1,
+          "explanation": "IPv4 Header بدون Options = 20 Bytes."
+        },
+        {
+          "question": "If IHL = 6, the IPv4 header size is:",
+          "options": [
+            "6 bytes",
+            "12 bytes",
+            "24 bytes",
+            "60 bytes"
+          ],
+          "correctIndex": 2,
+          "explanation": "6 × 4 = 24 Bytes."
+        },
+        {
+          "question": "IPv4 fragment offset is measured in units of:",
+          "options": [
+            "1 byte",
+            "4 bytes",
+            "8 bytes",
+            "16 bytes"
+          ],
+          "correctIndex": 2,
+          "explanation": "Fragment Offset بوحدات 8 Bytes."
+        },
+        {
+          "question": "In the solved fragmentation problem, the second fragment offset is:",
+          "options": [
+            "0",
+            "185",
+            "370",
+            "1480"
+          ],
+          "correctIndex": 1,
+          "explanation": "1480 / 8 = 185."
+        },
+        {
+          "question": "Which field prevents packets from circulating indefinitely?",
+          "options": [
+            "TTL",
+            "IHL",
+            "Source Port",
+            "HTTP Method"
+          ],
+          "correctIndex": 0,
+          "explanation": "TTL بتقل عند الـRouters، والـDatagram بتتسقط لما تنتهي."
+        }
+      ]
+    },
+    "ipv4-addressing": {
+      "title": "4.3.2 — IPv4 Addressing, CIDR and DHCP",
+      "introduction": "ده من أهم دروس الفصل عمليًا. هنفهم IP Addresses وSubnet Masks وCIDR، ونحل مسألة Subnetting، وبعدها نشرح DHCP.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "IPv4 Addresses"
+        },
+        {
+          "type": "paragraph",
+          "text": "IPv4 Address طولها 32 bits، وعادة بنكتبها في أربع مجموعات Decimal اسمها Octets، وكل Octet طولها 8 bits. مثال: 192.168.10.77."
+        },
+        {
+          "type": "heading",
+          "text": "IP Address Is Assigned to an Interface"
+        },
+        {
+          "type": "paragraph",
+          "text": "من المهم نفهم إن عنوان IP بيتخصص لـNetwork Interface. جهاز عنده أكتر من Interface ممكن يكون عنده أكتر من IP Address."
+        },
+        {
+          "type": "heading",
+          "text": "Subnet"
+        },
+        {
+          "type": "paragraph",
+          "text": "الـSubnet هي مجموعة Interfaces بتشترك في Network Prefix. الـSubnet Mask بتحدد أنهي Bits تخص الشبكة وأنهي Bits تخص جزء الـHost."
+        },
+        {
+          "type": "heading",
+          "text": "CIDR Notation"
+        },
+        {
+          "type": "paragraph",
+          "text": "CIDR اختصار Classless Inter-Domain Routing. لما نكتب 192.168.10.0/24، الرقم /24 معناه إن أول 24 bits هي Network Prefix، والباقي 8 bits لجزء الـHost."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "CIDR",
+            "Subnet Mask",
+            "Total Addresses"
+          ],
+          "rows": [
+            [
+              "/24",
+              "255.255.255.0",
+              "256"
+            ],
+            [
+              "/25",
+              "255.255.255.128",
+              "128"
+            ],
+            [
+              "/26",
+              "255.255.255.192",
+              "64"
+            ],
+            [
+              "/27",
+              "255.255.255.224",
+              "32"
+            ],
+            [
+              "/28",
+              "255.255.255.240",
+              "16"
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Subnetting Formulas"
+        },
+        {
+          "type": "note",
+          "title": "Important Formulas",
+          "text": "Host Bits = 32 - Prefix Length. Total Addresses = 2^(Host Bits). في IPv4 Subnets التقليدية مثل /24 و/26، عدد عناوين الـHosts القابلة للتخصيص عادة = Total Addresses - 2، باستثناء حالات خاصة مثل /31 و/32."
+        },
+        {
+          "type": "heading",
+          "text": "Solved Problem — 192.168.10.77/26"
+        },
+        {
+          "type": "example",
+          "title": "Step 1 — Find the Subnet Mask",
+          "text": "Prefix = /26، إذن الـSubnet Mask = 255.255.255.192."
+        },
+        {
+          "type": "example",
+          "title": "Step 2 — Block Size",
+          "text": "Block Size في الـOctet الأخير = 256 - 192 = 64. إذن الشبكات تبدأ عند 0 و64 و128 و192."
+        },
+        {
+          "type": "example",
+          "title": "Step 3 — Identify the Network",
+          "text": "آخر Octet في عنواننا = 77. الرقم 77 موجود في المدى 64 إلى 127، إذن Network Address = 192.168.10.64."
+        },
+        {
+          "type": "example",
+          "title": "Step 4 — Broadcast and Hosts",
+          "text": "Broadcast Address = 192.168.10.127. أول Host = 192.168.10.65. آخر Host = 192.168.10.126. عدد العناوين = 64، وعدد الـUsable Host Addresses التقليدية = 64 - 2 = 62."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Quantity",
+            "Result"
+          ],
+          "rows": [
+            [
+              "IP Address",
+              "192.168.10.77"
+            ],
+            [
+              "Prefix",
+              "/26"
+            ],
+            [
+              "Subnet Mask",
+              "255.255.255.192"
+            ],
+            [
+              "Network Address",
+              "192.168.10.64"
+            ],
+            [
+              "Broadcast Address",
+              "192.168.10.127"
+            ],
+            [
+              "First Host",
+              "192.168.10.65"
+            ],
+            [
+              "Last Host",
+              "192.168.10.126"
+            ],
+            [
+              "Usable Hosts",
+              "62"
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Address Aggregation"
+        },
+        {
+          "type": "paragraph",
+          "text": "CIDR بتسمح بتجميع مجموعة شبكات تحت Prefix أكبر، وده اسمه Route Aggregation. الهدف إن الـRouters تقدر تمثل مجموعة وجهات بعدد أقل من الـRouting Entries في حالات مناسبة."
+        },
+        {
+          "type": "heading",
+          "text": "Public vs Private IPv4"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Private Range",
+            "CIDR"
+          ],
+          "rows": [
+            [
+              "10.0.0.0 – 10.255.255.255",
+              "10.0.0.0/8"
+            ],
+            [
+              "172.16.0.0 – 172.31.255.255",
+              "172.16.0.0/12"
+            ],
+            [
+              "192.168.0.0 – 192.168.255.255",
+              "192.168.0.0/16"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Private IPv4 Addresses مخصصة للاستخدام داخل الشبكات الخاصة، ومش بتتوجه بشكل مباشر على الإنترنت العام. لكن الأجهزة تقدر تتواصل مع الإنترنت من خلال وسائل زي NAT."
+        },
+        {
+          "type": "heading",
+          "text": "Obtaining an IP Address"
+        },
+        {
+          "type": "paragraph",
+          "text": "ممكن Network Administrator يضبط IP يدويًا، أو الجهاز يحصل على إعداداته تلقائيًا من DHCP Server."
+        },
+        {
+          "type": "heading",
+          "text": "DHCP — Dynamic Host Configuration Protocol"
+        },
+        {
+          "type": "paragraph",
+          "text": "DHCP بروتوكول بيساعد الأجهزة تحصل على IPv4 Address وإعدادات زي Subnet Mask وDefault Gateway وDNS Server تلقائيًا."
+        },
+        {
+          "type": "heading",
+          "text": "DHCP DORA Process"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "Discover: الجهاز بيبحث عن DHCP Server.",
+            "Offer: السيرفر يعرض عنوانًا وإعدادات ممكن يستخدمها الجهاز.",
+            "Request: الجهاز يطلب العرض اللي اختاره.",
+            "ACK: السيرفر يؤكد تخصيص الإعدادات."
+          ]
+        },
+        {
+          "type": "note",
+          "title": "DHCP Ports",
+          "text": "DHCPv4 عادة بيستخدم UDP Port 67 عند الـServer وPort 68 عند الـClient. العنوان ممكن يتخصص لفترة اسمها Lease Time."
+        },
+        {
+          "type": "heading",
+          "text": "ملخص الدرس"
+        },
+        {
+          "type": "list",
+          "items": [
+            "IPv4 Address طولها 32 bits.",
+            "Subnet Mask بتحدد Network Portion.",
+            "CIDR بتستخدم Prefix Length زي /24.",
+            "Subnetting بتحدد Network وBroadcast وHost Range.",
+            "Route Aggregation بتساعد في تقليل جداول التوجيه.",
+            "DHCP بتخصص إعدادات الشبكة تلقائيًا."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "question": "How many bits are in an IPv4 address?",
+          "options": [
+            "16",
+            "32",
+            "64",
+            "128"
+          ],
+          "correctIndex": 1,
+          "explanation": "IPv4 Address = 32 bits."
+        },
+        {
+          "question": "A /26 subnet contains how many total IPv4 addresses?",
+          "options": [
+            "16",
+            "32",
+            "64",
+            "128"
+          ],
+          "correctIndex": 2,
+          "explanation": "32 - 26 = 6 Host Bits، إذن 2^6 = 64."
+        },
+        {
+          "question": "The network address of 192.168.10.77/26 is:",
+          "options": [
+            "192.168.10.0",
+            "192.168.10.64",
+            "192.168.10.77",
+            "192.168.10.128"
+          ],
+          "correctIndex": 1,
+          "explanation": "77 موجودة في بلوك 64 إلى 127."
+        },
+        {
+          "question": "Which DHCP sequence is correct?",
+          "options": [
+            "Offer, Discover, ACK, Request",
+            "Discover, Offer, Request, ACK",
+            "Request, ACK, Discover, Offer",
+            "ACK, Request, Offer, Discover"
+          ],
+          "correctIndex": 1,
+          "explanation": "DORA = Discover, Offer, Request, Acknowledgment."
+        },
+        {
+          "question": "Which range is private IPv4 space?",
+          "options": [
+            "192.168.0.0/16",
+            "8.8.8.0/24",
+            "1.1.1.0/24",
+            "198.51.100.0/24"
+          ],
+          "correctIndex": 0,
+          "explanation": "192.168.0.0/16 من نطاقات Private IPv4."
+        }
+      ]
+    },
+    "nat": {
+      "title": "4.3.3 — Network Address Translation",
+      "introduction": "هنفهم إزاي أجهزة كتير في البيت تقدر تستخدم عناوين Private ومع ذلك تتصل بالإنترنت من خلال Public IP واحدة.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "What Is NAT?"
+        },
+        {
+          "type": "paragraph",
+          "text": "NAT اختصار Network Address Translation. هي آلية بتغيّر معلومات العناوين داخل الـPackets أثناء عبورها جهاز ترجمة، غالبًا على حدود الشبكة الخاصة."
+        },
+        {
+          "type": "heading",
+          "text": "Why Do We Use NAT?"
+        },
+        {
+          "type": "paragraph",
+          "text": "IPv4 Address Space محدودة. NAT بتسمح لأجهزة داخل شبكة خاصة تستخدم Private Addresses، بينما يقدر عدد منها يشارك عنوانًا عامًا واحدًا عند الاتصال بخدمات خارج الشبكة، باستخدام ترجمة العناوين وأحيانًا الـPorts."
+        },
+        {
+          "type": "heading",
+          "text": "NAT Translation Table"
+        },
+        {
+          "type": "paragraph",
+          "text": "جهاز NAT بيحتفظ بمعلومات ترجمة تربط الاتصالات الداخلية بالتمثيل المستخدم خارج الشبكة. لما Response ترجع، الجهاز يقدر يستخدم المعلومات المناسبة لتوجيهها للجهاز الداخلي الصحيح."
+        },
+        {
+          "type": "example",
+          "title": "NAT Example — Outgoing Packet",
+          "text": "جهاز داخلي عنوانه 10.0.0.2، وبيستخدم Source Port = 53100 للاتصال بسيرفر. جهاز NAT ممكن يغيّر Source Address إلى 203.0.113.5 وSource Port إلى 40001، ويحفظ ترجمة الاتصال. العناوين العامة هنا للتوثيق والأمثلة."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "LAN Side",
+            "WAN Side"
+          ],
+          "rows": [
+            [
+              "10.0.0.2:53100",
+              "203.0.113.5:40001"
+            ],
+            [
+              "10.0.0.3:53101",
+              "203.0.113.5:40002"
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Returning Packets"
+        },
+        {
+          "type": "paragraph",
+          "text": "لما السيرفر الخارجي يبعث Response للعنوان العام والـPort المترجمين، NAT Table بتساعد الجهاز يرجّع الـDestination Address والـPort للقيم الداخلية المناسبة."
+        },
+        {
+          "type": "heading",
+          "text": "Advantages"
+        },
+        {
+          "type": "list",
+          "items": [
+            "تقليل الحاجة لعدد كبير من Public IPv4 Addresses.",
+            "السماح باستخدام Private Addressing داخل الشبكة.",
+            "إتاحة تغيير عناوين الأجهزة الداخلية بدرجة من الاستقلال عن العنوان العام."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Limitations and Tradeoffs"
+        },
+        {
+          "type": "list",
+          "items": [
+            "تعقيد استقبال بعض الاتصالات الواردة من الإنترنت.",
+            "الحاجة لإدارة Translation State في السيناريوهات الشائعة.",
+            "التدخل في بعض افتراضات End-to-End Connectivity.",
+            "مش بديل عن Firewall أو سياسات الأمان."
+          ]
+        },
+        {
+          "type": "note",
+          "title": "NAT مش Firewall",
+          "text": "ممكن جهاز واحد ينفذ NAT وFirewall معًا، لكن الوظيفتين مختلفتين. NAT بتترجم العناوين والـPorts، أما Firewall فبتقرر المرور المسموح والمرفوض وفق قواعد."
+        },
+        {
+          "type": "heading",
+          "text": "ملخص الدرس"
+        },
+        {
+          "type": "paragraph",
+          "text": "NAT بتساعد أجهزة Private Networks تتواصل مع شبكات خارجية عبر ترجمة العناوين، وفي الشكل الشائع للاتصالات المنزلية ممكن تترجم الـPorts أيضًا عشان تميز الاتصالات المختلفة."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "NAT stands for:",
+          "options": [
+            "Network Address Translation",
+            "New Application Transport",
+            "Network Access Timing",
+            "Node Allocation Table"
+          ],
+          "correctIndex": 0,
+          "explanation": "NAT = Network Address Translation."
+        },
+        {
+          "question": "NAT may translate:",
+          "options": [
+            "IP addresses and port numbers",
+            "Only screen colors",
+            "Only HTML tags",
+            "Only file extensions"
+          ],
+          "correctIndex": 0,
+          "explanation": "في الاستخدام الشائع NAT بترجم عناوين وPorts."
+        },
+        {
+          "question": "Which statement is correct?",
+          "options": [
+            "NAT and firewall are exactly the same",
+            "NAT provides guaranteed encryption",
+            "NAT helps share public IPv4 addressing",
+            "NAT replaces all routing"
+          ],
+          "correctIndex": 2,
+          "explanation": "NAT بتساعد في استخدام Public IPv4 Address مع أجهزة داخلية متعددة."
+        }
+      ]
+    },
+    "ipv6": {
+      "title": "4.3.4 — IPv6",
+      "introduction": "بعد ما فهمنا IPv4 ومحدودية العناوين، هنشوف IPv6 وليه ظهرت، وإيه المختلف في شكل الـHeader والتعامل مع الـPackets.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Why IPv6?"
+        },
+        {
+          "type": "paragraph",
+          "text": "IPv4 عندها Address Space طولها 32 bits، وده عدد محدود بالنسبة للنمو الكبير في الأجهزة والشبكات. IPv6 بتستخدم 128-bit Addresses عشان توفر مساحة عناوين أوسع جدًا، ومعاها تغييرات في تصميم الـHeader."
+        },
+        {
+          "type": "heading",
+          "text": "IPv4 vs IPv6"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "IPv4",
+            "IPv6"
+          ],
+          "rows": [
+            [
+              "32-bit Address",
+              "128-bit Address"
+            ],
+            [
+              "Header أساسية 20 Bytes ومتغيرة مع Options.",
+              "Fixed Base Header = 40 Bytes."
+            ],
+            [
+              "TTL",
+              "Hop Limit"
+            ],
+            [
+              "Header Checksum موجودة.",
+              "مفيش Header Checksum في الـBase Header."
+            ],
+            [
+              "Routers ممكن تعمل Fragmentation في حالات مناسبة.",
+              "Intermediate Routers مش بتعمل Fragmentation."
+            ],
+            [
+              "Broadcast موجود.",
+              "مفيش Broadcast بالشكل الموجود في IPv4؛ بتستخدم Multicast في استخدامات مناسبة."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "IPv6 Address Representation"
+        },
+        {
+          "type": "paragraph",
+          "text": "IPv6 Addresses عادة بنكتبها في ثماني مجموعات Hexadecimal، كل مجموعة 16 bits. ممكن نختصر مجموعات الأصفار باستخدام قواعد الكتابة المختصرة."
+        },
+        {
+          "type": "example",
+          "title": "IPv6 Address Example",
+          "text": "2001:0db8:0000:0000:0000:0000:0000:0001 ممكن تتكتب 2001:db8::1. البادئة 2001:db8::/32 مخصصة للأمثلة والتوثيق."
+        },
+        {
+          "type": "heading",
+          "text": "IPv6 Header Fields"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Field",
+            "Description"
+          ],
+          "rows": [
+            [
+              "Version",
+              "القيمة 6."
+            ],
+            [
+              "Traffic Class",
+              "معلومات لتصنيف حركة البيانات."
+            ],
+            [
+              "Flow Label",
+              "حقل لتحديد Flow وفق الاستخدام."
+            ],
+            [
+              "Payload Length",
+              "طول البيانات بعد الـBase Header."
+            ],
+            [
+              "Next Header",
+              "يحدد نوع الـHeader التالية أو البروتوكول الأعلى."
+            ],
+            [
+              "Hop Limit",
+              "تقل قيمته عبر الـRouters."
+            ],
+            [
+              "Source Address",
+              "عنوان IPv6 للمصدر."
+            ],
+            [
+              "Destination Address",
+              "عنوان IPv6 للوجهة."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Fragmentation in IPv6"
+        },
+        {
+          "type": "paragraph",
+          "text": "في IPv6 الـRouters الوسطية مش بتقسم الـPackets. لو Packet أكبر من الحجم المسموح للوصلة، الـRouter ممكن تسقطها وترسل ICMPv6 Packet Too Big للمصدر. المصدر يضبط حجم الإرسال، وممكن يستخدم Fragment Extension Header عند الحاجة."
+        },
+        {
+          "type": "heading",
+          "text": "Transition from IPv4 to IPv6"
+        },
+        {
+          "type": "paragraph",
+          "text": "مش ممكن كل أجهزة الإنترنت تتحول لإصدار جديد في يوم واحد. عشان كده فيه تقنيات تساعد شبكات IPv4 وIPv6 تتعايش أثناء الانتقال."
+        },
+        {
+          "type": "heading",
+          "text": "Tunneling"
+        },
+        {
+          "type": "paragraph",
+          "text": "في IPv6-over-IPv4 Tunneling، ممكن IPv6 Datagram تتغلف داخل IPv4 Datagram عشان تعبر جزءًا من الشبكة اللي بيدعم IPv4 فقط. عند نهاية الـTunnel يتم استخراج IPv6 Datagram."
+        },
+        {
+          "type": "example",
+          "title": "Tunneling Trace",
+          "text": "IPv6 Host يرسل IPv6 Datagram → Tunnel Entry تغلفها داخل IPv4 Datagram → تعبر شبكة IPv4 → Tunnel Exit تستخرج IPv6 Datagram → تكمل في شبكة IPv6."
+        },
+        {
+          "type": "heading",
+          "text": "ملخص الدرس"
+        },
+        {
+          "type": "list",
+          "items": [
+            "IPv6 Addresses طولها 128 bits.",
+            "IPv6 Base Header حجمها 40 Bytes.",
+            "Hop Limit تقابل فكرة TTL.",
+            "مفيش Header Checksum في IPv6 Base Header.",
+            "Routers الوسطية مش بتعمل IPv6 Fragmentation.",
+            "Tunneling إحدى طرق التعايش بين IPv4 وIPv6."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "question": "IPv6 addresses are:",
+          "options": [
+            "32 bits",
+            "64 bits",
+            "128 bits",
+            "256 bits"
+          ],
+          "correctIndex": 2,
+          "explanation": "IPv6 Address = 128 bits."
+        },
+        {
+          "question": "IPv6 base header length is:",
+          "options": [
+            "8 bytes",
+            "20 bytes",
+            "40 bytes",
+            "64 bytes"
+          ],
+          "correctIndex": 2,
+          "explanation": "IPv6 Base Header = 40 Bytes."
+        },
+        {
+          "question": "The IPv6 field similar to IPv4 TTL is:",
+          "options": [
+            "Hop Limit",
+            "Flow Label",
+            "Payload Length",
+            "Source Port"
+          ],
+          "correctIndex": 0,
+          "explanation": "Hop Limit تقل مع كل Router."
+        },
+        {
+          "question": "Intermediate IPv6 routers:",
+          "options": [
+            "Always fragment packets",
+            "Do not perform IPv6 fragmentation",
+            "Convert every packet to TCP",
+            "Remove all addresses"
+          ],
+          "correctIndex": 1,
+          "explanation": "في IPv6، Intermediate Routers مش بتعمل Fragmentation."
+        },
+        {
+          "question": "Tunneling can help:",
+          "options": [
+            "Carry IPv6 packets across IPv4 infrastructure",
+            "Replace all DNS records",
+            "Remove transport protocols",
+            "Eliminate routing tables"
+          ],
+          "correctIndex": 0,
+          "explanation": "IPv6 Datagram ممكن تتغلف داخل IPv4 Datagram لعبور جزء من الشبكة."
+        }
+      ]
+    },
+    "generalized-forwarding": {
+      "title": "4.4 — Generalized Forwarding and SDN",
+      "introduction": "هنا هنرجع لفكرة Data Plane، لكن بشكل أوسع: بدل ما نقرر حسب Destination IP بس، ممكن نستخدم عدة Header Fields لتنفيذ Rules مختلفة.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Destination-Based vs Generalized Forwarding"
+        },
+        {
+          "type": "paragraph",
+          "text": "في Destination-Based Forwarding القرار بيعتمد أساسًا على عنوان الوجهة. أما Generalized Forwarding فتسمح باستخدام حقول متعددة من الـHeaders لتنفيذ Actions مختلفة."
+        },
+        {
+          "type": "heading",
+          "text": "Match + Action"
+        },
+        {
+          "type": "paragraph",
+          "text": "الفكرة الأساسية: الجهاز يقارن معلومات الـPacket مع Rule، ولو حصل Match ينفذ Action. دي نقطة مهمة جدًا لفهم Software-Defined Networking."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Match",
+            "Action"
+          ],
+          "rows": [
+            [
+              "Destination IP",
+              "Forward to output port."
+            ],
+            [
+              "Source IP",
+              "Drop packet وفق Policy."
+            ],
+            [
+              "TCP Destination Port",
+              "Forward or apply a specific rule."
+            ],
+            [
+              "Ingress Port",
+              "Apply an action according to arrival interface."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Flow Tables"
+        },
+        {
+          "type": "paragraph",
+          "text": "في OpenFlow-style Forwarding، الجهاز بيحتفظ بـFlow Table فيها Match Fields وCounters وActions. الـRules ممكن تحتوي على Priority للتعامل مع وجود أكتر من Match."
+        },
+        {
+          "type": "heading",
+          "text": "4.4.1 — Match"
+        },
+        {
+          "type": "paragraph",
+          "text": "Matching ممكن يعتمد على مجموعة حقول، زي Ingress Port وSource/Destination MAC وSource/Destination IP وبعض حقول TCP أو UDP، حسب إمكانيات البروتوكول والجهاز."
+        },
+        {
+          "type": "heading",
+          "text": "4.4.2 — Action"
+        },
+        {
+          "type": "paragraph",
+          "text": "الإجراءات الممكنة بتشمل Forwarding إلى Port معينة، أو إسقاط الـPacket، أو تعديل بعض حقولها، أو إرسالها لمكوّن تحكم في حالات مناسبة."
+        },
+        {
+          "type": "heading",
+          "text": "4.4.3 — OpenFlow Examples"
+        },
+        {
+          "type": "example",
+          "title": "Forwarding Rule",
+          "text": "Match: Destination IP داخل 10.0.1.0/24. Action: Forward to Port 2. أي Packet تطابق الـRule ممكن تتوجه للـOutput Port المحددة."
+        },
+        {
+          "type": "example",
+          "title": "Firewall Rule",
+          "text": "Match: Source IP = 192.0.2.50. Action: Drop. دي قاعدة توضيحية تبيّن إزاي Data Plane تقدر تطبق Policy على Packets مطابقة."
+        },
+        {
+          "type": "example",
+          "title": "Load Distribution Example",
+          "text": "مجموعة Rules ممكن توجّه أنواعًا معينة من الـTraffic إلى Servers أو مسارات مختلفة. ده مثال على إن الـActions مش لازم تكون مجرد اختيار Next Hop تقليدي."
+        },
+        {
+          "type": "heading",
+          "text": "SDN Controller"
+        },
+        {
+          "type": "paragraph",
+          "text": "SDN Controller بتساعد في إدارة قواعد الـForwarding على مستوى أوسع. الأجهزة بتنفذ القواعد محليًا في الـData Plane، بينما منطق التحكم ممكن يكون موجودًا في نظام منفصل."
+        },
+        {
+          "type": "heading",
+          "text": "ملخص الدرس"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Generalized Forwarding أوسع من Destination-Based Forwarding.",
+            "Match + Action هو المفهوم الأساسي.",
+            "Flow Tables تحتوي على Rules وCounters وActions.",
+            "OpenFlow مثال على قواعد Data Plane قابلة للتحكم.",
+            "SDN بيفصل منطق التحكم عن تنفيذ الـForwarding بصورة منطقية."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Generalized forwarding can match on:",
+          "options": [
+            "Multiple packet header fields",
+            "Only file names",
+            "Only screen resolution",
+            "Only DNS cache age"
+          ],
+          "correctIndex": 0,
+          "explanation": "ممكن استخدام حقول مختلفة من الـHeaders."
+        },
+        {
+          "question": "Match + Action means:",
+          "options": [
+            "Compare packet fields and execute a rule",
+            "Compress every packet",
+            "Replace every IP address with DNS",
+            "Delete the routing processor"
+          ],
+          "correctIndex": 0,
+          "explanation": "الجهاز ينفذ Action عند مطابقة Rule."
+        },
+        {
+          "question": "Which action can a flow rule perform?",
+          "options": [
+            "Forward or drop a packet",
+            "Change a person's password automatically",
+            "Increase cable length",
+            "Disable all network layers"
+          ],
+          "correctIndex": 0,
+          "explanation": "Flow Rules ممكن تعمل Forward أو Drop وغيرها."
+        },
+        {
+          "question": "SDN separates:",
+          "options": [
+            "Control logic from forwarding functions",
+            "The monitor from the keyboard",
+            "DNS from all applications",
+            "IPv4 from binary numbers"
+          ],
+          "correctIndex": 0,
+          "explanation": "SDN بتفصل منطق التحكم عن وظيفة تمرير البيانات منطقيًا."
+        }
+      ]
+    },
+    "middleboxes": {
+      "title": "4.5 — Middleboxes",
+      "introduction": "مش كل جهاز موجود في مسار البيانات دوره Forwarding بس. فيه أجهزة بتضيف وظائف زي Filtering وCaching وLoad Balancing.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "يعني إيه Middlebox؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "Middlebox هي جهاز أو نظام موجود على مسار الاتصال وبيؤدي وظائف إضافية غير وظائف IP Router التقليدية. الوظائف دي ممكن تكون حماية، أو تحسين أداء، أو ترجمة عناوين."
+        },
+        {
+          "type": "heading",
+          "text": "Middlebox Categories"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Category",
+            "Examples"
+          ],
+          "rows": [
+            [
+              "Address Translation",
+              "NAT."
+            ],
+            [
+              "Security",
+              "Firewalls and Intrusion Detection Systems."
+            ],
+            [
+              "Performance Enhancement",
+              "Content Caches, Compression and Load Balancing."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Firewall"
+        },
+        {
+          "type": "paragraph",
+          "text": "Firewall بتطبق Security Rules لتحديد حركة البيانات المسموح مرورها أو منعها. القواعد ممكن تعتمد على عناوين أو Ports أو معلومات أخرى، حسب نوع الـFirewall."
+        },
+        {
+          "type": "heading",
+          "text": "Intrusion Detection System — IDS"
+        },
+        {
+          "type": "paragraph",
+          "text": "IDS بتراقب معلومات عن النشاط الشبكي وتحاول تكتشف أنماطًا مرتبطة بهجمات أو سلوك غير طبيعي. طريقة التنفيذ ومصادر البيانات بتختلف حسب النظام."
+        },
+        {
+          "type": "heading",
+          "text": "Load Balancer"
+        },
+        {
+          "type": "paragraph",
+          "text": "Load Balancer بيساعد يوزع طلبات المستخدمين على مجموعة Servers بدل ما كل الطلبات تروح لسيرفر واحدة، وفق سياسة توزيع معينة."
+        },
+        {
+          "type": "heading",
+          "text": "Caching"
+        },
+        {
+          "type": "paragraph",
+          "text": "Caching Systems بتخزن نسخًا من المحتوى عشان تقلل الحاجة للرجوع للمصدر الأصلي كل مرة، بشرط الالتزام بقواعد صلاحية المحتوى وتحديثه."
+        },
+        {
+          "type": "heading",
+          "text": "NFV — Network Function Virtualization"
+        },
+        {
+          "type": "paragraph",
+          "text": "بدل الاعتماد دائمًا على أجهزة مخصصة لكل وظيفة شبكية، NFV بتسمح بتنفيذ وظائف شبكات متخصصة باستخدام Software على بنية Computing مناسبة."
+        },
+        {
+          "type": "heading",
+          "text": "Middleboxes and End-to-End Principle"
+        },
+        {
+          "type": "paragraph",
+          "text": "وجود أجهزة بتفحص أو تعدّل الـPackets أثناء مرورها بيطرح أسئلة عن تصميم الإنترنت وفصل المسؤوليات بين الشبكة والأجهزة الطرفية. الـMiddleboxes ممكن تقدم فوائد كبيرة، لكنها بتضيف تعقيدًا تشغيليًا ومعماريًا."
+        },
+        {
+          "type": "example",
+          "title": "Example — A Company Network",
+          "text": "شركة ممكن تستخدم Firewall عشان تتحكم في الاتصالات، وNAT لترجمة بعض العناوين، وLoad Balancer لتوزيع طلبات تطبيقها، وCache لتحسين الوصول لبعض الموارد. مش لازم كل الوظائف دي تكون في أجهزة منفصلة."
+        },
+        {
+          "type": "heading",
+          "text": "ملخص الدرس"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Middleboxes بتنفذ وظائف إضافية في مسار الاتصال.",
+            "NAT بتترجم العناوين.",
+            "Firewalls وIDS من الأنظمة الأمنية.",
+            "Load Balancers وCaches بتحسن بعض جوانب الأداء.",
+            "NFV بتوفر طريقة لتنفيذ وظائف شبكية باستخدام Software."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which is an example of a middlebox?",
+          "options": [
+            "Firewall",
+            "Text editor only",
+            "Keyboard",
+            "Monitor"
+          ],
+          "correctIndex": 0,
+          "explanation": "Firewall بتقدم وظيفة إضافية أثناء مرور البيانات."
+        },
+        {
+          "question": "A load balancer is used to:",
+          "options": [
+            "Distribute requests among servers",
+            "Replace all IP addresses",
+            "Create new physical cables",
+            "Remove DNS"
+          ],
+          "correctIndex": 0,
+          "explanation": "Load Balancer بتوزع الطلبات على مجموعة Servers."
+        },
+        {
+          "question": "NFV stands for:",
+          "options": [
+            "Network Function Virtualization",
+            "New File Verification",
+            "Network Frame Version",
+            "Node Forwarding Value"
+          ],
+          "correctIndex": 0,
+          "explanation": "NFV = Network Function Virtualization."
+        }
+      ]
+    },
+    "data-plane-review": {
+      "title": "4.6 — Summary and Chapter Review",
+      "introduction": "وصلنا لنهاية Chapter 4. هنراجع المفاهيم والقوانين، ونحل مسائل على Forwarding وCIDR وFragmentation وWFQ.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Chapter 4 — Big Picture"
+        },
+        {
+          "type": "paragraph",
+          "text": "الفصل ده ركز على الـData Plane: إزاي الـPackets بتتحرك داخل Routers، وإزاي بنستخدم IP Addresses وForwarding Tables، وإزاي الشبكات بتتعامل مع IPv4 وIPv6، بالإضافة إلى SDN وMiddleboxes."
+        },
+        {
+          "type": "heading",
+          "text": "Important Comparisons"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Comparison",
+            "Key Difference"
+          ],
+          "rows": [
+            [
+              "Forwarding vs Routing",
+              "Forwarding محلية داخل Router؛ Routing بتحدد المسارات."
+            ],
+            [
+              "Data Plane vs Control Plane",
+              "تنفيذ تمرير البيانات مقابل تحديد قواعد التوجيه."
+            ],
+            [
+              "Input vs Output Queuing",
+              "انتظار قبل أو بعد Switching Fabric."
+            ],
+            [
+              "FIFO vs WFQ",
+              "ترتيب الوصول مقابل توزيع الخدمة بالأوزان."
+            ],
+            [
+              "IPv4 vs IPv6",
+              "32-bit Address مقابل 128-bit Address."
+            ],
+            [
+              "NAT vs Firewall",
+              "ترجمة عناوين مقابل تطبيق Security Rules."
+            ],
+            [
+              "Destination-Based vs Generalized Forwarding",
+              "Destination IP مقابل Multiple Match Fields."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Important Formulas"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Topic",
+            "Formula"
+          ],
+          "rows": [
+            [
+              "IPv4 Host Bits",
+              "32 - Prefix Length"
+            ],
+            [
+              "Total IPv4 Subnet Addresses",
+              "2^(Host Bits)"
+            ],
+            [
+              "Usable Hosts — Conventional Subnets",
+              "2^(Host Bits) - 2"
+            ],
+            [
+              "IPv4 Header Length",
+              "IHL × 4 Bytes"
+            ],
+            [
+              "Fragment Offset",
+              "Bytes Before This Fragment / 8"
+            ],
+            [
+              "Idealized WFQ Share",
+              "R × Weight / Sum of Active Weights"
+            ],
+            [
+              "Block Size",
+              "256 - Relevant Subnet Mask Octet"
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Solved Problem 1 — Longest Prefix Matching"
+        },
+        {
+          "type": "example",
+          "title": "Routing Table",
+          "text": "Routes: 172.16.0.0/12 → Interface 1، و172.16.4.0/24 → Interface 2، و0.0.0.0/0 → Interface 3. لو Destination = 172.16.4.25، فهتختاري /24 → Interface 2 لأنها الأكثر تحديدًا."
+        },
+        {
+          "type": "heading",
+          "text": "Solved Problem 2 — CIDR"
+        },
+        {
+          "type": "example",
+          "title": "Subnet Problem",
+          "text": "IP = 192.168.1.140/27. الـMask = 255.255.255.224، والـBlock Size = 32. الرقم 140 يقع داخل 128–159. إذن Network = 192.168.1.128، وBroadcast = 192.168.1.159، وUsable Hosts = 30."
+        },
+        {
+          "type": "heading",
+          "text": "Solved Problem 3 — IPv4 Header"
+        },
+        {
+          "type": "example",
+          "title": "Header Length",
+          "text": "لو IHL = 7، يبقى IPv4 Header Length = 7 × 4 = 28 Bytes."
+        },
+        {
+          "type": "heading",
+          "text": "Solved Problem 4 — Fragmentation"
+        },
+        {
+          "type": "example",
+          "title": "Fragment Offset",
+          "text": "لو أول Fragment حملت 1480 Bytes من الـPayload، فالـFragment التالية يبدأ Offset بتاعها عند 1480/8 = 185."
+        },
+        {
+          "type": "heading",
+          "text": "Solved Problem 5 — WFQ"
+        },
+        {
+          "type": "example",
+          "title": "Bandwidth Sharing",
+          "text": "Link Capacity = 20 Mbps، ووزنا Class A وClass B هما 1 و3. في النموذج المثالي مع وجود بيانات في الاتنين: A = 20 × 1/4 = 5 Mbps، وB = 20 × 3/4 = 15 Mbps."
+        },
+        {
+          "type": "heading",
+          "text": "Common Exam Mistakes"
+        },
+        {
+          "type": "list",
+          "items": [
+            "اختيار أقصر Prefix بدل أطول Prefix.",
+            "الخلط بين Routing وForwarding.",
+            "نسيان إن IHL بتتقاس بوحدات 4 Bytes.",
+            "نسيان إن Fragment Offset بوحدات 8 Bytes.",
+            "الخلط بين Total Length وPayload Length.",
+            "اعتبار DHCP وDNS نفس الوظيفة.",
+            "نسيان Network Address وBroadcast Address في حساب الـUsable Hosts التقليدي.",
+            "اعتبار NAT وFirewall نفس الشيء.",
+            "الاعتقاد إن IPv6 Routers بتعمل Fragmentation زي IPv4.",
+            "الخلط بين Buffering وScheduling."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Chapter Practice Questions"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "Explain forwarding and routing and identify their planes.",
+            "Draw a router architecture and label its four main components.",
+            "Explain longest prefix matching using an example.",
+            "Compare switching via memory, bus and interconnection network.",
+            "Explain HOL blocking.",
+            "Compare FIFO, Priority, Round Robin and WFQ.",
+            "Explain IPv4 header fields.",
+            "Solve an IPv4 fragmentation problem.",
+            "Find Network and Broadcast addresses for a /26 subnet.",
+            "Explain DHCP DORA.",
+            "Trace NAT address and port translation.",
+            "Compare IPv4 and IPv6.",
+            "Explain match-plus-action in OpenFlow.",
+            "Give three examples of middleboxes."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Final Summary"
+        },
+        {
+          "type": "paragraph",
+          "text": "دلوقتي عندك صورة أوضح عن Data Plane داخل الشبكات: من قرار الـForwarding داخل Router، إلى شكل IP Datagram، إلى Subnetting وNAT وIPv6، وبعدها قواعد SDN وأجهزة Middleboxes. دي الأساسيات اللي هنحتاجها لما ندرس Control Plane وRouting Algorithms في Chapter 5."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which forwarding rule is chosen if multiple prefixes match?",
+          "options": [
+            "Shortest prefix",
+            "Longest matching prefix",
+            "Oldest route",
+            "Random route"
+          ],
+          "correctIndex": 1,
+          "explanation": "الـRouter بتختار Longest Matching Prefix."
+        },
+        {
+          "question": "The usual IPv4 header size without options is:",
+          "options": [
+            "8 bytes",
+            "20 bytes",
+            "40 bytes",
+            "128 bytes"
+          ],
+          "correctIndex": 1,
+          "explanation": "IPv4 Header الأساسية = 20 Bytes."
+        },
+        {
+          "question": "The network address for 192.168.1.140/27 is:",
+          "options": [
+            "192.168.1.0",
+            "192.168.1.128",
+            "192.168.1.140",
+            "192.168.1.160"
+          ],
+          "correctIndex": 1,
+          "explanation": "140 تقع داخل بلوك 128–159."
+        },
+        {
+          "question": "Which step is first in DHCP DORA?",
+          "options": [
+            "ACK",
+            "Offer",
+            "Discover",
+            "Request"
+          ],
+          "correctIndex": 2,
+          "explanation": "DORA بتبدأ Discover."
+        },
+        {
+          "question": "IPv6 base header size is:",
+          "options": [
+            "20 bytes",
+            "32 bytes",
+            "40 bytes",
+            "64 bytes"
+          ],
+          "correctIndex": 2,
+          "explanation": "IPv6 Base Header حجمها 40 Bytes."
+        },
+        {
+          "question": "Which component is part of the router data plane?",
+          "options": [
+            "Switching fabric",
+            "HTML parser",
+            "Email inbox",
+            "DNS domain registrar"
+          ],
+          "correctIndex": 0,
+          "explanation": "Switching Fabric بتنقل Packets داخل Router."
+        },
+        {
+          "question": "Match-plus-action is associated with:",
+          "options": [
+            "Generalized forwarding",
+            "Only physical cables",
+            "Only application passwords",
+            "Video codecs"
+          ],
+          "correctIndex": 0,
+          "explanation": "Generalized Forwarding بتستخدم قواعد Match وAction."
+        },
+        {
+          "question": "Which is a middlebox function?",
+          "options": [
+            "Load balancing",
+            "Changing screen resolution",
+            "Typing code",
+            "Drawing a keyboard"
+          ],
+          "correctIndex": 0,
+          "explanation": "Load Balancing من وظائف Middleboxes."
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>المناهج | TechAtlas</title>
+
+  <link rel="icon" href="../assets/icons/favicon.ico">
+
+  <link rel="stylesheet" href="../css/global/main.css">
+  <link rel="stylesheet" href="../css/pages/courses.css">
+  <link rel="stylesheet" href="../css/global/responsive.css">
+
+  <script src="../js/global/main.js" defer></script>
+  <script src="../js/pages/courses.js" defer></script>
+</head>
+
+<body data-root="../">
+
+  <a class="skip-link" href="#main">
+    تخطي إلى المحتوى
+  </a>
+
+  <header class="site-header">
+
+    <nav class="navbar wrap" aria-label="التنقل الرئيسي">
+
+      <a class="brand" href="../index.html">
+        <img
+          id="site-logo"
+          src="../assets/images/logo-light1.png"
+          alt="TechAtlas Logo"
+        >
+        <!-- <span>TechAtlas</span> -->
+      </a>
+
+      <div class="nav-links">
+        <a href="../index.html">الرئيسية</a>
+        <a class="active" href="courses.html">المناهج</a>
+        <a href="about.html">عن المشروع</a>
+      </div>
+
+      <button
+        id="theme-toggle"
+        class="theme-toggle"
+        type="button"
+        aria-label="تغيير الثيم"
+      >
+        ☾
+      </button>
+
+    </nav>
+
+  </header>
+
+  <main id="main">
+
+    <section class="wrap">
+
+      <div class="courses-header">
+
+        <span class="eyebrow">TECHCOURSES</span>
+
+        <h1>مكتبة المناهج</h1>
+
+        <p>
+          اختاري الكورس اللي محتاجاه،
+          وابدئي من أول درس متاح.
+        </p>
+
+        <label for="course-search">
+          ابحثي عن كورس
+        </label>
+
+        <input
+          id="course-search"
+          class="course-search"
+          type="search"
+          placeholder="مثلاً Networking أو Data Structures"
+          autocomplete="off"
+        >
+
+      </div>
+
+      <div
+        id="course-grid"
+        class="grid courses-results"
+        aria-live="polite"
+      >
+        <p>جاري تحميل الكورسات...</p>
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+
+      <strong>TechAtlas</strong>
+
+      <p>
+        Founded &amp; Developed by Mariam Said Hanafy
+      </p>
+
+      <small>
+        © 2026 TechAtlas. All Rights Reserved.
+      </small>
+
+    </div>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,1857 @@
+
+{
+  "id": "chapter-05",
+  "title": "The Network Layer: Control Plane",
+  "reference": "Computer Networking: A Top-Down Approach — Kurose and Ross, 8th Edition, Chapter 5",
+  "lessons": {
+    "control-plane": {
+      "title": "5.1 — Introduction to the Control Plane",
+      "introduction": "في Chapter 4 عرفنا الـRouter بتمرر الـPackets إزاي. دلوقتي هنفهم مين اللي بيحدد الطريق اللي الـPackets المفروض تمشي فيه، وإزاي الـRouters تعرف المعلومات دي.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "What Is the Control Plane?"
+        },
+        {
+          "type": "paragraph",
+          "text": "الـControl Plane هي الجزء المسؤول عن المنطق والقرارات المتعلقة بتحديد المسارات وإدارة معلومات التوجيه داخل الشبكة. القرارات دي بتساعد في تكوين Forwarding Tables، وبعدها الـData Plane تستخدم الجداول عشان تمرر الـPackets."
+        },
+        {
+          "type": "heading",
+          "text": "Data Plane vs Control Plane"
+        },
+        {
+          "type": "table",
+          "headers": ["Data Plane", "Control Plane"],
+          "rows": [
+            [
+              "بتنفذ Forwarding للـPackets.",
+              "بتحدد إزاي يتم حساب وتحديث المسارات."
+            ],
+            [
+              "بتستخدم Forwarding Tables وFlow Tables.",
+              "بتساهم في إنشاء الجداول وإدارتها."
+            ],
+            [
+              "بتتعامل مع الحزم أثناء مرورها.",
+              "بتتعامل مع منطق التحكم ومعلومات حالة الشبكة."
+            ]
+          ]
+        },
+        {
+          "type": "example",
+          "title": "مثال من الطريق",
+          "text": "تخيلي عربية بتوصل لعدة تقاطعات. تحديد الطريق الأفضل من البداية للنهاية يشبه Routing، أما اختيار المخرج المناسب عند كل تقاطع فيشبه Forwarding. الـControl Plane تساعد في تحديد الخطة، والـData Plane تنفذها."
+        },
+        {
+          "type": "heading",
+          "text": "Per-Router Control"
+        },
+        {
+          "type": "paragraph",
+          "text": "في الأسلوب التقليدي، كل Router عندها Routing Component بتتواصل مع Routers أخرى باستخدام Routing Protocol. كل Router تستخدم المعلومات اللي عندها لحساب المسارات وبناء Forwarding Table محلية."
+        },
+        {
+          "type": "heading",
+          "text": "Logically Centralized Control"
+        },
+        {
+          "type": "paragraph",
+          "text": "في الأسلوب التاني، Controller منفصل منطقيًا عن أجهزة الـForwarding بيحسب أو يحدد قواعد المرور وبيوزعها على الأجهزة. الأسلوب ده من الأفكار الأساسية في Software-Defined Networking أو SDN."
+        },
+        {
+          "type": "note",
+          "title": "Logically مش Physically",
+          "text": "Logically Centralized مش معناها لازم يكون عندنا Server واحدة فقط. ممكن الخدمة تتنفذ على عدة Servers، لكنها تظهر للأجهزة كخدمة تحكم موحدة."
+        },
+        {
+          "type": "heading",
+          "text": "How Does the Control Plane Work?"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "جمع معلومات عن الشبكة وروابطها.",
+            "تحديد المسارات أو قواعد المرور المناسبة.",
+            "تكوين Forwarding أو Flow Tables.",
+            "توزيع أو تثبيت المعلومات على أجهزة الشبكة.",
+            "إعادة الحساب أو التحديث عند تغير حالة الشبكة."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "ملخص الدرس"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Control Plane مسؤولة عن منطق تحديد المسارات.",
+            "Data Plane مسؤولة عن تمرير الـPackets.",
+            "Per-Router Control بتوزع حسابات التوجيه بين الـRouters.",
+            "Logically Centralized Control بتستخدم خدمة Controller.",
+            "Forwarding Tables بتربط قرارات التحكم بالتنفيذ."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which plane computes or manages routing decisions?",
+          "options": [
+            "Data plane",
+            "Control plane",
+            "Physical medium",
+            "Application socket"
+          ],
+          "correctIndex": 1,
+          "explanation": "Control Plane مسؤولة عن منطق حساب وتحديث التوجيه."
+        },
+        {
+          "question": "Which plane forwards packets using forwarding tables?",
+          "options": [
+            "Data plane",
+            "Presentation layer",
+            "Application layer",
+            "Management database only"
+          ],
+          "correctIndex": 0,
+          "explanation": "Data Plane بتنفذ قواعد المرور."
+        },
+        {
+          "question": "Logically centralized control means:",
+          "options": [
+            "Exactly one physical server must exist",
+            "Control appears as a unified service",
+            "Every packet must be sent to the controller",
+            "Routers cannot forward data"
+          ],
+          "correctIndex": 1,
+          "explanation": "الخدمة ممكن تكون موزعة على عدة Servers لكنها موحدة منطقيًا."
+        }
+      ]
+    },
+    "link-state-routing": {
+      "title": "5.2.1 — Link-State Routing and Dijkstra's Algorithm",
+      "introduction": "هنا هنبدأ أول Routing Algorithm بالتفصيل. هنفهم إزاي نمثل الشبكة كـGraph ونستخدم Dijkstra عشان نجيب أقل تكلفة طريق من Router لباقي الشبكة.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "5.2 — Routing Algorithms"
+        },
+        {
+          "type": "paragraph",
+          "text": "Routing Algorithm بتحاول تحدد مسارات مناسبة بين أجهزة الشبكة. في النموذج الرياضي اللي بندرسه، بنمثل الشبكة باستخدام Graph، وبندور على Least-Cost Paths. لكن في الإنترنت الحقيقي، سياسات التشغيل ممكن تكون أهم من مجرد أقل تكلفة."
+        },
+        {
+          "type": "heading",
+          "text": "Graph Representation"
+        },
+        {
+          "type": "paragraph",
+          "text": "بنكتب Graph بالشكل G = (N, E)، حيث N مجموعة الـNodes، وE مجموعة الـEdges أو Links. كل Edge ممكن يكون ليها Cost تعبر عن تكلفة المرور عبرها."
+        },
+        {
+          "type": "table",
+          "headers": ["Symbol", "Meaning"],
+          "rows": [
+            ["N", "مجموعة الـNodes."],
+            ["E", "مجموعة الـLinks."],
+            ["c(x,y)", "تكلفة الرابط من x إلى y."],
+            ["D(v)", "أفضل تكلفة معروفة للوصول إلى v من المصدر."],
+            ["p(v)", "الـPredecessor أو العقدة السابقة على المسار الحالي."],
+            ["N'", "العقد التي تم تثبيت أقل تكلفة للوصول إليها."]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Centralized vs Decentralized Algorithms"
+        },
+        {
+          "type": "paragraph",
+          "text": "في Link-State Algorithm كل Router بتحتاج تعرف شكل الشبكة وتكاليف روابطها داخل النطاق اللي بتحسبه. أما Distance-Vector، فكل Router بتبادل تقديرات المسارات مع جيرانها، من غير ما تحتاج خريطة الشبكة كاملة."
+        },
+        {
+          "type": "heading",
+          "text": "What Is Link-State Routing?"
+        },
+        {
+          "type": "paragraph",
+          "text": "في Link-State Routing، الأجهزة بتوزع معلومات عن الروابط وتكاليفها، وده بيسمح لكل Router تكوّن تصورًا عن الـTopology. بعد كده كل Router تقدر تشغّل Dijkstra لحساب Least-Cost Paths."
+        },
+        {
+          "type": "heading",
+          "text": "Dijkstra's Algorithm"
+        },
+        {
+          "type": "paragraph",
+          "text": "Dijkstra بتبدأ من Source Node وتبني أقل تكلفة طريق لباقي الـNodes بالتدريج، بافتراض إن تكاليف الروابط غير سالبة. في كل خطوة بنختار Node غير مثبتة عندها أقل تكلفة مؤقتة، ونحاول نحسن المسارات عبرها."
+        },
+        {
+          "type": "heading",
+          "text": "Dijkstra Steps"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "حددي الـSource Node.",
+            "خلي تكلفتها صفر، وتكاليف جيرانها تساوي تكاليف الروابط المباشرة.",
+            "باقي الـNodes تبدأ بتكلفة Infinity.",
+            "اختاري أقل تكلفة مؤقتة بين الـNodes غير المثبتة.",
+            "أضيفي الـNode إلى N'.",
+            "حدّثي تكاليف الوصول لجيرانها لو المرور خلالها أوفر.",
+            "كرري لحد ما تثبتي كل الـNodes القابلة للوصول."
+          ]
+        },
+        {
+          "type": "note",
+          "title": "Dijkstra Update Formula",
+          "text": "D(v) = min(D(v), D(w) + c(w,v)). يعني نقارن الطريق القديم إلى v بالطريق اللي بيمر عبر w."
+        },
+        {
+          "type": "heading",
+          "text": "Solved Example — Network Graph"
+        },
+        {
+          "type": "paragraph",
+          "text": "عندنا Graph غير موجهة، وكل التكاليف موجبة. الروابط: A-B=2، A-C=5، B-C=1، B-D=4، C-D=2، C-E=6، D-E=1. المطلوب إيجاد أقل تكلفة من A لكل Node."
+        },
+        {
+          "type": "table",
+          "headers": ["Link", "Cost"],
+          "rows": [
+            ["A-B", "2"],
+            ["A-C", "5"],
+            ["B-C", "1"],
+            ["B-D", "4"],
+            ["C-D", "2"],
+            ["C-E", "6"],
+            ["D-E", "1"]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Step 0 — Initialization"
+        },
+        {
+          "type": "example",
+          "title": "Start from A",
+          "text": "N' = {A}. D(B)=2 وD(C)=5 لأنهما جيران A. أما D(D)=∞ وD(E)=∞ لأن مفيش رابط مباشر من A ليهم."
+        },
+        {
+          "type": "heading",
+          "text": "Step 1 — Choose B"
+        },
+        {
+          "type": "example",
+          "title": "Update through B",
+          "text": "أقل تكلفة مؤقتة عند B وقيمتها 2. نضيف B إلى N'. للوصول إلى C عبر B: 2+1=3، وهي أقل من 5، فتتغير D(C) إلى 3. للوصول إلى D عبر B: 2+4=6."
+        },
+        {
+          "type": "heading",
+          "text": "Step 2 — Choose C"
+        },
+        {
+          "type": "example",
+          "title": "Update through C",
+          "text": "نختار C بتكلفة 3. الوصول إلى D عبر C = 3+2=5، وده أقل من 6، فتتغير D(D) إلى 5. الوصول إلى E عبر C = 3+6=9."
+        },
+        {
+          "type": "heading",
+          "text": "Step 3 — Choose D"
+        },
+        {
+          "type": "example",
+          "title": "Update through D",
+          "text": "نختار D بتكلفة 5. الوصول إلى E عبر D = 5+1=6، وده أقل من 9، فتتغير D(E) إلى 6."
+        },
+        {
+          "type": "heading",
+          "text": "Final Dijkstra Table"
+        },
+        {
+          "type": "table",
+          "headers": ["Step", "N'", "D(B)", "D(C)", "D(D)", "D(E)"],
+          "rows": [
+            ["0", "{A}", "2", "5", "∞", "∞"],
+            ["1", "{A,B}", "2", "3", "6", "∞"],
+            ["2", "{A,B,C}", "2", "3", "5", "9"],
+            ["3", "{A,B,C,D}", "2", "3", "5", "6"],
+            ["4", "{A,B,C,D,E}", "2", "3", "5", "6"]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Final Shortest Paths"
+        },
+        {
+          "type": "table",
+          "headers": ["Destination", "Path", "Total Cost"],
+          "rows": [
+            ["B", "A → B", "2"],
+            ["C", "A → B → C", "3"],
+            ["D", "A → B → C → D", "5"],
+            ["E", "A → B → C → D → E", "6"]
+          ]
+        },
+        {
+          "type": "note",
+          "title": "مهم في المسائل",
+          "text": "مش شرط أقل عدد Hops يكون أقل Cost. لازم تجمعي تكاليف الروابط، وتحتفظي بالـPredecessors عشان تطلعي المسار الكامل مش التكلفة بس."
+        },
+        {
+          "type": "heading",
+          "text": "Dijkstra Complexity"
+        },
+        {
+          "type": "paragraph",
+          "text": "التنفيذ البسيط اللي بيفحص كل الـNodes لاختيار أقل قيمة ممكن يكون Time Complexity بتاعه O(V²)، حيث V عدد الـNodes. باستخدام Priority Queue مناسبة، ممكن الوصول لتعقيد أفضل في الشبكات المتفرقة."
+        },
+        {
+          "type": "heading",
+          "text": "ملخص الدرس"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Link-State تعتمد على معرفة الـTopology وتكاليف الروابط.",
+            "Dijkstra تحسب Least-Cost Paths من Source واحدة.",
+            "في كل خطوة بنثبت أقل Node غير مثبتة.",
+            "التحديث الأساسي هو min(Old Cost, Cost via New Node).",
+            "الـPredecessors بتساعد في استخراج المسارات الفعلية."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Dijkstra's algorithm is commonly used by:",
+          "options": ["Link-State routing", "SMTP", "HTTP", "NAT"],
+          "correctIndex": 0,
+          "explanation": "Link-State Routing بتستخدم Dijkstra لحساب Least-Cost Paths."
+        },
+        {
+          "question": "In Dijkstra, which node is selected next?",
+          "options": [
+            "The unvisited node with minimum tentative cost",
+            "The node with the longest name",
+            "A random node",
+            "The node with maximum cost"
+          ],
+          "correctIndex": 0,
+          "explanation": "بنختار أقل تكلفة مؤقتة بين الـNodes غير المثبتة."
+        },
+        {
+          "question": "For A-B=2 and B-C=1, the cost of path A-B-C is:",
+          "options": ["1", "2", "3", "5"],
+          "correctIndex": 2,
+          "explanation": "2 + 1 = 3."
+        },
+        {
+          "question": "In the solved graph, the least cost from A to E is:",
+          "options": ["5", "6", "9", "12"],
+          "correctIndex": 1,
+          "explanation": "A-B-C-D-E تكلفتها 2+1+2+1 = 6."
+        },
+        {
+          "question": "The basic array-based Dijkstra implementation has time complexity approximately:",
+          "options": ["O(1)", "O(V)", "O(V²)", "O(2^V)"],
+          "correctIndex": 2,
+          "explanation": "التنفيذ البسيط باستخدام فحص العقد غالبًا O(V²)."
+        }
+      ]
+    },
+    "distance-vector-routing": {
+      "title": "5.2.2 — Distance-Vector Routing",
+      "introduction": "هنا الـRouters مش محتاجة تعرف الشبكة كلها. كل Router بتسأل جيرانها عن أفضل تكاليف الوصول، وبتحدّث جدولها تدريجيًا.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "What Is Distance-Vector Routing?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Distance-Vector Algorithm بتعتمد على تبادل تقديرات المسافات أو التكاليف بين الـRouters المتجاورة. كل Router تعرف تكاليف الـLinks المباشرة، وبتتعلم عن الوجهات البعيدة من المعلومات اللي جيرانها بيعلنوا عنها."
+        },
+        {
+          "type": "heading",
+          "text": "Bellman-Ford Equation"
+        },
+        {
+          "type": "note",
+          "title": "Important Formula",
+          "text": "D_x(y) = min over neighbors v of [ c(x,v) + D_v(y) ]. يعني أقل تكلفة من x إلى y هي أفضل اختيار لجار v، زائد تكلفة الوصول للجـار نفسه."
+        },
+        {
+          "type": "paragraph",
+          "text": "الفكرة إن Router x بتجرب تكلفة المرور بكل جار متاح، وتقارن النتائج، وتختار أقل تكلفة حسب آخر معلومات عندها."
+        },
+        {
+          "type": "heading",
+          "text": "Distance Vector Table"
+        },
+        {
+          "type": "table",
+          "headers": ["Term", "Meaning"],
+          "rows": [
+            ["D_x(y)", "أفضل تكلفة معروفة من Router x إلى Destination y."],
+            ["c(x,v)", "تكلفة الرابط المباشر بين x وجارها v."],
+            ["D_v(y)", "التكلفة اللي الجار v بيعلنها للوصول إلى y."],
+            ["Next Hop", "الجار اللي هنمر من خلاله للوصول للوجهة."]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Solved Example"
+        },
+        {
+          "type": "paragraph",
+          "text": "عندنا ثلاث Routers: A وB وC. الروابط هي A-B=2 وB-C=3 وA-C=10. المطلوب حساب أفضل طريق من A إلى C."
+        },
+        {
+          "type": "example",
+          "title": "Direct Route",
+          "text": "من A إلى C مباشرة: Cost = 10."
+        },
+        {
+          "type": "example",
+          "title": "Route through B",
+          "text": "من A إلى B التكلفة 2، وB أعلنت إن تكلفتها للوصول إلى C هي 3. إذن الطريق عبر B = 2+3=5."
+        },
+        {
+          "type": "example",
+          "title": "Final Decision",
+          "text": "D_A(C) = min(10, 2+3) = 5. إذن A تختار Next Hop = B للوصول إلى C."
+        },
+        {
+          "type": "heading",
+          "text": "Distance Vector Operation"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "كل Router تبدأ بمعرفة تكاليف الروابط المباشرة.",
+            "الوجهات غير المعروفة تبدأ بتكلفة Infinity.",
+            "كل Router ترسل Distance Vector لجيرانها.",
+            "عند استقبال تحديث، تحسب أفضل تكلفة باستخدام Bellman-Ford.",
+            "لو المعلومات اتغيرت، ممكن تعلن التحديث لجيرانها.",
+            "التبادل يستمر لحد ما الجداول تستقر."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Static vs Dynamic Routing"
+        },
+        {
+          "type": "paragraph",
+          "text": "Static Routing بتعتمد على إعدادات ثابتة أو تغييرات يدوية. Dynamic Routing بتستخدم بروتوكولات وخوارزميات تتفاعل مع تغيرات الشبكة وتكاليف الروابط."
+        },
+        {
+          "type": "heading",
+          "text": "Routing Loops"
+        },
+        {
+          "type": "paragraph",
+          "text": "لأن كل Router بتعتمد على معلومات جيرانها، ممكن يحصل تأخير في انتشار التحديثات. أحيانًا Router تفتكر إن الطريق موجود عبر جارتها، بينما الجارة نفسها معتمدة عليها، فتتكون Routing Loop."
+        },
+        {
+          "type": "heading",
+          "text": "Count-to-Infinity Problem"
+        },
+        {
+          "type": "paragraph",
+          "text": "لو رابط اتعطل، بعض الـRouters ممكن تفضل تزيد تقديرات تكلفة الوصول تدريجيًا بدل ما تعرف بسرعة إن الطريق اتغير. المشكلة دي اسمها Count-to-Infinity."
+        },
+        {
+          "type": "example",
+          "title": "Bad News Travels Slowly",
+          "text": "نفترض A-B=1 وB-C=1 وA-C=10. قبل العطل A كانت توصل لـC عبر B بتكلفة 2. لو رابط B-C اتعطل، وB لسه شايفة إعلان A القديم اللي بيقول Cost=2، ممكن B تظن إن طريق C عبر A تكلفته 3، بينما A كانت معتمدة على B أصلًا. التحديثات المتأخرة ممكن تسبب Loop وتكاليف متزايدة حتى يستقر المسار."
+        },
+        {
+          "type": "heading",
+          "text": "Poisoned Reverse"
+        },
+        {
+          "type": "paragraph",
+          "text": "لو Router بتستخدم جارًا معينًا للوصول إلى وجهة، تقدر تعلن لهذا الجار إن تكلفة الوصول للوجهة دي Infinity. دي فكرة Poisoned Reverse، وبتساعد في منع بعض حلقات التوجيه المكونة من Routerين."
+        },
+        {
+          "type": "note",
+          "title": "حدود Poisoned Reverse",
+          "text": "Poisoned Reverse مش بتحل كل Routing Loops، خصوصًا الحلقات اللي بتتكون من ثلاثة Routers أو أكتر."
+        },
+        {
+          "type": "heading",
+          "text": "Link-State vs Distance-Vector"
+        },
+        {
+          "type": "table",
+          "headers": ["Link-State", "Distance-Vector"],
+          "rows": [
+            ["تعتمد على تصور كامل للـTopology داخل النطاق.", "تعتمد على تقديرات الجيران."],
+            ["بتوزع معلومات الروابط.", "بتتبادل تقديرات تكاليف الوجهات."],
+            ["بتستخدم Dijkstra.", "بتعتمد على Bellman-Ford."],
+            ["تحديثات Link-State بتنتشر إلى نطاق التوجيه.", "التحديثات عادة تُتبادل مع الجيران."],
+            ["ممكن تواجه مشاكل تقارب وتذبذب.", "ممكن تواجه Routing Loops وCount-to-Infinity."]
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Distance-Vector routing is based on:",
+          "options": [
+            "Bellman-Ford equation",
+            "HTTP messages",
+            "DNS resolution",
+            "Video compression"
+          ],
+          "correctIndex": 0,
+          "explanation": "Distance-Vector بتستخدم فكرة Bellman-Ford."
+        },
+        {
+          "question": "A-B costs 2, B-C costs 3, A-C directly costs 10. Best cost A to C is:",
+          "options": ["3", "5", "10", "15"],
+          "correctIndex": 1,
+          "explanation": "الطريق عبر B تكلفته 2+3=5."
+        },
+        {
+          "question": "Distance-Vector routers generally exchange information with:",
+          "options": [
+            "Direct neighbors",
+            "Web browsers only",
+            "Every host on Earth",
+            "Only DNS root servers"
+          ],
+          "correctIndex": 0,
+          "explanation": "التحديثات بتتبادل بين الـRouters المتجاورة."
+        },
+        {
+          "question": "Count-to-Infinity is associated with:",
+          "options": [
+            "Slow propagation of bad routing news",
+            "DNS cache expiry only",
+            "HTTP status codes",
+            "IPv6 address length"
+          ],
+          "correctIndex": 0,
+          "explanation": "ممكن تقديرات المسارات الخاطئة تزيد تدريجيًا."
+        },
+        {
+          "question": "Poisoned Reverse guarantees prevention of:",
+          "options": [
+            "Every possible routing loop",
+            "Some two-router routing loops",
+            "All physical cable failures",
+            "All packet corruption"
+          ],
+          "correctIndex": 1,
+          "explanation": "Poisoned Reverse بتساعد في منع بعض الحلقات لكنها مش حل شامل."
+        }
+      ]
+    },
+    "ospf": {
+      "title": "5.3 — Intra-AS Routing: OSPF",
+      "introduction": "بعد ما فهمنا Routing Algorithms، هنشوف بروتوكول حقيقي بيستخدم Link-State داخل الشبكات الكبيرة: OSPF.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Why Do We Need Autonomous Systems?"
+        },
+        {
+          "type": "paragraph",
+          "text": "الإنترنت ضخم جدًا، ومش منطقي نخلي كل Router تعرف تفاصيل كل Routers العالم. كمان كل شركة أو ISP محتاجة تتحكم في شبكتها. عشان كده الشبكات بتتنظم في مجموعات اسمها Autonomous Systems أو AS."
+        },
+        {
+          "type": "heading",
+          "text": "Autonomous System — AS"
+        },
+        {
+          "type": "paragraph",
+          "text": "الـAutonomous System مجموعة شبكات وRouters خاضعة لإدارة واحدة أو سياسة توجيه موحدة. كل AS ليها Autonomous System Number أو ASN بيميزها."
+        },
+        {
+          "type": "heading",
+          "text": "Intra-AS vs Inter-AS Routing"
+        },
+        {
+          "type": "table",
+          "headers": ["Intra-AS", "Inter-AS"],
+          "rows": [
+            ["التوجيه داخل AS واحدة.", "التوجيه بين ASs مختلفة."],
+            ["من أمثلته OSPF.", "من أمثلته BGP."],
+            ["التركيز غالبًا على تكلفة المسارات والأداء داخل الإدارة الواحدة.", "سياسات التوجيه والعلاقات بين الشبكات مهمة جدًا."]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "What Is OSPF?"
+        },
+        {
+          "type": "paragraph",
+          "text": "OSPF اختصار Open Shortest Path First. هو Link-State Routing Protocol مستخدم للتوجيه داخل Autonomous System. كلمة Open معناها إن مواصفات البروتوكول متاحة بشكل عام."
+        },
+        {
+          "type": "heading",
+          "text": "How OSPF Works"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "كل Router تتعرف على الروابط والجيران المناسبين.",
+            "تعلن معلومات حالة الروابط باستخدام Link-State Advertisements.",
+            "معلومات الـLink-State بتنتشر داخل النطاق المناسب.",
+            "Routers تبني Link-State Database تمثل الـTopology.",
+            "كل Router تشغّل Shortest Path First باستخدام Dijkstra.",
+            "النتائج تُستخدم لإنشاء Routing Information وForwarding Entries."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "OSPF Link Costs"
+        },
+        {
+          "type": "paragraph",
+          "text": "كل Link ليها Cost، والـRouter بتختار المسارات حسب مجموع تكاليف الروابط. الـAdministrator ممكن يضبط التكاليف عشان يؤثر في اختيار المسارات."
+        },
+        {
+          "type": "example",
+          "title": "OSPF Path Selection",
+          "text": "Router A تقدر توصل لـD بطريق A-B-D وتكلفته 3+5=8، أو A-C-D وتكلفته 2+3=5. بافتراض تساوي بقية الشروط، OSPF تختار المسار عبر C لأنه أقل Cost."
+        },
+        {
+          "type": "heading",
+          "text": "Hierarchical OSPF"
+        },
+        {
+          "type": "paragraph",
+          "text": "في الشبكات الكبيرة، OSPF ممكن تقسم الـAS إلى Areas عشان تقلل تعقيد المعلومات والتحديثات. فيه Backbone Area، والـArea 0 هي الـBackbone الأساسية في تصميم OSPF متعدد المناطق."
+        },
+        {
+          "type": "heading",
+          "text": "OSPF Router Roles"
+        },
+        {
+          "type": "table",
+          "headers": ["Term", "Meaning"],
+          "rows": [
+            ["Internal Router", "Router موجودة داخل Area معينة."],
+            ["Area Border Router — ABR", "بتربط Areas وتشارك في تلخيص أو نقل معلومات التوجيه بينها."],
+            ["Backbone Router", "Router تشارك في Backbone Area."],
+            ["AS Boundary Router", "Router بتتبادل أو تعيد توزيع معلومات مسارات خارج الـAS وفق الإعدادات."]
+          ]
+        },
+        {
+          "type": "note",
+          "title": "OSPF مش BGP",
+          "text": "OSPF بروتوكول Intra-AS، أما BGP فهو أساس Inter-AS Routing على الإنترنت. الاتنين بيستخدموا مفاهيم مختلفة لاختيار ونشر المسارات."
+        },
+        {
+          "type": "heading",
+          "text": "OSPF Protocol Details"
+        },
+        {
+          "type": "paragraph",
+          "text": "OSPFv2 بيستخدم IP Protocol Number 89، ومش بيعتمد على TCP أو UDP لنقل رسائله. النسخ المختلفة من OSPF بتقدم دعمًا لاحتياجات مختلفة مثل IPv4 وIPv6."
+        },
+        {
+          "type": "heading",
+          "text": "ملخص الدرس"
+        },
+        {
+          "type": "list",
+          "items": [
+            "AS بتنظم الشبكات تحت إدارة مستقلة.",
+            "OSPF بروتوكول Link-State داخل AS.",
+            "OSPF بتستخدم Link-State Flooding وDijkstra.",
+            "OSPF Areas بتساعد على تنظيم الشبكات الكبيرة.",
+            "Area 0 هي Backbone في التصميم متعدد المناطق."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "question": "OSPF stands for:",
+          "options": [
+            "Open Shortest Path First",
+            "Online Server Packet Format",
+            "Optical Switching Protocol Function",
+            "Open Source Physical Frame"
+          ],
+          "correctIndex": 0,
+          "explanation": "OSPF = Open Shortest Path First."
+        },
+        {
+          "question": "OSPF is primarily used for:",
+          "options": [
+            "Intra-AS routing",
+            "Email delivery",
+            "HTTP caching",
+            "Video compression"
+          ],
+          "correctIndex": 0,
+          "explanation": "OSPF بتعمل Routing داخل Autonomous System."
+        },
+        {
+          "question": "Which algorithm is associated with OSPF?",
+          "options": ["Dijkstra", "Bubble Sort", "Huffman", "RSA"],
+          "correctIndex": 0,
+          "explanation": "OSPF بتستخدم Dijkstra's Shortest Path Algorithm."
+        },
+        {
+          "question": "The OSPF backbone area is:",
+          "options": ["Area 0", "Area 255 only", "Area 80", "Area 443"],
+          "correctIndex": 0,
+          "explanation": "Area 0 هي Backbone Area."
+        },
+        {
+          "question": "OSPFv2 uses IP protocol number:",
+          "options": ["6", "17", "89", "179"],
+          "correctIndex": 2,
+          "explanation": "OSPFv2 بيستخدم IP Protocol 89."
+        }
+      ]
+    },
+    "bgp": {
+      "title": "5.4 — Inter-AS Routing: BGP",
+      "introduction": "OSPF بتشتغل داخل AS واحدة. لكن إزاي شبكات شركات الإنترنت المختلفة تعرف توصل لبعض؟ هنا هنفهم BGP، البروتوكول الأساسي لربط شبكات الإنترنت ببعض.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "What Is BGP?"
+        },
+        {
+          "type": "paragraph",
+          "text": "BGP اختصار Border Gateway Protocol. بيُستخدم لتبادل معلومات الوصول إلى شبكات IP بين Autonomous Systems. بيساعد AS تعرف أي Destination Prefixes يمكن الوصول إليها ومن خلال أي مسارات وسياسات."
+        },
+        {
+          "type": "heading",
+          "text": "5.4.1 — The Role of BGP"
+        },
+        {
+          "type": "paragraph",
+          "text": "BGP بتخدم هدفين مهمين: إعلان Reachability لمجموعات عناوين IP، وتحديد أفضل Route وفق سياسات التشغيل ومعلومات المسار. مش شرط أفضل BGP Route تكون أقل طريق عدديًا في تكلفة الروابط."
+        },
+        {
+          "type": "heading",
+          "text": "5.4.2 — Advertising BGP Route Information"
+        },
+        {
+          "type": "paragraph",
+          "text": "في BGP بيتم تبادل Routes، وكل Route بتتكوّن من Prefix ومعاه Attributes. أجهزة BGP بتتبادل معلومات التوجيه عبر Sessions تعمل فوق TCP، وغالبًا على Port 179."
+        },
+        {
+          "type": "heading",
+          "text": "eBGP vs iBGP"
+        },
+        {
+          "type": "table",
+          "headers": ["eBGP", "iBGP"],
+          "rows": [
+            ["External BGP.", "Internal BGP."],
+            ["بين Routers في ASs مختلفة.", "بين Routers داخل نفس AS."],
+            ["تبادل معلومات بين الشبكات المستقلة.", "نشر معلومات BGP داخل AS واحدة."]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "BGP Attributes"
+        },
+        {
+          "type": "table",
+          "headers": ["Attribute", "Meaning"],
+          "rows": [
+            ["AS-PATH", "قائمة الـAutonomous Systems اللي الإعلان مرّ خلالها."],
+            ["NEXT-HOP", "عنوان الـNext-Hop IP المرتبط بالـRoute."],
+            ["LOCAL_PREF", "تفضيل داخلي لمسارات BGP داخل AS."],
+            ["Prefix", "مجموعة عناوين الوجهة اللي الـRoute بتعلن الوصول إليها."]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "AS-PATH"
+        },
+        {
+          "type": "paragraph",
+          "text": "لما Route تمر عبر AS، ممكن الـAS تضيف رقمها إلى AS-PATH عند إعلان المسار خارجيًا. الخاصية دي مهمة لمعرفة تسلسل الـASs اللي الإعلان مرّ خلالها، وكمان بتساعد في منع Routing Loops."
+        },
+        {
+          "type": "example",
+          "title": "AS-PATH Example",
+          "text": "AS1 تستقبل إعلانين عن نفس Prefix. الأول عبر AS2 ثم AS4، والتاني عبر AS3 ثم AS5 ثم AS4. الأول عنده AS-PATH أقصر، لكنه مش لازم يكسب تلقائيًا لو فيه سياسة أو Local Preference بتفضل التاني."
+        },
+        {
+          "type": "heading",
+          "text": "BGP Loop Prevention"
+        },
+        {
+          "type": "paragraph",
+          "text": "لو Router استقبلت Route فيها رقم الـAS الخاصة بيها داخل AS-PATH، فده مؤشر على Loop، وعادة الـRoute دي بترفض."
+        },
+        {
+          "type": "heading",
+          "text": "5.4.3 — Determining the Best Routes"
+        },
+        {
+          "type": "paragraph",
+          "text": "BGP بتختار Routes باستخدام Attributes وسياسات مختلفة. من المبادئ اللي الكتاب بيناقشها: Local Preference، وطول AS-PATH، وتكلفة الوصول الداخلية إلى NEXT-HOP. تفاصيل الاختيار الفعلية ممكن تختلف حسب السياسات والتنفيذ."
+        },
+        {
+          "type": "heading",
+          "text": "Hot-Potato Routing"
+        },
+        {
+          "type": "paragraph",
+          "text": "Hot-Potato Routing معناها إن الـAS ممكن تختار أقرب Exit Point داخليًا للتخلص من مسؤولية نقل الـTraffic داخل شبكتها بأسرع شكل، لما سياسات الاختيار الأخرى تسمح بالمقارنة دي."
+        },
+        {
+          "type": "example",
+          "title": "Hot-Potato Example",
+          "text": "لو Router عندها مخرجان مناسبـان لنفس Prefix، وتكلفة الـIGP للوصول إلى Exit A هي 3 وإلى Exit B هي 8، فقد تختار Exit A وفق Hot-Potato Routing إذا كانت المسارات متساوية في المعايير الأعلى أولوية."
+        },
+        {
+          "type": "heading",
+          "text": "5.4.4 — IP Anycast"
+        },
+        {
+          "type": "paragraph",
+          "text": "IP Anycast بتسمح بتقديم نفس عنوان الوجهة من مواقع مختلفة، فيتوجه المستخدم إلى موقع مناسب وفق قرارات التوجيه. الكتاب بيناقشها في سياق خدمات موزعة مثل DNS."
+        },
+        {
+          "type": "heading",
+          "text": "5.4.5 — Routing Policy"
+        },
+        {
+          "type": "paragraph",
+          "text": "BGP مش مجرد خوارزمية أقصر مسار. الشركات عندها علاقات Customer وProvider وPeer، وبتستخدم Routing Policies لتحديد أي Routes تعلنها، ولمن، وأي مسارات تفضلها."
+        },
+        {
+          "type": "example",
+          "title": "Routing Policy Example",
+          "text": "شبكة عميلة متصلة باثنين Providers ممكن تختار إنها تعلن شبكاتها الخاصة، لكن مش تعلن لأحد الـProviders كل المسارات اللي تعلمتها من الآخر؛ عشان متبقاش Transit Network مجانية بينهما."
+        },
+        {
+          "type": "heading",
+          "text": "5.4.6 — Obtaining Internet Presence"
+        },
+        {
+          "type": "paragraph",
+          "text": "عشان شبكة مؤسسة تبقى قابلة للوصول من شبكات الإنترنت الأخرى، لازم تتوفر معلومات مناسبة عن الـPrefixes الخاصة بيها عبر شبكات مزودي الخدمة. BGP واحدة من الآليات الأساسية لتوزيع معلومات الـReachability بين الـASs."
+        },
+        {
+          "type": "heading",
+          "text": "OSPF vs BGP"
+        },
+        {
+          "type": "table",
+          "headers": ["OSPF", "BGP"],
+          "rows": [
+            ["Intra-AS Routing.", "Inter-AS Routing أساسًا."],
+            ["Link-State وDijkstra.", "Path-Vector Routing وRouting Policies."],
+            ["يهتم بتكاليف الروابط داخل النطاق.", "يهتم بالـReachability والـPolicies والـAttributes."],
+            ["يعمل مباشرة فوق IP.", "يستخدم TCP Port 179."]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "ملخص الدرس"
+        },
+        {
+          "type": "list",
+          "items": [
+            "BGP بروتوكول مهم للتوجيه بين Autonomous Systems.",
+            "eBGP بين ASs مختلفة، وiBGP داخل AS واحدة.",
+            "AS-PATH وNEXT-HOP من أهم الـAttributes.",
+            "Routing Policy ممكن تتقدم على أقصر Path.",
+            "Hot-Potato تختار Exit منخفضة التكلفة الداخلية في سيناريو مناسب.",
+            "BGP جزء أساسي من ربط شبكات الإنترنت."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "question": "BGP primarily provides:",
+          "options": [
+            "Inter-AS routing information",
+            "Video compression",
+            "Email encryption only",
+            "Local file storage"
+          ],
+          "correctIndex": 0,
+          "explanation": "BGP بتربط معلومات التوجيه بين الشبكات المستقلة."
+        },
+        {
+          "question": "BGP uses TCP port:",
+          "options": ["53", "80", "179", "443"],
+          "correctIndex": 2,
+          "explanation": "BGP Sessions غالبًا بتستخدم TCP Port 179."
+        },
+        {
+          "question": "An eBGP session is established between:",
+          "options": [
+            "Different autonomous systems",
+            "Processes inside the same browser",
+            "Two files on one computer",
+            "Two applications without networking"
+          ],
+          "correctIndex": 0,
+          "explanation": "eBGP لتبادل معلومات BGP بين ASs مختلفة."
+        },
+        {
+          "question": "Which BGP attribute lists autonomous systems along an advertised route?",
+          "options": [
+            "AS-PATH",
+            "HTTP-STATUS",
+            "UDP-LENGTH",
+            "TTL"
+          ],
+          "correctIndex": 0,
+          "explanation": "AS-PATH بتحتوي على تسلسل الـASs."
+        },
+        {
+          "question": "BGP route selection can depend on:",
+          "options": [
+            "Routing policy",
+            "Only cable color",
+            "Only file size",
+            "Only CPU model"
+          ],
+          "correctIndex": 0,
+          "explanation": "Routing Policies جزء أساسي من BGP."
+        }
+      ]
+    },
+    "sdn-control-plane": {
+      "title": "5.5 — The SDN Control Plane",
+      "introduction": "هنرجع لفكرة Software-Defined Networking، لكن المرة دي هنفهم الـController نفسها بتشتغل إزاي، وإزاي بتتحكم في أجهزة الـForwarding.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "What Is SDN?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Software-Defined Networking هو أسلوب معماري بيفصل منطق التحكم في الشبكة عن تنفيذ الـForwarding على الأجهزة، وبيسمح بإدارة قرارات الشبكة عن طريق Software Controllers."
+        },
+        {
+          "type": "heading",
+          "text": "5.5.1 — SDN Controller and Applications"
+        },
+        {
+          "type": "paragraph",
+          "text": "SDN Controller بتوفر خدمات لمراقبة حالة الشبكة والتواصل مع أجهزة الـForwarding وتوزيع القواعد عليها. فوقها ممكن توجد Network-Control Applications خاصة بالتوجيه أو الأمان أو إدارة الـTraffic."
+        },
+        {
+          "type": "heading",
+          "text": "SDN Controller Layers"
+        },
+        {
+          "type": "table",
+          "headers": ["Layer", "Function"],
+          "rows": [
+            [
+              "Communication Layer",
+              "التواصل مع أجهزة الشبكة وإرسال التعليمات واستقبال الأحداث."
+            ],
+            [
+              "Network-Wide State Management",
+              "الاحتفاظ بمعلومات عن الأجهزة والروابط والحالة والجداول."
+            ],
+            [
+              "Application Interface",
+              "توفير واجهات تستخدمها Network-Control Applications."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Northbound vs Southbound Interfaces"
+        },
+        {
+          "type": "table",
+          "headers": ["Northbound", "Southbound"],
+          "rows": [
+            [
+              "بين Controller وتطبيقات التحكم.",
+              "بين Controller وأجهزة الشبكة."
+            ],
+            [
+              "تسمح للتطبيقات بطلب خدمات أو معلومات.",
+              "تسمح بإرسال قواعد والتحقق من حالة الأجهزة."
+            ],
+            [
+              "قد تستخدم APIs مثل REST.",
+              "يمكن أن تستخدم بروتوكولات مثل OpenFlow."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "5.5.2 — OpenFlow"
+        },
+        {
+          "type": "paragraph",
+          "text": "OpenFlow بروتوكول بيسمح بالتواصل بين SDN Controller وأجهزة Forwarding متوافقة. من خلاله الـController تقدر تتعامل مع Flow Tables وتستقبل معلومات عن بعض الأحداث."
+        },
+        {
+          "type": "heading",
+          "text": "OpenFlow Message Examples"
+        },
+        {
+          "type": "table",
+          "headers": ["Message", "Purpose"],
+          "rows": [
+            ["Flow-Mod", "إضافة أو تعديل أو حذف Flow Entries."],
+            ["Packet-In", "الجهاز بيبلغ الـController عن Packet أو حدث مناسب."],
+            ["Packet-Out", "الـController تطلب تنفيذ إجراء لإرسال Packet."],
+            ["Port-Status", "إبلاغ عن تغير حالة Port."],
+            ["Stats Requests/Replies", "طلب أو إرجاع معلومات وإحصائيات."]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "5.5.3 — Data and Control Plane Interaction"
+        },
+        {
+          "type": "example",
+          "title": "Example — Unknown Flow",
+          "text": "Packet تدخل SDN Switch ولا تطابق Flow Rule موجودة. حسب إعدادات الـSwitch ممكن يتم إرسال Packet-In للـController. الـController تحدد Action مناسبة، وتقدر تثبت Rule باستخدام Flow-Mod، وبعدها الـPackets المشابهة تتعامل معها الـSwitch محليًا."
+        },
+        {
+          "type": "heading",
+          "text": "Why Not Send Every Packet to the Controller?"
+        },
+        {
+          "type": "paragraph",
+          "text": "لأن الـController مش المفروض تكون في مسار المعالجة لكل Packet. الهدف إن الأجهزة تنفذ قواعد Forwarding بسرعة محليًا، وتحتاج الـController عند أحداث أو تغييرات تستدعي قرارًا جديدًا."
+        },
+        {
+          "type": "heading",
+          "text": "5.5.4 — SDN: Past and Future"
+        },
+        {
+          "type": "paragraph",
+          "text": "المرجع بيعرض أمثلة على SDN Controllers زي OpenDaylight وONOS، وبيوضح إزاي الفصل المنطقي بين Control وData Planes بيساعد في إدارة شبكات ومراكز بيانات كبيرة."
+        },
+        {
+          "type": "heading",
+          "text": "Advantages and Challenges"
+        },
+        {
+          "type": "table",
+          "headers": ["Advantages", "Challenges"],
+          "rows": [
+            [
+              "إدارة أكثر اتساقًا على مستوى الشبكة.",
+              "الحاجة لتصميم Controller موثوقة ومتاحة."
+            ],
+            [
+              "تطبيق سياسات باستخدام Software.",
+              "حماية قناة التواصل ونظام التحكم."
+            ],
+            [
+              "مرونة في تغيير Flow Rules.",
+              "التعامل مع التوسع وتحديث حالة الشبكة."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "ملخص الدرس"
+        },
+        {
+          "type": "list",
+          "items": [
+            "SDN بتفصل منطق التحكم عن Forwarding.",
+            "Controller بتدير الحالة والقواعد.",
+            "Northbound لتطبيقات التحكم.",
+            "Southbound للتواصل مع الأجهزة.",
+            "OpenFlow مثال على بروتوكول Southbound.",
+            "Forwarding الفعلي بيتم محليًا على الأجهزة."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "question": "SDN stands for:",
+          "options": [
+            "Software-Defined Networking",
+            "Secure Domain Naming",
+            "System Data Network",
+            "Server Distribution Number"
+          ],
+          "correctIndex": 0,
+          "explanation": "SDN = Software-Defined Networking."
+        },
+        {
+          "question": "A southbound interface connects:",
+          "options": [
+            "Controller to network devices",
+            "Two documents",
+            "Browser to keyboard",
+            "Two email accounts"
+          ],
+          "correctIndex": 0,
+          "explanation": "Southbound بتربط الـController بالأجهزة."
+        },
+        {
+          "question": "Which protocol is associated with SDN controller-switch communication?",
+          "options": ["OpenFlow", "SMTP", "POP3", "HTML"],
+          "correctIndex": 0,
+          "explanation": "OpenFlow مثال على بروتوكول التواصل."
+        },
+        {
+          "question": "A Flow-Mod message can be used to:",
+          "options": [
+            "Modify flow entries",
+            "Create an email inbox",
+            "Encode video",
+            "Change monitor brightness"
+          ],
+          "correctIndex": 0,
+          "explanation": "Flow-Mod بتستخدم لإدارة Flow Entries."
+        }
+      ]
+    },
+    "icmp": {
+      "title": "5.6 — ICMP: Internet Control Message Protocol",
+      "introduction": "لما Packet متعرفش توصل، أو الـTTL تنتهي، إزاي الجهاز يعرف حصل إيه؟ هنفهم ICMP والأدوات اللي بتستخدمها زي Ping وTraceroute.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "What Is ICMP?"
+        },
+        {
+          "type": "paragraph",
+          "text": "ICMP اختصار Internet Control Message Protocol. في IPv4 بيستخدم لنقل رسائل تحكم وأخطاء ومعلومات تشخيص بين الأجهزة والـRouters. رسائل ICMP بتتحمل داخل IP Datagrams."
+        },
+        {
+          "type": "heading",
+          "text": "ICMP Message Structure"
+        },
+        {
+          "type": "paragraph",
+          "text": "رسائل ICMP فيها Type وCode، بالإضافة إلى Checksum وحقول مرتبطة بنوع الرسالة. Type بتحدد الفئة الأساسية، وCode بتوضح التفاصيل."
+        },
+        {
+          "type": "table",
+          "headers": ["ICMPv4 Type", "Code", "Meaning"],
+          "rows": [
+            ["0", "0", "Echo Reply"],
+            ["3", "0", "Destination Network Unreachable"],
+            ["3", "1", "Destination Host Unreachable"],
+            ["3", "3", "Destination Port Unreachable"],
+            ["8", "0", "Echo Request"],
+            ["11", "0", "Time Exceeded — TTL expired in transit"]
+          ]
+        },
+        {
+          "type": "note",
+          "title": "ICMP مش TCP أو UDP Port",
+          "text": "ICMPv4 بتستخدم IP Protocol Number 1، ومش بتتحدد باستخدام TCP أو UDP Port زي HTTP أو DNS."
+        },
+        {
+          "type": "heading",
+          "text": "Ping"
+        },
+        {
+          "type": "paragraph",
+          "text": "Ping أداة تشخيص بتستخدم ICMP Echo Request وEcho Reply للتحقق من إمكانية الوصول إلى وجهة، وقياس Round-Trip Time تقريبية. عدم وجود رد مش دليل قاطع إن الجهاز مطفي، لأن بعض الشبكات بتحظر ICMP."
+        },
+        {
+          "type": "code",
+          "code": "ping 127.0.0.1"
+        },
+        {
+          "type": "example",
+          "title": "Ping Trace",
+          "text": "Host A تبعت ICMP Echo Request Type 8 Code 0، والـHost المستقبلة لو سمحت بالرد ترجع Echo Reply Type 0 Code 0. الزمن بين الإرسال ووصول الرد بيساعد في تقدير RTT."
+        },
+        {
+          "type": "heading",
+          "text": "Traceroute"
+        },
+        {
+          "type": "paragraph",
+          "text": "Traceroute بتحاول تكشف الـRouters الموجودة على الطريق إلى Destination باستخدام حزم بـTTL أو Hop Limit متزايدة. لما TTL تخلص عند Router، ممكن ترجع ICMP Time Exceeded."
+        },
+        {
+          "type": "heading",
+          "text": "Traceroute Steps"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "إرسال Probe بقيمة TTL = 1.",
+            "أول Router تقلل TTL إلى صفر وقد ترجع Time Exceeded.",
+            "إرسال Probe جديدة بقيمة TTL = 2.",
+            "الـProbe تعبر أول Router وقد تنتهي عند الثانية.",
+            "نكرر بقيم متزايدة لحد الوصول للوجهة أو توقف الاستجابات."
+          ]
+        },
+        {
+          "type": "note",
+          "title": "مهم",
+          "text": "بعض إصدارات Traceroute تستخدم UDP، وأخرى ICMP Echo أو TCP. الاختلاف حسب الأداة والنظام، والنتيجة ممكن تتأثر بسياسات الـFirewalls أو عدم الرد."
+        },
+        {
+          "type": "heading",
+          "text": "ICMP and Error Reporting"
+        },
+        {
+          "type": "paragraph",
+          "text": "لو Router مش لاقية طريق للوجهة، أو حصلت مشكلة مرتبطة بتوصيل الـDatagram، ممكن تولد ICMP Error Message مناسبة. بعض الأخطاء لا يتم الإبلاغ عنها دائمًا بسبب قواعد البروتوكول أو سياسات الشبكة."
+        },
+        {
+          "type": "heading",
+          "text": "ملخص الدرس"
+        },
+        {
+          "type": "list",
+          "items": [
+            "ICMP بتقدم رسائل تشخيص وتحكم وأخطاء.",
+            "Ping بتستخدم Echo Request وEcho Reply.",
+            "Traceroute بتستفيد من TTL Expiration.",
+            "ICMP Type وCode بيحددوا نوع الرسالة وتفاصيلها.",
+            "غياب Ping Reply مش دليل قاطع على عدم وجود اتصال."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "question": "ICMP stands for:",
+          "options": [
+            "Internet Control Message Protocol",
+            "Internet Connection Mail Process",
+            "Internal Computer Management Port",
+            "IP Compression Method Protocol"
+          ],
+          "correctIndex": 0,
+          "explanation": "ICMP = Internet Control Message Protocol."
+        },
+        {
+          "question": "An ICMPv4 Echo Request has Type:",
+          "options": ["0", "3", "8", "11"],
+          "correctIndex": 2,
+          "explanation": "Echo Request = Type 8."
+        },
+        {
+          "question": "Which ICMPv4 type indicates TTL expiration in transit?",
+          "options": ["0", "3", "8", "11"],
+          "correctIndex": 3,
+          "explanation": "Time Exceeded = Type 11."
+        },
+        {
+          "question": "Traceroute commonly uses:",
+          "options": [
+            "Increasing TTL or Hop Limit values",
+            "Only DNS TXT records",
+            "SMTP commands",
+            "Video segments"
+          ],
+          "correctIndex": 0,
+          "explanation": "Traceroute بتستخدم قيم TTL متزايدة."
+        }
+      ]
+    },
+    "network-management-snmp": {
+      "title": "5.7 — Network Management and SNMP",
+      "introduction": "إزاي مسؤول شبكة فيها مئات الأجهزة يعرف إن Router وقعت أو Link فيها مشكلة؟ هنفهم أنظمة Network Management وبروتوكول SNMP.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Why Do We Need Network Management?"
+        },
+        {
+          "type": "paragraph",
+          "text": "الشبكات الكبيرة محتاجة Monitoring وConfiguration وTroubleshooting. المسؤول لازم يعرف حالة الأجهزة ومعدلات المرور والأخطاء، ويقدر يتدخل لما يحصل عطل أو تغير غير طبيعي."
+        },
+        {
+          "type": "heading",
+          "text": "5.7.1 — The Network Management Framework"
+        },
+        {
+          "type": "table",
+          "headers": ["Component", "Role"],
+          "rows": [
+            ["Managing Server", "نظام بيجمع معلومات الأجهزة ويساعد المسؤول يدير الشبكة."],
+            ["Managed Device", "Router أو Switch أو Server أو جهاز قابل للإدارة."],
+            ["Management Agent", "Software على الجهاز بتتواصل مع نظام الإدارة."],
+            ["Device Data", "إعدادات وحالة وإحصائيات الجهاز."],
+            ["Network Management Protocol", "بروتوكول لتبادل بيانات الإدارة والتحكم."]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Types of Device Data"
+        },
+        {
+          "type": "table",
+          "headers": ["Data Type", "Example"],
+          "rows": [
+            ["Configuration Data", "IP Address أو Interface Settings."],
+            ["Operational Data", "حالة الجيران والروابط."],
+            ["Statistics", "عدد Packets المرسلة أو المفقودة."],
+            ["Network-Wide State", "Topology أو حالات أجهزة متعددة."]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "5.7.2 — SNMP"
+        },
+        {
+          "type": "paragraph",
+          "text": "SNMP اختصار Simple Network Management Protocol. بيسمح لنظام الإدارة يستعلم عن معلومات موجودة في Managed Devices، وفي حالات معينة يغيّر قيم قابلة للإدارة."
+        },
+        {
+          "type": "heading",
+          "text": "SNMP Manager and Agent"
+        },
+        {
+          "type": "paragraph",
+          "text": "الـManager بيرسل Requests، والـAgent على الجهاز بيقرأ بيانات الإدارة ويرد. الـAgent ممكن كمان تبعت Notifications عن أحداث مهمة من غير انتظار طلب جديد."
+        },
+        {
+          "type": "heading",
+          "text": "MIB — Management Information Base"
+        },
+        {
+          "type": "paragraph",
+          "text": "MIB عبارة عن مجموعة تعريفات لعناصر البيانات القابلة للإدارة على الجهاز. ممكن تشمل عدادات أو حالات أو معلومات عن البروتوكولات. كل عنصر غالبًا بيكون ليه Object Identifier أو OID."
+        },
+        {
+          "type": "heading",
+          "text": "SNMP Operations"
+        },
+        {
+          "type": "table",
+          "headers": ["Operation", "Purpose"],
+          "rows": [
+            ["GET", "قراءة قيمة أو أكثر."],
+            ["GET-NEXT", "الانتقال إلى عنصر تالٍ في ترتيب الـMIB."],
+            ["GET-BULK", "قراءة مجموعة أكبر بكفاءة في الإصدارات الداعمة."],
+            ["SET", "طلب تغيير قيمة قابلة للكتابة."],
+            ["RESPONSE", "إرجاع نتيجة طلب."],
+            ["TRAP", "Notification غير مطلوبة مسبقًا."],
+            ["INFORM", "Notification بتتضمن آلية تأكيد."]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Polling vs Traps"
+        },
+        {
+          "type": "paragraph",
+          "text": "في Polling، الـManager بتسأل الجهاز بشكل دوري عن حالته. أما Trap فبتتولد عند وقوع حدث معين، زي Link Down، عشان الجهاز يبلغ نظام الإدارة."
+        },
+        {
+          "type": "example",
+          "title": "SNMP Monitoring Example",
+          "text": "Network Manager بتستخدم SNMP GET لقراءة Counter لعدد الـPackets على Interface. بعد فترة بتقرأها مرة تانية. الفرق بين القراءتين بيساعد في حساب معدل المرور خلال الفترة، مع مراعاة نوع العداد واحتمال إعادة ضبطه."
+        },
+        {
+          "type": "heading",
+          "text": "SNMP Transport"
+        },
+        {
+          "type": "paragraph",
+          "text": "SNMP غالبًا بتستخدم UDP. الطلبات التقليدية بتستهدف Port 161، وNotifications الشائعة زي Traps بتُرسل إلى Port 162."
+        },
+        {
+          "type": "heading",
+          "text": "SNMP Versions and Security"
+        },
+        {
+          "type": "paragraph",
+          "text": "SNMP تطورت عبر إصدارات مختلفة. SNMPv3 بتضيف إمكانيات Authentication وPrivacy عند ضبطها واستخدام مستويات الحماية المناسبة، وده مهم لأن معلومات الإدارة حساسة."
+        },
+        {
+          "type": "note",
+          "title": "إدارة آمنة",
+          "text": "مش مناسب كشف SNMP للإجهزة على الإنترنت العام بدون ضوابط. لازم صلاحيات مناسبة، وتقييد الوصول، واستخدام إعدادات أمنية قوية."
+        },
+        {
+          "type": "heading",
+          "text": "ملخص الدرس"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Network Management تساعد في مراقبة وإدارة الأجهزة.",
+            "SNMP تستخدم Manager وAgents.",
+            "MIB بتعرّف عناصر البيانات المدارة.",
+            "GET للقراءة وSET للتعديل.",
+            "TRAP للإبلاغ عن أحداث بشكل غير متزامن.",
+            "SNMPv3 بتوفر خصائص أمان إضافية."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "question": "SNMP stands for:",
+          "options": [
+            "Simple Network Management Protocol",
+            "Secure Network Message Port",
+            "System Name Mapping Process",
+            "Server Node Multiplexing Protocol"
+          ],
+          "correctIndex": 0,
+          "explanation": "SNMP = Simple Network Management Protocol."
+        },
+        {
+          "question": "What is a MIB?",
+          "options": [
+            "Management Information Base",
+            "Mail Internet Browser",
+            "Maximum Interface Bandwidth",
+            "Message Integrity Block"
+          ],
+          "correctIndex": 0,
+          "explanation": "MIB بتحدد عناصر معلومات الإدارة."
+        },
+        {
+          "question": "Which SNMP operation reads a managed object?",
+          "options": ["GET", "DELETE", "PING", "TRACE"],
+          "correctIndex": 0,
+          "explanation": "GET تستخدم لقراءة البيانات."
+        },
+        {
+          "question": "An SNMP Trap is:",
+          "options": [
+            "An unsolicited event notification",
+            "A web page",
+            "A routing algorithm",
+            "An IPv6 address"
+          ],
+          "correctIndex": 0,
+          "explanation": "Trap بتبلغ عن حدث من غير طلب جديد."
+        },
+        {
+          "question": "Which version adds stronger security capabilities?",
+          "options": ["SNMPv1", "SNMPv2c", "SNMPv3", "None"],
+          "correctIndex": 2,
+          "explanation": "SNMPv3 بتدعم Authentication وPrivacy."
+        }
+      ]
+    },
+    "netconf-yang": {
+      "title": "5.7.3 — NETCONF and YANG",
+      "introduction": "SNMP مفيدة في Monitoring، لكن إدارة إعدادات شبكة كبيرة محتاجة أدوات أوسع. هنفهم NETCONF وYANG ودور كل واحدة.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Why NETCONF?"
+        },
+        {
+          "type": "paragraph",
+          "text": "SNMP مفيدة في مراقبة بيانات الأجهزة، لكن إدارة Configurations كبيرة ومعقدة ممكن تحتاج إمكانيات أقوى للتحقق من التعديلات وتطبيقها بصورة منظمة. NETCONF اتصممت للمساعدة في إدارة إعدادات أجهزة الشبكات."
+        },
+        {
+          "type": "heading",
+          "text": "What Is NETCONF?"
+        },
+        {
+          "type": "paragraph",
+          "text": "NETCONF اختصار Network Configuration Protocol. بتسمح لنظام إدارة الشبكة بقراءة إعدادات الأجهزة وتعديلها، والاستعلام عن بيانات التشغيل، واستقبال Notifications عند دعم الإمكانيات المناسبة."
+        },
+        {
+          "type": "heading",
+          "text": "NETCONF Session"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "إنشاء Secure Session بين نظام الإدارة والجهاز.",
+            "تبادل Hello Messages وإعلان Capabilities.",
+            "إرسال Remote Procedure Calls أو RPC.",
+            "الجهاز يرجع RPC Replies.",
+            "ممكن إرسال Notifications عند وجود أحداث مناسبة.",
+            "إغلاق الـSession بعد الانتهاء."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "NETCONF Operations"
+        },
+        {
+          "type": "table",
+          "headers": ["Operation", "Function"],
+          "rows": [
+            ["get", "قراءة Operational Data ومعلومات متاحة أخرى."],
+            ["get-config", "قراءة Configuration Data من Datastore."],
+            ["edit-config", "تعديل Configuration Data."],
+            ["lock", "طلب قفل Datastore لمنع تعديلات متعارضة."],
+            ["unlock", "فك القفل."],
+            ["commit", "تفعيل تغييرات Candidate Configuration عند دعمها."],
+            ["close-session", "إغلاق Session بطريقة منظمة."]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "NETCONF Data Stores"
+        },
+        {
+          "type": "paragraph",
+          "text": "أجهزة NETCONF ممكن تدعم Datastores زي Running Configuration وCandidate Configuration. Running بتمثل الإعدادات الفعالة، أما Candidate فتسمح بتجهيز تعديلات قبل تطبيقها عند دعم الميزة."
+        },
+        {
+          "type": "example",
+          "title": "Configuration Workflow",
+          "text": "Administrator تقرأ الإعدادات باستخدام get-config، وتجهز تعديلًا باستخدام edit-config على Candidate Datastore، وتتحقق من البيانات، وبعدها تستخدم commit لتطبيق التغييرات لو الجهاز بيدعم هذا الأسلوب."
+        },
+        {
+          "type": "heading",
+          "text": "What Is YANG?"
+        },
+        {
+          "type": "paragraph",
+          "text": "YANG لغة Data Modeling بتستخدم لوصف بنية إعدادات الشبكة وبيانات التشغيل والقيود المرتبطة بيها. بدل ما كل جهاز يعرّف معلوماته بشكل غير منظم، YANG بتساعد في بناء نموذج واضح للبيانات."
+        },
+        {
+          "type": "heading",
+          "text": "YANG Data Modeling"
+        },
+        {
+          "type": "table",
+          "headers": ["YANG Construct", "Meaning"],
+          "rows": [
+            ["container", "مجموعة من عناصر البيانات."],
+            ["list", "مجموعة متكررة من Entries."],
+            ["leaf", "قيمة مفردة مثل String أو Integer."],
+            ["leaf-list", "قائمة قيم مفردة."],
+            ["type", "نوع البيانات."],
+            ["key", "حقل يميز عناصر List."]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Simple YANG Example"
+        },
+        {
+          "type": "code",
+          "code": "module techatlas-example {\n  yang-version 1.1;\n  namespace \"urn:techatlas:example\";\n  prefix ta;\n\n  container device {\n    leaf hostname {\n      type string;\n    }\n    leaf enabled {\n      type boolean;\n    }\n  }\n}"
+        },
+        {
+          "type": "paragraph",
+          "text": "المثال ده بيعرّف Container اسمها device، وجواها hostname من نوع String وenabled من نوع Boolean. ده مجرد نموذج تعليمي صغير لشرح فكرة YANG."
+        },
+        {
+          "type": "heading",
+          "text": "NETCONF vs YANG"
+        },
+        {
+          "type": "table",
+          "headers": ["NETCONF", "YANG"],
+          "rows": [
+            [
+              "Protocol لتبادل عمليات الإدارة.",
+              "Language لنمذجة البيانات."
+            ],
+            [
+              "بتستخدم RPC Operations.",
+              "بتحدد Structure وTypes وConstraints."
+            ],
+            [
+              "بتتعامل مع الجهاز وإعداداته.",
+              "بتوصف شكل البيانات المتبادلة."
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "title": "الفرق الأساسي",
+          "text": "NETCONF هي طريقة التواصل وإدارة الإعدادات. YANG هي اللغة اللي بتوصف شكل البيانات وقواعدها. الاتنين بيكملوا بعض، لكن مش نفس الشيء."
+        },
+        {
+          "type": "heading",
+          "text": "ملخص الدرس"
+        },
+        {
+          "type": "list",
+          "items": [
+            "NETCONF بروتوكول لإدارة إعدادات الأجهزة.",
+            "NETCONF بتستخدم Sessions وRPCs.",
+            "get-config وedit-config من العمليات المهمة.",
+            "YANG لغة Data Modeling.",
+            "YANG بتعرف Containers وLists وLeaves.",
+            "NETCONF وYANG بيساعدوا في الإدارة المنظمة والقابلة للأتمتة."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "question": "NETCONF is primarily used for:",
+          "options": [
+            "Network configuration management",
+            "Video encoding",
+            "Email delivery",
+            "DNS caching"
+          ],
+          "correctIndex": 0,
+          "explanation": "NETCONF بتستخدم لإدارة إعدادات أجهزة الشبكة."
+        },
+        {
+          "question": "YANG is:",
+          "options": [
+            "A data modeling language",
+            "A transport protocol",
+            "An Ethernet cable",
+            "An email service"
+          ],
+          "correctIndex": 0,
+          "explanation": "YANG بتوصف Structure وTypes وConstraints للبيانات."
+        },
+        {
+          "question": "Which NETCONF operation changes configuration data?",
+          "options": ["edit-config", "ping", "traceroute", "echo"],
+          "correctIndex": 0,
+          "explanation": "edit-config لتعديل Configuration Data."
+        },
+        {
+          "question": "Which YANG construct represents a single value?",
+          "options": ["leaf", "router", "packet", "port"],
+          "correctIndex": 0,
+          "explanation": "leaf بتعرف قيمة مفردة."
+        },
+        {
+          "question": "The running datastore represents:",
+          "options": [
+            "Active configuration",
+            "Only video files",
+            "Only DNS queries",
+            "Unused source code"
+          ],
+          "correctIndex": 0,
+          "explanation": "Running Configuration هي الإعدادات الفعالة."
+        }
+      ]
+    },
+    "control-plane-review": {
+      "title": "5.8 — Summary and Chapter Review",
+      "introduction": "خلصنا Control Plane. هنراجع الفرق بين Routing Algorithms والبروتوكولات، ونحل مسائل ونختبر فهمنا قبل الانتقال للفصل السادس.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Chapter 5 — Big Picture"
+        },
+        {
+          "type": "paragraph",
+          "text": "الـControl Plane بتحدد منطق توجيه البيانات في الشبكة. بدأنا بـDijkstra وDistance-Vector، وبعدها شفنا تطبيقات التوجيه الحقيقي من خلال OSPF وBGP، ثم SDN وICMP وأدوات إدارة الشبكات."
+        },
+        {
+          "type": "heading",
+          "text": "Important Comparisons"
+        },
+        {
+          "type": "table",
+          "headers": ["Comparison", "Key Difference"],
+          "rows": [
+            ["Data Plane vs Control Plane", "تنفيذ Forwarding مقابل حساب وإدارة قواعد التوجيه."],
+            ["Link-State vs Distance-Vector", "معرفة Topology مقابل تبادل تقديرات الجيران."],
+            ["Dijkstra vs Bellman-Ford", "Shortest Paths بخريطة الـGraph مقابل تحديث تكاليف عبر الجيران."],
+            ["OSPF vs BGP", "Intra-AS مقابل Inter-AS."],
+            ["eBGP vs iBGP", "بين ASs مختلفة مقابل داخل AS."],
+            ["Northbound vs Southbound", "تطبيقات التحكم مقابل أجهزة الشبكة."],
+            ["GET vs TRAP", "طلب قراءة مقابل Notification غير مطلوبة."],
+            ["SNMP vs NETCONF", "Monitoring وإدارة عناصر MIB مقابل إدارة إعدادات منظمة."],
+            ["NETCONF vs YANG", "Management Protocol مقابل Data Modeling Language."]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Important Formulas"
+        },
+        {
+          "type": "table",
+          "headers": ["Topic", "Formula"],
+          "rows": [
+            ["Path Cost", "Sum of link costs along the path"],
+            ["Dijkstra Update", "D(v) = min(D(v), D(w) + c(w,v))"],
+            ["Bellman-Ford", "D_x(y) = min over neighbors v [c(x,v) + D_v(y)]"],
+            ["Basic Dijkstra Complexity", "O(V²) with array-based selection"]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Solved Problem 1 — Dijkstra"
+        },
+        {
+          "type": "example",
+          "title": "Shortest Path",
+          "text": "عندنا A-B=3 وA-C=10 وB-C=2 وC-D=4 وB-D=12. أقل تكلفة من A إلى D هي A-B-C-D = 3+2+4 = 9. الطريق A-B-D تكلفته 15، فلا يُختار."
+        },
+        {
+          "type": "heading",
+          "text": "Solved Problem 2 — Distance Vector"
+        },
+        {
+          "type": "example",
+          "title": "Bellman-Ford Calculation",
+          "text": "Router X لها جار Y بتكلفة 2، وجار Z بتكلفة 5. الجار Y يعلن وصوله للوجهة D بتكلفة 6، والجار Z بتكلفة 1. من خلال Y = 2+6=8، ومن خلال Z = 5+1=6. إذن X تختار Next Hop = Z والتكلفة 6."
+        },
+        {
+          "type": "heading",
+          "text": "Solved Problem 3 — Routing Policy"
+        },
+        {
+          "type": "example",
+          "title": "BGP Path Selection",
+          "text": "Router عندها إعلانان لنفس Prefix. لو سياسة Local Preference بتدي Route A تفضيلًا أعلى من Route B، فقد يتم اختيار A حتى لو AS-PATH الخاصة بيها أطول. لأن BGP بتراعي السياسات، مش عدد الـAS Hops فقط."
+        },
+        {
+          "type": "heading",
+          "text": "Solved Problem 4 — ICMP"
+        },
+        {
+          "type": "example",
+          "title": "Ping and Traceroute",
+          "text": "Ping تستخدم Echo Request Type 8 وتستقبل Echo Reply Type 0 في ICMPv4. أما Router اللي تسقط Probe بسبب انتهاء TTL فقد ترجع ICMP Type 11 Code 0."
+        },
+        {
+          "type": "heading",
+          "text": "Common Exam Mistakes"
+        },
+        {
+          "type": "list",
+          "items": [
+            "الخلط بين Forwarding وRouting.",
+            "نسيان تحديث تكاليف الجيران في Dijkstra.",
+            "اختيار أقل عدد Hops بدل أقل Cost.",
+            "الخلط بين LS وDV في نوع المعلومات المتبادلة.",
+            "الاعتقاد إن Poisoned Reverse يمنع كل Routing Loops.",
+            "الخلط بين OSPF وBGP.",
+            "الاعتقاد إن BGP تختار دائمًا أقصر AS-PATH بغض النظر عن Policies.",
+            "الخلط بين Northbound وSouthbound.",
+            "اعتبار ICMP بروتوكول TCP أو UDP Port.",
+            "الخلط بين SNMP GET وTRAP.",
+            "الاعتقاد إن YANG بروتوكول نقل زي NETCONF."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Practice Questions"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "Explain the difference between Data Plane and Control Plane.",
+            "Compare Per-Router Control with Logically Centralized Control.",
+            "Solve a least-cost path problem using Dijkstra.",
+            "Use Bellman-Ford to calculate a Distance-Vector entry.",
+            "Explain Count-to-Infinity and Poisoned Reverse.",
+            "Describe how OSPF uses Link-State information.",
+            "Compare OSPF and BGP.",
+            "Explain AS-PATH, NEXT-HOP and BGP Routing Policy.",
+            "Describe the SDN Controller layers.",
+            "Explain OpenFlow Packet-In and Flow-Mod.",
+            "Explain how Ping and Traceroute use ICMP.",
+            "Compare SNMP GET and TRAP.",
+            "Compare NETCONF and YANG."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Final Summary"
+        },
+        {
+          "type": "paragraph",
+          "text": "Chapter 5 بيكمل Chapter 4: الـData Plane تنفذ مرور الـPackets، والـControl Plane تساعد في تحديد القواعد والمسارات. فهم Dijkstra وDistance-Vector وOSPF وBGP مهم جدًا لفهم توجيه البيانات في الإنترنت، بينما SDN وICMP وNetwork Management بيوضحوا إزاي الشبكة بتتدار وتتشخص أعطالها."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Dijkstra is associated with:",
+          "options": ["Link-State", "SMTP", "DNS", "NAT"],
+          "correctIndex": 0,
+          "explanation": "Dijkstra من أهم خوارزميات Link-State Routing."
+        },
+        {
+          "question": "Distance-Vector uses:",
+          "options": [
+            "Bellman-Ford equation",
+            "HTTP request headers",
+            "Video compression",
+            "Only physical switches"
+          ],
+          "correctIndex": 0,
+          "explanation": "DV بتحسب أفضل تكلفة باستخدام معلومات الجيران."
+        },
+        {
+          "question": "OSPF provides:",
+          "options": [
+            "Intra-AS routing",
+            "Email delivery",
+            "Video streaming",
+            "DNS records"
+          ],
+          "correctIndex": 0,
+          "explanation": "OSPF داخل AS."
+        },
+        {
+          "question": "BGP provides:",
+          "options": [
+            "Inter-AS routing",
+            "Only local file sharing",
+            "Screen rendering",
+            "Only IP fragmentation"
+          ],
+          "correctIndex": 0,
+          "explanation": "BGP بروتوكول أساسي للتوجيه بين ASs."
+        },
+        {
+          "question": "Which ICMPv4 message is used by Ping requests?",
+          "options": [
+            "Type 0",
+            "Type 3",
+            "Type 8",
+            "Type 11"
+          ],
+          "correctIndex": 2,
+          "explanation": "Ping Echo Request = ICMPv4 Type 8."
+        },
+        {
+          "question": "Which protocol is commonly used to monitor network devices?",
+          "options": [
+            "SNMP",
+            "HTML",
+            "CSS",
+            "JPEG"
+          ],
+          "correctIndex": 0,
+          "explanation": "SNMP بتستخدم لمراقبة وإدارة بيانات الشبكة."
+        },
+        {
+          "question": "Which technology describes network configuration data models?",
+          "options": [
+            "YANG",
+            "SMTP",
+            "ICMP",
+            "DNS"
+          ],
+          "correctIndex": 0,
+          "explanation": "YANG لغة Data Modeling."
+        },
+        {
+          "question": "A southbound SDN interface connects the controller to:",
+          "options": [
+            "Network devices",
+            "Only end-user documents",
+            "Email clients",
+            "Video codecs"
+          ],
+          "correctIndex": 0,
+          "explanation": "Southbound للتواصل مع الأجهزة."
+        },
+        {
+          "question": "Router X has paths through Y costing 2+6 and through Z costing 5+1. What is the best cost?",
+          "options": ["5", "6", "8", "14"],
+          "correctIndex": 1,
+          "explanation": "min(8,6) = 6، والطريق الأفضل عبر Z."
+        }
+      ]
+    }
+  }
+}
