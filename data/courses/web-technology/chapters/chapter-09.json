@@ -1,0 +1,2375 @@
+
+{
+  "id": "chapter-09",
+  "title": "Getting Started with Django",
+  "lessons": {
+    "django-introduction": {
+      "title": "9.1 — Django: ليه نستخدم Web Framework؟",
+      "introduction": "تخيل إنك عايز تبني موقع فيه تسجيل دخول وصفحات كورسات ولوحة تحكم وقاعدة بيانات. هل هتكتب كل حاجة من الصفر؟ هنا بتظهر أهمية Web Frameworks، ومنها Django.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "يعني إيه Web Framework؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "Web Framework هي مجموعة أدوات وتنظيمات جاهزة بتساعدك تبني Web Applications من غير ما تعيد كتابة كل الوظائف المشتركة، زي URL Routing والتعامل مع Requests وResponses."
+        },
+        {
+          "type": "heading",
+          "text": "إيه هي Django؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "Django هي High-Level Web Framework مكتوبة بلغة Python، وبتساعدك تبني تطبيقات ويب بسرعة وبشكل منظم. بتوفر Routing وTemplates وORM وAdmin Panel وأدوات للتعامل مع Forms والأمان."
+        },
+        {
+          "type": "heading",
+          "text": "من غير Framework"
+        },
+        {
+          "type": "list",
+          "items": [
+            "هتحتاج تنظم استقبال HTTP Requests بنفسك أو باستخدام أدوات متفرقة.",
+            "هتربط كل URL بالكود اللي بينفذها.",
+            "هتحدد طريقة تجهيز HTML أو JSON Responses.",
+            "هتختار وتنسق أدوات التعامل مع قاعدة البيانات.",
+            "هتحتاج تعالج جوانب أمنية وتنظيمية كثيرة."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "مع Django"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Feature",
+            "بتساعدك في إيه؟"
+          ],
+          "rows": [
+            [
+              "URL Routing",
+              "تحديد الكود المناسب لكل مسار."
+            ],
+            [
+              "Views",
+              "استقبال Request وتنفيذ المنطق المطلوب."
+            ],
+            [
+              "Templates",
+              "تجهيز صفحات HTML."
+            ],
+            [
+              "ORM",
+              "التعامل مع البيانات باستخدام Python Models."
+            ],
+            [
+              "Admin",
+              "واجهة جاهزة لإدارة سجلات التطبيق."
+            ],
+            [
+              "Security Tools",
+              "آليات تساعد في التعامل مع مخاطر أمنية شائعة."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Django vs Python"
+        },
+        {
+          "type": "paragraph",
+          "text": "Python هي لغة البرمجة، أما Django فهي Framework مبنية باستخدام Python. لازم تكون Python موجودة على جهازك عشان تقدر تستخدم Django."
+        },
+        {
+          "type": "example",
+          "title": "مثال",
+          "text": "لما المستخدم يفتح /students/، Django تقدر تحدد الـView المسؤولة عن العنوان ده، والـView ترجع Response تحتوي بيانات أو صفحة HTML."
+        },
+        {
+          "type": "note",
+          "title": "مش لازم كل موقع يستخدم Django",
+          "text": "اختيار Framework بيعتمد على احتياجات المشروع. موقع Static بسيط ممكن يشتغل من غير Backend، لكن Django مفيدة لما تحتاج تطبيق Server-Side منظم."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Django عبارة عن إيه؟",
+          "options": [
+            "لغة برمجة جديدة",
+            "Python Web Framework",
+            "CSS Library",
+            "Database Engine"
+          ],
+          "correctIndex": 1,
+          "explanation": "Django إطار عمل لتطوير تطبيقات الويب باستخدام Python."
+        },
+        {
+          "question": "أنهي Feature بتربط عنوان URL بكود معين؟",
+          "options": [
+            "URL Routing",
+            "CSS Grid",
+            "Image Compression",
+            "Font Loading"
+          ],
+          "correctIndex": 0,
+          "explanation": "URL Routing بتحدد الجهة اللي هتعالج الطلب."
+        },
+        {
+          "question": "هل Django بتغني عن تثبيت Python؟",
+          "options": [
+            "أيوه",
+            "لو الموقع صغير",
+            "لأ",
+            "لو بنستخدم HTML"
+          ],
+          "correctIndex": 2,
+          "explanation": "Django مبنية على Python وبتحتاج بيئة Python مناسبة."
+        }
+      ]
+    },
+    "django-mvt": {
+      "title": "9.2 — Django MVT and Request Flow",
+      "introduction": "قبل ما نشغّل Django، لازم نفهم هي بتنظم الشغل إزاي. بدل خلط قواعد البيانات مع HTML ومنطق الطلبات، Django بتفصل المسؤوليات.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "MVT"
+        },
+        {
+          "type": "paragraph",
+          "text": "Django بتستخدم تنظيم Model-View-Template. كل جزء ليه مسؤولية، وده بيخلي المشروع أسهل في الفهم والصيانة."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Part",
+            "مسؤوليته"
+          ],
+          "rows": [
+            [
+              "Model",
+              "تمثيل البيانات والتعامل مع Database."
+            ],
+            [
+              "View",
+              "استقبال Request وتنفيذ المنطق وإرجاع Response."
+            ],
+            [
+              "Template",
+              "تحديد شكل محتوى الصفحة المعروض."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "إيه اللي بيحصل لما تفتح URL؟"
+        },
+        {
+          "type": "code",
+          "code": "Browser\n   |\n   | GET /students/\n   v\nDjango URL Routing\n   |\n   v\nDjango View\n   |\n   | Uses Model if needed\n   v\nTemplate or Direct Response\n   |\n   v\nHTTP Response\n   |\n   v\nBrowser"
+        },
+        {
+          "type": "heading",
+          "text": "مثال بسيط"
+        },
+        {
+          "type": "paragraph",
+          "text": "المستخدم يفتح صفحة الطلاب. URL Routing بتوصل الطلب للـView. الـView ممكن تقرأ بيانات من Model، وبعدها تستخدم Template لعرضها في HTML."
+        },
+        {
+          "type": "heading",
+          "text": "هل كل View لازم تستخدم Model؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "لأ. ممكن View ترجع رسالة بسيطة باستخدام HttpResponse، أو ترجع JSON مباشرة، من غير Database أو Template."
+        },
+        {
+          "type": "heading",
+          "text": "MVT vs MVC"
+        },
+        {
+          "type": "paragraph",
+          "text": "MVT قريبة من MVC في فكرة فصل المسؤوليات، لكن الأسماء مش متطابقة حرفيًا. المهم تفهم وظيفة المكونات بدل حفظ أسماء فقط."
+        },
+        {
+          "type": "note",
+          "title": "افتكر التدفق",
+          "text": "Browser تطلب URL، وDjango تحدد View مناسبة، والـView ترجع Response. دي أهم فكرة هنكررها في التطبيقات الجاية."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "MVT اختصار لإيه؟",
+          "options": [
+            "Module Variable Type",
+            "Model View Template",
+            "Main View Table",
+            "Model Version Tool"
+          ],
+          "correctIndex": 1,
+          "explanation": "MVT معناها Model-View-Template."
+        },
+        {
+          "question": "أنهي Component بتستقبل Request وتنفذ المنطق؟",
+          "options": [
+            "View",
+            "Template فقط",
+            "CSS",
+            "Database فقط"
+          ],
+          "correctIndex": 0,
+          "explanation": "Django View هي المسؤولة عن معالجة الطلب وإرجاع Response."
+        },
+        {
+          "question": "هل View ممكن ترجع Response من غير Template؟",
+          "options": [
+            "لأ",
+            "لو HTML فيها CSS فقط",
+            "أيوه",
+            "في JavaScript فقط"
+          ],
+          "correctIndex": 2,
+          "explanation": "ممكن ترجع HttpResponse أو JSON مباشرة."
+        }
+      ]
+    },
+    "django-tools": {
+      "title": "9.3 — Prepare Python, pip and VS Code",
+      "introduction": "قبل إنشاء Django Project، خلينا نتأكد إن الأدوات الأساسية موجودة. الهدف إننا نكتب الكود في VS Code، نشغّل الأوامر من Terminal، ونشوف النتيجة في Browser.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "الأدوات المطلوبة"
+        },
+        {
+          "type": "list",
+          "items": [
+            "إصدار Python 3 متوافق مع إصدار Django المطلوب.",
+            "pip لتثبيت Packages.",
+            "VS Code أو محرر مشابه.",
+            "Python Extension داخل VS Code.",
+            "Terminal شغالة.",
+            "إنترنت وقت تثبيت Django."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "تأكد من Python"
+        },
+        {
+          "type": "code",
+          "code": "python --version"
+        },
+        {
+          "type": "paragraph",
+          "text": "لو Python معروفة للـTerminal، هيظهر رقم الإصدار. على بعض الأنظمة ممكن تحتاج python3 بدل python."
+        },
+        {
+          "type": "heading",
+          "text": "تأكد من pip"
+        },
+        {
+          "type": "code",
+          "code": "python -m pip --version"
+        },
+        {
+          "type": "paragraph",
+          "text": "pip هي Package Installer الخاصة بـPython. بنستخدم python -m pip عشان نربط تثبيت المكتبات بالـInterpreter اللي شغّلناها."
+        },
+        {
+          "type": "heading",
+          "text": "جهز Workspace"
+        },
+        {
+          "type": "code",
+          "code": "backend_course/\n  # Django project will be created here"
+        },
+        {
+          "type": "paragraph",
+          "text": "اعمل فولدر اسمه backend_course، وافتحه بالكامل باستخدام File ثم Open Folder في VS Code."
+        },
+        {
+          "type": "heading",
+          "text": "افتح Terminal"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "افتح VS Code.",
+            "اختار File ثم Open Folder.",
+            "افتح فولدر backend_course.",
+            "من القائمة اختار Terminal ثم New Terminal.",
+            "اكتب python --version.",
+            "اكتب python -m pip --version."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "مين بيعمل إيه؟"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Tool",
+            "Role"
+          ],
+          "rows": [
+            [
+              "VS Code",
+              "كتابة وتنظيم الملفات."
+            ],
+            [
+              "Terminal",
+              "تنفيذ الأوامر."
+            ],
+            [
+              "Python",
+              "تشغيل كود Python."
+            ],
+            [
+              "pip",
+              "تثبيت المكتبات."
+            ],
+            [
+              "Browser",
+              "اختبار صفحات الموقع."
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "title": "قبل التثبيت",
+          "text": "راجع توافق إصدار Python مع إصدار Django من وثائق Django الرسمية. الإصدارات الجديدة جدًا من Python ممكن تحتاج تحديثًا مناسبًا من Django."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "أنهي أمر بيفحص إصدار Python؟",
+          "options": [
+            "pip start",
+            "python --version",
+            "django run",
+            "html --version"
+          ],
+          "correctIndex": 1,
+          "explanation": "python --version بيعرض إصدار Python."
+        },
+        {
+          "question": "pip مسؤولة عن إيه؟",
+          "options": [
+            "تثبيت Python Packages",
+            "تصميم CSS",
+            "عرض HTML",
+            "تشغيل المتصفح"
+          ],
+          "correctIndex": 0,
+          "explanation": "pip بتساعد على تثبيت وإدارة Python Packages."
+        }
+      ]
+    },
+    "django-venv": {
+      "title": "9.4 — Create and Activate a Virtual Environment",
+      "introduction": "تخيل عندك مشروع Django قديم ومشروع جديد، وكل واحد محتاج نسخ مختلفة من المكتبات. لو ثبت كل المكتبات في نفس المكان ممكن تحصل تعارضات. الحل هو Virtual Environment.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Virtual Environment يعني إيه؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "Virtual Environment هي بيئة Python معزولة نسبيًا عن المكتبات المثبتة في بيئات المشاريع الأخرى. بتساعدك تنظم Dependencies الخاصة بكل مشروع."
+        },
+        {
+          "type": "heading",
+          "text": "إنشاء البيئة"
+        },
+        {
+          "type": "code",
+          "code": "python -m venv venv"
+        },
+        {
+          "type": "heading",
+          "text": "افهم الأمر"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Part",
+            "Meaning"
+          ],
+          "rows": [
+            [
+              "python",
+              "تشغيل Python Interpreter."
+            ],
+            [
+              "-m",
+              "تشغيل Module."
+            ],
+            [
+              "venv الأولى",
+              "اسم Module المسؤولة عن إنشاء البيئة."
+            ],
+            [
+              "venv الأخيرة",
+              "اسم الفولدر اللي هيتعمل."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "الشكل بعد الإنشاء"
+        },
+        {
+          "type": "code",
+          "code": "backend_course/\n  venv/"
+        },
+        {
+          "type": "heading",
+          "text": "تفعيل البيئة على Windows PowerShell"
+        },
+        {
+          "type": "code",
+          "code": ".\\venv\\Scripts\\Activate.ps1"
+        },
+        {
+          "type": "heading",
+          "text": "لو بتستخدم Windows CMD"
+        },
+        {
+          "type": "code",
+          "code": "venv\\Scripts\\activate.bat"
+        },
+        {
+          "type": "heading",
+          "text": "macOS / Linux"
+        },
+        {
+          "type": "code",
+          "code": "source venv/bin/activate"
+        },
+        {
+          "type": "paragraph",
+          "text": "بعد التفعيل غالبًا هتشوف (venv) في بداية سطر Terminal. لو PowerShell منعت تشغيل Activate.ps1، راجع سياسة تشغيل Scripts أو استخدم CMD بأمر التفعيل المناسب بدل تغيير إعدادات الأمان بشكل عشوائي."
+        },
+        {
+          "type": "heading",
+          "text": "التوقف عن استخدام البيئة"
+        },
+        {
+          "type": "code",
+          "code": "deactivate"
+        },
+        {
+          "type": "note",
+          "title": "مهم",
+          "text": "إنشاء البيئة مش معناه إنها اتفعّلت. وداخل مشروع فريق، غالبًا مش بنرفع فولدر venv نفسه على Git؛ بنحتفظ بقائمة Dependencies لإعادة إنشائه."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "إيه الهدف الأساسي من Virtual Environment؟",
+          "options": [
+            "تغيير تصميم الموقع",
+            "عزل Packages الخاصة بالمشروع",
+            "تشغيل المتصفح",
+            "تغيير لغة HTML"
+          ],
+          "correctIndex": 1,
+          "explanation": "Virtual Environments بتساعد على فصل Dependencies المشاريع."
+        },
+        {
+          "question": "أنهي أمر بينشئ بيئة اسمها venv؟",
+          "options": [
+            "python -m venv venv",
+            "python run venv",
+            "django-admin venv",
+            "pip create browser"
+          ],
+          "correctIndex": 0,
+          "explanation": "python -m venv venv بتنشئ البيئة."
+        },
+        {
+          "question": "هل إنشاء venv بيفعّلها تلقائيًا في الـTerminal الحالية؟",
+          "options": [
+            "أيوه",
+            "لو عندك Django فقط",
+            "لأ",
+            "لو بتستخدم HTML"
+          ],
+          "correctIndex": 2,
+          "explanation": "التفعيل خطوة منفصلة عن الإنشاء."
+        }
+      ]
+    },
+    "django-install": {
+      "title": "9.5 — Install Django and Verify Installation",
+      "introduction": "جهزنا Python وعملنا Virtual Environment. دلوقتي هنعمل أول خطوة فعلية في Django: نثبت المكتبة ونتأكد إن تثبيتها ناجح.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "قبل التثبيت"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "افتح backend_course في VS Code.",
+            "افتح Terminal.",
+            "فعّل Virtual Environment.",
+            "تأكد إن Python وpip شغالين.",
+            "اتأكد من وجود اتصال بالإنترنت."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "ثبت Django"
+        },
+        {
+          "type": "code",
+          "code": "python -m pip install Django"
+        },
+        {
+          "type": "paragraph",
+          "text": "pip هتحمّل إصدار Django مناسبًا وفق قيود Python وDependencies المتاحة، وتثبته في البيئة المختارة."
+        },
+        {
+          "type": "heading",
+          "text": "افحص إصدار Django"
+        },
+        {
+          "type": "code",
+          "code": "python -m django --version"
+        },
+        {
+          "type": "heading",
+          "text": "طريقة ثانية"
+        },
+        {
+          "type": "code",
+          "code": "django-admin --version"
+        },
+        {
+          "type": "paragraph",
+          "text": "لو ظهر رقم إصدار، فده معناه إن Django متاحة للأمر اللي نفذته. اتأكد كمان إنها مرتبطة ببيئة المشروع مش ببيئة Python أخرى."
+        },
+        {
+          "type": "heading",
+          "text": "تأكد من مكان Package"
+        },
+        {
+          "type": "code",
+          "code": "python -m pip show Django"
+        },
+        {
+          "type": "paragraph",
+          "text": "الأمر ده بيعرض معلومات عن Django، ومنها Version وLocation. موقع التثبيت بيساعدك تعرف هل المكتبة داخل venv فعلًا."
+        },
+        {
+          "type": "heading",
+          "text": "احفظ Dependencies"
+        },
+        {
+          "type": "code",
+          "code": "python -m pip freeze > requirements.txt"
+        },
+        {
+          "type": "paragraph",
+          "text": "الأمر ده بيكتب قائمة Packages وإصداراتها المثبتة في البيئة. تقدر تستخدم الملف بعدين لإعادة تثبيت نفس Dependencies في بيئة مماثلة."
+        },
+        {
+          "type": "heading",
+          "text": "إعادة تثبيت Dependencies"
+        },
+        {
+          "type": "code",
+          "code": "python -m pip install -r requirements.txt"
+        },
+        {
+          "type": "note",
+          "title": "لو التثبيت فشل",
+          "text": "راجع توافق Python مع Django، وتفعيل Virtual Environment، واتصال الإنترنت. لو كنت بتستخدم إصدار Python جديدًا جدًا، ممكن تحتاج إصدار Django داعم له."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "أنهي أمر مناسب لتثبيت Django؟",
+          "options": [
+            "python -m pip install Django",
+            "python django.html",
+            "pip runserver",
+            "manage.py install Django"
+          ],
+          "correctIndex": 0,
+          "explanation": "pip بتثبت Django كـPython Package."
+        },
+        {
+          "question": "أنهي أمر بيعرض Django Version؟",
+          "options": [
+            "python --html",
+            "python -m django --version",
+            "pip startproject",
+            "django --css"
+          ],
+          "correctIndex": 1,
+          "explanation": "python -m django --version بيعرض إصدار Django."
+        },
+        {
+          "question": "requirements.txt ممكن نستخدمها في إيه؟",
+          "options": [
+            "تصميم صفحات الموقع",
+            "حفظ بيانات الطلاب",
+            "تسجيل Dependencies وإصداراتها",
+            "استبدال قاعدة البيانات"
+          ],
+          "correctIndex": 2,
+          "explanation": "requirements.txt بتساعد في إدارة المكتبات المطلوبة للمشروع."
+        }
+      ]
+    },
+    "django-startproject": {
+      "title": "9.6 — Create Your First Django Project",
+      "introduction": "Django اتثبتت، فاضل نعمل Project حقيقية. الخبر الحلو إنك مش محتاج تنشئ كل الملفات يدويًا؛ Django بتولّد الهيكل الأساسي.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "إنشاء Project"
+        },
+        {
+          "type": "code",
+          "code": "django-admin startproject myproject"
+        },
+        {
+          "type": "paragraph",
+          "text": "django-admin أداة لإدارة أوامر Django، وstartproject بتطلب منها إنشاء Project جديدة. أما myproject فهو الاسم اللي اخترناه."
+        },
+        {
+          "type": "heading",
+          "text": "الشكل الناتج"
+        },
+        {
+          "type": "code",
+          "code": "backend_course/\n  venv/\n  myproject/\n    manage.py\n    myproject/\n      __init__.py\n      settings.py\n      urls.py\n      asgi.py\n      wsgi.py"
+        },
+        {
+          "type": "heading",
+          "text": "ليه فيه فولدرين بنفس الاسم؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "myproject الخارجية هي فولدر المشروع اللي فيها manage.py. أما myproject الداخلية فهي Python Package فيها إعدادات المشروع وURL Configuration وملفات تشغيله مع أنواع معينة من السيرفرات."
+        },
+        {
+          "type": "heading",
+          "text": "ادخل فولدر المشروع"
+        },
+        {
+          "type": "code",
+          "code": "cd myproject"
+        },
+        {
+          "type": "paragraph",
+          "text": "دلوقتي لازم Terminal تكون في الفولدر اللي فيه manage.py، لأن الأوامر اللي هنستخدمها بعد كده بتعتمد على الملف ده."
+        },
+        {
+          "type": "heading",
+          "text": "تأكد من وجود الملفات"
+        },
+        {
+          "type": "code",
+          "code": "# Windows PowerShell\nGet-ChildItem"
+        },
+        {
+          "type": "example",
+          "title": "توقع النتيجة",
+          "text": "هتشوف manage.py وفولدر اسمه myproject. ده معناه إن إنشاء المشروع نجح."
+        },
+        {
+          "type": "note",
+          "title": "مهم",
+          "text": "اختار اسم Project صالح كاسم Python Package، وتجنب الأسماء اللي بتتعارض مع مكتبات موجودة. ملفات المشروع دي بيتم إنشاؤها تلقائيًا، فمش محتاج تنسخها يدويًا."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "أنهي أمر بينشئ Django Project؟",
+          "options": [
+            "python manage.py runserver",
+            "django-admin startproject myproject",
+            "python create html",
+            "pip startapp myproject"
+          ],
+          "correctIndex": 1,
+          "explanation": "startproject بتنشئ الهيكل الأساسي للمشروع."
+        },
+        {
+          "question": "فين بيكون manage.py افتراضيًا؟",
+          "options": [
+            "داخل فولدر المشروع الخارجية",
+            "داخل templates",
+            "داخل CSS",
+            "داخل Database"
+          ],
+          "correctIndex": 0,
+          "explanation": "manage.py بيكون بجانب فولدر Python Package الداخلية."
+        },
+        {
+          "question": "هل لازم تنشئ settings.py يدويًا بعد startproject؟",
+          "options": [
+            "أيوه",
+            "لو عندك VS Code فقط",
+            "لأ، بيتولد تلقائيًا",
+            "لو بتستخدم Windows"
+          ],
+          "correctIndex": 2,
+          "explanation": "startproject بتولّد ملفات التهيئة الأساسية."
+        }
+      ]
+    },
+    "django-project-structure": {
+      "title": "9.7 — Understand Django Project Structure",
+      "introduction": "أول مرة تشوف ملفات Django ممكن تحس إنها كتير. لكن كل ملف ليه وظيفة محددة، ولو فهمت كل واحد مسؤول عن إيه، الموضوع هيبقى أسهل.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Project Structure"
+        },
+        {
+          "type": "code",
+          "code": "myproject/\n  manage.py\n  myproject/\n    __init__.py\n    settings.py\n    urls.py\n    asgi.py\n    wsgi.py"
+        },
+        {
+          "type": "heading",
+          "text": "وظيفة كل ملف"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "File",
+            "Role"
+          ],
+          "rows": [
+            [
+              "manage.py",
+              "تشغيل أوامر إدارة المشروع."
+            ],
+            [
+              "__init__.py",
+              "ملف بيميز الـPackage ضمن الهيكل التقليدي."
+            ],
+            [
+              "settings.py",
+              "إعدادات Django Project."
+            ],
+            [
+              "urls.py",
+              "ربط URL Paths بالـViews أو App URLs."
+            ],
+            [
+              "asgi.py",
+              "مدخل تشغيل للتطبيق مع ASGI Servers."
+            ],
+            [
+              "wsgi.py",
+              "مدخل تشغيل للتطبيق مع WSGI Servers."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "هل هنعدل كل الملفات؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "لأ. في أول مشروع هنشتغل غالبًا على settings.py وurls.py، وبعد ما ننشئ App هنشتغل على views.py وملفاتها. مش محتاج نعدل asgi.py أو wsgi.py في تجربة البداية."
+        },
+        {
+          "type": "heading",
+          "text": "Project vs App"
+        },
+        {
+          "type": "paragraph",
+          "text": "Project هي التكوين العام للموقع. أما App فهي جزء من التطبيق مسؤول عن وظيفة أو مجال، زي الطلاب أو الكورسات. وهنفصّل الفرق بينهم في درس مستقل."
+        },
+        {
+          "type": "note",
+          "title": "تحدي",
+          "text": "افتح مشروع Django في VS Code، وحاول تحدد مكان manage.py وsettings.py وurls.py من غير ما تبص على الجدول."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "أنهي ملف فيه إعدادات المشروع الأساسية؟",
+          "options": [
+            "urls.py",
+            "settings.py",
+            "wsgi.py",
+            "README.md"
+          ],
+          "correctIndex": 1,
+          "explanation": "settings.py هي ملف التكوين الأساسي."
+        },
+        {
+          "question": "أنهي ملف مسؤول عن URL Routing على مستوى المشروع؟",
+          "options": [
+            "urls.py",
+            "requirements.txt",
+            "asgi.py",
+            "manage.py فقط"
+          ],
+          "correctIndex": 0,
+          "explanation": "urls.py فيها URL Patterns للمشروع."
+        }
+      ]
+    },
+    "django-manage-py": {
+      "title": "9.8 — manage.py: Control Your Project",
+      "introduction": "هتستخدم Django كتير من Terminal. بدل ما تشغّل كل وظيفة بنفسك، manage.py بتوفر نقطة دخول لأوامر إدارة المشروع.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "يعني إيه manage.py؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "manage.py ملف Python بيتولد مع مشروع Django. بيساعدك تنفذ أوامر Django ضمن إعدادات المشروع الحالي."
+        },
+        {
+          "type": "heading",
+          "text": "عرض الأوامر المتاحة"
+        },
+        {
+          "type": "code",
+          "code": "python manage.py help"
+        },
+        {
+          "type": "heading",
+          "text": "فحص إعدادات المشروع"
+        },
+        {
+          "type": "code",
+          "code": "python manage.py check"
+        },
+        {
+          "type": "paragraph",
+          "text": "check بتشغّل System Checks تساعد في كشف مشاكل معينة في إعدادات المشروع."
+        },
+        {
+          "type": "heading",
+          "text": "أشهر الأوامر"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Command",
+            "Purpose"
+          ],
+          "rows": [
+            [
+              "runserver",
+              "تشغيل Development Server."
+            ],
+            [
+              "startapp",
+              "إنشاء Django App."
+            ],
+            [
+              "makemigrations",
+              "تجهيز Migration Files من تغييرات Models."
+            ],
+            [
+              "migrate",
+              "تطبيق Migrations على قاعدة البيانات."
+            ],
+            [
+              "createsuperuser",
+              "إنشاء حساب Superuser."
+            ],
+            [
+              "check",
+              "فحص بعض مشاكل إعدادات المشروع."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "مثال"
+        },
+        {
+          "type": "code",
+          "code": "python manage.py runserver"
+        },
+        {
+          "type": "paragraph",
+          "text": "الأمر ده بيشغّل Django Development Server، وهنجربه بعد شوية."
+        },
+        {
+          "type": "note",
+          "title": "لو ظهر manage.py not found",
+          "text": "غالبًا Terminal مش في الفولدر الصح. استخدم cd عشان تدخل الفولدر الخارجية للمشروع اللي فيها manage.py."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "أنهي أمر بيبدأ Development Server؟",
+          "options": [
+            "python manage.py runserver",
+            "python manage.py startproject",
+            "python manage.py css",
+            "python manage.py html"
+          ],
+          "correctIndex": 0,
+          "explanation": "runserver بتشغّل سيرفر التطوير."
+        },
+        {
+          "question": "أنهي أمر بيفحص إعدادات المشروع؟",
+          "options": [
+            "migrate",
+            "check",
+            "createsuperuser",
+            "startapp"
+          ],
+          "correctIndex": 1,
+          "explanation": "check بتشغّل Django System Checks."
+        }
+      ]
+    },
+    "django-settings": {
+      "title": "9.9 — settings.py: Project Configuration",
+      "introduction": "تخيل إن مشروع Django آلة كبيرة، وعايز تغيّر اللغة أو تضيف App أو تحدد قاعدة البيانات. مش هتدوّر في كل ملف؛ معظم إعدادات المشروع الأساسية موجودة في settings.py.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "يعني إيه settings.py؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "ده ملف التكوين الأساسي في Django Project. بيحتوي على إعدادات زي Installed Apps والـDatabase والـTemplates واللغة والمنطقة الزمنية."
+        },
+        {
+          "type": "heading",
+          "text": "مكان الملف"
+        },
+        {
+          "type": "code",
+          "code": "myproject/\n  manage.py\n  myproject/\n    settings.py"
+        },
+        {
+          "type": "heading",
+          "text": "INSTALLED_APPS"
+        },
+        {
+          "type": "code",
+          "code": "# Example: an entry inside INSTALLED_APPS\n'students.apps.StudentsConfig',"
+        },
+        {
+          "type": "paragraph",
+          "text": "القائمة دي بتحدد Apps المسجلة في Django. لما تعمل App جديدة، بتضيف إعدادها إلى INSTALLED_APPS، من غير حذف التطبيقات المدمجة الموجودة."
+        },
+        {
+          "type": "heading",
+          "text": "إعدادات مفيدة"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Setting",
+            "وظيفتها"
+          ],
+          "rows": [
+            [
+              "INSTALLED_APPS",
+              "التطبيقات المسجلة."
+            ],
+            [
+              "DATABASES",
+              "إعدادات قاعدة البيانات."
+            ],
+            [
+              "TEMPLATES",
+              "إعدادات Template Engines."
+            ],
+            [
+              "LANGUAGE_CODE",
+              "اللغة الأساسية للمشروع."
+            ],
+            [
+              "TIME_ZONE",
+              "المنطقة الزمنية المستخدمة في إعدادات المشروع."
+            ],
+            [
+              "DEBUG",
+              "التحكم في وضع التصحيح."
+            ],
+            [
+              "ALLOWED_HOSTS",
+              "أسماء المضيفين المسموح بها وفق إعدادات Django."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "DEBUG"
+        },
+        {
+          "type": "code",
+          "code": "# Development setting example\nDEBUG = True"
+        },
+        {
+          "type": "paragraph",
+          "text": "DEBUG بتساعد أثناء التطوير بإظهار تفاصيل عن أخطاء التطبيق. لكن في Production لازم تتظبط إعدادات الأمان، ومن ضمنها عدم تشغيل DEBUG."
+        },
+        {
+          "type": "heading",
+          "text": "SECRET_KEY"
+        },
+        {
+          "type": "paragraph",
+          "text": "SECRET_KEY قيمة مهمة في آليات أمنية داخل Django. متشاركهاش في مستودع عام أو تعرضها للمستخدمين، وخلي إعدادات Production مختلفة ومحمية."
+        },
+        {
+          "type": "note",
+          "title": "تنبيه مهم",
+          "text": "الأكواد هنا أمثلة على سطور داخل settings.py، مش ملف settings.py كامل. متستبدلش إعدادات المشروع كلها بالمثال."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "فين بتسجل Django App جديدة؟",
+          "options": [
+            "DATABASES",
+            "INSTALLED_APPS",
+            "ALLOWED_HOSTS",
+            "STATIC_URL"
+          ],
+          "correctIndex": 1,
+          "explanation": "التطبيقات بتتسجل داخل INSTALLED_APPS."
+        },
+        {
+          "question": "هل ينفع تسيب DEBUG = True على Production بدون احتياطات؟",
+          "options": [
+            "أيوه",
+            "لو الموقع فيه CSS",
+            "لأ",
+            "لو الموقع صغير"
+          ],
+          "correctIndex": 2,
+          "explanation": "DEBUG لازم تكون غير مفعّلة في بيئة Production."
+        },
+        {
+          "question": "أنهي Setting مرتبطة بقاعدة البيانات؟",
+          "options": [
+            "DATABASES",
+            "LANGUAGE_CODE",
+            "TIME_ZONE",
+            "STATIC_URL"
+          ],
+          "correctIndex": 0,
+          "explanation": "DATABASES بتحدد إعدادات الاتصال بقاعدة البيانات."
+        }
+      ]
+    },
+    "django-url-basics": {
+      "title": "9.10 — urls.py: How Django Finds a Page",
+      "introduction": "لو المستخدم فتح /students/، إزاي Django تعرف أنهي كود لازم يتنفذ؟ هل بتدور على HTML اسمها students تلقائيًا؟ لأ، فيه نظام اسمه URL Routing.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "URL Routing"
+        },
+        {
+          "type": "paragraph",
+          "text": "Django بتستخدم URL Patterns لتحديد View المناسبة لكل مسار. وبيكون فيه ملف urls.py رئيسي للمشروع، وممكن كل App يكون ليها ملف URLs خاص."
+        },
+        {
+          "type": "heading",
+          "text": "مثال مبسط كامل داخل myproject/urls.py"
+        },
+        {
+          "type": "code",
+          "code": "from django.contrib import admin\nfrom django.http import HttpResponse\nfrom django.urls import path\n\n\ndef home(request):\n    return HttpResponse('Welcome to Django')\n\n\nurlpatterns = [\n    path('admin/', admin.site.urls),\n    path('', home),\n]"
+        },
+        {
+          "type": "paragraph",
+          "text": "ده مثال تعليمي صغير بيعرّف View داخل urls.py لتوضيح الفكرة. في المشاريع المنظمة هننقل Views لملف views.py."
+        },
+        {
+          "type": "heading",
+          "text": "افهم path"
+        },
+        {
+          "type": "code",
+          "code": "path('', home)"
+        },
+        {
+          "type": "paragraph",
+          "text": "المسار الفاضي هنا معناه Root Path للموقع. لما المستخدم يفتح /، Django هتنادي View اسمها home."
+        },
+        {
+          "type": "heading",
+          "text": "URL تانية"
+        },
+        {
+          "type": "code",
+          "code": "path('admin/', admin.site.urls)"
+        },
+        {
+          "type": "paragraph",
+          "text": "دي بتربط /admin/ بروابط Admin الموجودة في Django."
+        },
+        {
+          "type": "heading",
+          "text": "Routing Flow"
+        },
+        {
+          "type": "code",
+          "code": "Browser: GET /\n       |\n       v\nurlpatterns\n       |\n       v\npath('', home)\n       |\n       v\nhome(request)\n       |\n       v\nHttpResponse"
+        },
+        {
+          "type": "note",
+          "title": "تحدي",
+          "text": "ضيف View اسمها about ترجع نصًا، واربطها بمسار about/. لاحظ الفرق بين URL وبين اسم Python Function."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "أنهي ملف بيحتوي URL Patterns الأساسية؟",
+          "options": [
+            "settings.py",
+            "urls.py",
+            "wsgi.py فقط",
+            "models.py فقط"
+          ],
+          "correctIndex": 1,
+          "explanation": "urls.py بتستخدم لتحديد URL Routing."
+        },
+        {
+          "question": "في path('', home)، المسار الفاضي بيمثل إيه على المستوى الرئيسي؟",
+          "options": [
+            "صفحة Root /",
+            "صفحة /admin/",
+            "صفحة /about/",
+            "عدم وجود Server"
+          ],
+          "correctIndex": 0,
+          "explanation": "المسار الفاضي على مستوى Root URLconf بيمثل الجذر."
+        }
+      ]
+    },
+    "django-asgi-wsgi": {
+      "title": "9.11 — ASGI vs WSGI",
+      "introduction": "في هيكل المشروع لقيت ملفين اسمهم wsgi.py وasgi.py؟ دول مش ملفات عشوائية. هما مرتبطين بالطريقة اللي Server معينة بتتواصل بيها مع تطبيق Django.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "WSGI"
+        },
+        {
+          "type": "paragraph",
+          "text": "WSGI اختصار Web Server Gateway Interface، وهي واجهة قياسية تربط Python Web Applications بسيرفرات تدعم النوع ده من التطبيقات."
+        },
+        {
+          "type": "heading",
+          "text": "ASGI"
+        },
+        {
+          "type": "paragraph",
+          "text": "ASGI اختصار Asynchronous Server Gateway Interface، وبتدعم أنماط تشغيل Asynchronous مناسبة لأنواع مختلفة من التطبيقات."
+        },
+        {
+          "type": "heading",
+          "text": "مقارنة"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "WSGI",
+            "ASGI"
+          ],
+          "rows": [
+            [
+              "واجهة تقليدية لتطبيقات Python Web.",
+              "واجهة تدعم التشغيل غير المتزامن."
+            ],
+            [
+              "تستخدم في Deployments كثيرة.",
+              "مناسبة لبنى تشغيل Async-capable."
+            ],
+            [
+              "المدخل الشائع wsgi.py.",
+              "المدخل الشائع asgi.py."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "مكان الملفات"
+        },
+        {
+          "type": "code",
+          "code": "myproject/\n  myproject/\n    asgi.py\n    wsgi.py"
+        },
+        {
+          "type": "heading",
+          "text": "هل لازم نعدلهم الآن؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "لأ. في أول تجربة مع Django Development Server، غالبًا مش محتاج تلمسهم. يكفي تعرف إنهم Entry Points لأنواع من Server Deployments."
+        },
+        {
+          "type": "note",
+          "title": "خد بالك",
+          "text": "وجود asgi.py مش معناه إن كل كود داخل Django بيتنفذ Async تلقائيًا. طريقة التشغيل بتعتمد على السيرفر والـView والكود المستخدم."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "WSGI مرتبطة أساسًا بإيه؟",
+          "options": [
+            "تصميم CSS",
+            "واجهة لتشغيل Python Web Applications مع Servers",
+            "Database Schema",
+            "JSON Parsing"
+          ],
+          "correctIndex": 1,
+          "explanation": "WSGI واجهة قياسية تربط تطبيقات Python Web بسيرفرات متوافقة."
+        },
+        {
+          "question": "أي ملف مرتبط عادة بـASGI؟",
+          "options": [
+            "models.py",
+            "urls.py",
+            "asgi.py",
+            "requirements.txt"
+          ],
+          "correctIndex": 2,
+          "explanation": "asgi.py هي نقطة الدخول الشائعة لـASGI."
+        }
+      ]
+    },
+    "django-runserver": {
+      "title": "9.12 — Run Your First Django Server",
+      "introduction": "وصلنا للحظة الممتعة! مشروع Django موجود والملفات اتولدت. دلوقتي هنشغّل Development Server ونفتح أول صفحة Django في المتصفح.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "اتأكد إنك في المكان الصح"
+        },
+        {
+          "type": "code",
+          "code": "backend_course/\n  venv/\n  myproject/\n    manage.py\n    myproject/"
+        },
+        {
+          "type": "paragraph",
+          "text": "Terminal لازم تكون داخل myproject الخارجية، اللي فيها manage.py."
+        },
+        {
+          "type": "heading",
+          "text": "شغّل السيرفر"
+        },
+        {
+          "type": "code",
+          "code": "python manage.py runserver"
+        },
+        {
+          "type": "heading",
+          "text": "افتح المتصفح"
+        },
+        {
+          "type": "code",
+          "code": "http://127.0.0.1:8000/"
+        },
+        {
+          "type": "paragraph",
+          "text": "127.0.0.1 هو عنوان Loopback على جهازك، و8000 هو الـPort الافتراضي لسيرفر تطوير Django. لو المشروع جديد ومفيش Route مخصصة للجذر، غالبًا هتشوف صفحة الترحيب الافتراضية."
+        },
+        {
+          "type": "heading",
+          "text": "السيرفر بيعمل إيه؟"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "Python بتشغّل manage.py.",
+            "Django بتحمّل إعدادات المشروع.",
+            "Development Server بتبدأ الاستماع على عنوان محلي.",
+            "Browser بتبعت HTTP Request.",
+            "Django بتحدد Response المناسبة.",
+            "Browser بتعرض النتيجة."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "إيقاف السيرفر"
+        },
+        {
+          "type": "code",
+          "code": "Ctrl + C"
+        },
+        {
+          "type": "paragraph",
+          "text": "اضغط Ctrl + C داخل Terminal اللي شغّلت السيرفر عشان توقفها."
+        },
+        {
+          "type": "heading",
+          "text": "Port مختلفة"
+        },
+        {
+          "type": "code",
+          "code": "python manage.py runserver 8001"
+        },
+        {
+          "type": "paragraph",
+          "text": "في الحالة دي افتح http://127.0.0.1:8001/ بدل Port 8000."
+        },
+        {
+          "type": "note",
+          "title": "تنبيه أمان",
+          "text": "runserver مخصصة للتطوير والاختبار المحلي، ومش Server مناسبة لنشر Production. ولو ظهرت رسالة عن Unapplied Migrations، شغّل python manage.py migrate من Terminal بعد إيقاف السيرفر."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "أنهي أمر بيشغّل Django Development Server؟",
+          "options": [
+            "python manage.py runserver",
+            "django-admin startapp",
+            "python -m venv venv",
+            "pip freeze"
+          ],
+          "correctIndex": 0,
+          "explanation": "runserver بتشغّل سيرفر التطوير."
+        },
+        {
+          "question": "Default Port المعتادة هي كام؟",
+          "options": [
+            "3000",
+            "8000",
+            "443 دائمًا",
+            "22"
+          ],
+          "correctIndex": 1,
+          "explanation": "Django Development Server بتستخدم 8000 افتراضيًا في الحالة المعتادة."
+        },
+        {
+          "question": "هل runserver مناسبة لنشر موقع Production؟",
+          "options": [
+            "أيوه",
+            "لو فيه صور فقط",
+            "لأ",
+            "لو عندك Admin"
+          ],
+          "correctIndex": 2,
+          "explanation": "runserver أداة للتطوير وليست خادم Production."
+        }
+      ]
+    },
+    "django-troubleshooting": {
+      "title": "9.13 — Fix Common Django Setup Problems",
+      "introduction": "في أول Django Project ممكن تقابلك Errors في Terminal. بدل ما تمسح المشروع وتبدأ من جديد، خلينا نتعلم نفهم السبب ونصلحه.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Python مش معروفة"
+        },
+        {
+          "type": "code",
+          "code": "python --version"
+        },
+        {
+          "type": "paragraph",
+          "text": "لو الأمر مش معروف، راجع تثبيت Python وإعدادات PATH، أو جرّب py --version على Windows لو Python Launcher متاحة."
+        },
+        {
+          "type": "heading",
+          "text": "No module named django"
+        },
+        {
+          "type": "code",
+          "code": "python -m pip show Django\npython -m django --version"
+        },
+        {
+          "type": "paragraph",
+          "text": "الرسالة دي غالبًا معناها إن Python المستخدمة حاليًا مش لاقية Django. راجع Virtual Environment وأي Interpreter اختارها VS Code."
+        },
+        {
+          "type": "heading",
+          "text": "manage.py مش موجود"
+        },
+        {
+          "type": "code",
+          "code": "# Enter the outer Django project folder\ncd myproject"
+        },
+        {
+          "type": "paragraph",
+          "text": "لو كنت في backend_course ولسه ما دخلتش myproject، الأمر python manage.py runserver مش هيلاقي الملف."
+        },
+        {
+          "type": "heading",
+          "text": "Port 8000 مستخدمة"
+        },
+        {
+          "type": "code",
+          "code": "python manage.py runserver 8001"
+        },
+        {
+          "type": "paragraph",
+          "text": "غيّر Port عند الحاجة، وبعدها افتح العنوان الجديد في المتصفح."
+        },
+        {
+          "type": "heading",
+          "text": "صفحة 404"
+        },
+        {
+          "type": "paragraph",
+          "text": "404 معناها إن Django مش لاقية Route مطابقة للمسار المطلوب، أو إن كود التطبيق رجّع Not Found. راجع urlpatterns واسم المسار والـTrailing Slash."
+        },
+        {
+          "type": "heading",
+          "text": "Unapplied Migrations"
+        },
+        {
+          "type": "code",
+          "code": "python manage.py migrate"
+        },
+        {
+          "type": "paragraph",
+          "text": "بعد إنشاء Project جديدة، ممكن يكون فيه Migrations خاصة بتطبيقات Django المدمجة لسه محتاجة تتطبق."
+        },
+        {
+          "type": "heading",
+          "text": "خطة Debugging"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "اقرأ آخر Error في Terminal.",
+            "اتأكد من مكان Terminal الحالي.",
+            "راجع Python Interpreter والـVirtual Environment.",
+            "افحص إصدار Django وتوافقه.",
+            "راجع اسم الملف والمسار.",
+            "لو المشكلة في URL، افحص urlpatterns.",
+            "جرّب python manage.py check."
+          ]
+        },
+        {
+          "type": "note",
+          "title": "نصيحة",
+          "text": "بلاش تعالج كل مشكلة بإعادة تثبيت Python. كتير من أخطاء بداية Django سببها مسار غلط أو بيئة افتراضية غير مفعّلة."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "No module named django ممكن تشير إلى إيه؟",
+          "options": [
+            "مشكلة CSS",
+            "Django مش متاحة للـPython الحالية",
+            "مشكلة Image",
+            "خطأ في HTML Title"
+          ],
+          "correctIndex": 1,
+          "explanation": "راجع تثبيت Django والـInterpreter المستخدمة."
+        },
+        {
+          "question": "لو Port 8000 مش متاحة، تعمل إيه؟",
+          "options": [
+            "تمسح المشروع",
+            "تحذف Python",
+            "تشغّل runserver على Port أخرى",
+            "تغيّر HTML Tag"
+          ],
+          "correctIndex": 2,
+          "explanation": "ممكن تشغيل السيرفر على Port مختلفة مثل 8001."
+        },
+        {
+          "question": "أنهي أمر بيطبق Migrations على Database؟",
+          "options": [
+            "migrate",
+            "startapp",
+            "check فقط",
+            "runserver فقط"
+          ],
+          "correctIndex": 0,
+          "explanation": "migrate بتطبق عمليات Migration المطلوبة."
+        }
+      ]
+    },
+    "django-project-vs-app": {
+      "title": "9.14 — Django Project vs Django App",
+      "introduction": "دلوقتي عملنا Project اسمها myproject. لكن لو عايزين جزء للطلاب وجزء للكورسات وجزء للحسابات، هل هنحط كل الأكواد في ملف واحد؟ لأ، هنستخدم Apps.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Project يعني إيه؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "Project هي التكوين العام لتطبيق Django، وفيها إعدادات مشتركة وURL Configuration رئيسية."
+        },
+        {
+          "type": "heading",
+          "text": "App يعني إيه؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "App هي جزء من المشروع له مسؤولية محددة، زي إدارة الطلاب أو الكورسات. Project واحدة ممكن تحتوي على Apps متعددة."
+        },
+        {
+          "type": "heading",
+          "text": "مثال"
+        },
+        {
+          "type": "code",
+          "code": "myproject/\n  manage.py\n  myproject/\n    settings.py\n    urls.py\n  students/\n    views.py\n    models.py\n  courses/\n    views.py\n    models.py"
+        },
+        {
+          "type": "paragraph",
+          "text": "ده تصور مبسط لمشروع فيه Apps مختلفة. ملفات Apps الإضافية هنشوفها لما ننشئ App باستخدام الأمر المخصص."
+        },
+        {
+          "type": "heading",
+          "text": "إنشاء App جديدة"
+        },
+        {
+          "type": "code",
+          "code": "python manage.py startapp students"
+        },
+        {
+          "type": "heading",
+          "text": "ملفات App"
+        },
+        {
+          "type": "code",
+          "code": "students/\n  __init__.py\n  admin.py\n  apps.py\n  models.py\n  tests.py\n  views.py\n  migrations/\n    __init__.py"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "File",
+            "Role"
+          ],
+          "rows": [
+            [
+              "views.py",
+              "تعريف Views."
+            ],
+            [
+              "models.py",
+              "تعريف Models."
+            ],
+            [
+              "admin.py",
+              "تسجيل Models في Admin."
+            ],
+            [
+              "apps.py",
+              "إعدادات App Configuration."
+            ],
+            [
+              "tests.py",
+              "اختبارات التطبيق."
+            ],
+            [
+              "migrations/",
+              "ملفات Database Migrations."
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "title": "مهم",
+          "text": "الأمر startapp مش بيعمل urls.py تلقائيًا في الهيكل المعتاد. لو محتاج App-Level Routing، هتنشئ الملف ده بنفسك."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Project واحدة ممكن تحتوي على كام App؟",
+          "options": [
+            "App واحدة فقط",
+            "أكثر من App",
+            "ولا App أبدًا",
+            "عدد مساوي لملفات CSS"
+          ],
+          "correctIndex": 1,
+          "explanation": "Django Project ممكن تضم تطبيقات متعددة."
+        },
+        {
+          "question": "أنهي أمر بينشئ App اسمها students؟",
+          "options": [
+            "django-admin startproject students",
+            "python manage.py runserver students",
+            "python manage.py startapp students",
+            "pip install students"
+          ],
+          "correctIndex": 2,
+          "explanation": "startapp بتنشئ هيكل Django App."
+        },
+        {
+          "question": "هل startapp بتنشئ urls.py تلقائيًا في App المعتادة؟",
+          "options": [
+            "لأ",
+            "أيوه دائمًا",
+            "لو عندك CSS",
+            "لو بتستخدم Windows"
+          ],
+          "correctIndex": 0,
+          "explanation": "غالبًا بتنشيء App-Level urls.py يدويًا."
+        }
+      ]
+    },
+    "django-register-app": {
+      "title": "9.15 — Create and Register Your First App",
+      "introduction": "عملنا App اسمها students، لكن لسه محتاجين نخلي Django تعرف إنها جزء من المشروع عن طريق إعدادات INSTALLED_APPS.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "أنشئ App"
+        },
+        {
+          "type": "code",
+          "code": "python manage.py startapp students"
+        },
+        {
+          "type": "paragraph",
+          "text": "نفّذ الأمر من الفولدر اللي فيها manage.py. المفروض يظهر فولدر students جديد."
+        },
+        {
+          "type": "heading",
+          "text": "افتح settings.py"
+        },
+        {
+          "type": "code",
+          "code": "myproject/\n  myproject/\n    settings.py\n  students/\n    apps.py"
+        },
+        {
+          "type": "heading",
+          "text": "أضف App داخل INSTALLED_APPS"
+        },
+        {
+          "type": "code",
+          "code": "INSTALLED_APPS = [\n    'django.contrib.admin',\n    'django.contrib.auth',\n    'django.contrib.contenttypes',\n    'django.contrib.sessions',\n    'django.contrib.messages',\n    'django.contrib.staticfiles',\n    'students.apps.StudentsConfig',\n]"
+        },
+        {
+          "type": "paragraph",
+          "text": "ده مثال لقائمة INSTALLED_APPS الأساسية بعد الإضافة. لو ملفك فيه Apps أخرى، احتفظ بيها وضيف students فقط. اسم StudentsConfig بيكون موجودًا في students/apps.py اللي Django ولّدته."
+        },
+        {
+          "type": "heading",
+          "text": "ليه التسجيل مهم؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "تسجيل App بيخلي Django تعتبرها جزءًا من التطبيقات المثبتة، وده مهم لاكتشاف Models وMigrations والمكونات المرتبطة بنظام Apps."
+        },
+        {
+          "type": "heading",
+          "text": "اختبر الإعدادات"
+        },
+        {
+          "type": "code",
+          "code": "python manage.py check"
+        },
+        {
+          "type": "heading",
+          "text": "خطأ شائع"
+        },
+        {
+          "type": "paragraph",
+          "text": "لو كتبت اسم App غلط، أو حذفت فاصلة في قائمة INSTALLED_APPS، ممكن Django تفشل في تحميل الإعدادات."
+        },
+        {
+          "type": "note",
+          "title": "مهم",
+          "text": "تسجيل App مش بيضيف تلقائيًا صفحات جديدة. لسه محتاج Views وURL Routing عشان المستخدم يقدر يفتح صفحاتها."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "فين بنضيف اسم App الجديدة؟",
+          "options": [
+            "urls.py فقط",
+            "INSTALLED_APPS",
+            "requirements.txt فقط",
+            "wsgi.py"
+          ],
+          "correctIndex": 1,
+          "explanation": "تسجيل التطبيقات بيتم في INSTALLED_APPS."
+        },
+        {
+          "question": "هل تسجيل App بيعمل صفحة /students/ تلقائيًا؟",
+          "options": [
+            "أيوه",
+            "لو فيه CSS",
+            "لأ",
+            "لو فيه Models"
+          ],
+          "correctIndex": 2,
+          "explanation": "لازم تضيف View وRoutes مناسبة."
+        }
+      ]
+    },
+    "django-first-view": {
+      "title": "9.16 — Write Your First Django View",
+      "introduction": "إحنا جاهزين نكتب كود Python يرد على طلب من المتصفح. هنا هنعمل أول Django View باستخدام HttpResponse.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "يعني إيه View؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "Django View هي Function أو Class-Based View بتستقبل HTTP Request وتنتج HTTP Response. هنبدأ بـFunction-Based View لأنها أسهل في الفهم."
+        },
+        {
+          "type": "heading",
+          "text": "افتح students/views.py"
+        },
+        {
+          "type": "code",
+          "code": "from django.http import HttpResponse\n\n\ndef home(request):\n    return HttpResponse('Welcome to Django')"
+        },
+        {
+          "type": "heading",
+          "text": "شرح سطر بسطر"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Code",
+            "Meaning"
+          ],
+          "rows": [
+            [
+              "from django.http import HttpResponse",
+              "استيراد Class الخاصة بإنشاء HTTP Response."
+            ],
+            [
+              "def home(request):",
+              "تعريف View اسمها home بتستقبل Request."
+            ],
+            [
+              "return HttpResponse(...)",
+              "إرجاع Response للمتصفح."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "View أخرى"
+        },
+        {
+          "type": "code",
+          "code": "from django.http import HttpResponse\n\n\ndef home(request):\n    return HttpResponse('Welcome to Django')\n\n\ndef about(request):\n    return HttpResponse('This is the About page')"
+        },
+        {
+          "type": "paragraph",
+          "text": "كده عندنا اتنين Views، كل واحدة بترجع نصًا مختلفًا. لكن لسه محتاجين نربطهم بعناوين URL."
+        },
+        {
+          "type": "heading",
+          "text": "HttpResponse مش HTML Template"
+        },
+        {
+          "type": "paragraph",
+          "text": "HttpResponse مناسبة لبداية التعلم والاختبار. ولما نبدأ تصميم صفحات أكثر تعقيدًا، هنستخدم Templates عشان نفصل HTML عن Python Logic."
+        },
+        {
+          "type": "note",
+          "title": "نقطة أمان",
+          "text": "في مثالنا بنرجّع نصوص ثابتة. متجمعش HTML يدويًا من بيانات غير موثوقة من غير التعامل الآمن مع المدخلات والمخرجات. Templates عادة أنسب لعرض محتوى ديناميكي."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "View بتستقبل إيه في المثال؟",
+          "options": [
+            "CSS File",
+            "Request Object",
+            "Image فقط",
+            "Database تلقائيًا"
+          ],
+          "correctIndex": 1,
+          "explanation": "Function-Based View بتستقبل HTTP Request."
+        },
+        {
+          "question": "أنهي Class استخدمناها لإرجاع رد؟",
+          "options": [
+            "HttpResponse",
+            "FileReader",
+            "URLPattern",
+            "ModelForm"
+          ],
+          "correctIndex": 0,
+          "explanation": "HttpResponse بتمثل HTTP Response."
+        },
+        {
+          "question": "هل تعريف View وحده يكفي للوصول لها من URL؟",
+          "options": [
+            "أيوه دائمًا",
+            "لو اسمها home فقط",
+            "لأ، محتاجة Routing",
+            "لو فيها print"
+          ],
+          "correctIndex": 2,
+          "explanation": "لازم Route تربط URL بالـView."
+        }
+      ]
+    },
+    "django-app-urls": {
+      "title": "9.17 — Connect App URLs with Project URLs",
+      "introduction": "عندنا Views، لكن المتصفح لسه مش عارفة توصل ليها. دلوقتي هنربط URL على مستوى App بـURL رئيسية داخل Project.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "ملف students/views.py"
+        },
+        {
+          "type": "code",
+          "code": "from django.http import HttpResponse\n\n\ndef home(request):\n    return HttpResponse('Welcome to students')\n\n\ndef about(request):\n    return HttpResponse('Students About Page')"
+        },
+        {
+          "type": "heading",
+          "text": "أنشئ students/urls.py"
+        },
+        {
+          "type": "code",
+          "code": "from django.urls import path\nfrom . import views\n\n\nurlpatterns = [\n    path('', views.home, name='students-home'),\n    path('about/', views.about, name='students-about'),\n]"
+        },
+        {
+          "type": "paragraph",
+          "text": "الـApp دلوقتي عندها Route أساسية فاضية، وRoute تانية اسمها about/. لكن عشان تبقى متاحة من الموقع، لازم نوصل App URLconf بالمشروع الرئيسي."
+        },
+        {
+          "type": "heading",
+          "text": "myproject/urls.py"
+        },
+        {
+          "type": "code",
+          "code": "from django.contrib import admin\nfrom django.urls import include, path\n\n\nurlpatterns = [\n    path('admin/', admin.site.urls),\n    path('students/', include('students.urls')),\n]"
+        },
+        {
+          "type": "heading",
+          "text": "include بتعمل إيه؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "include بتخلي Django تستخدم URL Patterns الموجودة في App داخل المسار المحدد. في المثال، كل المسارات اللي جوه students/urls.py هتكون مسبوقة بـstudents/."
+        },
+        {
+          "type": "heading",
+          "text": "جرّب الروابط"
+        },
+        {
+          "type": "code",
+          "code": "http://127.0.0.1:8000/students/\nhttp://127.0.0.1:8000/students/about/"
+        },
+        {
+          "type": "heading",
+          "text": "إزاي Django بتحدد View؟"
+        },
+        {
+          "type": "code",
+          "code": "GET /students/about/\n         |\n         v\nmyproject/urls.py\n         |\n         v\ninclude('students.urls')\n         |\n         v\npath('about/', views.about)\n         |\n         v\nabout(request)\n         |\n         v\nHttpResponse"
+        },
+        {
+          "type": "note",
+          "title": "تحدي",
+          "text": "ضيف View اسمها contact، واربطها بالمسار /students/contact/. بعدها افتحها من Browser واختبر النتيجة."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "أنهي Function بتسمح بإدراج App URLs في Project URLs؟",
+          "options": [
+            "render",
+            "include",
+            "migrate",
+            "install"
+          ],
+          "correctIndex": 1,
+          "explanation": "include بتربط URLconf فرعية بمسار رئيسي."
+        },
+        {
+          "question": "فين هننشئ ملف urls.py الخاص بالـApp؟",
+          "options": [
+            "داخل students/",
+            "داخل CSS",
+            "داخل venv فقط",
+            "داخل Browser"
+          ],
+          "correctIndex": 0,
+          "explanation": "App-Level urls.py بتكون داخل فولدر App."
+        },
+        {
+          "question": "path('students/', include('students.urls')) بتعمل إيه؟",
+          "options": [
+            "بتحذف App",
+            "بتعمل Database",
+            "بتربط Routes الخاصة بالـApp تحت /students/",
+            "بتشغّل Admin فقط"
+          ],
+          "correctIndex": 2,
+          "explanation": "include بتستخدم المسار الرئيسي كبادئة لمسارات App."
+        }
+      ]
+    },
+    "django-next-features": {
+      "title": "9.18 — Templates, Migrations and Django Admin",
+      "introduction": "بعد ما شغّلنا صفحات بسيطة باستخدام HttpResponse، فيه 3 أدوات مهمة هتقابلنا في Django: Templates لتصميم الصفحات، وMigrations لتنظيم تغييرات البيانات، وAdmin لإدارة السجلات.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Templates"
+        },
+        {
+          "type": "paragraph",
+          "text": "Django Templates بتسمحلك تفصل شكل HTML عن منطق Python. الـView بتجهز البيانات، والـTemplate بتستخدمها داخل الصفحة."
+        },
+        {
+          "type": "heading",
+          "text": "مثال Template بسيط"
+        },
+        {
+          "type": "code",
+          "code": "<!DOCTYPE html>\n<html lang=\"ar\" dir=\"rtl\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>{{ title }}</title>\n</head>\n<body>\n  <h1>{{ title }}</h1>\n  <p>أول Django Template</p>\n</body>\n</html>"
+        },
+        {
+          "type": "paragraph",
+          "text": "{{ title }} تعبير داخل Django Template لعرض قيمة عنوان من Context. المثال توضيحي، ولسه هنربط ملفات Templates بالـViews بصورة أعمق بعدين."
+        },
+        {
+          "type": "heading",
+          "text": "Migrations"
+        },
+        {
+          "type": "paragraph",
+          "text": "Migrations بتساعد Django تدير تغييرات هيكل البيانات الموجودة في Models وتطبّق التغييرات المطلوبة على Database."
+        },
+        {
+          "type": "heading",
+          "text": "makemigrations"
+        },
+        {
+          "type": "code",
+          "code": "python manage.py makemigrations"
+        },
+        {
+          "type": "paragraph",
+          "text": "الأمر ده بيجهّز Migration Files بناءً على تغييرات Models اللي Django اكتشفتها. هو مش نفس خطوة تطبيقها."
+        },
+        {
+          "type": "heading",
+          "text": "migrate"
+        },
+        {
+          "type": "code",
+          "code": "python manage.py migrate"
+        },
+        {
+          "type": "paragraph",
+          "text": "migrate بتطبق Migrations المطلوبة على قاعدة البيانات. في مشروع Django جديدة، غالبًا هتحتاجها لإعداد جداول بعض Apps المدمجة."
+        },
+        {
+          "type": "heading",
+          "text": "Django Admin"
+        },
+        {
+          "type": "paragraph",
+          "text": "Django فيها Admin Interface جاهزة لإدارة السجلات المسجلة في نظام Admin. بتحتاج إعداد قاعدة البيانات وصلاحيات مناسبة."
+        },
+        {
+          "type": "heading",
+          "text": "أنشئ Superuser محلي للتجربة"
+        },
+        {
+          "type": "code",
+          "code": "python manage.py migrate\npython manage.py createsuperuser"
+        },
+        {
+          "type": "paragraph",
+          "text": "بعد تطبيق Migrations، createsuperuser بتطلب بيانات إنشاء حساب Administrator. استخدم كلمة مرور قوية، ومتشاركش بيانات الدخول."
+        },
+        {
+          "type": "heading",
+          "text": "افتح Admin"
+        },
+        {
+          "type": "code",
+          "code": "http://127.0.0.1:8000/admin/"
+        },
+        {
+          "type": "paragraph",
+          "text": "لو Django Admin مفعّلة والمسار موجود والسيرفر شغالة، هتشوف واجهة تسجيل الدخول. مش كل Model هتظهر تلقائيًا؛ لازم تتسجل في Admin عند الحاجة."
+        },
+        {
+          "type": "note",
+          "title": "دي مجرد بداية",
+          "text": "هنخصص دروس مستقلة بعد كده لـTemplates وModels وORM وForms وAdmin. المطلوب هنا إنك تتعرف على الفكرة والأوامر الأساسية، مش تحفظ كل التفاصيل."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Django Template مسؤولة أساسًا عن إيه؟",
+          "options": [
+            "تشغيل Database",
+            "تجهيز محتوى HTML",
+            "تثبيت Python",
+            "إنشاء Virtual Environment"
+          ],
+          "correctIndex": 1,
+          "explanation": "Templates بتستخدم لعرض المحتوى في HTML."
+        },
+        {
+          "question": "أنهي أمر بيطبق Database Migrations؟",
+          "options": [
+            "makemigrations",
+            "startproject",
+            "migrate",
+            "runserver"
+          ],
+          "correctIndex": 2,
+          "explanation": "migrate بتطبق Migrations المطلوبة."
+        },
+        {
+          "question": "أنهي أمر بينشئ حساب Superuser؟",
+          "options": [
+            "createsuperuser",
+            "startapp",
+            "showmigrations",
+            "check"
+          ],
+          "correctIndex": 0,
+          "explanation": "createsuperuser بتساعد في إنشاء حساب مدير."
+        }
+      ]
+    },
+    "django-mini-project": {
+      "title": "9.19 — Build Your First Working Django Website",
+      "introduction": "وصلنا للمشروع النهائي! هنعمل Django Website صغيرة من الصفر: نجهز البيئة، وننشئ Project وApp، ونكتب Views، ونربط URLs، ونشغّل السيرفر. الهدف إننا نفهم رحلة الـRequest من Browser لحد Response.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "المشروع المطلوب"
+        },
+        {
+          "type": "paragraph",
+          "text": "هنعمل Project اسمها myproject، وداخلها App اسمها students. هنعرض صفحة ترحيب على /students/ وصفحة معلومات على /students/about/. مش هنستخدم Models مخصصة أو Database Operations في الصفحتين دول."
+        },
+        {
+          "type": "heading",
+          "text": "Step 1 — Create Workspace"
+        },
+        {
+          "type": "code",
+          "code": "mkdir backend_course\ncd backend_course"
+        },
+        {
+          "type": "heading",
+          "text": "Step 2 — Create Virtual Environment"
+        },
+        {
+          "type": "code",
+          "code": "python -m venv venv"
+        },
+        {
+          "type": "heading",
+          "text": "Step 3 — Activate on Windows PowerShell"
+        },
+        {
+          "type": "code",
+          "code": ".\\venv\\Scripts\\Activate.ps1"
+        },
+        {
+          "type": "paragraph",
+          "text": "لو بتستخدم CMD أو macOS أو Linux، استخدم أمر التفعيل المناسب اللي شرحناه في درس Virtual Environment."
+        },
+        {
+          "type": "heading",
+          "text": "Step 4 — Install Django"
+        },
+        {
+          "type": "code",
+          "code": "python -m pip install Django\npython -m django --version"
+        },
+        {
+          "type": "heading",
+          "text": "Step 5 — Create Project"
+        },
+        {
+          "type": "code",
+          "code": "django-admin startproject myproject\ncd myproject"
+        },
+        {
+          "type": "heading",
+          "text": "Step 6 — Create App"
+        },
+        {
+          "type": "code",
+          "code": "python manage.py startapp students"
+        },
+        {
+          "type": "heading",
+          "text": "الشكل الحالي للمشروع"
+        },
+        {
+          "type": "code",
+          "code": "backend_course/\n  venv/\n  myproject/\n    manage.py\n    myproject/\n      __init__.py\n      settings.py\n      urls.py\n      asgi.py\n      wsgi.py\n    students/\n      __init__.py\n      admin.py\n      apps.py\n      models.py\n      tests.py\n      views.py\n      migrations/\n        __init__.py"
+        },
+        {
+          "type": "heading",
+          "text": "Step 7 — Register App"
+        },
+        {
+          "type": "paragraph",
+          "text": "افتح myproject/settings.py، ودور على INSTALLED_APPS، وضيف السطر التالي داخل القائمة. احتفظ بكل العناصر الموجودة."
+        },
+        {
+          "type": "code",
+          "code": "'students.apps.StudentsConfig',"
+        },
+        {
+          "type": "heading",
+          "text": "Step 8 — students/views.py"
+        },
+        {
+          "type": "paragraph",
+          "text": "افتح students/views.py واستبدل محتواه بالكود الكامل ده:"
+        },
+        {
+          "type": "code",
+          "code": "from django.http import HttpResponse\n\n\ndef home(request):\n    return HttpResponse(\n        '<h1>Welcome to TechAtlas!</h1>'\n        '<p>This is our first Django app.</p>'\n    )\n\n\ndef about(request):\n    return HttpResponse(\n        '<h1>About Students</h1>'\n        '<p>We are learning Python and Django.</p>'\n    )"
+        },
+        {
+          "type": "paragraph",
+          "text": "عملنا View اسمها home وView اسمها about، وكل واحدة بترجع HTML ثابتة داخل HttpResponse. ده مناسب كتجربة أولى، لكن هنستخدم Templates لتصميم صفحات أكبر."
+        },
+        {
+          "type": "heading",
+          "text": "Step 9 — students/urls.py"
+        },
+        {
+          "type": "paragraph",
+          "text": "أنشئ ملف جديد داخل students اسمه urls.py، وحط فيه الكود:"
+        },
+        {
+          "type": "code",
+          "code": "from django.urls import path\nfrom . import views\n\n\nurlpatterns = [\n    path('', views.home, name='students-home'),\n    path('about/', views.about, name='students-about'),\n]"
+        },
+        {
+          "type": "heading",
+          "text": "Step 10 — myproject/urls.py"
+        },
+        {
+          "type": "paragraph",
+          "text": "افتح ملف urls.py الموجود داخل فولدر myproject الداخلية، واستبدل محتواه بالكود:"
+        },
+        {
+          "type": "code",
+          "code": "from django.contrib import admin\nfrom django.urls import include, path\n\n\nurlpatterns = [\n    path('admin/', admin.site.urls),\n    path('students/', include('students.urls')),\n]"
+        },
+        {
+          "type": "heading",
+          "text": "Step 11 — Run Checks and Migrations"
+        },
+        {
+          "type": "code",
+          "code": "python manage.py check\npython manage.py migrate"
+        },
+        {
+          "type": "paragraph",
+          "text": "check بتفحص إعدادات مهمة، وmigrate بتطبق Migrations الافتراضية اللازمة للتطبيقات المدمجة. في التجربة دي مش عملنا Model خاصة بالطلاب."
+        },
+        {
+          "type": "heading",
+          "text": "Step 12 — Start Server"
+        },
+        {
+          "type": "code",
+          "code": "python manage.py runserver"
+        },
+        {
+          "type": "heading",
+          "text": "Step 13 — Open Browser"
+        },
+        {
+          "type": "code",
+          "code": "http://127.0.0.1:8000/students/\nhttp://127.0.0.1:8000/students/about/"
+        },
+        {
+          "type": "heading",
+          "text": "النتائج المتوقعة"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "URL",
+            "Expected Result"
+          ],
+          "rows": [
+            [
+              "/students/",
+              "Welcome to TechAtlas! مع رسالة ترحيب."
+            ],
+            [
+              "/students/about/",
+              "About Students مع وصف صغير."
+            ],
+            [
+              "/admin/",
+              "واجهة Django Admin لتسجيل الدخول."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "إيه اللي بيحصل لما تفتح /students/؟"
+        },
+        {
+          "type": "code",
+          "code": "Browser\n   |\n   | GET /students/\n   v\nmyproject/urls.py\n   |\n   | include('students.urls')\n   v\nstudents/urls.py\n   |\n   | path('', views.home)\n   v\nstudents/views.py\n   |\n   | home(request)\n   v\nHttpResponse\n   |\n   v\nBrowser displays the page"
+        },
+        {
+          "type": "heading",
+          "text": "نختبر المشروع إزاي؟"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "افتح /students/ وتأكد إن رسالة الترحيب ظهرت.",
+            "افتح /students/about/ وتأكد إن صفحة المعلومات ظهرت.",
+            "افتح /students/unknown/ ولاحظ استجابة Not Found.",
+            "غيّر النص في home View واعمل Refresh.",
+            "افتح Terminal وشوف HTTP Requests المسجلة.",
+            "أوقف السيرفر باستخدام Ctrl + C.",
+            "شغّله تاني باستخدام python manage.py runserver."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "أخطاء ممكن تقابلك"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Problem",
+            "Check"
+          ],
+          "rows": [
+            [
+              "No module named django",
+              "راجع Virtual Environment وتثبيت Django."
+            ],
+            [
+              "manage.py not found",
+              "راجع فولدر تشغيل Terminal."
+            ],
+            [
+              "ModuleNotFoundError: students.urls",
+              "اتأكد إن ملف students/urls.py موجود واسمه صحيح."
+            ],
+            [
+              "404 على /students/",
+              "راجع App URLs وProject URLs."
+            ],
+            [
+              "Port already in use",
+              "شغّل السيرفر على 8001 أو أوقف العملية الأخرى."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Level Up — تحديات"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "ضيف View اسمها contact ورابطها /students/contact/.",
+            "ضيف Route رئيسية / ترجع صفحة Home.",
+            "غيّر اسم students-home إلى اسم أوضح يناسب مشروعك.",
+            "أنشئ App ثانية اسمها courses واعمل لها View وURLs خاصة.",
+            "أنشئ Superuser بعد تطبيق Migrations وجرب Admin.",
+            "حاول ترسم Request Flow على ورقة من غير ما ترجع للشرح.",
+            "في الخطوة التالية، استبدل HTML الثابتة بـDjango Templates."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "هل كده بنينا Backend متكاملة؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "بنينا بداية صحيحة لتطبيق Django شغال محليًا، وفيه URL Routing وViews وHTTP Responses. لكن لسه معملناش Models مخصصة أو Authentication أو Forms أو APIs كاملة. الحاجات دي هنتعلمها بعد ما الأساس يبقى واضح."
+        },
+        {
+          "type": "note",
+          "title": "مهم",
+          "text": "كل ملفات Django اللي في المشروع ده خاصة بالتدريب، ومش مطلوبة لتشغيل منصة TechAtlas نفسها. شغّل التجربة داخل فولدر مستقل، وما تستخدمش Development Server لنشر موقع حقيقي."
+        },
+        {
+          "type": "heading",
+          "text": "مبروك!"
+        },
+        {
+          "type": "paragraph",
+          "text": "دلوقتي تقدر تثبت Django، وتجهز Virtual Environment، وتنشئ Project وApp، وتفهم ملفات التكوين، وتربط Views بالـURLs، وتشغّل أول موقع Django على جهازك. الخطوة التالية هتكون بناء صفحات باستخدام Templates والتعامل مع Models بصورة أعمق."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "أنهي أمر بنستخدمه لإنشاء App اسمها students؟",
+          "options": [
+            "django-admin startproject students",
+            "python manage.py startapp students",
+            "python manage.py migrate students",
+            "pip install students"
+          ],
+          "correctIndex": 1,
+          "explanation": "startapp بتنشئ Django App جديدة."
+        },
+        {
+          "question": "فين نكتب أول View؟",
+          "options": [
+            "students/views.py",
+            "myproject/settings.py",
+            "requirements.txt",
+            "venv/"
+          ],
+          "correctIndex": 0,
+          "explanation": "views.py هي المكان المعتاد لتعريف Views في App."
+        },
+        {
+          "question": "أنهي Function بتربط App URLs بالمشروع الرئيسي؟",
+          "options": [
+            "render",
+            "redirect",
+            "include",
+            "migrate"
+          ],
+          "correctIndex": 2,
+          "explanation": "include بتدرج URL Configuration فرعية."
+        },
+        {
+          "question": "إيه وظيفة python manage.py runserver؟",
+          "options": [
+            "إنشاء Database Model",
+            "إنشاء Superuser",
+            "تثبيت Python",
+            "تشغيل Development Server"
+          ],
+          "correctIndex": 3,
+          "explanation": "runserver بتشغّل السيرفر المحلية لاختبار المشروع."
+        }
+      ]
+    }
+  }
+}

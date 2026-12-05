@@ -1,0 +1,1694 @@
+
+{
+  "id": "chapter-08",
+  "title": "Python OOP & File Handling",
+  "lessons": {
+    "oop-why": {
+      "title": "8.1 — Why Object-Oriented Programming?",
+      "introduction": "تخيل إنك بتعمل برنامج لإدارة 100 طالب. كل طالب عنده اسم وقسم ومستوى، وكمان عمليات زي عرض البيانات وتعديل المستوى. لو كل المعلومات والدوال متفرقة في البرنامج، الموضوع هيبقى صعب مع الوقت. هنا بتساعدنا OOP.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "يعني إيه OOP؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "Object-Oriented Programming هي طريقة لتنظيم البرامج باستخدام Classes وObjects. الفكرة إننا نجمع البيانات والعمليات المرتبطة بيها في مكان واحد بدل ما نسيب كل حاجة منفصلة."
+        },
+        {
+          "type": "heading",
+          "text": "قبل OOP"
+        },
+        {
+          "type": "code",
+          "code": "student_name = 'Mona'\nstudent_level = 2\nstudent_department = 'IT'\n\n\ndef show_student(name, level, department):\n    print(name, level, department)\n\n\nshow_student(student_name, student_level, student_department)"
+        },
+        {
+          "type": "paragraph",
+          "text": "الكود ده صحيح. لكن لو عندك طلاب كتير، هتحتاج طريقة أوضح لتجميع بيانات كل طالب والعمليات الخاصة بيه."
+        },
+        {
+          "type": "heading",
+          "text": "مع OOP"
+        },
+        {
+          "type": "code",
+          "code": "class Student:\n    def __init__(self, name, level, department):\n        self.name = name\n        self.level = level\n        self.department = department\n\n    def show_info(self):\n        print(self.name, self.level, self.department)\n\n\nstudent1 = Student('Mona', 2, 'IT')\nstudent1.show_info()"
+        },
+        {
+          "type": "paragraph",
+          "text": "دلوقتي عندك Student Object بتحتفظ ببياناتها، وكمان عندها Method تعرض المعلومات. مش محتاج تفهم كل تفاصيل الكود حاليًا؛ هنفككه في الدروس الجاية."
+        },
+        {
+          "type": "heading",
+          "text": "إمتى OOP تكون مفيدة؟"
+        },
+        {
+          "type": "list",
+          "items": [
+            "لما البرنامج يتعامل مع كيانات واضحة زي Student أو Course.",
+            "لما البيانات والعمليات الخاصة بيها مرتبطين.",
+            "لما تحتاج تنشئ Objects كثيرة بنفس الشكل.",
+            "لما المشروع يكبر وتحتاج تنظيم وصيانة أسهل."
+          ]
+        },
+        {
+          "type": "example",
+          "title": "فكر فيها كده",
+          "text": "في موقع كورسات، ممكن يكون عندك Course Class. كل كورس ليه title وlevel، وممكن يكون عنده Method اسمها describe تعرض وصفه."
+        },
+        {
+          "type": "note",
+          "title": "مش كل كود لازم يكون OOP",
+          "text": "الـFunctions العادية ممتازة لمهام كثيرة. اختار OOP لما تنظيم البيانات والسلوك داخل Objects يسهّل فهم البرنامج."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "OOP بتساعدنا بشكل أساسي في إيه؟",
+          "options": [
+            "تغيير ألوان CSS",
+            "تنظيم البيانات والسلوك باستخدام Objects",
+            "استبدال Python",
+            "إلغاء Functions"
+          ],
+          "correctIndex": 1,
+          "explanation": "OOP بتجمع البيانات والعمليات المرتبطة بيها في كيانات منظمة."
+        },
+        {
+          "question": "أنهي مثال مناسب لـClass في برنامج إدارة طلاب؟",
+          "options": [
+            "Student",
+            "لون زرار",
+            "مسافة بين عنصرين",
+            "HTTP Status Code"
+          ],
+          "correctIndex": 0,
+          "explanation": "Student كيان ليه بيانات وسلوك ممكن نمثلهم بـClass."
+        }
+      ]
+    },
+    "oop-class-object": {
+      "title": "8.2 — Classes and Objects",
+      "introduction": "الفرق بين Class وObject من أهم الحاجات اللي لازم تفهمها. تخيل Class زي تصميم بيت، وObject زي بيت حقيقي اتبنى باستخدام التصميم ده.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Class يعني إيه؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "Class هي تعريف أو Blueprint بنستخدمها لإنشاء Objects من نوع معين."
+        },
+        {
+          "type": "heading",
+          "text": "أول Class"
+        },
+        {
+          "type": "code",
+          "code": "class Student:\n    pass"
+        },
+        {
+          "type": "paragraph",
+          "text": "كلمة class بتبدأ تعريف الـClass. وpass معناها إن مفيش تعليمات ننفذها في المكان ده حاليًا."
+        },
+        {
+          "type": "heading",
+          "text": "إنشاء Object"
+        },
+        {
+          "type": "code",
+          "code": "class Student:\n    pass\n\n\nstudent1 = Student()\nstudent2 = Student()\n\nprint(student1)\nprint(student2)"
+        },
+        {
+          "type": "paragraph",
+          "text": "استدعاء Student() أنشأ Instance جديدة. student1 وstudent2 كائنين مختلفين، حتى لو اتعملوا من نفس الـClass."
+        },
+        {
+          "type": "heading",
+          "text": "Class واحدة، Objects كثيرة"
+        },
+        {
+          "type": "code",
+          "code": "class Course:\n    pass\n\n\nhtml = Course()\ncss = Course()\npython = Course()\n\nprint(html is css)  # False"
+        },
+        {
+          "type": "paragraph",
+          "text": "is هنا بتختبر هل المتغيرين بيشيروا لنفس الـObject. في المثال، كل استدعاء أنشأ Object مستقلة."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Class",
+            "Object"
+          ],
+          "rows": [
+            [
+              "Blueprint أو تعريف.",
+              "Instance حقيقية من الـClass."
+            ],
+            [
+              "بتحدد شكل الكيان وسلوكه.",
+              "بتحتفظ بالقيم الفعلية."
+            ],
+            [
+              "Student",
+              "Student اسمها Mona."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Naming Conventions"
+        },
+        {
+          "type": "code",
+          "code": "class LibraryBook:\n    pass\n\n\nmy_book = LibraryBook()"
+        },
+        {
+          "type": "paragraph",
+          "text": "أسماء Classes في Python غالبًا بنكتبها PascalCase، وأسماء Variables غالبًا snake_case."
+        },
+        {
+          "type": "note",
+          "title": "تحدي",
+          "text": "اعمل Class اسمها Book وأنشئ منها 3 Objects مختلفة."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Object عبارة عن إيه؟",
+          "options": [
+            "ملف CSS",
+            "Instance من Class",
+            "Keyword لإيقاف Loop",
+            "HTTP Request"
+          ],
+          "correctIndex": 1,
+          "explanation": "Object هي Instance بننشئها من Class."
+        },
+        {
+          "question": "أنهي Keyword بتستخدم لتعريف Class؟",
+          "options": [
+            "def",
+            "object",
+            "class",
+            "new"
+          ],
+          "correctIndex": 2,
+          "explanation": "Python بتستخدم class لتعريف Classes."
+        }
+      ]
+    },
+    "oop-self-attributes": {
+      "title": "8.3 — Attributes, Methods and self",
+      "introduction": "إزاي كل Student Object تعرف اسمها ومستواها؟ وإزاي تقدر تعرض بياناتها؟ محتاجين نفهم Attributes وMethods وself.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Attributes"
+        },
+        {
+          "type": "code",
+          "code": "class Student:\n    pass\n\n\nstudent1 = Student()\nstudent1.name = 'Mona'\nstudent1.level = 2\n\nprint(student1.name)\nprint(student1.level)"
+        },
+        {
+          "type": "paragraph",
+          "text": "name وlevel هنا Instance Attributes، يعني بيانات مرتبطة بالـObject المحددة."
+        },
+        {
+          "type": "heading",
+          "text": "Methods"
+        },
+        {
+          "type": "code",
+          "code": "class Student:\n    def show_message(self):\n        print('I am a student')\n\n\nstudent1 = Student()\nstudent1.show_message()"
+        },
+        {
+          "type": "paragraph",
+          "text": "Method هي Function معرفة داخل Class. بنناديها عادة من خلال Object باستخدام النقطة."
+        },
+        {
+          "type": "heading",
+          "text": "يعني إيه self؟"
+        },
+        {
+          "type": "code",
+          "code": "class Student:\n    def show_name(self):\n        print(self.name)\n\n\nstudent1 = Student()\nstudent1.name = 'Mona'\n\nstudent2 = Student()\nstudent2.name = 'Ali'\n\nstudent1.show_name()  # Mona\nstudent2.show_name()  # Ali"
+        },
+        {
+          "type": "paragraph",
+          "text": "self بتشير للـInstance الحالية أثناء استدعاء Method عادية. لما student1 تنادي show_name، self بتشير لـstudent1. ولما student2 تناديها، self بتشير لـstudent2."
+        },
+        {
+          "type": "heading",
+          "text": "ليه كتابة self مهمة؟"
+        },
+        {
+          "type": "code",
+          "code": "class Course:\n    def display(self):\n        print(self.title)\n\n\ncourse = Course()\ncourse.title = 'Python'\ncourse.display()"
+        },
+        {
+          "type": "paragraph",
+          "text": "self.title معناها Attribute اسمها title تابعة للكائن الحالي. أما title من غير self فـPython هتبحث عنها كاسم عادي في النطاق المناسب."
+        },
+        {
+          "type": "heading",
+          "text": "هل self Keyword محجوزة؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "لأ، لكنها الاسم المتعارف عليه للـInstance Parameter الأولى في Instance Methods، والأفضل تلتزم بيه."
+        },
+        {
+          "type": "note",
+          "title": "مشكلة شائعة",
+          "text": "لو كتبت Method عادية من غير self ثم ناديتها من Object، ممكن يظهر TypeError لأن Python بتمرر الـInstance تلقائيًا عند الاستدعاء."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Attribute بتستخدم في إيه؟",
+          "options": [
+            "تخزين بيانات مرتبطة بالـObject",
+            "تغيير لغة Python",
+            "إرسال HTTP فقط",
+            "تعريف ملف CSS"
+          ],
+          "correctIndex": 0,
+          "explanation": "Attributes بتمثل بيانات أو خصائص الكائن."
+        },
+        {
+          "question": "self بتشير عادة إلى إيه داخل Instance Method؟",
+          "options": [
+            "كل Objects مرة واحدة",
+            "الـInstance الحالية",
+            "اسم ملف Python",
+            "آخر Function"
+          ],
+          "correctIndex": 1,
+          "explanation": "self بتمثل الكائن اللي الـMethod اتنادت عليه."
+        }
+      ]
+    },
+    "oop-constructors": {
+      "title": "8.4 — __init__ and Default Values",
+      "introduction": "في المثال اللي فات كنا بنضيف Attributes يدويًا بعد إنشاء كل Object. طب لو نسينا نضيف name لطالب؟ الأفضل نخلي كل طالب يبدأ ببيانات واضحة من لحظة إنشائه.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "المشكلة"
+        },
+        {
+          "type": "code",
+          "code": "class Student:\n    pass\n\n\nstudent1 = Student()\nstudent1.name = 'Mona'\n\nstudent2 = Student()\n\n# student2.name مش موجودة!"
+        },
+        {
+          "type": "paragraph",
+          "text": "الطريقة دي ممكن تؤدي لوجود Objects ناقصة بيانات. __init__ بتساعدنا نوحّد عملية التهيئة."
+        },
+        {
+          "type": "heading",
+          "text": "استخدام __init__"
+        },
+        {
+          "type": "code",
+          "code": "class Student:\n    def __init__(self, name, level, department):\n        self.name = name\n        self.level = level\n        self.department = department\n\n\nstudent1 = Student('Mona', 2, 'IT')\nstudent2 = Student('Ali', 3, 'CS')\n\nprint(student1.name)\nprint(student2.department)"
+        },
+        {
+          "type": "paragraph",
+          "text": "__init__ Method بتتنفذ أثناء تهيئة Object جديدة. المتغيرات name وlevel وdepartment دي Parameters، وبنحفظ قيمها في Attributes باستخدام self."
+        },
+        {
+          "type": "heading",
+          "text": "Default Parameters"
+        },
+        {
+          "type": "code",
+          "code": "class Student:\n    def __init__(self, name, level, department='General'):\n        self.name = name\n        self.level = level\n        self.department = department\n\n\nstudent1 = Student('Mona', 2)\nstudent2 = Student('Ali', 3, 'IT')\n\nprint(student1.department)  # General\nprint(student2.department)  # IT"
+        },
+        {
+          "type": "paragraph",
+          "text": "لما متبعتش department، Python هتستخدم القيمة الافتراضية General. ولو بعتّ قيمة، هتستخدم اللي بعته."
+        },
+        {
+          "type": "heading",
+          "text": "Parameters vs Attributes"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "name",
+            "self.name"
+          ],
+          "rows": [
+            [
+              "Parameter داخل Method.",
+              "Attribute على Object."
+            ],
+            [
+              "القيمة جاية من الاستدعاء.",
+              "القيمة اتخزنت داخل الـInstance."
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "title": "تحدي",
+          "text": "اعمل Course Class تستقبل title وhours، وتكون قيمة level الافتراضية Beginner. أنشئ كورسين: واحد من غير تحديد level والتاني بمستوى Intermediate."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "أنهي Special Method بنستخدمها لتهيئة Object جديدة؟",
+          "options": [
+            "__main__",
+            "__init__",
+            "__name__",
+            "__file__"
+          ],
+          "correctIndex": 1,
+          "explanation": "__init__ بتُستدعى أثناء تهيئة Instance جديدة."
+        },
+        {
+          "question": "Default Parameter بتستخدم إمتى؟",
+          "options": [
+            "لو Argument المناسبة مش اتبعتت",
+            "عند كل Function Call مهما كانت",
+            "في CSS فقط",
+            "لإلغاء إنشاء Object"
+          ],
+          "correctIndex": 0,
+          "explanation": "القيمة الافتراضية بتُستخدم لو لم تُمرر قيمة للـParameter."
+        }
+      ]
+    },
+    "oop-methods-state": {
+      "title": "8.5 — Methods, Return and Updating Object State",
+      "introduction": "دلوقتي عندنا Student Object فيها بيانات، لكن عايزين نخليها تعمل حاجات: تعرض معلوماتها، تحسب نتيجة، أو تنتقل لمستوى جديد.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Method بتعرض بيانات"
+        },
+        {
+          "type": "code",
+          "code": "class Student:\n    def __init__(self, name, level):\n        self.name = name\n        self.level = level\n\n    def display_info(self):\n        print(f'{self.name} - Level {self.level}')\n\n\nstudent = Student('Mona', 2)\nstudent.display_info()"
+        },
+        {
+          "type": "heading",
+          "text": "Method بترجع قيمة"
+        },
+        {
+          "type": "code",
+          "code": "class Course:\n    def __init__(self, title, hours):\n        self.title = title\n        self.hours = hours\n\n    def description(self):\n        return f'{self.title}: {self.hours} hours'\n\n\ncourse = Course('Python', 20)\nmessage = course.description()\nprint(message)"
+        },
+        {
+          "type": "paragraph",
+          "text": "return بتخلّي اللي استدعى Method يستقبل النتيجة ويقرر يستخدمها إزاي. أما print فبتعرضها في Terminal."
+        },
+        {
+          "type": "heading",
+          "text": "تغيير Object State"
+        },
+        {
+          "type": "code",
+          "code": "class Student:\n    def __init__(self, name, level):\n        self.name = name\n        self.level = level\n\n    def promote(self):\n        self.level += 1\n\n\nstudent = Student('Mona', 2)\nstudent.promote()\n\nprint(student.level)  # 3"
+        },
+        {
+          "type": "paragraph",
+          "text": "promote Method غيّرت level الخاصة بالـObject نفسها. ده مثال على تغيير Object State."
+        },
+        {
+          "type": "heading",
+          "text": "Method فيها Validation"
+        },
+        {
+          "type": "code",
+          "code": "class Student:\n    def __init__(self, score):\n        self.score = score\n\n    def update_score(self, new_score):\n        if not 0 <= new_score <= 100:\n            return False\n\n        self.score = new_score\n        return True\n\n\nstudent = Student(80)\nprint(student.update_score(95))\nprint(student.score)"
+        },
+        {
+          "type": "paragraph",
+          "text": "بدل ما نغيّر الدرجة من أماكن كثيرة، بنحط منطق التحقق داخل Method واحدة. المثال مبسط، وعشان نضمن صحة البيانات دائمًا لازم نتحقق من القيمة عند إنشاء Object كمان."
+        },
+        {
+          "type": "note",
+          "title": "تحدي",
+          "text": "اعمل BankAccount Class فيها balance وMethod اسمها deposit. خليها ترفض إضافة مبلغ أقل من أو يساوي صفر."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Method اسمها promote بتزود level. ده مثال على إيه؟",
+          "options": [
+            "تغيير Object State",
+            "حذف Class",
+            "إعادة تشغيل Python",
+            "إنشاء CSS"
+          ],
+          "correctIndex": 0,
+          "explanation": "Method عدّلت بيانات الكائن."
+        },
+        {
+          "question": "أنهي Statement بتعيد قيمة من Method؟",
+          "options": [
+            "print",
+            "return",
+            "pass",
+            "import"
+          ],
+          "correctIndex": 1,
+          "explanation": "return بترجع قيمة للجزء اللي استدعى Method."
+        }
+      ]
+    },
+    "oop-inheritance": {
+      "title": "8.6 — Inheritance: Parent and Child Classes",
+      "introduction": "تخيل إن عندك Person وStudent وTeacher. كلهم ليهم اسم، لكن Student ليه Level وTeacher ليه تخصص. بدل ما نكرر نفس البيانات والعمليات، ممكن نستخدم Inheritance.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Inheritance يعني إيه؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "Inheritance بتسمح لـChild Class إنها تستفيد من خصائص وMethods موجودة في Parent Class، وتضيف عليها سلوكًا أو بيانات جديدة."
+        },
+        {
+          "type": "heading",
+          "text": "Parent Class"
+        },
+        {
+          "type": "code",
+          "code": "class Person:\n    def __init__(self, name):\n        self.name = name\n\n    def introduce(self):\n        return f'My name is {self.name}'"
+        },
+        {
+          "type": "heading",
+          "text": "Child Class"
+        },
+        {
+          "type": "code",
+          "code": "class Person:\n    def __init__(self, name):\n        self.name = name\n\n    def introduce(self):\n        return f'My name is {self.name}'\n\n\nclass Student(Person):\n    def __init__(self, name, level):\n        super().__init__(name)\n        self.level = level\n\n\nstudent = Student('Mona', 2)\nprint(student.introduce())\nprint(student.level)"
+        },
+        {
+          "type": "paragraph",
+          "text": "Student ورثت من Person، فبقت تقدر تستخدم Method اسمها introduce من غير ما نعيد كتابتها."
+        },
+        {
+          "type": "heading",
+          "text": "Parent vs Child"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Parent",
+            "Child"
+          ],
+          "rows": [
+            [
+              "Class أساسية فيها السلوك المشترك.",
+              "Class متخصصة ممكن تعيد استخدام السلوك."
+            ],
+            [
+              "Person",
+              "Student"
+            ],
+            [
+              "Vehicle",
+              "Car"
+            ],
+            [
+              "Account",
+              "AdminAccount"
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "isinstance"
+        },
+        {
+          "type": "code",
+          "code": "print(isinstance(student, Student))  # True\nprint(isinstance(student, Person))   # True"
+        },
+        {
+          "type": "paragraph",
+          "text": "isinstance بتتحقق من انتماء Object لنوع معين، وبتراعي علاقات الوراثة."
+        },
+        {
+          "type": "note",
+          "title": "قاعدة التصميم",
+          "text": "Inheritance مناسبة لعلاقة is-a. مثلًا Student هي نوع متخصص من Person. متستخدمش الوراثة لمجرد إن Classين عندهم Attribute متشابهة."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "أنهي علاقة مناسبة لـInheritance؟",
+          "options": [
+            "Student is a Person",
+            "Car has an Engine",
+            "Course has a Title",
+            "Website has a Logo"
+          ],
+          "correctIndex": 0,
+          "explanation": "Inheritance غالبًا بتمثل علاقة is-a."
+        },
+        {
+          "question": "Child Class ممكن تستفيد من إيه؟",
+          "options": [
+            "CSS فقط",
+            "Attributes وMethods من Parent Class",
+            "ملفات HTML فقط",
+            "المتغيرات المحلية لأي Function"
+          ],
+          "correctIndex": 1,
+          "explanation": "الوراثة بتسمح بإعادة استخدام السلوك والبيانات المناسبة."
+        }
+      ]
+    },
+    "oop-super-overriding": {
+      "title": "8.7 — super() and Method Overriding",
+      "introduction": "أحيانًا Child Class محتاجة تستخدم كود من Parent، وأحيانًا محتاجة تغيّر طريقة تنفيذ Method موجودة بالفعل. هنا بيظهر دور super وOverriding.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "super()"
+        },
+        {
+          "type": "code",
+          "code": "class Person:\n    def __init__(self, name):\n        self.name = name\n\n\nclass Student(Person):\n    def __init__(self, name, level):\n        super().__init__(name)\n        self.level = level\n\n\nstudent = Student('Mona', 2)\nprint(student.name)"
+        },
+        {
+          "type": "paragraph",
+          "text": "super().__init__(name) بتستدعي تهيئة الـParent وفق ترتيب الوراثة، بدل ما نكرر سطر تهيئة الاسم داخل Child."
+        },
+        {
+          "type": "heading",
+          "text": "Method Overriding"
+        },
+        {
+          "type": "code",
+          "code": "class Person:\n    def introduce(self):\n        return 'I am a person'\n\n\nclass Student(Person):\n    def introduce(self):\n        return 'I am a student'\n\n\nperson = Person()\nstudent = Student()\n\nprint(person.introduce())\nprint(student.introduce())"
+        },
+        {
+          "type": "paragraph",
+          "text": "Student عرّفت Method بنفس اسم الموجودة في Parent، لكن بسلوك مختلف. ده اسمه Method Overriding."
+        },
+        {
+          "type": "heading",
+          "text": "استفيد من Parent Method"
+        },
+        {
+          "type": "code",
+          "code": "class Person:\n    def introduce(self):\n        return 'Hello!'\n\n\nclass Student(Person):\n    def introduce(self):\n        return super().introduce() + ' I study Python.'\n\n\nstudent = Student()\nprint(student.introduce())"
+        },
+        {
+          "type": "paragraph",
+          "text": "هنا Child Method أضافت سلوكًا جديدًا على نتيجة Parent Method."
+        },
+        {
+          "type": "heading",
+          "text": "يعني إيه Overriding vs Overloading؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "Overriding هي إعادة تعريف Method موروثة. أما تعريف Methods متعددة بنفس الاسم والتوقيع المختلف داخل نفس Class بالطريقة التقليدية الموجودة في بعض اللغات، فمش بيشتغل بنفس الشكل في Python؛ التعريف الأخير بيستبدل الاسم السابق."
+        },
+        {
+          "type": "note",
+          "title": "تحدي",
+          "text": "اعمل Animal Class فيها speak، وبعدها Cat Class ترث منها وتعمل Override لـspeak بحيث ترجع Meow."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "super() بتساعدنا في إيه؟",
+          "options": [
+            "الوصول لسلوك Parent وفق نظام الوراثة",
+            "حذف Child Class",
+            "إنشاء ملف JSON",
+            "تغيير Python Version"
+          ],
+          "correctIndex": 0,
+          "explanation": "super بتسمح باستدعاء سلوك من مسار الوراثة."
+        },
+        {
+          "question": "Method Overriding معناها إيه؟",
+          "options": [
+            "حذف كل Methods",
+            "إعادة تعريف Method موروثة داخل Child",
+            "إنشاء Variable جديدة فقط",
+            "إرسال HTTP Request"
+          ],
+          "correctIndex": 1,
+          "explanation": "الـChild بتقدم تنفيذًا مختلفًا لـMethod موروثة."
+        }
+      ]
+    },
+    "oop-composition": {
+      "title": "8.8 — Composition and Encapsulation Basics",
+      "introduction": "مش كل علاقة بين حاجتين معناها Inheritance. مثلًا Course عندها Instructor، لكن Course مش نوع من Instructor. عشان كده محتاجين نفهم Composition.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Composition"
+        },
+        {
+          "type": "paragraph",
+          "text": "Composition معناها إن Object تحتوي على Object أخرى كجزء من بياناتها أو بنيتها."
+        },
+        {
+          "type": "heading",
+          "text": "مثال عملي"
+        },
+        {
+          "type": "code",
+          "code": "class Instructor:\n    def __init__(self, name):\n        self.name = name\n\n\nclass Course:\n    def __init__(self, title, instructor):\n        self.title = title\n        self.instructor = instructor\n\n    def describe(self):\n        return f'{self.title} by {self.instructor.name}'\n\n\nteacher = Instructor('Mona')\ncourse = Course('Python', teacher)\n\nprint(course.describe())"
+        },
+        {
+          "type": "paragraph",
+          "text": "Course عندها Instructor Object داخلها. مش محتاجين نعمل Inheritance لأن العلاقة هنا has-a مش is-a."
+        },
+        {
+          "type": "heading",
+          "text": "Inheritance vs Composition"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Inheritance",
+            "Composition"
+          ],
+          "rows": [
+            [
+              "is-a",
+              "has-a"
+            ],
+            [
+              "Student is a Person",
+              "Course has an Instructor"
+            ],
+            [
+              "Child بتورث سلوكًا من Parent.",
+              "Object بتستخدم Object أخرى."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Encapsulation"
+        },
+        {
+          "type": "paragraph",
+          "text": "Encapsulation هي فكرة جمع البيانات والسلوك المرتبط بيها، وتنظيم طريقة الوصول والتعديل، بدل ما أي جزء من البرنامج يغيّر كل حاجة من غير قواعد."
+        },
+        {
+          "type": "heading",
+          "text": "الـUnderscore في Python"
+        },
+        {
+          "type": "code",
+          "code": "class Student:\n    def __init__(self, score):\n        self._score = score\n\n    def get_score(self):\n        return self._score\n\n\nstudent = Student(90)\nprint(student.get_score())"
+        },
+        {
+          "type": "paragraph",
+          "text": "وجود Underscore واحدة في بداية _score معناه بالعرف البرمجي إن Attribute دي للاستخدام الداخلي. لكنه مش بيمنع الوصول ليها فعليًا."
+        },
+        {
+          "type": "note",
+          "title": "اختار العلاقة الصح",
+          "text": "Car is a Vehicle ممكن تكون Inheritance، لكن Car has an Engine أقرب إلى Composition. الاختيار بيعتمد على معنى العلاقة وتصميم البرنامج."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Course has an Instructor مثال على إيه؟",
+          "options": [
+            "Method Overriding",
+            "Composition",
+            "Recursion",
+            "Exception"
+          ],
+          "correctIndex": 1,
+          "explanation": "Composition بتمثل علاقة has-a."
+        },
+        {
+          "question": "هل _score بتمنع الوصول للـAttribute من خارج Class بشكل كامل؟",
+          "options": [
+            "أيوه",
+            "لو القيمة Integer",
+            "لأ، دي Naming Convention",
+            "لو فيها self فقط"
+          ],
+          "correctIndex": 2,
+          "explanation": "Leading Underscore بتشير للاستخدام الداخلي لكنها مش حماية مفروضة من Python."
+        }
+      ]
+    },
+    "files-modes": {
+      "title": "8.9 — Python Files and File Modes",
+      "introduction": "كل البيانات اللي خزناها في Variables وObjects بتضيع لما البرنامج يقفل، إلا لو حفظناها في مكان دائم. أول خطوة هنتعلم نقرأ ونكتب ملفات.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "ليه نستخدم Files؟"
+        },
+        {
+          "type": "list",
+          "items": [
+            "حفظ بيانات نحتاجها بعد إغلاق البرنامج.",
+            "قراءة إعدادات من ملفات.",
+            "إنشاء Reports أو Logs.",
+            "استيراد وتصدير بيانات.",
+            "حفظ JSON أو CSV للمشاريع الصغيرة."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "open()"
+        },
+        {
+          "type": "code",
+          "code": "file = open('notes.txt', 'w', encoding='utf-8')\nfile.write('Hello, Python!')\nfile.close()"
+        },
+        {
+          "type": "paragraph",
+          "text": "open بتفتح ملف، وMode بتحدد العملية. في المثال استخدمنا w للكتابة، وبعدها أغلقنا الملف. هنتعلم قريبًا طريقة أفضل باستخدام with."
+        },
+        {
+          "type": "heading",
+          "text": "File Modes"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Mode",
+            "وظيفتها"
+          ],
+          "rows": [
+            [
+              "r",
+              "قراءة ملف موجود."
+            ],
+            [
+              "w",
+              "كتابة ملف جديد أو استبدال محتوى ملف موجود."
+            ],
+            [
+              "a",
+              "إضافة محتوى في نهاية الملف."
+            ],
+            [
+              "x",
+              "إنشاء ملف جديد، وتفشل لو موجود بالفعل."
+            ],
+            [
+              "b",
+              "وضع Binary لما يتضاف لوضع مناسب زي rb."
+            ],
+            [
+              "t",
+              "وضع Text، وهو الافتراضي في الحالات المعتادة."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "جرب وضع x"
+        },
+        {
+          "type": "code",
+          "code": "try:\n    with open('new_file.txt', 'x', encoding='utf-8') as file:\n        file.write('New file')\nexcept FileExistsError:\n    print('File already exists.')"
+        },
+        {
+          "type": "paragraph",
+          "text": "x مفيدة لما تكون عايز تمنع الكتابة فوق ملف موجود عن طريق الخطأ."
+        },
+        {
+          "type": "note",
+          "title": "احذر w",
+          "text": "لو فتحت ملف مهم باستخدام w، ممكن محتواه القديم يتم استبداله. اتأكد من اسم الملف والمسار قبل الكتابة."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "أنهي Mode بتقرأ ملفًا موجودًا؟",
+          "options": [
+            "r",
+            "w",
+            "a",
+            "x"
+          ],
+          "correctIndex": 0,
+          "explanation": "r معناها Read Mode."
+        },
+        {
+          "question": "أنهي Mode بترفض إنشاء ملف لو موجود بالفعل؟",
+          "options": [
+            "a",
+            "x",
+            "r",
+            "w"
+          ],
+          "correctIndex": 1,
+          "explanation": "x هي Exclusive Creation Mode."
+        }
+      ]
+    },
+    "files-writing": {
+      "title": "8.10 — Writing, Appending and Newlines",
+      "introduction": "تخيل إنك بتجمع أسماء الطلاب في ملف نصي. محتاج تكتب الأسماء، وتضيف أسماء جديدة بعدين، من غير ما تمسح اللي اتكتب.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Writing"
+        },
+        {
+          "type": "code",
+          "code": "with open('students.txt', 'w', encoding='utf-8') as file:\n    file.write('Mona\\n')\n    file.write('Ali\\n')\n\nprint('File created')"
+        },
+        {
+          "type": "paragraph",
+          "text": "الكود بيعمل ملف اسمه students.txt أو يستبدل محتواه لو موجود، ويحفظ فيه Mona وAli كل اسم في سطر."
+        },
+        {
+          "type": "heading",
+          "text": "يعني إيه \\n؟"
+        },
+        {
+          "type": "code",
+          "code": "text = 'HTML\\nCSS\\nPython'\nprint(text)"
+        },
+        {
+          "type": "paragraph",
+          "text": "\\n بتمثل Newline Character، وبتنقل النص للسطر اللي بعده."
+        },
+        {
+          "type": "heading",
+          "text": "Appending"
+        },
+        {
+          "type": "code",
+          "code": "with open('students.txt', 'a', encoding='utf-8') as file:\n    file.write('Sara\\n')"
+        },
+        {
+          "type": "paragraph",
+          "text": "a بتضيف المحتوى في آخر الملف بدل استبداله. في المثال ده Sara هتتضاف بعد الأسماء القديمة."
+        },
+        {
+          "type": "heading",
+          "text": "الفرق بين w وa"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "w",
+            "a"
+          ],
+          "rows": [
+            [
+              "بيبدأ كتابة محتوى جديد.",
+              "بيضيف المحتوى في النهاية."
+            ],
+            [
+              "ممكن يستبدل البيانات القديمة.",
+              "بيحتفظ بالمحتوى القديم في الاستخدام المعتاد."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "أكتب اسمًا جايًا من المستخدم"
+        },
+        {
+          "type": "code",
+          "code": "name = input('Enter student name: ').strip()\n\nif name:\n    with open('students.txt', 'a', encoding='utf-8') as file:\n        file.write(name + '\\n')\nelse:\n    print('Name cannot be empty.')"
+        },
+        {
+          "type": "note",
+          "title": "تحدي",
+          "text": "اعمل ملف log.txt، واكتب فيه أول رسالة باستخدام w. بعدها ضيف رسالتين باستخدام a، وافتح الملف وشوف النتيجة."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "أنهي Mode بتضيف نصًا في نهاية ملف؟",
+          "options": [
+            "r",
+            "x",
+            "a",
+            "rb"
+          ],
+          "correctIndex": 2,
+          "explanation": "a معناها Append Mode."
+        },
+        {
+          "question": "معنى \\n داخل String إيه؟",
+          "options": [
+            "Newline",
+            "Tab",
+            "حذف الملف",
+            "إغلاق البرنامج"
+          ],
+          "correctIndex": 0,
+          "explanation": "\\n بتمثل الانتقال لسطر جديد."
+        }
+      ]
+    },
+    "files-reading": {
+      "title": "8.11 — read(), readline() and readlines()",
+      "introduction": "عرفنا نكتب بيانات في ملف. دلوقتي عايزين نقرأها تاني. هل لازم نقرأ الملف كله مرة واحدة؟ لأ، Python بتوفر أكتر من طريقة.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "الملف اللي هنجرب عليه"
+        },
+        {
+          "type": "code",
+          "code": "Mona\nAli\nSara"
+        },
+        {
+          "type": "paragraph",
+          "text": "اعتبر إن النص ده موجود داخل students.txt."
+        },
+        {
+          "type": "heading",
+          "text": "read()"
+        },
+        {
+          "type": "code",
+          "code": "with open('students.txt', 'r', encoding='utf-8') as file:\n    content = file.read()\n\nprint(content)"
+        },
+        {
+          "type": "paragraph",
+          "text": "read() بتقرأ المحتوى المتبقي من الملف وترجعه String واحدة."
+        },
+        {
+          "type": "heading",
+          "text": "readline()"
+        },
+        {
+          "type": "code",
+          "code": "with open('students.txt', 'r', encoding='utf-8') as file:\n    first = file.readline()\n    second = file.readline()\n\nprint(first.strip())\nprint(second.strip())"
+        },
+        {
+          "type": "paragraph",
+          "text": "كل استدعاء لـreadline بيقرأ سطرًا من الموضع الحالي في الملف. غالبًا السطر المقروء بيحتفظ بعلامة نهاية السطر لو موجودة."
+        },
+        {
+          "type": "heading",
+          "text": "readlines()"
+        },
+        {
+          "type": "code",
+          "code": "with open('students.txt', 'r', encoding='utf-8') as file:\n    lines = file.readlines()\n\nprint(lines)"
+        },
+        {
+          "type": "paragraph",
+          "text": "readlines بتنتج List من السطور. ده مفيد للملفات الصغيرة، لكن مع الملفات الضخمة ممكن يستهلك Memory كبيرة."
+        },
+        {
+          "type": "heading",
+          "text": "اقرأ الملف سطر بسطر"
+        },
+        {
+          "type": "code",
+          "code": "with open('students.txt', 'r', encoding='utf-8') as file:\n    for line in file:\n        print(line.strip())"
+        },
+        {
+          "type": "paragraph",
+          "text": "التكرار مباشرة على File Object مناسب لقراءة السطور تدريجيًا بدل تحميل الملف بالكامل في List."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Method",
+            "النتيجة"
+          ],
+          "rows": [
+            [
+              "read()",
+              "String من المحتوى المتبقي."
+            ],
+            [
+              "readline()",
+              "سطر واحد."
+            ],
+            [
+              "readlines()",
+              "List من السطور."
+            ],
+            [
+              "for line in file",
+              "المرور على السطور تدريجيًا."
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "title": "تحدي",
+          "text": "اعمل ملف فيه 5 أسماء. اقرأه باستخدام Loop، واطبع كل اسم بعد إزالة المسافات الزائدة باستخدام strip."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "أنهي Method بترجع List من السطور؟",
+          "options": [
+            "read",
+            "readlines",
+            "write",
+            "close"
+          ],
+          "correctIndex": 1,
+          "explanation": "readlines بترجع List من السطور."
+        },
+        {
+          "question": "أنهي طريقة مناسبة للمرور على ملف نصي كبير سطرًا بسطر؟",
+          "options": [
+            "for line in file",
+            "readlines دائمًا",
+            "delete file",
+            "write فقط"
+          ],
+          "correctIndex": 0,
+          "explanation": "التكرار المباشر على File Object بيساعد في القراءة التدريجية."
+        }
+      ]
+    },
+    "files-with-paths": {
+      "title": "8.12 — with, Relative Paths and Working Directories",
+      "introduction": "كتبت كود قراءة ملف، لكن ظهر FileNotFoundError رغم إن الملف موجود! ساعات المشكلة مش في اسم الملف، لكن في المكان اللي Python بتدور فيه.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "ليه نستخدم with؟"
+        },
+        {
+          "type": "code",
+          "code": "with open('notes.txt', 'w', encoding='utf-8') as file:\n    file.write('Hello')"
+        },
+        {
+          "type": "paragraph",
+          "text": "with بتدير فتح وغلق الملف عن طريق Context Manager. وده أسلوب أوضح وأكثر أمانًا من الاعتماد على نسيان أو تذكر close يدويًا."
+        },
+        {
+          "type": "heading",
+          "text": "Relative Path"
+        },
+        {
+          "type": "code",
+          "code": "with open('data/notes.txt', 'r', encoding='utf-8') as file:\n    print(file.read())"
+        },
+        {
+          "type": "paragraph",
+          "text": "المسار النسبي بيتفسر عادة بالنسبة للـCurrent Working Directory. مش شرط يكون نفس فولدر ملف Python."
+        },
+        {
+          "type": "heading",
+          "text": "اعرف مكان تشغيل البرنامج"
+        },
+        {
+          "type": "code",
+          "code": "import os\n\nprint(os.getcwd())"
+        },
+        {
+          "type": "paragraph",
+          "text": "os.getcwd بتعرض Current Working Directory. لو بتواجه مشكلة في المسار، أول حاجة اعرف Python بتشتغل منين."
+        },
+        {
+          "type": "heading",
+          "text": "حل مناسب باستخدام pathlib"
+        },
+        {
+          "type": "code",
+          "code": "from pathlib import Path\n\nBASE_DIR = Path(__file__).resolve().parent\nFILE_PATH = BASE_DIR / 'notes.txt'\n\nwith FILE_PATH.open('w', encoding='utf-8') as file:\n    file.write('Hello from Python')"
+        },
+        {
+          "type": "paragraph",
+          "text": "__file__ بتحدد مسار ملف Python الجاري تنفيذه في السياقات اللي بتوفرها، وparent بتوصلنا لفولدره. وده مفيد لو عايز مسارًا مرتبطًا بمكان Script بدل Working Directory."
+        },
+        {
+          "type": "heading",
+          "text": "Folder Structure"
+        },
+        {
+          "type": "code",
+          "code": "my-project/\n  main.py\n  notes.txt\n  data/\n    students.json"
+        },
+        {
+          "type": "note",
+          "title": "قاعدة مهمة",
+          "text": "لو الملف مش موجود حسب Python، راجع Current Working Directory والمسار واسم الملف وامتداده قبل ما تغيّر الكود عشوائيًا."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "os.getcwd() بتعرض إيه؟",
+          "options": [
+            "Current Working Directory",
+            "نوع الملف",
+            "عدد السطور",
+            "إصدار Django"
+          ],
+          "correctIndex": 0,
+          "explanation": "os.getcwd بتعرض مسار فولدر التشغيل الحالي."
+        },
+        {
+          "question": "إيه ميزة with open؟",
+          "options": [
+            "بتحول الملف إلى Database",
+            "بتساعد في إدارة وغلق الملف",
+            "بتمنع كل الأخطاء",
+            "بتكتب JSON تلقائيًا"
+          ],
+          "correctIndex": 1,
+          "explanation": "with بتستخدم Context Manager لإدارة File Object."
+        }
+      ]
+    },
+    "files-errors": {
+      "title": "8.13 — File Errors and Exception Handling",
+      "introduction": "البرنامج ممكن يحاول يقرأ ملف مش موجود أو يكتب في مكان معندوش صلاحية عليه. الأفضل نتعامل مع المشاكل المتوقعة برسائل واضحة.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "FileNotFoundError"
+        },
+        {
+          "type": "code",
+          "code": "try:\n    with open('missing.txt', 'r', encoding='utf-8') as file:\n        print(file.read())\nexcept FileNotFoundError:\n    print('The file does not exist.')"
+        },
+        {
+          "type": "paragraph",
+          "text": "لو الملف المطلوب مش موجود في المسار المحدد، Python ممكن ترمي FileNotFoundError."
+        },
+        {
+          "type": "heading",
+          "text": "PermissionError"
+        },
+        {
+          "type": "code",
+          "code": "try:\n    with open('report.txt', 'w', encoding='utf-8') as file:\n        file.write('New report')\nexcept PermissionError:\n    print('Permission denied.')"
+        },
+        {
+          "type": "paragraph",
+          "text": "PermissionError ممكن تحصل لو العملية غير مسموح بيها حسب صلاحيات الملفات أو نظام التشغيل."
+        },
+        {
+          "type": "heading",
+          "text": "أكثر من Exception"
+        },
+        {
+          "type": "code",
+          "code": "try:\n    with open('notes.txt', 'r', encoding='utf-8') as file:\n        content = file.read()\n    print(content)\nexcept FileNotFoundError:\n    print('File not found.')\nexcept PermissionError:\n    print('Access denied.')\nexcept OSError as error:\n    print('File operation failed:', error)"
+        },
+        {
+          "type": "heading",
+          "text": "ماذا عن JSON غير صالحة؟"
+        },
+        {
+          "type": "code",
+          "code": "import json\n\ntry:\n    with open('data.json', 'r', encoding='utf-8') as file:\n        data = json.load(file)\nexcept FileNotFoundError:\n    print('JSON file not found.')\nexcept json.JSONDecodeError:\n    print('Invalid JSON format.')"
+        },
+        {
+          "type": "paragraph",
+          "text": "مش كل فشل في قراءة JSON سببه الملف نفسه. ممكن الملف موجود، لكن محتواه مش JSON صالحة."
+        },
+        {
+          "type": "heading",
+          "text": "Debugging"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "اقرأ Error Type.",
+            "شوف اسم الملف والمسار.",
+            "راجع Mode المستخدمة.",
+            "راجع صلاحيات الوصول.",
+            "لو الملف JSON، اختبر تنسيقه.",
+            "متستخدمش except عامة لإخفاء كل المشاكل."
+          ]
+        },
+        {
+          "type": "note",
+          "title": "مهم",
+          "text": "Exception Handling مش معناها نتجاهل الخطأ. لازم نعرف المستخدم بالمشكلة ونحدد هل نقدر نكمل بأمان ولا نوقف العملية."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "أنهي Exception مرتبطة غالبًا بملف غير موجود؟",
+          "options": [
+            "NameError",
+            "FileNotFoundError",
+            "ZeroDivisionError",
+            "IndexError"
+          ],
+          "correctIndex": 1,
+          "explanation": "FileNotFoundError بتحصل عند عدم العثور على الملف المطلوب."
+        },
+        {
+          "question": "أنهي Exception ممكن تظهر لو JSON مكتوبة بصيغة غلط؟",
+          "options": [
+            "StopIteration",
+            "PermissionError دائمًا",
+            "JSONDecodeError",
+            "KeyboardInterrupt دائمًا"
+          ],
+          "correctIndex": 2,
+          "explanation": "json.JSONDecodeError بتمثل مشكلة في تحليل نص JSON."
+        }
+      ]
+    },
+    "files-json-csv": {
+      "title": "8.14 — JSON and CSV Files in Python",
+      "introduction": "ملفات النصوص مناسبة للكلام العادي، لكن لو عندك بيانات منظمة زي طلاب ودرجات وكورسات، هتحتاج تنسيق يسهل على البرنامج قراءته وكتابته.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "CSV"
+        },
+        {
+          "type": "paragraph",
+          "text": "CSV اختصار Comma-Separated Values، وبتستخدم عادة للبيانات الجدولية في صفوف وأعمدة."
+        },
+        {
+          "type": "code",
+          "code": "name,score\nMona,90\nAli,80\nSara,95"
+        },
+        {
+          "type": "heading",
+          "text": "اكتب CSV"
+        },
+        {
+          "type": "code",
+          "code": "import csv\n\nwith open('students.csv', 'w', newline='', encoding='utf-8') as file:\n    writer = csv.writer(file)\n    writer.writerow(['name', 'score'])\n    writer.writerow(['Mona', 90])\n    writer.writerow(['Ali', 80])"
+        },
+        {
+          "type": "paragraph",
+          "text": "استخدام csv Module بيساعدك تتعامل مع تنسيق CSV بشكل صحيح، بدل ما تجمع القيم بفواصل يدويًا."
+        },
+        {
+          "type": "heading",
+          "text": "اقرأ CSV"
+        },
+        {
+          "type": "code",
+          "code": "import csv\n\nwith open('students.csv', 'r', newline='', encoding='utf-8') as file:\n    reader = csv.DictReader(file)\n\n    for row in reader:\n        print(row['name'], row['score'])"
+        },
+        {
+          "type": "paragraph",
+          "text": "DictReader بتقرأ كل صف كـDictionary مرتبطة بأسماء الأعمدة. خلي بالك إن القيم المقروءة بتكون نصوصًا، فحوّل الدرجات لأرقام لما تحتاج حسابات."
+        },
+        {
+          "type": "heading",
+          "text": "JSON"
+        },
+        {
+          "type": "code",
+          "code": "{\n  \"name\": \"Mona\",\n  \"score\": 90,\n  \"department\": \"IT\"\n}"
+        },
+        {
+          "type": "paragraph",
+          "text": "JSON تنسيق مناسب للبيانات المنظمة، خصوصًا Objects وArrays، وبيستخدم كثيرًا في Web APIs."
+        },
+        {
+          "type": "heading",
+          "text": "احفظ Dictionary في JSON"
+        },
+        {
+          "type": "code",
+          "code": "import json\n\nstudent = {\n    'name': 'Mona',\n    'score': 90,\n    'department': 'IT'\n}\n\nwith open('student.json', 'w', encoding='utf-8') as file:\n    json.dump(student, file, ensure_ascii=False, indent=2)"
+        },
+        {
+          "type": "heading",
+          "text": "اقرأ JSON"
+        },
+        {
+          "type": "code",
+          "code": "import json\n\nwith open('student.json', 'r', encoding='utf-8') as file:\n    student = json.load(file)\n\nprint(student['name'])"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "CSV",
+            "JSON"
+          ],
+          "rows": [
+            [
+              "مناسب للصفوف والأعمدة.",
+              "مناسب للبيانات المنظمة والمتداخلة."
+            ],
+            [
+              "شائع للتصدير والجداول.",
+              "شائع في APIs وملفات الإعدادات."
+            ],
+            [
+              "تستخدم csv Module.",
+              "تستخدم json Module."
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "title": "فرق مهم",
+          "text": "json.dump بتكتب إلى File Object، أما json.dumps فبترجع JSON String. وبالمثل json.load بتقرأ من ملف، وjson.loads بتحلل String."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "أنهي Module بتستخدم للتعامل مع CSV في Python؟",
+          "options": [
+            "json",
+            "math",
+            "csv",
+            "random"
+          ],
+          "correctIndex": 2,
+          "explanation": "csv Module بتوفر أدوات لقراءة وكتابة CSV."
+        },
+        {
+          "question": "أنهي Function بتحفظ بيانات JSON في File Object؟",
+          "options": [
+            "json.dump",
+            "json.dumps فقط",
+            "json.load",
+            "json.loads"
+          ],
+          "correctIndex": 0,
+          "explanation": "json.dump بتكتب البيانات في ملف."
+        },
+        {
+          "question": "أنهي Function بتقرأ JSON من File Object؟",
+          "options": [
+            "json.dumps",
+            "json.load",
+            "csv.writer",
+            "open فقط"
+          ],
+          "correctIndex": 1,
+          "explanation": "json.load بتحلل JSON من ملف."
+        }
+      ]
+    },
+    "oop-serialization": {
+      "title": "8.15 — Save and Restore Objects with JSON",
+      "introduction": "عرفنا نعمل Objects، وعرفنا نحفظ Dictionaries في JSON. طب لو عندك Student Objects وعايز تحفظهم وترجعهم بنفس شكل الـObjects لما تفتح البرنامج مرة تانية؟",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "المشكلة"
+        },
+        {
+          "type": "code",
+          "code": "class Student:\n    def __init__(self, name, level):\n        self.name = name\n        self.level = level\n\n\nstudent = Student('Mona', 2)"
+        },
+        {
+          "type": "paragraph",
+          "text": "الـjson Module مش بتعرف تحوّل أي Custom Object إلى JSON تلقائيًا. محتاجين نحدد البيانات اللي عايزين نحفظها."
+        },
+        {
+          "type": "heading",
+          "text": "to_dict"
+        },
+        {
+          "type": "code",
+          "code": "class Student:\n    def __init__(self, name, level):\n        self.name = name\n        self.level = level\n\n    def to_dict(self):\n        return {\n            'name': self.name,\n            'level': self.level\n        }"
+        },
+        {
+          "type": "paragraph",
+          "text": "to_dict Method بتحول بيانات Object إلى Dictionary عادية، وهي صيغة json Module تعرف تتعامل معاها."
+        },
+        {
+          "type": "heading",
+          "text": "احفظ قائمة Objects"
+        },
+        {
+          "type": "code",
+          "code": "import json\n\nstudents = [\n    Student('Mona', 2),\n    Student('Ali', 3)\n]\n\ndata = [student.to_dict() for student in students]\n\nwith open('students.json', 'w', encoding='utf-8') as file:\n    json.dump(data, file, ensure_ascii=False, indent=2)"
+        },
+        {
+          "type": "paragraph",
+          "text": "استخدمنا List Comprehension عشان نحوّل كل Student إلى Dictionary، وبعدها حفظنا القائمة في ملف JSON."
+        },
+        {
+          "type": "heading",
+          "text": "اقرأ البيانات"
+        },
+        {
+          "type": "code",
+          "code": "with open('students.json', 'r', encoding='utf-8') as file:\n    saved_data = json.load(file)\n\nprint(saved_data)"
+        },
+        {
+          "type": "heading",
+          "text": "حوّل البيانات إلى Objects مرة تانية"
+        },
+        {
+          "type": "code",
+          "code": "restored_students = []\n\nfor item in saved_data:\n    student = Student(item['name'], item['level'])\n    restored_students.append(student)\n\nprint(restored_students[0].name)"
+        },
+        {
+          "type": "paragraph",
+          "text": "الملف رجّع لنا Dictionaries، وبعدها أنشأنا منها Student Objects جديدة. ده شكل بسيط من Serialization وDeserialization."
+        },
+        {
+          "type": "heading",
+          "text": "التدفق كامل"
+        },
+        {
+          "type": "code",
+          "code": "Student Objects\n      |\n      v\nto_dict()\n      |\n      v\nList of Dictionaries\n      |\n      v\njson.dump() --> students.json\n      |\n      v\njson.load()\n      |\n      v\nCreate Student Objects Again"
+        },
+        {
+          "type": "note",
+          "title": "مهم",
+          "text": "في مشروع حقيقي، لازم تتحقق من البيانات المقروءة من JSON قبل إنشاء Objects منها. الملف ممكن يكون ناقصًا أو متعدلًا أو غير صالح."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "ليه بنستخدم to_dict قبل json.dump مع Custom Object؟",
+          "options": [
+            "لتحويل بيانات Object إلى صيغة قابلة للتسلسل",
+            "لتغيير اسم Class",
+            "لحذف Methods من البرنامج",
+            "لإنشاء Django Project"
+          ],
+          "correctIndex": 0,
+          "explanation": "json Module بتتعامل مباشرة مع أنواع بيانات أساسية زي Dictionaries وLists."
+        },
+        {
+          "question": "بعد json.load، إزاي نرجع Student Objects؟",
+          "options": [
+            "بتتحول تلقائيًا دائمًا",
+            "بننشئ Objects من البيانات المقروءة",
+            "بنستخدم CSS",
+            "بنستدعي print فقط"
+          ],
+          "correctIndex": 1,
+          "explanation": "بنستخدم البيانات المحفوظة لإنشاء Instances جديدة."
+        }
+      ]
+    },
+    "oop-library-project": {
+      "title": "8.16 — Build a Persistent Book Library",
+      "introduction": "المشروع ده هيجمع OOP وFile Handling في حاجة واحدة: مكتبة كتب صغيرة. تقدر تضيف كتاب، تعرض الكتب، وتقفل البرنامج وترجع تفتحه فتلاقي بياناتك محفوظة في JSON.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "هنبني إيه؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "Console Application فيها Book Class لحفظ بيانات كل كتاب، وقائمة لإضافة الكتب وعرضها. البيانات هتتحفظ في ملف books.json. المشروع محلي للتعلم ومش Backend أو Database حقيقية."
+        },
+        {
+          "type": "heading",
+          "text": "Folder Structure"
+        },
+        {
+          "type": "code",
+          "code": "book-library/\n  models.py\n  main.py\n  books.json   # Created automatically"
+        },
+        {
+          "type": "heading",
+          "text": "الملف الأول: models.py"
+        },
+        {
+          "type": "code",
+          "code": "class Book:\n    def __init__(self, title, author, pages):\n        if not isinstance(title, str) or not title.strip():\n            raise ValueError('Invalid book title')\n        if not isinstance(author, str) or not author.strip():\n            raise ValueError('Invalid author')\n        if type(pages) is not int or pages <= 0:\n            raise ValueError('Invalid page count')\n\n        self.title = title.strip()\n        self.author = author.strip()\n        self.pages = pages\n\n    def describe(self):\n        return f'{self.title} by {self.author} ({self.pages} pages)'\n\n    def to_dict(self):\n        return {\n            'title': self.title,\n            'author': self.author,\n            'pages': self.pages\n        }\n\n    @classmethod\n    def from_dict(cls, data):\n        if not isinstance(data, dict):\n            raise ValueError('Invalid book record')\n\n        return cls(\n            data['title'],\n            data['author'],\n            data['pages']\n        )"
+        },
+        {
+          "type": "heading",
+          "text": "إيه الموجود في Book Class؟"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Part",
+            "وظيفتها"
+          ],
+          "rows": [
+            [
+              "__init__",
+              "التحقق من بيانات الكتاب وتهيئتها."
+            ],
+            [
+              "describe",
+              "إرجاع وصف قابل للعرض."
+            ],
+            [
+              "to_dict",
+              "تحويل بيانات Book إلى Dictionary."
+            ],
+            [
+              "from_dict",
+              "إنشاء Book جديدة من Dictionary."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "الملف الثاني: main.py"
+        },
+        {
+          "type": "code",
+          "code": "import json\nfrom pathlib import Path\nfrom models import Book\n\n\nDATA_FILE = Path(__file__).resolve().parent / 'books.json'\n\n\ndef load_books():\n    if not DATA_FILE.exists():\n        return []\n\n    with DATA_FILE.open('r', encoding='utf-8') as file:\n        data = json.load(file)\n\n    if not isinstance(data, list):\n        raise ValueError('Books file must contain a list')\n\n    return [Book.from_dict(item) for item in data]\n\n\ndef save_books(books):\n    data = [book.to_dict() for book in books]\n\n    with DATA_FILE.open('w', encoding='utf-8') as file:\n        json.dump(data, file, ensure_ascii=False, indent=2)\n\n\ndef add_book(books):\n    title = input('Book title: ').strip()\n    author = input('Author: ').strip()\n\n    try:\n        pages = int(input('Pages: '))\n        book = Book(title, author, pages)\n    except ValueError as error:\n        print('Invalid book:', error)\n        return\n\n    books.append(book)\n\n    try:\n        save_books(books)\n    except OSError as error:\n        books.pop()\n        print('Could not save book:', error)\n        return\n\n    print('Book added successfully.')\n\n\ndef show_books(books):\n    if not books:\n        print('Your library is empty.')\n        return\n\n    for index, book in enumerate(books, start=1):\n        print(f'{index}. {book.describe()}')\n\n\ndef main():\n    try:\n        books = load_books()\n    except (OSError, ValueError, KeyError, TypeError) as error:\n        print('Could not load library:', error)\n        return\n\n    while True:\n        print('\\n=== Book Library ===')\n        print('1. Add book')\n        print('2. Show books')\n        print('3. Exit')\n\n        choice = input('Choose: ').strip()\n\n        if choice == '1':\n            add_book(books)\n        elif choice == '2':\n            show_books(books)\n        elif choice == '3':\n            print('Goodbye!')\n            break\n        else:\n            print('Invalid option.')\n\n\nif __name__ == '__main__':\n    main()"
+        },
+        {
+          "type": "heading",
+          "text": "شغّل المشروع"
+        },
+        {
+          "type": "code",
+          "code": "python main.py"
+        },
+        {
+          "type": "heading",
+          "text": "إيه اللي بيحصل لما تضيف كتاب؟"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "المستخدم يختار Add Book.",
+            "البرنامج يطلب Title وAuthor وعدد Pages.",
+            "Book Class تتحقق من البيانات.",
+            "بننشئ Book Object.",
+            "بنضيف Object لقائمة books.",
+            "to_dict بتحول كل كتاب لـDictionary.",
+            "json.dump بتحفظ القائمة في books.json.",
+            "لما البرنامج يتفتح تاني، json.load بتقرأ البيانات.",
+            "from_dict بترجع Book Objects من البيانات المحفوظة."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "اختبر المشروع"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "افتح المشروع في VS Code.",
+            "شغّل python main.py.",
+            "اختار 1 لإضافة كتاب.",
+            "اكتب Title وAuthor وعدد صفحات صحيح.",
+            "اختار 2 واعرض الكتب.",
+            "اختار 3 واقفل البرنامج.",
+            "افتح books.json وشوف البيانات.",
+            "شغّل البرنامج تاني وتأكد إن الكتاب لسه موجود.",
+            "جرّب إدخال عدد صفحات سالب أو نص بدل الرقم.",
+            "جرّب كتابة JSON غير صالحة في نسخة تجريبية من الملف ولاحظ رسالة الخطأ."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Level Up — تحديات إضافية"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "أضف Search Book بالعنوان.",
+            "أضف Delete Book.",
+            "أضف Update Book.",
+            "اعرض الكتب مرتبة حسب عدد الصفحات.",
+            "أضف Category لكل كتاب.",
+            "احسب متوسط عدد الصفحات.",
+            "أضف تصدير الكتب إلى CSV.",
+            "طوّر طريقة الحفظ لتستخدم ملفًا مؤقتًا واستبدالًا آمنًا لتقليل مخاطر فقدان البيانات."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "إيه علاقة ده بـDjango؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "في Django هنستخدم Classes لتمثيل البيانات، وهننظم منطق التطبيق في ملفات منفصلة. الفرق إننا بدل الاعتماد على ملف JSON يدويًا، هنستخدم Models وORM وقاعدة بيانات في التطبيقات المناسبة."
+        },
+        {
+          "type": "note",
+          "title": "حدود المشروع",
+          "text": "ده برنامج تعليمي محلي. حفظ JSON هنا مش بديلًا عن Database لتطبيق متعدد المستخدمين، ومش نظامًا مناسبًا للتعديل المتزامن من أجهزة كثيرة. عند فشل قراءة البيانات، البرنامج بيتوقف بدل ما يكتب فوق ملف تالف."
+        },
+        {
+          "type": "heading",
+          "text": "مبروك!"
+        },
+        {
+          "type": "paragraph",
+          "text": "دلوقتي تقدر تصمم Classes وتنشئ Objects وتستخدم Methods وInheritance وComposition، وكمان تقرأ ملفات وتكتب فيها وتحفظ بيانات منظمة باستخدام JSON. عندك أساس مناسب للانتقال إلى Django."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "ليه قسمنا المشروع إلى models.py وmain.py؟",
+          "options": [
+            "لفصل تعريف البيانات عن منطق تشغيل التطبيق",
+            "عشان Python مش بتقبل أكثر من Class",
+            "عشان HTML تتعرف على Python",
+            "عشان نحذف JSON"
+          ],
+          "correctIndex": 0,
+          "explanation": "الفصل بين المسؤوليات بيخلي المشروع أنظم وأسهل في الصيانة."
+        },
+        {
+          "question": "أنهي Method بتحول Book إلى Dictionary؟",
+          "options": [
+            "describe",
+            "to_dict",
+            "add_book",
+            "print"
+          ],
+          "correctIndex": 1,
+          "explanation": "to_dict بتجهز البيانات للحفظ باستخدام JSON."
+        },
+        {
+          "question": "لو قفلت البرنامج وفتحته تاني، الكتب بترجع منين؟",
+          "options": [
+            "CSS",
+            "Browser History",
+            "books.json",
+            "HTML Comments"
+          ],
+          "correctIndex": 2,
+          "explanation": "البيانات بتتحفظ في books.json وتُقرأ عند التشغيل."
+        },
+        {
+          "question": "هل JSON File مناسبة كقاعدة بيانات لتطبيق كبير متعدد المستخدمين؟",
+          "options": [
+            "أيوه دائمًا",
+            "لو فيها 3 كتب فقط",
+            "لأنها أسرع من كل قواعد البيانات",
+            "لأ، مش بديلًا مناسبًا في الحالات دي"
+          ],
+          "correctIndex": 3,
+          "explanation": "التطبيقات متعددة المستخدمين غالبًا تحتاج إدارة بيانات وتزامن ومعاملات أفضل."
+        }
+      ]
+    }
+  }
+}

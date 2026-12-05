@@ -1,0 +1,1278 @@
+{
+  "id": "chapter-12",
+  "title": "Django Models, Database, Migrations & Admin",
+  "lessons": {
+    "models-database-need": {
+      "title": "12.1 — Database vs Memory: ليه نحتاج تخزين دائم؟",
+      "introduction": "لو عندك List طلاب في views.py، البيانات بتفضل موجودة طول تشغيل البرنامج لكن مش طريقة مناسبة لحفظ بيانات موقع حقيقي. هنا بييجي دور Database.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Memory vs Database"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Memory",
+            "Database"
+          ],
+          "rows": [
+            [
+              "بيانات مؤقتة أثناء التشغيل",
+              "تخزين مستمر نسبيًا بعد Restart"
+            ],
+            [
+              "مناسبة لعمليات البرنامج",
+              "مناسبة لسجلات وتحديثات متعددة"
+            ],
+            [
+              "List داخل Python",
+              "جداول مرتبطة ببعضها"
+            ]
+          ]
+        },
+        {
+          "type": "code",
+          "code": "# Temporary demo data\nstudents = ['Ali', 'Mona']"
+        },
+        {
+          "type": "paragraph",
+          "text": "Database بتوفر تخزينًا منظمًا وعمليات قراءة وكتابة وتحديث. Django بتوفر ORM عشان نتعامل مع البيانات باستخدام Python."
+        },
+        {
+          "type": "heading",
+          "text": "ليه Database مهمة؟"
+        },
+        {
+          "type": "list",
+          "items": [
+            "تخزين الطلاب والكورسات بعد إغلاق السيرفر.",
+            "الحصول على بيانات حسب شروط.",
+            "إدارة العلاقات بين سجلات مختلفة.",
+            "تنظيم الإدخالات والتحديثات بدل تعديل Python Files يدويًا."
+          ]
+        },
+        {
+          "type": "note",
+          "title": "احنا هنستخدم SQLite",
+          "text": "SQLite مناسبة للتعلم والنماذج الصغيرة. تطبيقات إنتاج كبيرة ممكن تختار PostgreSQL أو Database أخرى حسب المتطلبات."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "إيه ميزة أساسية للـDatabase؟",
+          "options": [
+            "البيانات بتختفي مع Restart",
+            "البيانات تُحفظ بشكل مستمر",
+            "بتلغي Python",
+            "بتستبدل HTML"
+          ],
+          "correctIndex": 1,
+          "explanation": "Database بتساعد في التخزين المستمر."
+        },
+        {
+          "question": "أنهي أداة Django بتسهّل التعامل مع Database من Python؟",
+          "options": [
+            "ORM",
+            "CSS Grid",
+            "HTML Form فقط",
+            "venv"
+          ],
+          "correctIndex": 0,
+          "explanation": "ORM تربط Objects ببيانات قاعدة البيانات."
+        }
+      ]
+    },
+    "models-first-model": {
+      "title": "12.2 — Model: Class بتوصف جدول بيانات",
+      "introduction": "دلوقتي هنعمل Model لطالب. هنكتب Python Class، وDjango هتعرف منها شكل البيانات اللي محتاجين نخزنها.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "students/models.py"
+        },
+        {
+          "type": "code",
+          "code": "from django.db import models\n\n\nclass Student(models.Model):\n    name = models.CharField(max_length=100)\n    level = models.IntegerField()\n\n    def __str__(self):\n        return self.name"
+        },
+        {
+          "type": "heading",
+          "text": "Model = Blueprint"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Python",
+            "Database"
+          ],
+          "rows": [
+            [
+              "class Student(models.Model)",
+              "جدول في قاعدة البيانات"
+            ],
+            [
+              "name = CharField",
+              "عمود نصي"
+            ],
+            [
+              "level = IntegerField",
+              "عمود رقمي"
+            ],
+            [
+              "Student Object",
+              "سجل أو Row"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "بعد إنشاء Migrations وتطبيقها، Django تقدر تنشئ الجدول المناسب في Database. مجرد كتابة Class مش بتنشئ Table فعليًا."
+        },
+        {
+          "type": "heading",
+          "text": "ليه inherit من models.Model؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "عشان Django تضيف إمكانيات ORM وFields وManagers وخدمات أخرى للكائنات دي."
+        },
+        {
+          "type": "note",
+          "title": "لاحظ",
+          "text": "كل Model متعلقة ببياناتها داخل App، وغالبًا بنكتبها في models.py. وDjango عادة بتضيف Primary Key تلقائيًا لو ما عرّفتش واحدة."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "أنهي Class لازم Django Model ترث منها عادة؟",
+          "options": [
+            "models.Model",
+            "HttpResponse",
+            "AppConfig",
+            "Template"
+          ],
+          "correctIndex": 0,
+          "explanation": "Django Models بترث من models.Model."
+        },
+        {
+          "question": "هل كتابة Model لوحدها بتعمل Table فورًا؟",
+          "options": [
+            "أيوه",
+            "لأ، لازم Migrations",
+            "لو فيها __str__",
+            "لو اسمها Student"
+          ],
+          "correctIndex": 1,
+          "explanation": "لازم تجهيز وتطبيق Migrations."
+        }
+      ]
+    },
+    "models-database-config": {
+      "title": "12.3 — SQLite وDATABASES في settings.py",
+      "introduction": "قبل ما نعمل جداول، لازم نعرف Django هتحفظ البيانات فين. الإعداد الافتراضي للمشروعات الجديدة بيستخدم SQLite.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "SQLite Default"
+        },
+        {
+          "type": "code",
+          "code": "# Existing settings.py example\nDATABASES = {\n    'default': {\n        'ENGINE': 'django.db.backends.sqlite3',\n        'NAME': BASE_DIR / 'db.sqlite3',\n    }\n}"
+        },
+        {
+          "type": "paragraph",
+          "text": "SQLite بتخزن البيانات في ملف محلي اسمه db.sqlite3 في التكوين المعتاد. بعد migrate هتلاقي الملف موجود."
+        },
+        {
+          "type": "heading",
+          "text": "Databases أخرى"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Type",
+            "Typical use"
+          ],
+          "rows": [
+            [
+              "SQLite",
+              "تعلم وتجارب صغيرة وخدمات مناسبة"
+            ],
+            [
+              "PostgreSQL",
+              "تطبيقات إنتاج كثيرة"
+            ],
+            [
+              "MySQL",
+              "أنظمة ويب متعددة"
+            ],
+            [
+              "Oracle",
+              "حالات ومؤسسات معينة"
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "مكان الإعداد"
+        },
+        {
+          "type": "code",
+          "code": "project/\n  manage.py\n  db.sqlite3  # after migrations\n  project/\n    settings.py"
+        },
+        {
+          "type": "note",
+          "title": "مهم",
+          "text": "ده مثال لقسم DATABASES الموجود أصلًا. متستبدلش settings.py كلها، ومتعتبرش SQLite File مصدرًا مناسبًا لتعديل البيانات يدويًا."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "أنهي Database بتتجهز افتراضيًا مع Django Project جديدة عادة؟",
+          "options": [
+            "SQLite",
+            "MongoDB",
+            "Oracle فقط",
+            "Redis"
+          ],
+          "correctIndex": 0,
+          "explanation": "SQLite التكوين الافتراضي المعتاد."
+        },
+        {
+          "question": "اسم ملف SQLite الشائع؟",
+          "options": [
+            "index.html",
+            "db.sqlite3",
+            "urls.py",
+            "requirements.txt"
+          ],
+          "correctIndex": 1,
+          "explanation": "db.sqlite3 ملف تخزين قاعدة البيانات."
+        }
+      ]
+    },
+    "models-fields": {
+      "title": "12.4 — Field Types: اختار النوع الصحيح",
+      "introduction": "مش كل البيانات متشابهة؛ اسم الطالب Text، والمستوى Integer، وتاريخ التسجيل DateTime. Django عندها Field Types جاهزة.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "أهم الحقول"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Field",
+            "Use"
+          ],
+          "rows": [
+            [
+              "CharField(max_length=100)",
+              "نص قصير"
+            ],
+            [
+              "TextField",
+              "وصف طويل"
+            ],
+            [
+              "IntegerField",
+              "عدد صحيح"
+            ],
+            [
+              "BooleanField",
+              "صح/غلط"
+            ],
+            [
+              "EmailField",
+              "نص بريد بآليات تحقق مناسبة"
+            ],
+            [
+              "DateField",
+              "تاريخ"
+            ],
+            [
+              "DateTimeField",
+              "تاريخ ووقت"
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Example"
+        },
+        {
+          "type": "code",
+          "code": "from django.db import models\n\nclass Course(models.Model):\n    title = models.CharField(max_length=120)\n    code = models.CharField(max_length=12)\n    description = models.TextField(blank=True)\n    credit_hours = models.IntegerField(default=3)\n    active = models.BooleanField(default=True)\n    created_at = models.DateTimeField(auto_now_add=True)"
+        },
+        {
+          "type": "paragraph",
+          "text": "CharField بتحتاج max_length. وEmailField بتوفر تحققًا في واجهات Validation المناسبة، مش ضمانًا إن عنوان البريد حقيقي."
+        },
+        {
+          "type": "note",
+          "title": "تحدي",
+          "text": "اختار Field مناسبة لاسم طالب، وعمره، وبريده، ووصف كورس طويل، ووقت تسجيله."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "أنهي Field مناسبة لاسم قصير؟",
+          "options": [
+            "CharField",
+            "DateTimeField",
+            "BooleanField",
+            "ForeignKey فقط"
+          ],
+          "correctIndex": 0,
+          "explanation": "CharField للنصوص القصيرة."
+        },
+        {
+          "question": "أنهي Field مناسبة لتاريخ ووقت؟",
+          "options": [
+            "TextField",
+            "IntegerField",
+            "DateTimeField",
+            "EmailField"
+          ],
+          "correctIndex": 2,
+          "explanation": "DateTimeField للتاريخ والوقت."
+        }
+      ]
+    },
+    "models-primary-str": {
+      "title": "12.5 — Primary Key و__str__",
+      "introduction": "ممكن يبقى عندك طالبين بنفس الاسم. إزاي Database تميّز كل سجل؟ وازاي Admin تعرض اسم الطالب بدل Student object؟",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Primary Key"
+        },
+        {
+          "type": "paragraph",
+          "text": "Primary Key بتعرّف كل Row بشكل فريد. Django بتنشئ حقل id تلقائيًا في الحالات المعتادة لو معرّفتش Primary Key بنفسك."
+        },
+        {
+          "type": "code",
+          "code": "# Example table after migration:\nid | name | level\n1  | Ali  | 2\n2  | Mona | 3\n3  | Ali  | 1"
+        },
+        {
+          "type": "heading",
+          "text": "__str__"
+        },
+        {
+          "type": "code",
+          "code": "class Student(models.Model):\n    name = models.CharField(max_length=100)\n    level = models.IntegerField()\n\n    def __str__(self):\n        return f'{self.name} — Level {self.level}' "
+        },
+        {
+          "type": "paragraph",
+          "text": "__str__ بترجع تمثيلًا نصيًا للـObject، وده بيظهر مثلًا داخل Django Admin وShell. مش بتضيف Column لوحدها."
+        },
+        {
+          "type": "note",
+          "title": "تمييز مهم",
+          "text": "ما تعتمدش على الاسم كهوية فريدة إلا لو فيه قيد مناسب. الـPrimary Key هي المعرّف الفريد الأساسي."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "إيه وظيفة Primary Key؟",
+          "options": [
+            "تحدد كل Record بشكل فريد",
+            "تغير لون Admin",
+            "تعمل Refresh",
+            "تفتح Shell"
+          ],
+          "correctIndex": 0,
+          "explanation": "Primary Key فريدة للسجل."
+        },
+        {
+          "question": "__str__ بتعمل إيه؟",
+          "options": [
+            "تنشئ Table",
+            "ترجع وصفًا نصيًا للكائن",
+            "تسجل User",
+            "تعمل migrate"
+          ],
+          "correctIndex": 1,
+          "explanation": "__str__ لتحسين العرض النصي."
+        }
+      ]
+    },
+    "models-field-options": {
+      "title": "12.6 — null وblank وdefault وchoices",
+      "introduction": "بعض البيانات أساسية زي اسم الطالب، وبعضها اختيارية زي البريد الإضافي. Field Options بتحدد السلوك بوضوح.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Options"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Option",
+            "Meaning"
+          ],
+          "rows": [
+            [
+              "null=True",
+              "يسمح بـSQL NULL على مستوى Database"
+            ],
+            [
+              "blank=True",
+              "يسمح بفراغ القيمة في Validation المناسبة"
+            ],
+            [
+              "default=...",
+              "قيمة افتراضية للحقل"
+            ],
+            [
+              "choices=...",
+              "مجموعة اختيارات معروفة للتحقق والعرض في النماذج"
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Example"
+        },
+        {
+          "type": "code",
+          "code": "class Student(models.Model):\n    LEVELS = [(1, 'Level 1'), (2, 'Level 2'), (3, 'Level 3')]\n    name = models.CharField(max_length=100)\n    email = models.EmailField(blank=True)\n    level = models.IntegerField(choices=LEVELS, default=1)\n    notes = models.TextField(blank=True)"
+        },
+        {
+          "type": "paragraph",
+          "text": "null وblank مش نفس المعنى. null مرتبطة بالتخزين في Database، وblank مرتبطة بValidation. بالنسبة للنصوص، غالبًا بنستخدم blank=True بدل null=True إلا لحالات لها سبب."
+        },
+        {
+          "type": "note",
+          "title": "Validation",
+          "text": "الـchoices والـField Validators مش معناه إن كل استدعاء save() بيشغّل full_clean() تلقائيًا. لازم تتحكم في التحقق في المسارات المناسبة."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "أي Option بتسمح للـForm يترك القيمة فاضية؟",
+          "options": [
+            "blank=True",
+            "null=False فقط",
+            "max_length=1",
+            "ordering"
+          ],
+          "correctIndex": 0,
+          "explanation": "blank مرتبطة بالتحقق من الفراغ."
+        },
+        {
+          "question": "أي Option بتدي Initial Value؟",
+          "options": [
+            "choices",
+            "default",
+            "null",
+            "db_table"
+          ],
+          "correctIndex": 1,
+          "explanation": "default بتحدد قيمة افتراضية."
+        }
+      ]
+    },
+    "models-migrations": {
+      "title": "12.7 — Migration Workflow: من Model إلى Table",
+      "introduction": "كتبت Student Model في Python، لكن Database لسه متغيرتش. Django بتستخدم Migrations عشان تحتفظ بتاريخ تغييرات هيكل البيانات وتطبّقها.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Workflow"
+        },
+        {
+          "type": "code",
+          "code": "Edit models.py\n      |\npython manage.py makemigrations\n      |\nReview generated migration file\n      |\npython manage.py migrate\n      |\nDatabase schema updated"
+        },
+        {
+          "type": "heading",
+          "text": "أوامر"
+        },
+        {
+          "type": "code",
+          "code": "python manage.py makemigrations students\npython manage.py migrate"
+        },
+        {
+          "type": "paragraph",
+          "text": "makemigrations بتولّد Migration Files داخل App بناءً على تغيرات Models. migrate بتطبّق الـPending Migrations على Database."
+        },
+        {
+          "type": "heading",
+          "text": "فرق سريع"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "makemigrations",
+            "migrate"
+          ],
+          "rows": [
+            [
+              "إنشاء ملفات تعليمات للتغييرات",
+              "تنفيذ التغييرات المطلوبة على DB"
+            ],
+            [
+              "مش بيطبّق التغييرات بنفسه",
+              "بيسجل تطبيق Migration في التاريخ"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "title": "تجربة",
+          "text": "بعد تشغيل makemigrations بص داخل students/migrations، وبعد migrate افتح Database Tool وشوف الجدول. ما تحذفش ملفات Migration القديمة عشوائيًا."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "أنهي أمر بيولّد Migration Files؟",
+          "options": [
+            "runserver",
+            "makemigrations",
+            "collectstatic",
+            "createsuperuser"
+          ],
+          "correctIndex": 1,
+          "explanation": "makemigrations بتولّد الملفات."
+        },
+        {
+          "question": "أنهي أمر بيطبق التغييرات على DB؟",
+          "options": [
+            "migrate",
+            "check فقط",
+            "startapp",
+            "startproject"
+          ],
+          "correctIndex": 0,
+          "explanation": "migrate بتنفذ Migrations."
+        }
+      ]
+    },
+    "models-migration-debug": {
+      "title": "12.8 — Migration Tools and Common Problems",
+      "introduction": "أحيانًا تضيف Field جديدة، لكن Admin لسه بتعرض خطأ عن Column مش موجودة. الغالب إنك محتاج تتأكد من Migration Workflow.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Useful Commands"
+        },
+        {
+          "type": "code",
+          "code": "python manage.py showmigrations\npython manage.py makemigrations\npython manage.py migrate\n# Example only, after creating migration 0001:\npython manage.py sqlmigrate students 0001"
+        },
+        {
+          "type": "paragraph",
+          "text": "showmigrations بتعرض Migrations وحالة تطبيقها. sqlmigrate بتساعدك تشوف SQL المتوقعة لـMigration محددة."
+        },
+        {
+          "type": "heading",
+          "text": "أخطاء شائعة"
+        },
+        {
+          "type": "list",
+          "items": [
+            "غيّرت models.py ونسيت makemigrations أو migrate.",
+            "أضفت Field مطلوبة من غير Default لجدول فيه سجلات قديمة.",
+            "عدّلت Migration تاريخية بعد تطبيقها.",
+            "قواعد البيانات والتاريخ المسجل للـMigrations بقوا مش متطابقين."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "إضافة Field اختيارية"
+        },
+        {
+          "type": "code",
+          "code": "# Example addition inside Student model:\nemail = models.EmailField(blank=True)\n\n# Then run:\n# python manage.py makemigrations students\n# python manage.py migrate"
+        },
+        {
+          "type": "note",
+          "title": "حافظ على البيانات",
+          "text": "راجع Migration Files قبل تطبيقها على بيانات مهمة، وخد Backup في البيئات الحقيقية. متحذفش DB أو Migrations بهدف حل المشكلة بسرعة."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "أنهي أمر بتشوف به حالة Migrations؟",
+          "options": [
+            "showmigrations",
+            "startapp",
+            "runserver",
+            "shell فقط"
+          ],
+          "correctIndex": 0,
+          "explanation": "showmigrations بتعرض الحالة."
+        },
+        {
+          "question": "لو أضفت Field إجبارية لسجلات قديمة، إيه اللي ممكن تحتاجه؟",
+          "options": [
+            "Default أو Migration Plan",
+            "CSS File",
+            "URL Tag",
+            "Navbar"
+          ],
+          "correctIndex": 0,
+          "explanation": "لازم تخطط لقيم السجلات الحالية."
+        }
+      ]
+    },
+    "models-relations": {
+      "title": "12.9 — Database Relationships: الصورة الكبيرة",
+      "introduction": "الطلاب مرتبطين بالأقسام والكورسات، وممكن لكل طالب بطاقة واحدة. النوع ده من العلاقات لازم نعبّر عنه في Models.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "العلاقات الأساسية"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Relationship",
+            "Example"
+          ],
+          "rows": [
+            [
+              "Many-to-One / ForeignKey",
+              "طلاب كتير تابعين لقسم واحد"
+            ],
+            [
+              "One-to-One / OneToOneField",
+              "طالب واحد عنده Profile أو بطاقة واحدة"
+            ],
+            [
+              "Many-to-Many / ManyToManyField",
+              "طالب ياخد كورسات كثيرة وكورس فيها طلاب كثير"
+            ]
+          ]
+        },
+        {
+          "type": "code",
+          "code": "Department 1 ---> Many Students\nStudent 1 ---> 1 StudentProfile\nStudents Many <--> Many Courses"
+        },
+        {
+          "type": "paragraph",
+          "text": "اختيار العلاقة بيعتمد على قواعد التطبيق الحقيقية. Django بتساعد على تمثيل العلاقات دي باستخدام Fields جاهزة."
+        },
+        {
+          "type": "note",
+          "title": "في مشروعنا",
+          "text": "هنستخدم ForeignKey لربط Student بـDepartment، وManyToManyField لربط Student بـCourse. وهنشرح OneToOneField كتجربة مستقلة."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "طالبين كتير تابعين لقسم واحد: أنهي Relationship؟",
+          "options": [
+            "ForeignKey",
+            "OneToOneField",
+            "CharField",
+            "TextField"
+          ],
+          "correctIndex": 0,
+          "explanation": "ForeignKey لعلاقة Many-to-One."
+        },
+        {
+          "question": "طالب يمكنه التسجيل في كورسات كثيرة والعكس؟",
+          "options": [
+            "BooleanField",
+            "ManyToManyField",
+            "OneToOneField",
+            "DateField"
+          ],
+          "correctIndex": 1,
+          "explanation": "Many-to-Many مناسبة."
+        }
+      ]
+    },
+    "models-foreign-key": {
+      "title": "12.10 — ForeignKey and on_delete",
+      "introduction": "لو كل طالب تابع لقسم واحد، نخزن علاقة الطالب بقسمه باستخدام ForeignKey بدل تكرار اسم القسم داخل كل سجل.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "models.py"
+        },
+        {
+          "type": "code",
+          "code": "from django.db import models\n\nclass Department(models.Model):\n    name = models.CharField(max_length=100)\n    def __str__(self):\n        return self.name\n\nclass Student(models.Model):\n    name = models.CharField(max_length=100)\n    department = models.ForeignKey(\n        Department,\n        on_delete=models.PROTECT,\n        related_name='students',\n    )"
+        },
+        {
+          "type": "paragraph",
+          "text": "Department واحدة ممكن ترتبط بطلاب كتير. on_delete=models.PROTECT هنا بيمنع حذف القسم لو عنده طلاب مرتبطين؛ ولو استخدمنا CASCADE فالحذف ممكن يمتد إلى السجلات التابعة."
+        },
+        {
+          "type": "heading",
+          "text": "Access related data"
+        },
+        {
+          "type": "code",
+          "code": "# Django shell, after creating records:\nstudent.department.name\nsome_department.students.all()"
+        },
+        {
+          "type": "note",
+          "title": "حذف العلاقات",
+          "text": "اختار on_delete بناءً على قواعد التطبيق. CASCADE ممكن يؤدي إلى حذف بيانات مرتبطة، فمش نستخدمه بلا تفكير."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "ForeignKey عادة تمثل إيه؟",
+          "options": [
+            "Many-to-One",
+            "One-to-One فقط",
+            "Many-to-Many فقط",
+            "CSS Link"
+          ],
+          "correctIndex": 0,
+          "explanation": "عدة Records ممكن تشير إلى سجل واحد."
+        },
+        {
+          "question": "PROTECT في on_delete معناها إيه؟",
+          "options": [
+            "يحذف الكل",
+            "يمنع حذف Parent مرتبط بسجلات محمية",
+            "يخفي الـModel",
+            "يغير الاسم"
+          ],
+          "correctIndex": 1,
+          "explanation": "PROTECT بتمنع الحذف المحمي."
+        }
+      ]
+    },
+    "models-one-to-one": {
+      "title": "12.11 — OneToOneField: سجل مرتبط بسجل واحد",
+      "introduction": "لما يكون لكل طالب ملف تفاصيل واحد، ينفع نفصل البيانات الإضافية في Model تانية ونربطهم بعلاقة One-to-One.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Model Example"
+        },
+        {
+          "type": "code",
+          "code": "from django.db import models\n\nclass Student(models.Model):\n    name = models.CharField(max_length=100)\n\nclass StudentProfile(models.Model):\n    student = models.OneToOneField(\n        Student,\n        on_delete=models.CASCADE,\n        related_name='profile',\n    )\n    phone = models.CharField(max_length=20, blank=True)\n    address = models.CharField(max_length=200, blank=True)"
+        },
+        {
+          "type": "paragraph",
+          "text": "القيمة OneToOneField بتفرض ارتباطًا فريدًا على جهة StudentProfile. مش معناها تلقائيًا إن كل Student عنده Profile منشأة؛ لازم تنشئها لو عايزها."
+        },
+        {
+          "type": "heading",
+          "text": "Example"
+        },
+        {
+          "type": "code",
+          "code": "# After creating student and profile records:\nprofile = student.profile\nprint(profile.phone)"
+        },
+        {
+          "type": "note",
+          "title": "مهم",
+          "text": "لو الطالب مش عنده Profile، محاولة الوصول إلى student.profile ممكن ترمي RelatedObjectDoesNotExist. اتعامل مع الحالة دي عند الحاجة."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "OneToOneField مناسبة لأنهي حالة؟",
+          "options": [
+            "طالب واحد وبطاقة واحدة",
+            "قسم واحد وطلاب كثير",
+            "طلاب كثير وكورسات كثيرة",
+            "قيمة نصية فقط"
+          ],
+          "correctIndex": 0,
+          "explanation": "OneToOne لعلاقة واحدة بواحدة."
+        },
+        {
+          "question": "هل كل Student عندها Profile تلقائيًا بمجرد تعريف OneToOneField؟",
+          "options": [
+            "أيوه",
+            "لأ",
+            "لو فيه Admin فقط",
+            "لو فيه CSS"
+          ],
+          "correctIndex": 1,
+          "explanation": "لازم إنشاء Profile المرتبطة."
+        }
+      ]
+    },
+    "models-many-to-many": {
+      "title": "12.12 — ManyToManyField: طلاب وكورسات",
+      "introduction": "الطالب ممكن يسجل في كورسات كتير، والكورس نفسها ممكن تضم طلاب كتير. ده بالضبط معنى Many-to-Many.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "models.py"
+        },
+        {
+          "type": "code",
+          "code": "class Course(models.Model):\n    title = models.CharField(max_length=100)\n    def __str__(self):\n        return self.title\n\nclass Student(models.Model):\n    name = models.CharField(max_length=100)\n    courses = models.ManyToManyField(\n        Course,\n        related_name='students',\n        blank=True,\n    )"
+        },
+        {
+          "type": "paragraph",
+          "text": "Django عادة بتنشيء Intermediate Table تربط Student IDs وCourse IDs تلقائيًا."
+        },
+        {
+          "type": "heading",
+          "text": "Record relationships"
+        },
+        {
+          "type": "code",
+          "code": "# Django shell after migrations:\nstudent = Student.objects.create(name='Mona')\ncourse = Course.objects.create(title='Python')\nstudent.courses.add(course)\nprint(student.courses.all())\nprint(course.students.all())"
+        },
+        {
+          "type": "note",
+          "title": "لازم تحفظ الطرفين",
+          "text": "استخدم .add() بعد ما تبقى Instances موجودة ومتحفظة في DB. متتوقعش إن ManyToManyField عبارة عن List Python عادية."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "ManyToManyField بتدعم إيه؟",
+          "options": [
+            "علاقة من طرفين وكل طرف قد يرتبط بأكثر من سجل",
+            "سجل واحد فقط لكل طرف",
+            "Text Short",
+            "True/False"
+          ],
+          "correctIndex": 0,
+          "explanation": "العلاقة متعددة على الناحيتين."
+        },
+        {
+          "question": "إزاي تضيف Course لعلاقة Student؟",
+          "options": [
+            "student.courses.add(course)",
+            "student.courses = 5",
+            "course.save_css()",
+            "student.append(course)"
+          ],
+          "correctIndex": 0,
+          "explanation": "add بتضيف علاقة Many-to-Many."
+        }
+      ]
+    },
+    "models-orm-crud": {
+      "title": "12.13 — ORM CRUD: Create, Read, Update, Delete",
+      "introduction": "دلوقتي عندنا Models، وعايزين نضيف طالب ونبحث ونحدث بياناته من Python بدل كتابة SQL لكل عملية. هنا بيظهر ORM.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "ORM = Object Relational Mapper"
+        },
+        {
+          "type": "paragraph",
+          "text": "ORM بتخلّيك تتعامل مع Models وQuerySets باستخدام Python، وDjango بتنظم SQL المناسب وراء الكواليس."
+        },
+        {
+          "type": "heading",
+          "text": "Create"
+        },
+        {
+          "type": "code",
+          "code": "# Django shell, using Student(name, level) model:\nstudent = Student.objects.create(name='Ali', level=2)\nother = Student(name='Mona', level=1)\nother.save()"
+        },
+        {
+          "type": "heading",
+          "text": "Read"
+        },
+        {
+          "type": "code",
+          "code": "all_students = Student.objects.all()\nlevel_two = Student.objects.filter(level=2)\nstudent = Student.objects.get(pk=1)"
+        },
+        {
+          "type": "paragraph",
+          "text": "get بتتوقع سجلًا واحدًا. لو مفيش تطابق بترمي DoesNotExist، ولو أكتر من سجل بترمي MultipleObjectsReturned."
+        },
+        {
+          "type": "heading",
+          "text": "Update and Delete"
+        },
+        {
+          "type": "code",
+          "code": "student.level = 3\nstudent.save()\n\n# Delete when intended and authorized:\nstudent.delete()"
+        },
+        {
+          "type": "heading",
+          "text": "الأوامر بتتنفذ فين؟"
+        },
+        {
+          "type": "code",
+          "code": "python manage.py shell\n\n# Then:\nfrom students.models import Student\nprint(Student.objects.count())"
+        },
+        {
+          "type": "note",
+          "title": "سياق الأمثلة",
+          "text": "الـCRUD هنا مبنية على Student Model فيها name وlevel بشكل مباشر كما في أول درس. لو غيّرت الـModel إلى حقول وعلاقات أخرى، استخدم أسماء Fields الموافقة لتصميمك."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "أنهي Method بترجع QuerySet فيها السجلات المطابقة؟",
+          "options": [
+            "filter()",
+            "delete()",
+            "migrate()",
+            "startapp()"
+          ],
+          "correctIndex": 0,
+          "explanation": "filter بترجع QuerySet."
+        },
+        {
+          "question": "أنهي Method بتحفظ تحديثات Instance؟",
+          "options": [
+            "save()",
+            "runserver()",
+            "render()",
+            "join()"
+          ],
+          "correctIndex": 0,
+          "explanation": "save بتخزن تغييرات Object."
+        }
+      ]
+    },
+    "models-admin": {
+      "title": "12.14 — Django Admin: Register and Manage Records",
+      "introduction": "Django بتقدم لوحة تحكم جاهزة تساعد فريق الإدارة يضيف ويعدل ويحذف سجلات بعد إعداد Models وصلاحيات المستخدمين.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "1 — Register Model"
+        },
+        {
+          "type": "code",
+          "code": "# students/admin.py\nfrom django.contrib import admin\nfrom .models import Student\n\nadmin.site.register(Student)"
+        },
+        {
+          "type": "heading",
+          "text": "2 — Apply Migrations and Superuser"
+        },
+        {
+          "type": "code",
+          "code": "python manage.py makemigrations\npython manage.py migrate\npython manage.py createsuperuser\npython manage.py runserver"
+        },
+        {
+          "type": "heading",
+          "text": "3 — Open Admin"
+        },
+        {
+          "type": "code",
+          "code": "http://127.0.0.1:8000/admin/"
+        },
+        {
+          "type": "list",
+          "items": [
+            "ادخل بحساب Superuser للتجربة المحلية.",
+            "افتح Student Model المسجلة.",
+            "اضغط Add وأدخل البيانات المناسبة.",
+            "اضغط Save، وبعدها جرّب Edit أو Delete بعد الانتباه للأثر."
+          ],
+          "ordered": true
+        },
+        {
+          "type": "paragraph",
+          "text": "Django Admin مش واجهة للطلاب العاديين افتراضيًا. هدفها إدارة سجلات التطبيق للمستخدمين المصرح لهم."
+        },
+        {
+          "type": "note",
+          "title": "أمان",
+          "text": "استخدم Password قوية، ولا تشارك بيانات دخول Admin أو SECRET_KEY. في Production لازم إعدادات أمان ونشر مناسبة."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "فين بتسجل Model عشان تظهر في Admin؟",
+          "options": [
+            "admin.py",
+            "urls.py فقط",
+            "static/",
+            "venv/"
+          ],
+          "correctIndex": 0,
+          "explanation": "admin.py مكان التسجيل المعتاد."
+        },
+        {
+          "question": "أنهي أمر لإنشاء حساب إدارة؟",
+          "options": [
+            "createsuperuser",
+            "startproject",
+            "collectstatic",
+            "flush"
+          ],
+          "correctIndex": 0,
+          "explanation": "createsuperuser بيبدأ إنشاء Superuser."
+        }
+      ]
+    },
+    "models-admin-advanced": {
+      "title": "12.15 — ModelAdmin, Choices, Timestamps and Ordering",
+      "introduction": "صفحة Admin الافتراضية بتشتغل، لكن ممكن نخلي البحث والعرض والفلاتر أحسن، ونضيف Created Date وترتيب ثابت للسجلات.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Model with Choices and Timestamps"
+        },
+        {
+          "type": "code",
+          "code": "from django.db import models\n\nclass Student(models.Model):\n    LEVELS = [(1, 'Level 1'), (2, 'Level 2'), (3, 'Level 3')]\n    name = models.CharField(max_length=100)\n    level = models.IntegerField(choices=LEVELS, default=1)\n    created_at = models.DateTimeField(auto_now_add=True)\n    updated_at = models.DateTimeField(auto_now=True)\n\n    class Meta:\n        ordering = ['name']\n\n    def __str__(self):\n        return self.name"
+        },
+        {
+          "type": "paragraph",
+          "text": "auto_now_add تحفظ وقت الإنشاء، وauto_now تحدّث الوقت عند save العادية. Meta.ordering بتحدد ترتيبًا افتراضيًا لـQuerySets."
+        },
+        {
+          "type": "heading",
+          "text": "Custom Admin"
+        },
+        {
+          "type": "code",
+          "code": "from django.contrib import admin\nfrom .models import Student\n\n@admin.register(Student)\nclass StudentAdmin(admin.ModelAdmin):\n    list_display = ('id', 'name', 'level', 'created_at')\n    search_fields = ('name',)\n    list_filter = ('level',)"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Option",
+            "Benefit"
+          ],
+          "rows": [
+            [
+              "list_display",
+              "عرض أعمدة محددة"
+            ],
+            [
+              "search_fields",
+              "بحث في حقول مناسبة"
+            ],
+            [
+              "list_filter",
+              "فلترة السجلات"
+            ],
+            [
+              "ordering",
+              "ترتيب افتراضي"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "title": "تجنب التسجيل مرتين",
+          "text": "استخدم @admin.register(Student) أو admin.site.register(Student)، مش الاتنين على نفس Admin Site. بعد تغيير Fields اعمل makemigrations ثم migrate."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "أنهي Option بتحدد أعمدة قائمة Admin؟",
+          "options": [
+            "list_display",
+            "urls.py",
+            "APP_DIRS",
+            "TEMPLATES"
+          ],
+          "correctIndex": 0,
+          "explanation": "list_display بتعرض Columns."
+        },
+        {
+          "question": "auto_now_add بتسجل إيه؟",
+          "options": [
+            "وقت إنشاء السجل",
+            "عدد الزيارات",
+            "Port",
+            "اسم الـUser"
+          ],
+          "correctIndex": 0,
+          "explanation": "بتسجل وقت إنشاء السجل."
+        }
+      ]
+    },
+    "models-mini-project": {
+      "title": "12.16 — Build a Student–Course Database with Django Admin",
+      "introduction": "هنختم منهج Django بمشروع فيه Department وStudent وCourse. هنربط الأقسام بالطلاب، والطلاب بالكورسات، ونضيف بيانات عبر Admin، ونقرأها من ORM ونظهرها في صفحة HTML.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "1 — إنشاء Project وApp"
+        },
+        {
+          "type": "code",
+          "code": "python -m venv venv\n# Activate this environment using your OS command.\npython -m pip install Django\ndjango-admin startproject portal\ncd portal\npython manage.py startapp students"
+        },
+        {
+          "type": "heading",
+          "text": "2 — الملفات المطلوبة"
+        },
+        {
+          "type": "code",
+          "code": "portal/\n  manage.py\n  portal/\n    settings.py\n    urls.py\n  students/\n    models.py\n    admin.py\n    views.py\n    urls.py              # create manually\n    templates/\n      students/\n        list.html         # create manually"
+        },
+        {
+          "type": "heading",
+          "text": "3 — settings.py: أضف التطبيق"
+        },
+        {
+          "type": "code",
+          "code": "# Add inside the EXISTING INSTALLED_APPS:\n'students.apps.StudentsConfig',"
+        },
+        {
+          "type": "heading",
+          "text": "4 — students/models.py كامل"
+        },
+        {
+          "type": "code",
+          "code": "from django.db import models\n\n\nclass Department(models.Model):\n    name = models.CharField(max_length=100, unique=True)\n\n    def __str__(self):\n        return self.name\n\n\nclass Course(models.Model):\n    title = models.CharField(max_length=100)\n    code = models.CharField(max_length=15, unique=True)\n\n    def __str__(self):\n        return f'{self.code} — {self.title}'\n\n\nclass Student(models.Model):\n    LEVELS = [(1, 'Level 1'), (2, 'Level 2'), (3, 'Level 3'), (4, 'Level 4')]\n    name = models.CharField(max_length=100)\n    level = models.IntegerField(choices=LEVELS, default=1)\n    department = models.ForeignKey(\n        Department,\n        on_delete=models.PROTECT,\n        related_name='students',\n    )\n    courses = models.ManyToManyField(\n        Course,\n        related_name='students',\n        blank=True,\n    )\n    created_at = models.DateTimeField(auto_now_add=True)\n\n    class Meta:\n        ordering = ['name']\n\n    def __str__(self):\n        return self.name"
+        },
+        {
+          "type": "heading",
+          "text": "5 — students/admin.py كامل"
+        },
+        {
+          "type": "code",
+          "code": "from django.contrib import admin\nfrom .models import Course, Department, Student\n\n\n@admin.register(Department)\nclass DepartmentAdmin(admin.ModelAdmin):\n    list_display = ('id', 'name')\n    search_fields = ('name',)\n\n\n@admin.register(Course)\nclass CourseAdmin(admin.ModelAdmin):\n    list_display = ('id', 'code', 'title')\n    search_fields = ('code', 'title')\n\n\n@admin.register(Student)\nclass StudentAdmin(admin.ModelAdmin):\n    list_display = ('id', 'name', 'level', 'department', 'created_at')\n    search_fields = ('name', 'department__name')\n    list_filter = ('level', 'department')\n    filter_horizontal = ('courses',)"
+        },
+        {
+          "type": "heading",
+          "text": "6 — students/views.py كامل"
+        },
+        {
+          "type": "code",
+          "code": "from django.shortcuts import render\nfrom .models import Student\n\n\ndef student_list(request):\n    students = Student.objects.select_related('department').prefetch_related('courses').all()\n    return render(request, 'students/list.html', {\n        'students': students,\n    })"
+        },
+        {
+          "type": "heading",
+          "text": "7 — students/urls.py كامل"
+        },
+        {
+          "type": "code",
+          "code": "from django.urls import path\nfrom . import views\n\napp_name = 'students'\nurlpatterns = [\n    path('', views.student_list, name='list'),\n]"
+        },
+        {
+          "type": "heading",
+          "text": "8 — portal/urls.py كامل"
+        },
+        {
+          "type": "code",
+          "code": "from django.contrib import admin\nfrom django.urls import include, path\n\nurlpatterns = [\n    path('admin/', admin.site.urls),\n    path('students/', include('students.urls')),\n]"
+        },
+        {
+          "type": "heading",
+          "text": "9 — students/templates/students/list.html كامل"
+        },
+        {
+          "type": "code",
+          "code": "<!DOCTYPE html>\n<html lang=\"ar\" dir=\"rtl\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Students & Courses</title>\n  <style>\n    body { font-family: Tahoma, Arial, sans-serif; background: #f2eefb; color: #241934; padding: 24px; }\n    main { width: min(920px, 100%); margin: auto; }\n    article { background: white; padding: 18px; margin: 12px 0; border-radius: 14px; }\n    h1 { color: #6845c5; }\n  </style>\n</head>\n<body>\n  <main>\n    <h1>قائمة الطلاب</h1>\n    {% for student in students %}\n      <article>\n        <h2>{{ student.name }}</h2>\n        <p>المستوى: {{ student.get_level_display }}</p>\n        <p>القسم: {{ student.department.name }}</p>\n        <strong>الكورسات:</strong>\n        <ul>\n          {% for course in student.courses.all %}\n            <li>{{ course.code }} — {{ course.title }}</li>\n          {% empty %}\n            <li>مفيش كورسات مسجلة.</li>\n          {% endfor %}\n        </ul>\n      </article>\n    {% empty %}\n      <p>مفيش طلاب في Database لسه.</p>\n    {% endfor %}\n  </main>\n</body>\n</html>"
+        },
+        {
+          "type": "heading",
+          "text": "10 — Migrations وSuperuser"
+        },
+        {
+          "type": "code",
+          "code": "python manage.py check\npython manage.py makemigrations students\npython manage.py migrate\npython manage.py createsuperuser\npython manage.py runserver"
+        },
+        {
+          "type": "heading",
+          "text": "11 — جرب المشروع"
+        },
+        {
+          "type": "list",
+          "items": [
+            "افتح http://127.0.0.1:8000/admin/ وسجّل دخولك.",
+            "ضيف 3 أقسام و3 كورسات من Admin.",
+            "ضيف 5 طلاب وحدد Department لكل طالب.",
+            "اختار كورسات للطلاب من Admin.",
+            "افتح http://127.0.0.1:8000/students/ وشوف البيانات المحفوظة في SQLite.",
+            "اقفل السيرفر وشغّله تاني؛ البيانات المفروض تفضل موجودة."
+          ],
+          "ordered": true
+        },
+        {
+          "type": "heading",
+          "text": "12 — اختبر ORM في Shell"
+        },
+        {
+          "type": "code",
+          "code": "python manage.py shell\n\nfrom students.models import Student, Department, Course\nprint(Student.objects.count())\nprint(Student.objects.filter(level=2))\nprint(Department.objects.all())\nprint(Course.objects.all())"
+        },
+        {
+          "type": "heading",
+          "text": "إيه اللي أنجزناه؟"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Concept",
+            "Applied"
+          ],
+          "rows": [
+            [
+              "Models",
+              "Department, Student, Course"
+            ],
+            [
+              "ForeignKey",
+              "طالب تابع لقسم"
+            ],
+            [
+              "ManyToManyField",
+              "طالب مسجل في عدة كورسات"
+            ],
+            [
+              "Migrations",
+              "إنشاء الجداول"
+            ],
+            [
+              "ORM",
+              "قراءة سجلات"
+            ],
+            [
+              "Admin",
+              "إضافة وتعديل البيانات"
+            ],
+            [
+              "Template",
+              "عرض السجلات في HTML"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "title": "حدود المشروع والخطوة اللي بعده",
+          "text": "دي تجربة محلية لإدارة بيانات عن طريق Admin. لسه معملناش Student Registration Forms أو صلاحيات مستخدمين عاديين أو Public CRUD Views. موضوع Forms وCRUD بيبدأ في مستوى/محاضرة لاحقة."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "إيه العلاقة بين Student وDepartment هنا؟",
+          "options": [
+            "ForeignKey",
+            "OneToOneField",
+            "TextField",
+            "ImageField"
+          ],
+          "correctIndex": 0,
+          "explanation": "كل Student تابع لقسم واحد."
+        },
+        {
+          "question": "إزاي أضفنا أكثر من Course لطالب؟",
+          "options": [
+            "ManyToManyField",
+            "CharField",
+            "DateTimeField",
+            "BooleanField"
+          ],
+          "correctIndex": 0,
+          "explanation": "Many-to-Many بتربط الطرفين."
+        },
+        {
+          "question": "إيه اللي بيحفظ تغييرات Models في Database؟",
+          "options": [
+            "migrate بعد makemigrations",
+            "render فقط",
+            "static فقط",
+            "URL Resolver"
+          ],
+          "correctIndex": 0,
+          "explanation": "Migrations بتنشئ وتطبّق تغيرات الهيكل."
+        }
+      ]
+    }
+  }
+}

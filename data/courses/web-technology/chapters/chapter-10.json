@@ -1,0 +1,1671 @@
+
+{
+  "id": "chapter-10",
+  "title": "Django Apps, URLs & Views",
+  "lessons": {
+    "django-app-architecture": {
+      "title": "10.1 — Organizing Django Projects with Apps",
+      "introduction": "في الشابتر اللي فات شغّلنا أول Django Project. دلوقتي تخيل إنها كبرت وبقى عندنا طلاب وكورسات وحسابات. هل الأفضل نحط كل الأكواد في مكان واحد؟ لأ، هنا بييجي دور Django Apps.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Project vs App"
+        },
+        {
+          "type": "paragraph",
+          "text": "Project هي التكوين العام للموقع، وفيها الإعدادات الرئيسية. App هي جزء من المشروع مسؤول عن Feature أو Domain محدد، وممكن نعيد استخدامها في مشاريع أخرى مع التجهيز المناسب."
+        },
+        {
+          "type": "code",
+          "code": "tech_portal/\n  manage.py\n  tech_portal/\n    settings.py\n    urls.py\n  students/\n  courses/\n  accounts/"
+        },
+        {
+          "type": "heading",
+          "text": "كل App مسؤولة عن إيه؟"
+        },
+        {
+          "type": "table",
+          "headers": ["App", "Responsibility"],
+          "rows": [
+            ["students", "بيانات الطلاب والوظائف المتعلقة بيهم."],
+            ["courses", "عرض الكورسات وتفاصيلها."],
+            ["accounts", "الوظائف المتعلقة بالحسابات."]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Separation of Concerns"
+        },
+        {
+          "type": "paragraph",
+          "text": "معناها إننا نفصل المسؤوليات. بدل ما ملف واحد يبقى مسؤول عن Routing وبيانات الطلاب وعرض الكورسات، بنوزّع الكود بشكل منطقي يسهل تطويره واختباره."
+        },
+        {
+          "type": "list",
+          "items": [
+            "الكود بيكون أوضح وأسهل في الصيانة.",
+            "كل جزء بيكون مسؤول عن وظيفة محددة.",
+            "الفريق يقدر يوزع الشغل بين Apps.",
+            "تغيير Feature معينة غالبًا بيكون أسهل.",
+            "ممكن إعادة استخدام App لو تصميمها يسمح."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Request Flow مبسط"
+        },
+        {
+          "type": "code",
+          "code": "Browser\n   |\n   v\nProject URLs\n   |\n   v\nApp URLs\n   |\n   v\nView\n   |\n   v\nHTTP Response"
+        },
+        {
+          "type": "note",
+          "title": "افتكر",
+          "text": "مش لازم تعمل App جديدة لكل صفحة صغيرة. قسم المشروع حسب المسؤوليات الحقيقية، مش حسب عدد ملفات HTML."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Django App بتستخدم ليه؟",
+          "options": [
+            "لتنظيم جزء محدد من وظائف المشروع",
+            "لتغيير إصدار Python",
+            "لاستبدال HTTP",
+            "لتغيير ألوان المتصفح"
+          ],
+          "correctIndex": 0,
+          "explanation": "App بتنظم Feature أو Domain داخل Django Project."
+        },
+        {
+          "question": "هل Project واحدة ممكن تحتوي على عدة Apps؟",
+          "options": ["لأ", "أيوه", "لو فيها Database واحدة فقط", "لو فيها HTML فقط"],
+          "correctIndex": 1,
+          "explanation": "Project ممكن تحتوي على تطبيقات متعددة."
+        },
+        {
+          "question": "Separation of Concerns هدفها إيه؟",
+          "options": [
+            "زيادة تكرار الكود",
+            "منع كتابة Functions",
+            "فصل المسؤوليات وتنظيمها",
+            "حذف ملفات الإعدادات"
+          ],
+          "correctIndex": 2,
+          "explanation": "بتخلي كل جزء يركز على مسؤولية واضحة."
+        }
+      ]
+    },
+    "django-create-course-app": {
+      "title": "10.2 — Create an App and Explore Its Files",
+      "introduction": "هننشئ App اسمها courses داخل Django Project موجودة. المرة دي مش هنكتفي بتنفيذ الأمر؛ هنفهم كل ملف Django أنشأته وليه.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "قبل ما تبدأ"
+        },
+        {
+          "type": "paragraph",
+          "text": "اتأكد إنك فعّلت Virtual Environment، وإن Terminal واقفة في الفولدر اللي فيها manage.py."
+        },
+        {
+          "type": "heading",
+          "text": "أنشئ App"
+        },
+        {
+          "type": "code",
+          "code": "python manage.py startapp courses"
+        },
+        {
+          "type": "heading",
+          "text": "الملفات اللي هتظهر"
+        },
+        {
+          "type": "code",
+          "code": "courses/\n  __init__.py\n  admin.py\n  apps.py\n  models.py\n  tests.py\n  views.py\n  migrations/\n    __init__.py"
+        },
+        {
+          "type": "heading",
+          "text": "وظيفة كل ملف"
+        },
+        {
+          "type": "table",
+          "headers": ["File", "وظيفته"],
+          "rows": [
+            ["admin.py", "تسجيل Models في Django Admin عند الحاجة."],
+            ["apps.py", "إعدادات App Configuration."],
+            ["models.py", "تعريف Models الخاصة بالبيانات."],
+            ["tests.py", "كتابة اختبارات للتطبيق."],
+            ["views.py", "كتابة Views التي تستقبل Requests."],
+            ["migrations/", "الاحتفاظ بملفات تغييرات Database Schema."]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "هل Django أنشأت urls.py؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "لأ، في الهيكل الافتراضي لأمر startapp مش هتلاقي urls.py. هننشئ الملف ده بنفسنا لما نبدأ نربط صفحات App."
+        },
+        {
+          "type": "heading",
+          "text": "اختيار اسم مناسب"
+        },
+        {
+          "type": "paragraph",
+          "text": "اختار أسماء واضحة زي courses أو students أو library. ابعد عن أسماء مبهمة زي app1، وعن الأسماء اللي ممكن تتعارض مع Python Packages."
+        },
+        {
+          "type": "note",
+          "title": "تمرين",
+          "text": "افتح فولدر courses وحدد أي ملف هتكتب فيه View، وأي ملف هتكتب فيه Model، وأي ملف هتضيف فيه إعدادات Admin."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "أنهي أمر بينشئ App اسمها courses؟",
+          "options": [
+            "python manage.py startapp courses",
+            "python manage.py runserver courses",
+            "django-admin startproject courses فقط",
+            "pip install courses"
+          ],
+          "correctIndex": 0,
+          "explanation": "startapp بتنشئ Django App."
+        },
+        {
+          "question": "أنهي ملف مسؤول عن تعريف Views؟",
+          "options": ["models.py", "views.py", "admin.py", "apps.py"],
+          "correctIndex": 1,
+          "explanation": "views.py هو الملف المعتاد لكتابة Views."
+        },
+        {
+          "question": "هل startapp بتنشئ urls.py تلقائيًا في App الافتراضية؟",
+          "options": ["أيوه دائمًا", "لو فيه Database", "لأ", "لو Django شغالة على Windows"],
+          "correctIndex": 2,
+          "explanation": "App-Level urls.py بننشئه بنفسنا عادة."
+        }
+      ]
+    },
+    "django-app-registration": {
+      "title": "10.3 — Register Apps and Understand INSTALLED_APPS",
+      "introduction": "دلوقتي فولدر courses موجود، لكن عايزين نعرف Django إن التطبيق ده جزء من المشروع. ودي خطوة بنعملها من settings.py.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "افتح settings.py"
+        },
+        {
+          "type": "code",
+          "code": "tech_portal/\n  manage.py\n  tech_portal/\n    settings.py\n  courses/\n    apps.py"
+        },
+        {
+          "type": "heading",
+          "text": "INSTALLED_APPS"
+        },
+        {
+          "type": "code",
+          "code": "INSTALLED_APPS = [\n    'django.contrib.admin',\n    'django.contrib.auth',\n    'django.contrib.contenttypes',\n    'django.contrib.sessions',\n    'django.contrib.messages',\n    'django.contrib.staticfiles',\n    'courses.apps.CoursesConfig',\n]"
+        },
+        {
+          "type": "paragraph",
+          "text": "دي القائمة الافتراضية تقريبًا بعد إضافة courses. لو عندك تطبيقات أخرى، احتفظ بيها. المطلوب إضافة عنصر courses، مش استبدال كل الإعدادات."
+        },
+        {
+          "type": "heading",
+          "text": "إيه هي CoursesConfig؟"
+        },
+        {
+          "type": "code",
+          "code": "# courses/apps.py\nfrom django.apps import AppConfig\n\n\nclass CoursesConfig(AppConfig):\n    default_auto_field = 'django.db.models.BigAutoField'\n    name = 'courses'"
+        },
+        {
+          "type": "paragraph",
+          "text": "AppConfig بتعرّف إعدادات مرتبطة بالتطبيق. في مثالنا اسمها CoursesConfig، وده متوافق مع اللي Django بتولده عند إنشاء App عادية اسمها courses."
+        },
+        {
+          "type": "heading",
+          "text": "ليه التسجيل مهم؟"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Django بتتعرف على App من خلال نظام Installed Applications.",
+            "بيساعدها تكتشف Models والتطبيقات المرتبطة بمكونات أخرى.",
+            "بيسمح باكتشاف App Templates في الإعدادات المعتادة.",
+            "بيحدد أن App جزء من دورة تشغيل المشروع."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "اختبر الإعدادات"
+        },
+        {
+          "type": "code",
+          "code": "python manage.py check"
+        },
+        {
+          "type": "note",
+          "title": "فرق مهم",
+          "text": "تسجيل App في INSTALLED_APPS مش بيعمل URL لوحده. الـURL Routing خطوة منفصلة هننفذها بعد شوية."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "فين بنسجل Django App جديدة؟",
+          "options": ["urls.py", "INSTALLED_APPS", "requirements.txt", "wsgi.py"],
+          "correctIndex": 1,
+          "explanation": "الـApps بتتسجل في INSTALLED_APPS داخل settings.py."
+        },
+        {
+          "question": "هل تسجيل App بيضيف صفحة جديدة تلقائيًا؟",
+          "options": ["أيوه", "لو فيها admin.py", "لأ", "لو اسمها courses فقط"],
+          "correctIndex": 2,
+          "explanation": "الصفحات بتحتاج Views وURL Patterns."
+        }
+      ]
+    },
+    "django-request-routing": {
+      "title": "10.4 — From Browser Request to Django View",
+      "introduction": "افترض إن المستخدم كتب http://127.0.0.1:8000/courses/about/. إيه الطريق اللي الطلب هيمشي فيه لحد ما الصفحة تظهر؟",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "رحلة الطلب"
+        },
+        {
+          "type": "code",
+          "code": "Browser\n   |\n   | GET /courses/about/\n   v\nDjango Project URLconf\n   |\n   | Prefix: courses/\n   v\nCourses App URLconf\n   |\n   | Route: about/\n   v\nabout(request)\n   |\n   v\nHttpResponse\n   |\n   v\nBrowser"
+        },
+        {
+          "type": "heading",
+          "text": "URL Dispatcher"
+        },
+        {
+          "type": "paragraph",
+          "text": "Django عندها URL Dispatcher بتطابق المسار المطلوب مع URL Patterns، وتختار الـView المناسبة وفق ترتيب الـPatterns."
+        },
+        {
+          "type": "heading",
+          "text": "مين المسؤول عن إيه؟"
+        },
+        {
+          "type": "table",
+          "headers": ["Part", "Role"],
+          "rows": [
+            ["Browser", "بتبعت Request."],
+            ["Project urls.py", "بتحدد App أو View المناسبة للمسار العام."],
+            ["App urls.py", "بتحدد المسار الداخلي للـApp."],
+            ["View", "بتنفذ المنطق وتنتج Response."],
+            ["Browser", "بتعرض Response المناسبة."]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "فين دور manage.py؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "manage.py بتساعدنا نشغل أوامر المشروع زي runserver. أثناء معالجة HTTP Request، مسار الـRouting الفعلي بيتم من خلال إعدادات Django وURLconf والـView، مش إن manage.py نفسها View بتستقبل كل الطلبات."
+        },
+        {
+          "type": "heading",
+          "text": "توقع المسار"
+        },
+        {
+          "type": "code",
+          "code": "Project prefix: courses/\nApp route: contact/\n\nFinal URL: /courses/contact/"
+        },
+        {
+          "type": "note",
+          "title": "تحدي",
+          "text": "لو Project URL فيها students/، وApp URL فيها help/، اكتب المسار النهائي اللي المستخدم هيفتحه."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "أنهي جزء بيحدد أنهي View هتشتغل حسب URL؟",
+          "options": ["CSS Parser", "URL Dispatcher", "Image Loader", "Python venv"],
+          "correctIndex": 1,
+          "explanation": "URL Dispatcher بتربط Routes بالـViews."
+        },
+        {
+          "question": "لو Project Prefix هي courses/ وApp Route هي about/، المسار النهائي إيه؟",
+          "options": [
+            "/about/courses/",
+            "/courses/",
+            "/courses/about/",
+            "/about/"
+          ],
+          "correctIndex": 2,
+          "explanation": "بنركب المسار الرئيسي مع المسار الداخلي."
+        }
+      ]
+    },
+    "django-project-urls": {
+      "title": "10.5 — Project URLs and include()",
+      "introduction": "بدل ما نحط كل Routes الخاصة بالطلاب والكورسات داخل ملف urls.py الرئيسي، هنخلي كل App تنظم Routes بتاعتها، والمشروع يربطهم باستخدام include().",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "مكان Project URLconf"
+        },
+        {
+          "type": "code",
+          "code": "tech_portal/\n  manage.py\n  tech_portal/\n    urls.py"
+        },
+        {
+          "type": "heading",
+          "text": "كود Project URLs"
+        },
+        {
+          "type": "code",
+          "code": "from django.contrib import admin\nfrom django.urls import include, path\n\n\nurlpatterns = [\n    path('admin/', admin.site.urls),\n    path('courses/', include('courses.urls')),\n]"
+        },
+        {
+          "type": "heading",
+          "text": "نشرح سطر بسطر"
+        },
+        {
+          "type": "table",
+          "headers": ["Part", "Meaning"],
+          "rows": [
+            ["path", "بتعرّف URL Pattern."],
+            ["include", "بتوصل مجموعة Routes داخل URLconf أخرى."],
+            ["admin/", "المسار المرتبط بـDjango Admin."],
+            ["courses/", "البادئة المشتركة لصفحات Courses App."],
+            ["courses.urls", "Python Module اللي فيها Routes الخاصة بالتطبيق."]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "ليه include مهمة؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "بدل ما Project URLs تكبر ويبقى فيها عشرات الصفحات، كل App بتحتفظ بـRoutes الداخلية بتاعتها. لما نضيف App جديدة، بنربطها في المشروع الرئيسي."
+        },
+        {
+          "type": "heading",
+          "text": "مثال مع أكثر من App"
+        },
+        {
+          "type": "code",
+          "code": "urlpatterns = [\n    path('admin/', admin.site.urls),\n    path('courses/', include('courses.urls')),\n    path('students/', include('students.urls')),\n]"
+        },
+        {
+          "type": "paragraph",
+          "text": "الـstudents App هنا افتراضية في المثال التوضيحي. لو مش موجودة أو ملف students/urls.py مش موجود، متضيفش المسار ده في مشروع شغال."
+        },
+        {
+          "type": "note",
+          "title": "خطأ مشهور",
+          "text": "لو نسيت import include وكتبت include(...)، هتظهر مشكلة لأن الاسم مش متعرّف في الملف. استخدم from django.urls import include, path."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "include() بتعمل إيه؟",
+          "options": [
+            "بتشغّل CSS",
+            "بتدرج URL Patterns من URLconf أخرى",
+            "بتحذف الـApp",
+            "بتحوّل URL إلى JSON"
+          ],
+          "correctIndex": 1,
+          "explanation": "include بتربط URL Configuration أخرى بالمسار الرئيسي."
+        },
+        {
+          "question": "فين بنكتب path('courses/', include('courses.urls')) غالبًا؟",
+          "options": ["courses/models.py", "courses/views.py", "Project urls.py", "settings.py"],
+          "correctIndex": 2,
+          "explanation": "المشروع الرئيسي بيفوض Routes إلى App URLconf."
+        }
+      ]
+    },
+    "django-app-url-patterns": {
+      "title": "10.6 — App URLs and path()",
+      "introduction": "ربطنا courses/ في Project URLs، لكن محتاجين نحدد الصفحات الموجودة داخل Courses App نفسها. هنا هنعمل ملف urls.py خاص بالتطبيق.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "أنشئ courses/urls.py"
+        },
+        {
+          "type": "code",
+          "code": "from django.urls import path\nfrom . import views\n\n\nurlpatterns = [\n    path('', views.home, name='home'),\n    path('about/', views.about, name='about'),\n]"
+        },
+        {
+          "type": "paragraph",
+          "text": "ده ملف مستقل عن Project urls.py. هو بيحدد Routes داخل Courses App. لازم تكون home وabout موجودتين في views.py، وإلا هيحصل Import أو Attribute Error."
+        },
+        {
+          "type": "heading",
+          "text": "path بتستقبل إيه؟"
+        },
+        {
+          "type": "code",
+          "code": "path('about/', views.about, name='about')"
+        },
+        {
+          "type": "table",
+          "headers": ["Argument", "Meaning"],
+          "rows": [
+            ["'about/'", "المسار اللي المفروض يطابق الطلب."],
+            ["views.about", "الـView اللي Django هتناديها."],
+            ["name='about'", "اسم اختياري للـRoute بنستخدمه في Reverse Routing."]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "المسار الفاضي"
+        },
+        {
+          "type": "code",
+          "code": "path('', views.home, name='home')"
+        },
+        {
+          "type": "paragraph",
+          "text": "مع Project Prefix اسمها courses/، المسار الفاضي جوه App هيبقى /courses/، مش / على مستوى الموقع كله."
+        },
+        {
+          "type": "heading",
+          "text": "التجربة"
+        },
+        {
+          "type": "code",
+          "code": "http://127.0.0.1:8000/courses/\nhttp://127.0.0.1:8000/courses/about/"
+        },
+        {
+          "type": "note",
+          "title": "تحدي",
+          "text": "ضيف View اسمها contact في views.py، وبعدها ضيف path('contact/', views.contact, name='contact') داخل App URLs."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "أنهي ملف بننشئه يدويًا لتنظيم Routes الخاصة بالـApp؟",
+          "options": ["admin.py", "urls.py", "apps.py", "tests.py"],
+          "correctIndex": 1,
+          "explanation": "App URL Configuration بتكون عادة داخل urls.py."
+        },
+        {
+          "question": "name في path بتستخدم في إيه؟",
+          "options": [
+            "تغيير اسم Folder",
+            "حذف Route",
+            "تسمية Route عشان نرجع لها بالاسم",
+            "تشغيل Database"
+          ],
+          "correctIndex": 2,
+          "explanation": "Route Name بتساعد في Reverse Routing."
+        },
+        {
+          "question": "المسار الفاضي داخل courses.urls تحت Prefix courses/ بيمثل إيه؟",
+          "options": ["/courses/", "/admin/", "/about/", "/"],
+          "correctIndex": 0,
+          "explanation": "المسار النهائي بيتكون من Project Prefix ومسار App."
+        }
+      ]
+    },
+    "django-function-views": {
+      "title": "10.7 — Function-Based Views and HttpRequest",
+      "introduction": "إحنا دلوقتي بنعرف نربط URL بوجهة معينة. لكن إيه اللي بيحصل داخل الـView؟ وبتستقبل إيه من Django؟",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Function-Based View"
+        },
+        {
+          "type": "code",
+          "code": "from django.http import HttpResponse\n\n\ndef home(request):\n    return HttpResponse('Courses Home')"
+        },
+        {
+          "type": "paragraph",
+          "text": "View عادية هي Python Function بتستقبل HttpRequest كأول Argument، وبتُرجع HttpResponse أو نوعًا مناسبًا مشتقًا منها."
+        },
+        {
+          "type": "heading",
+          "text": "request فيها إيه؟"
+        },
+        {
+          "type": "code",
+          "code": "from django.http import HttpResponse\n\n\ndef request_info(request):\n    method = request.method\n    path = request.path\n\n    return HttpResponse(f'Method: {method}, Path: {path}')"
+        },
+        {
+          "type": "paragraph",
+          "text": "request.method بتوضح HTTP Method مثل GET أو POST، وrequest.path بتعرض Path الخاصة بالطلب."
+        },
+        {
+          "type": "heading",
+          "text": "View تعمل قرار"
+        },
+        {
+          "type": "code",
+          "code": "from django.http import HttpResponse\n\n\ndef welcome(request):\n    if request.method == 'GET':\n        return HttpResponse('Welcome to Courses')\n\n    return HttpResponse('Method not allowed', status=405)"
+        },
+        {
+          "type": "paragraph",
+          "text": "في المثال ده بنسمح بـGET ونرجع Status Code مختلفة لبقية Methods. في المشاريع الكبيرة ممكن تستخدم أدوات Django الجاهزة لتقييد HTTP Methods."
+        },
+        {
+          "type": "heading",
+          "text": "ليه بنحب Function-Based Views في البداية؟"
+        },
+        {
+          "type": "list",
+          "items": [
+            "سهلة القراءة والفهم.",
+            "بتوضح Request وResponse Flow مباشرة.",
+            "مناسبة للتجارب والعمليات البسيطة.",
+            "بتخلينا نركز على Routing قبل الانتقال لـClass-Based Views."
+          ]
+        },
+        {
+          "type": "note",
+          "title": "افتكر",
+          "text": "View مش مجرد Function بتطبع في Terminal. لازم ترجع Response مناسبة لـDjango. print مفيدة للتجارب، لكنها مش بديل عن return HttpResponse."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "أول Parameter في Function-Based View المعتادة هي إيه؟",
+          "options": ["response", "request", "template", "database"],
+          "correctIndex": 1,
+          "explanation": "Django بتمرر HttpRequest كأول Argument."
+        },
+        {
+          "question": "request.method بتعرض إيه؟",
+          "options": ["عنوان HTML", "اسم Class", "HTTP Method", "اسم المشروع"],
+          "correctIndex": 2,
+          "explanation": "بتوضح نوع HTTP Request مثل GET وPOST."
+        }
+      ]
+    },
+    "django-response-types": {
+      "title": "10.8 — HttpResponse, HTML and JsonResponse",
+      "introduction": "مش كل Response لازم تكون صفحة HTML. ساعات المستخدم محتاج رسالة، وساعات JavaScript محتاجة JSON. Django بتوفر طرق مختلفة لإرجاع البيانات.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "HttpResponse نصية"
+        },
+        {
+          "type": "code",
+          "code": "from django.http import HttpResponse\n\n\ndef home(request):\n    return HttpResponse('Welcome to Django')"
+        },
+        {
+          "type": "heading",
+          "text": "HttpResponse فيها HTML"
+        },
+        {
+          "type": "code",
+          "code": "from django.http import HttpResponse\n\n\ndef about(request):\n    return HttpResponse(\n        '<h1>About Courses</h1>'\n        '<p>Learn Web Development</p>'\n    )"
+        },
+        {
+          "type": "paragraph",
+          "text": "المثال ده مفيد للتعلم، لكنه مش أفضل طريقة لكتابة صفحة طويلة. الأفضل نحط HTML في Template منفصلة."
+        },
+        {
+          "type": "heading",
+          "text": "JsonResponse"
+        },
+        {
+          "type": "code",
+          "code": "from django.http import JsonResponse\n\n\ndef api_status(request):\n    return JsonResponse({\n        'status': 'ok',\n        'app': 'courses'\n    })"
+        },
+        {
+          "type": "paragraph",
+          "text": "JsonResponse بتجهز Response بصيغة JSON، ودي مفيدة لما Frontend بتطلب بيانات باستخدام fetch أو AJAX."
+        },
+        {
+          "type": "heading",
+          "text": "Response حسب Query Parameter"
+        },
+        {
+          "type": "code",
+          "code": "from django.http import HttpResponse, JsonResponse\n\n\ndef demo(request):\n    if request.GET.get('format') == 'json':\n        return JsonResponse({'page': 'demo'})\n\n    return HttpResponse('Demo page')"
+        },
+        {
+          "type": "heading",
+          "text": "جرّب الرابطين"
+        },
+        {
+          "type": "code",
+          "code": "/demo/\n/demo/?format=json"
+        },
+        {
+          "type": "paragraph",
+          "text": "الأول بيرجع نصًا، والتاني بيرجع JSON. الروابط دي تحتاج Route اسمها demo/ مربوطة بـdemo View عشان تشتغل."
+        },
+        {
+          "type": "table",
+          "headers": ["Response", "مناسبة لإيه؟"],
+          "rows": [
+            ["HttpResponse", "رد نصي أو محتوى بسيط."],
+            ["JsonResponse", "رد منظم بصيغة JSON."],
+            ["render()", "تجهيز HTML باستخدام Template."]
+          ]
+        },
+        {
+          "type": "note",
+          "title": "نصيحة أمان",
+          "text": "متجمعش HTML باستخدام Strings فيها مدخلات مستخدم غير موثوقة. استخدم Templates بآليات Escaping المناسبة بدل دمج نصوص المستخدمين مباشرة داخل HTML."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "أنهي Class مناسبة لإرجاع JSON من Django؟",
+          "options": ["HttpRequest", "JsonResponse", "AppConfig", "ModelForm"],
+          "correctIndex": 1,
+          "explanation": "JsonResponse بتعيد بيانات بصيغة JSON."
+        },
+        {
+          "question": "هل كل View لازم ترجع HTML؟",
+          "options": ["أيوه", "لو فيها URL", "لأ", "لو التطبيق مسجلة فقط"],
+          "correctIndex": 2,
+          "explanation": "Views ممكن ترجع أنواع Responses متعددة."
+        }
+      ]
+    },
+    "django-render": {
+      "title": "10.9 — render(): Your First HTML Template",
+      "introduction": "مش منطقي نكتب HTML كبيرة داخل Python String. عايزين تصميم الصفحة يكون في ملف HTML مستقل، والـView تستخدمه وترجعه للمتصفح. هنا هنستخدم render().",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "المشكلة في HTML داخل View"
+        },
+        {
+          "type": "code",
+          "code": "def home(request):\n    return HttpResponse('<h1>Home</h1><p>Welcome!</p>')"
+        },
+        {
+          "type": "paragraph",
+          "text": "الكود ده ممكن يشتغل، لكن لو الصفحة فيها Navbar وCards وForm، خلط HTML مع Python هيصعّب التطوير."
+        },
+        {
+          "type": "heading",
+          "text": "مكان Template"
+        },
+        {
+          "type": "code",
+          "code": "courses/\n  views.py\n  templates/\n    courses/\n      home.html"
+        },
+        {
+          "type": "paragraph",
+          "text": "وضع اسم App داخل templates بيساعدنا نتجنب تعارض أسماء Templates بين Apps المختلفة."
+        },
+        {
+          "type": "heading",
+          "text": "courses/templates/courses/home.html"
+        },
+        {
+          "type": "code",
+          "code": "<!DOCTYPE html>\n<html lang=\"ar\" dir=\"rtl\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Courses</title>\n</head>\n<body>\n  <h1>أهلًا في كورسات TechAtlas</h1>\n  <p>أول صفحة Django باستخدام HTML Template.</p>\n</body>\n</html>"
+        },
+        {
+          "type": "heading",
+          "text": "courses/views.py"
+        },
+        {
+          "type": "code",
+          "code": "from django.shortcuts import render\n\n\ndef home(request):\n    return render(request, 'courses/home.html')"
+        },
+        {
+          "type": "heading",
+          "text": "render بتعمل إيه؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "بتستقبل Request واسم Template، وممكن تستقبل Context Dictionary. بعدها بتجهّز المحتوى وترجع HttpResponse."
+        },
+        {
+          "type": "heading",
+          "text": "إزاي Django بتلاقي Template؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "في إعدادات Django الافتراضية، APP_DIRS بتكون True للـDjangoTemplates Backend، فبتبحث داخل فولدر templates في Apps المسجلة، مع مراعاة إعدادات Template Loaders الأخرى."
+        },
+        {
+          "type": "note",
+          "title": "لو ظهر TemplateDoesNotExist",
+          "text": "راجع مكان home.html بالضبط، وتسجيل courses داخل INSTALLED_APPS، واسم Template المكتوب في render."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "إيه وظيفة render؟",
+          "options": [
+            "تثبيت Django",
+            "تجهيز Template وإرجاع Response",
+            "حذف App",
+            "إنشاء Database"
+          ],
+          "correctIndex": 1,
+          "explanation": "render بتعالج Template وتنتج HttpResponse."
+        },
+        {
+          "question": "فين المكان المعتاد لـCourses Template؟",
+          "options": [
+            "courses/models.py",
+            "venv/templates/",
+            "courses/templates/courses/home.html",
+            "manage.py"
+          ],
+          "correctIndex": 2,
+          "explanation": "ده App Template Layout واضح ومناسب للتنظيم."
+        }
+      ]
+    },
+    "django-template-context": {
+      "title": "10.10 — Pass Context from Views to Templates",
+      "introduction": "عملنا Template فيها كلام ثابت. لكن لو عايزين اسم الكورس والرسالة ييجوا من Python بدل ما يكونوا مكتوبين داخل HTML؟ هنستخدم Context.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "يعني إيه Context؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "Context هي بيانات بتبعتها الـView للـTemplate. غالبًا بتكون Dictionary، والـTemplate بتستخدم أسماء الـKeys للوصول للقيم."
+        },
+        {
+          "type": "heading",
+          "text": "courses/views.py"
+        },
+        {
+          "type": "code",
+          "code": "from django.shortcuts import render\n\n\ndef home(request):\n    data = {\n        'title': 'Courses Home',\n        'message': 'Welcome to the courses portal'\n    }\n\n    return render(request, 'courses/home.html', data)"
+        },
+        {
+          "type": "heading",
+          "text": "courses/templates/courses/home.html"
+        },
+        {
+          "type": "code",
+          "code": "<!DOCTYPE html>\n<html lang=\"ar\" dir=\"rtl\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>{{ title }}</title>\n</head>\n<body>\n  <h1>{{ title }}</h1>\n  <p>{{ message }}</p>\n</body>\n</html>"
+        },
+        {
+          "type": "heading",
+          "text": "التدفق"
+        },
+        {
+          "type": "code",
+          "code": "Python View\n    |\n    | data = {'title': 'Courses Home'}\n    v\nrender(request, template, data)\n    |\n    v\nDjango Template\n    |\n    | {{ title }}\n    v\nHTML Response"
+        },
+        {
+          "type": "heading",
+          "text": "Context فيها List"
+        },
+        {
+          "type": "code",
+          "code": "def home(request):\n    data = {\n        'title': 'Courses',\n        'courses': ['HTML', 'CSS', 'Python']\n    }\n    return render(request, 'courses/home.html', data)"
+        },
+        {
+          "type": "heading",
+          "text": "عرض القائمة"
+        },
+        {
+          "type": "code",
+          "code": "<h1>{{ title }}</h1>\n<ul>\n  {% for course in courses %}\n    <li>{{ course }}</li>\n  {% endfor %}\n</ul>"
+        },
+        {
+          "type": "paragraph",
+          "text": "{{ ... }} بتعرض قيمة، أما {% ... %} بتستخدم لأوامر Template زي for. وDjango Templates مش Python Code مباشر، بل Template Language لها Syntax خاصة."
+        },
+        {
+          "type": "note",
+          "title": "مهم",
+          "text": "في الاستخدام الافتراضي، Django بتعمل Autoescaping لمحتوى المتغيرات النصية داخل HTML Templates. متستخدمش safe أو تعطيل Escaping مع بيانات غير موثوقة."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Context بتربط إيه بإيه؟",
+          "options": [
+            "HTML بـCSS فقط",
+            "بيانات View بعرض Template",
+            "venv بـpip",
+            "URL بـDatabase تلقائيًا"
+          ],
+          "correctIndex": 1,
+          "explanation": "Context بتنقل بيانات من View إلى Template."
+        },
+        {
+          "question": "أنهي Syntax بتستخدم لعرض Variable في Django Template؟",
+          "options": ["${title}", "{title}", "{{ title }}", "<title> فقط"],
+          "correctIndex": 2,
+          "explanation": "Django Template Variables بتستخدم الأقواس المعقوفة المزدوجة."
+        }
+      ]
+    },
+    "django-dynamic-paths": {
+      "title": "10.11 — Dynamic URLs and Path Converters",
+      "introduction": "عايز تعمل صفحة تفاصيل لكل طالب أو كورس، لكن مش عايز تكتب URL جديدة يدويًا لكل ID؟ الحل إننا نستخدم Dynamic URL Parameters.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "URL فيها Parameter"
+        },
+        {
+          "type": "code",
+          "code": "from django.urls import path\nfrom . import views\n\n\nurlpatterns = [\n    path('student/<int:id>/', views.student_details),\n]"
+        },
+        {
+          "type": "paragraph",
+          "text": "<int:id> معناها إن Django تتوقع Integer داخل المكان ده، وتبعتها للـView كـArgument اسمها id."
+        },
+        {
+          "type": "heading",
+          "text": "View تستقبل ID"
+        },
+        {
+          "type": "code",
+          "code": "from django.http import HttpResponse\n\n\ndef student_details(request, id):\n    return HttpResponse(f'Student ID = {id}')"
+        },
+        {
+          "type": "heading",
+          "text": "جرّب"
+        },
+        {
+          "type": "code",
+          "code": "/students/student/15/\n/students/student/200/"
+        },
+        {
+          "type": "paragraph",
+          "text": "الروابط دي تفترض إن App مربوطة تحت Prefix اسمها students/. في الحالة دي id هتبقى 15 أو 200."
+        },
+        {
+          "type": "heading",
+          "text": "Path Converters"
+        },
+        {
+          "type": "table",
+          "headers": ["Converter", "Meaning"],
+          "rows": [
+            ["str", "نص غير فارغ بدون /."],
+            ["int", "عدد صحيح غير سالب."],
+            ["slug", "نص مناسب لـSlug يتكون من حروف ASCII وأرقام و- و_."],
+            ["uuid", "قيمة UUID بصيغتها المدعومة."],
+            ["path", "نص ممكن يحتوي على /."]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "أمثلة"
+        },
+        {
+          "type": "code",
+          "code": "path('user/<str:name>/', views.user_profile)\npath('course/<slug:code>/', views.course_details)\npath('item/<uuid:item_id>/', views.item_details)"
+        },
+        {
+          "type": "paragraph",
+          "text": "كل View في المثال لازم تستقبل Parameter بالاسم المقابل: name أو code أو item_id. لو Function مش موجودة أو Parameters مش متوافقة، الكود مش هيشتغل."
+        },
+        {
+          "type": "note",
+          "title": "فرق مهم",
+          "text": "Path Converter بتتحقق من شكل القيمة وتحولها للنوع المناسب، لكنها مش بتثبت إن طالب أو كورس بالـID دي موجود فعليًا. التحقق من وجود السجل بيكون داخل منطق التطبيق."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "يعني إيه <int:id> في URL؟",
+          "options": [
+            "HTML Tag",
+            "Parameter رقمية اسمها id",
+            "اسم ملف CSS",
+            "Database Table"
+          ],
+          "correctIndex": 1,
+          "explanation": "Django بتمرر قيمة عددية للـView."
+        },
+        {
+          "question": "أنهي Converter مناسبة لمعرف رقمي موجب؟",
+          "options": ["slug", "uuid", "int", "path فقط"],
+          "correctIndex": 2,
+          "explanation": "int مناسبة للأعداد الصحيحة غير السالبة."
+        },
+        {
+          "question": "هل نجاح URL Converter معناه إن الـID موجودة في Database؟",
+          "options": ["لأ", "أيوه دائمًا", "لو الرقم صغير", "لو مفيش Slash"],
+          "correctIndex": 0,
+          "explanation": "Converter بتتحقق من شكل المسار مش من وجود البيانات."
+        }
+      ]
+    },
+    "django-route-order": {
+      "title": "10.12 — URL Order, Trailing Slashes and 404",
+      "introduction": "كتبت Routes صحيحة، لكن Django فتحت صفحة غلط أو رجّعت 404. ساعات السبب بيكون ترتيب الـPatterns، أو Slash ناقصة، أو مسار مكتوب غلط.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "First Match Wins"
+        },
+        {
+          "type": "paragraph",
+          "text": "Django بتفحص URL Patterns بالترتيب، وبتختار أول Pattern تطابق المسار. عشان كده ترتيب Routes ممكن يغيّر النتيجة."
+        },
+        {
+          "type": "heading",
+          "text": "مثال فيه مشكلة"
+        },
+        {
+          "type": "code",
+          "code": "urlpatterns = [\n    path('<str:page>/', views.generic_page),\n    path('about/', views.about),\n]"
+        },
+        {
+          "type": "paragraph",
+          "text": "في المثال ده about/ هتطابق <str:page>/ قبل ما Django توصل للـRoute الخاصة بـabout، لأن الصفحة العامة جاية الأول."
+        },
+        {
+          "type": "heading",
+          "text": "الترتيب الأفضل"
+        },
+        {
+          "type": "code",
+          "code": "urlpatterns = [\n    path('about/', views.about),\n    path('<str:page>/', views.generic_page),\n]"
+        },
+        {
+          "type": "heading",
+          "text": "Trailing Slash"
+        },
+        {
+          "type": "code",
+          "code": "path('about/', views.about)"
+        },
+        {
+          "type": "paragraph",
+          "text": "المسار هنا مكتوب بـSlash في النهاية. لو طلبت /about بدون Slash، النتيجة بتعتمد على إعدادات Middleware مثل CommonMiddleware وAPPEND_SLASH. ممكن يحصل Redirect في بعض الحالات، لكن متعتمدش عليه دائمًا."
+        },
+        {
+          "type": "heading",
+          "text": "404 معناها إيه؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "404 Not Found معناها إن المورد المطلوب مش متاح. في Django ممكن تحصل لأن مفيش URL Pattern مطابقة، أو لأن View رجّعت 404 لما بيانات مطلوبة مش موجودة."
+        },
+        {
+          "type": "heading",
+          "text": "أسباب شائعة"
+        },
+        {
+          "type": "list",
+          "items": [
+            "نسيت Project Prefix.",
+            "نسيت تربط App URLs بـinclude.",
+            "كتبت Route غلط.",
+            "اختلاف في Trailing Slash.",
+            "Pattern عامة جاية قبل Pattern أكثر تحديدًا.",
+            "الـView نفسها رجّعت 404."
+          ]
+        },
+        {
+          "type": "note",
+          "title": "قاعدة عملية",
+          "text": "حط Routes الأكثر تحديدًا قبل Routes العامة اللي ممكن تلتقط نفس المسار. واختبر الـFinal URL مش App Route لوحدها."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Django بتختار أنهي URL Pattern عند وجود أكثر من Match؟",
+          "options": [
+            "آخر واحدة",
+            "أول واحدة مطابقة",
+            "أقصر واحدة دائمًا",
+            "عشوائيًا"
+          ],
+          "correctIndex": 1,
+          "explanation": "Django بتفحص Patterns بالترتيب وبتستخدم أول تطابق."
+        },
+        {
+          "question": "هل /about و/about/ لازم يكونوا نفس المسار في كل إعدادات Django؟",
+          "options": [
+            "أيوه دائمًا",
+            "في HTML فقط",
+            "لأ",
+            "لو الاسم قصير"
+          ],
+          "correctIndex": 2,
+          "explanation": "السلوك بيعتمد على الـPatterns وإعدادات Middleware."
+        }
+      ]
+    },
+    "django-named-urls": {
+      "title": "10.13 — Named URLs and Reverse Routing",
+      "introduction": "تخيل إنك كتبت رابط /courses/about/ في 20 Template، وبعدها قررت تغيره لـ/courses/info/. هل هتلف على كل الملفات وتعدّلهم؟ الأفضل تستخدم Named URLs.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "سمّي Route"
+        },
+        {
+          "type": "code",
+          "code": "from django.urls import path\nfrom . import views\n\n\napp_name = 'courses'\n\nurlpatterns = [\n    path('', views.home, name='home'),\n    path('about/', views.about, name='about'),\n]"
+        },
+        {
+          "type": "paragraph",
+          "text": "name بتحدد اسم Route، وapp_name بتعمل Namespace للتطبيق عشان نفرّق بين Routes ليها نفس الاسم في Apps مختلفة."
+        },
+        {
+          "type": "heading",
+          "text": "استخدم اسم Route في Template"
+        },
+        {
+          "type": "code",
+          "code": "<a href=\"{% url 'courses:home' %}\">الرئيسية</a>\n<a href=\"{% url 'courses:about' %}\">عن الكورسات</a>"
+        },
+        {
+          "type": "heading",
+          "text": "Reverse Routing في Python"
+        },
+        {
+          "type": "code",
+          "code": "from django.urls import reverse\n\nurl = reverse('courses:about')\nprint(url)"
+        },
+        {
+          "type": "paragraph",
+          "text": "لو App مربوطة تحت Prefix courses/، النتيجة المتوقعة من reverse في المثال هي /courses/about/."
+        },
+        {
+          "type": "heading",
+          "text": "إيه ميزة ده؟"
+        },
+        {
+          "type": "list",
+          "items": [
+            "تقليل Hard-coded URLs في صفحات HTML.",
+            "تسهيل تغيير مسارات المشروع.",
+            "تنظيم الروابط بين Apps.",
+            "تقليل أخطاء كتابة Paths يدويًا."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Redirect باستخدام اسم Route"
+        },
+        {
+          "type": "code",
+          "code": "from django.shortcuts import redirect\n\n\ndef go_home(request):\n    return redirect('courses:home')"
+        },
+        {
+          "type": "note",
+          "title": "تنبيه",
+          "text": "لو استخدمت courses:about، لازم App URLconf تكون معرفة app_name = 'courses'، وتكون مربوطة بالمشروع بطريقة صحيحة."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "ليه بنستخدم name في URL Pattern؟",
+          "options": [
+            "لتغيير اسم Python",
+            "للإشارة إلى Route باسم ثابت",
+            "لتشغيل Database",
+            "لعمل CSS Class"
+          ],
+          "correctIndex": 1,
+          "explanation": "Named URLs بتسهل الوصول للمسارات من غير Hardcoding."
+        },
+        {
+          "question": "أنهي Template Tag بتولّد URL من اسم Route؟",
+          "options": ["{% url %}", "{{ css }}", "{% if %} فقط", "{% static %} فقط"],
+          "correctIndex": 0,
+          "explanation": "url Template Tag بتستخدم Reverse Routing."
+        },
+        {
+          "question": "app_name = 'courses' بتساعد في إيه؟",
+          "options": [
+            "حفظ الدرجات",
+            "تعريف Model",
+            "تسمية Namespace للـURLs",
+            "تشغيل Port جديدة"
+          ],
+          "correctIndex": 2,
+          "explanation": "بتساعد في فصل أسماء URLs بين Apps."
+        }
+      ]
+    },
+    "django-query-parameters": {
+      "title": "10.14 — Read Query Parameters with request.GET",
+      "introduction": "عايز تعمل Search بسيطة داخل صفحة الكورسات؟ المستخدم يكتب كلمة بحث في URL أو Form، والـView تستخدمها لتحدد النتيجة.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Query String"
+        },
+        {
+          "type": "code",
+          "code": "/courses/search/?q=python"
+        },
+        {
+          "type": "paragraph",
+          "text": "q=python هنا Query Parameter. هي مش جزءًا من Path اللي Django بتستخدمها عادة لمطابقة URL Pattern."
+        },
+        {
+          "type": "heading",
+          "text": "اقرأ Parameter"
+        },
+        {
+          "type": "code",
+          "code": "from django.http import HttpResponse\n\n\ndef search(request):\n    keyword = request.GET.get('q', '').strip()\n    return HttpResponse(f'Searching for: {keyword}', content_type='text/plain')"
+        },
+        {
+          "type": "paragraph",
+          "text": "request.GET بتوفر Query Parameters في QueryDict. استخدمنا get عشان نجيب q، ولو مش موجودة ناخد String فاضية. الـResponse نصية عشان المثال بسيط."
+        },
+        {
+          "type": "heading",
+          "text": "اربط الـView بالـURL"
+        },
+        {
+          "type": "code",
+          "code": "path('search/', views.search, name='search')"
+        },
+        {
+          "type": "heading",
+          "text": "مثال Form بسيطة"
+        },
+        {
+          "type": "code",
+          "code": "<form method=\"get\" action=\"{% url 'courses:search' %}\">\n  <label for=\"q\">ابحث عن كورس</label>\n  <input id=\"q\" name=\"q\" type=\"search\">\n  <button type=\"submit\">بحث</button>\n</form>"
+        },
+        {
+          "type": "heading",
+          "text": "Filter بيانات داخل Python"
+        },
+        {
+          "type": "code",
+          "code": "courses = ['HTML', 'CSS', 'Python', 'JavaScript']\nkeyword = request.GET.get('q', '').strip().lower()\n\nresults = [\n    course for course in courses\n    if keyword in course.lower()\n]"
+        },
+        {
+          "type": "paragraph",
+          "text": "المثال ده جزء من كود View، مش ملف Python كامل لوحده. keyword بتستخدم في Filter على List موجودة في الذاكرة، مش استعلام Database."
+        },
+        {
+          "type": "note",
+          "title": "مهم",
+          "text": "Query Parameters مدخلات من المستخدم ولازم تتعامل معاها على إنها غير موثوقة. ومتستخدمش GET لإجراء تغييرات حساسة في البيانات؛ GET مفيدة للقراءة والبحث."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "أنهي Property بتوفر Query Parameters في Django Request؟",
+          "options": ["request.path", "request.GET", "request.status", "request.css"],
+          "correctIndex": 1,
+          "explanation": "request.GET بتوفر Query Parameters."
+        },
+        {
+          "question": "في /courses/?q=python، قيمة q إيه؟",
+          "options": ["courses", "GET", "python", "search"],
+          "correctIndex": 2,
+          "explanation": "q=python معناها إن قيمة q هي python."
+        }
+      ]
+    },
+    "django-view-design": {
+      "title": "10.15 — Organize Views and Separate Responsibilities",
+      "introduction": "كل حاجة ممكن تتحط في View واحدة ضخمة، لكن ده مش معناه إنه تصميم جيد. خلينا نفهم إزاي نكتب Views قصيرة وواضحة، ونسيب HTML داخل Templates.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "View بسيطة"
+        },
+        {
+          "type": "code",
+          "code": "from django.shortcuts import render\n\n\ndef home(request):\n    context = {'title': 'Courses'}\n    return render(request, 'courses/home.html', context)"
+        },
+        {
+          "type": "heading",
+          "text": "افصل المنطق عن العرض"
+        },
+        {
+          "type": "paragraph",
+          "text": "الـView تقرأ Request وتجهز البيانات وتحدد Response. الـTemplate مسؤولة عن HTML ومكان عرض العناصر. أما منطق الأعمال الكبير فمن الأفضل تنظيمه في Functions أو Modules مناسبة بدل حشره في View واحدة."
+        },
+        {
+          "type": "heading",
+          "text": "نظّم أكثر من View"
+        },
+        {
+          "type": "code",
+          "code": "def home(request):\n    ...\n\n\ndef about(request):\n    ...\n\n\ndef contact(request):\n    ..."
+        },
+        {
+          "type": "paragraph",
+          "text": "الثلاث نقط ... في المثال تعبير Python صالح كـPlaceholder، لكنه مش تنفيذًا فعليًا للصفحات. اكتب منطق كل View قبل تشغيل المسارات."
+        },
+        {
+          "type": "heading",
+          "text": "اختيار Response المناسبة"
+        },
+        {
+          "type": "table",
+          "headers": ["Scenario", "Suitable Response"],
+          "rows": [
+            ["صفحة HTML للطالب", "render(request, template, context)"],
+            ["بيانات JSON للـFrontend", "JsonResponse(data)"],
+            ["رسالة تجريبية بسيطة", "HttpResponse(text)"],
+            ["مورد غير موجود", "Http404 أو Response مناسبة بحالة 404."]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "تأكد إن الـView بترجع Response"
+        },
+        {
+          "type": "code",
+          "code": "# Wrong:\ndef broken(request):\n    print('Hello')\n\n# Better:\nfrom django.http import HttpResponse\n\n\ndef working(request):\n    return HttpResponse('Hello')"
+        },
+        {
+          "type": "paragraph",
+          "text": "print بتكتب في Terminal، لكنها مش Response. Django بتتوقع إن الـView ترجع HttpResponse مناسبة."
+        },
+        {
+          "type": "note",
+          "title": "نصيحة",
+          "text": "خلي أسماء Views واضحة زي course_list وcourse_detail وabout. كل واحدة تكون مسؤولة عن عملية مفهومة."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "إيه أفضل وظيفة للـTemplate؟",
+          "options": [
+            "تخزين كلمة مرور السيرفر",
+            "تنظيم عرض HTML",
+            "تشغيل Migration",
+            "إنشاء venv"
+          ],
+          "correctIndex": 1,
+          "explanation": "Template بتفصل Presentation عن Python Logic."
+        },
+        {
+          "question": "هل print كفاية كـReturn Value من Django View؟",
+          "options": ["أيوه", "لو الطلب GET", "لأ", "لو بدون Database"],
+          "correctIndex": 2,
+          "explanation": "الـView لازم ترجع HttpResponse مناسبة."
+        }
+      ]
+    },
+    "django-routing-debug": {
+      "title": "10.16 — Debug Routing and Import Errors",
+      "introduction": "طبيعي جدًا أول مشروع Django تقابلك Errors. الأهم إنك تتعامل معاها بطريقة منظمة بدل ما تمسح الملفات أو تغيّر الأكواد عشوائيًا.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "404 Not Found"
+        },
+        {
+          "type": "paragraph",
+          "text": "راجع المسار الكامل اللي فتحته، واتأكد إن Project URLs بتربط App URLs، وإن App URLs فيها الـRoute المطلوبة."
+        },
+        {
+          "type": "heading",
+          "text": "ImportError"
+        },
+        {
+          "type": "code",
+          "code": "# Correct inside courses/urls.py\nfrom django.urls import path\nfrom . import views"
+        },
+        {
+          "type": "paragraph",
+          "text": "لو اسم الملف أو Function غلط، أو فيه Import مشكلة، ممكن Django تفشل أثناء تحميل URL Configuration."
+        },
+        {
+          "type": "heading",
+          "text": "نسيت include"
+        },
+        {
+          "type": "code",
+          "code": "# Correct inside Project urls.py\nfrom django.urls import include, path"
+        },
+        {
+          "type": "heading",
+          "text": "اسم View غلط"
+        },
+        {
+          "type": "code",
+          "code": "# Wrong if you imported the module as views:\n# path('about/', view.about)\n\n# Correct:\npath('about/', views.about)"
+        },
+        {
+          "type": "heading",
+          "text": "TemplateDoesNotExist"
+        },
+        {
+          "type": "paragraph",
+          "text": "لو Django مش لاقية HTML Template، راجع فولدر templates، واسم App الداخلي، واسم الملف، وتسجيل App، وإعدادات TEMPLATES."
+        },
+        {
+          "type": "heading",
+          "text": "NoReverseMatch"
+        },
+        {
+          "type": "paragraph",
+          "text": "لو استخدمت اسم Route غير موجود، أو نسيت Argument مطلوبة للـURL، Reverse Routing ممكن تفشل بـNoReverseMatch."
+        },
+        {
+          "type": "heading",
+          "text": "خطة الحل"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "اقرأ آخر رسالة Error في Terminal.",
+            "حدد هل المشكلة Import ولا URL ولا Template.",
+            "راجع اسم Project Prefix وApp Route.",
+            "راجع اسم Function في views.py.",
+            "راجع اسم Template ومسارها.",
+            "نفذ python manage.py check.",
+            "اختبر رابطًا واحدًا كل مرة."
+          ]
+        },
+        {
+          "type": "code",
+          "code": "python manage.py check\npython manage.py runserver"
+        },
+        {
+          "type": "note",
+          "title": "تحدي",
+          "text": "جرّب مؤقتًا تكتب include('course.urls') بدل include('courses.urls')، واقرأ الخطأ. بعدين رجّع الاسم الصحيح، وجرب تكتب اسم View غلط ولاحظ الفرق."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "لو Django مش لاقية HTML Template، أنهي Error ممكن تظهر؟",
+          "options": [
+            "ZeroDivisionError",
+            "TemplateDoesNotExist",
+            "FileExistsError دائمًا",
+            "TypeError دائمًا"
+          ],
+          "correctIndex": 1,
+          "explanation": "TemplateDoesNotExist معناها إن Template المطلوبة لم تُعثر عليها."
+        },
+        {
+          "question": "NoReverseMatch مرتبطة غالبًا بإيه؟",
+          "options": [
+            "صورة ناقصة",
+            "خطأ CSS",
+            "اسم URL أو Arguments غير متوافقة مع Reverse Routing",
+            "إصدار HTML"
+          ],
+          "correctIndex": 2,
+          "explanation": "الخطأ يظهر لو Django مش قادرة تنتج رابطًا من الاسم والـArguments."
+        },
+        {
+          "question": "أنهي أمر مفيد لفحص إعدادات Django؟",
+          "options": ["python manage.py check", "python manage.py html", "pip css", "django showimage"],
+          "correctIndex": 0,
+          "explanation": "check بتشغّل Django System Checks."
+        }
+      ]
+    },
+    "django-course-portal": {
+      "title": "10.17 — Build a Mini Course Portal",
+      "introduction": "هنجمع كل اللي اتعلمناه في مشروع Django شغال: صفحة تعرض الكورسات، وصفحة تفاصيل لكل كورس، وبحث باستخدام Query String، وAPI صغيرة ترجع JSON. هنستخدم بيانات ثابتة داخل Python عشان نركز على Apps وURLs وViews وTemplates.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "المشروع هيعمل إيه؟"
+        },
+        {
+          "type": "list",
+          "items": [
+            "عرض قائمة كورسات من Python Data.",
+            "عرض Details Page لكل كورس باستخدام ID.",
+            "البحث عن كورسات من خلال GET Query Parameter.",
+            "عرض JSON Response للـFrontend.",
+            "استخدام HTML Templates منفصلة.",
+            "استخدام Named URLs لتنقل الصفحات."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Step 1 — إنشاء Project"
+        },
+        {
+          "type": "paragraph",
+          "text": "المثال ده بيستخدم Windows PowerShell. افتح Terminal في فولدر تدريب مستقل، وتأكد إن Python وpip شغالين."
+        },
+        {
+          "type": "code",
+          "code": "mkdir django-lab\ncd django-lab\npython -m venv venv\n.\\venv\\Scripts\\Activate.ps1\npython -m pip install Django\ndjango-admin startproject tech_portal\ncd tech_portal\npython manage.py startapp courses"
+        },
+        {
+          "type": "heading",
+          "text": "Step 2 — Folder Structure"
+        },
+        {
+          "type": "code",
+          "code": "django-lab/\n  venv/\n  tech_portal/\n    manage.py\n    tech_portal/\n      __init__.py\n      settings.py\n      urls.py\n      asgi.py\n      wsgi.py\n    courses/\n      __init__.py\n      apps.py\n      admin.py\n      models.py\n      tests.py\n      views.py\n      urls.py\n      migrations/\n        __init__.py\n      templates/\n        courses/\n          list.html\n          detail.html"
+        },
+        {
+          "type": "paragraph",
+          "text": "ملف courses/urls.py وفولدر templates وملفات HTML هننشئهم يدويًا. باقي الملفات الأساسية Django بتولدها."
+        },
+        {
+          "type": "heading",
+          "text": "Step 3 — Register App في tech_portal/settings.py"
+        },
+        {
+          "type": "paragraph",
+          "text": "ضيف العنصر ده داخل INSTALLED_APPS الموجودة بالفعل، من غير ما تحذف عناصر القائمة:"
+        },
+        {
+          "type": "code",
+          "code": "'courses.apps.CoursesConfig',"
+        },
+        {
+          "type": "heading",
+          "text": "Step 4 — ملف courses/views.py كامل"
+        },
+        {
+          "type": "code",
+          "code": "from django.http import Http404, JsonResponse\nfrom django.shortcuts import render\n\n\nCOURSES = {\n    1: {\n        'id': 1,\n        'title': 'HTML Fundamentals',\n        'level': 'Beginner',\n        'lessons': 13,\n        'description': 'Learn how to structure web pages.'\n    },\n    2: {\n        'id': 2,\n        'title': 'CSS Essentials',\n        'level': 'Beginner',\n        'lessons': 15,\n        'description': 'Style websites and build layouts.'\n    },\n    3: {\n        'id': 3,\n        'title': 'JavaScript Basics',\n        'level': 'Intermediate',\n        'lessons': 18,\n        'description': 'Make your websites interactive.'\n    }\n}\n\n\ndef course_list(request):\n    keyword = request.GET.get('q', '').strip()\n\n    courses = list(COURSES.values())\n\n    if keyword:\n        courses = [\n            course for course in courses\n            if keyword.casefold() in course['title'].casefold()\n        ]\n\n    context = {\n        'title': 'TechAtlas Course Portal',\n        'courses': courses,\n        'keyword': keyword\n    }\n\n    return render(request, 'courses/list.html', context)\n\n\ndef course_detail(request, course_id):\n    course = COURSES.get(course_id)\n\n    if course is None:\n        raise Http404('Course not found')\n\n    return render(request, 'courses/detail.html', {\n        'course': course\n    })\n\n\ndef course_api(request):\n    return JsonResponse({\n        'count': len(COURSES),\n        'courses': list(COURSES.values())\n    })"
+        },
+        {
+          "type": "heading",
+          "text": "شرح views.py"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "COURSES هي Dictionary فيها بيانات كورسات تجريبية.",
+            "course_list بتقرأ q من Query String.",
+            "لو فيه Keyword، بنفلتر الكورسات حسب العنوان.",
+            "render بتبعت البيانات إلى list.html.",
+            "course_detail بتستقبل course_id من URL.",
+            "لو الـID مش موجودة، بنرجع 404 باستخدام Http404.",
+            "course_api بترجع JSON مناسبة للقراءة من Frontend."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Step 5 — ملف courses/urls.py كامل"
+        },
+        {
+          "type": "code",
+          "code": "from django.urls import path\nfrom . import views\n\n\napp_name = 'courses'\n\nurlpatterns = [\n    path('', views.course_list, name='list'),\n    path('api/', views.course_api, name='api'),\n    path('<int:course_id>/', views.course_detail, name='detail'),\n]"
+        },
+        {
+          "type": "paragraph",
+          "text": "حطينا المسار api/ قبل Dynamic ID، رغم إن <int:course_id> مش هتطابق كلمة api. الترتيب ده بيوضح عادة وضع المسارات الثابتة قبل المسارات العامة."
+        },
+        {
+          "type": "heading",
+          "text": "Step 6 — ملف tech_portal/urls.py كامل"
+        },
+        {
+          "type": "code",
+          "code": "from django.contrib import admin\nfrom django.urls import include, path\n\n\nurlpatterns = [\n    path('admin/', admin.site.urls),\n    path('courses/', include('courses.urls')),\n]"
+        },
+        {
+          "type": "heading",
+          "text": "Step 7 — ملف courses/templates/courses/list.html كامل"
+        },
+        {
+          "type": "code",
+          "code": "<!DOCTYPE html>\n<html lang=\"ar\" dir=\"rtl\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>{{ title }}</title>\n  <style>\n    body { font-family: Tahoma, Arial, sans-serif; margin: 0; padding: 30px; background: #f4f0fb; color: #231a35; }\n    main { max-width: 900px; margin: auto; }\n    h1 { color: #6845c5; }\n    .search { display: flex; gap: 10px; margin: 25px 0; }\n    input, button { padding: 12px; border-radius: 10px; font: inherit; }\n    input { flex: 1; min-width: 0; border: 1px solid #d9d0eb; }\n    button { background: #6845c5; border: 0; color: white; cursor: pointer; }\n    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 16px; }\n    article { background: white; padding: 20px; border-radius: 15px; border: 1px solid #e5dff1; }\n    article a { color: #6845c5; font-weight: bold; }\n    a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid #8056d9; outline-offset: 2px; }\n  </style>\n</head>\n<body>\n  <main>\n    <h1>{{ title }}</h1>\n    <p>اكتشف كورسات الويب المتاحة للتجربة.</p>\n\n    <form class=\"search\" method=\"get\" action=\"{% url 'courses:list' %}\">\n      <label for=\"q\">بحث:</label>\n      <input id=\"q\" name=\"q\" value=\"{{ keyword }}\" placeholder=\"اسم الكورس\">\n      <button type=\"submit\">بحث</button>\n    </form>\n\n    <div class=\"grid\">\n      {% for course in courses %}\n        <article>\n          <h2>{{ course.title }}</h2>\n          <p>{{ course.description }}</p>\n          <p>Level: {{ course.level }}</p>\n          <p>Lessons: {{ course.lessons }}</p>\n          <a href=\"{% url 'courses:detail' course.id %}\">التفاصيل</a>\n        </article>\n      {% empty %}\n        <p>مفيش كورسات مطابقة للبحث.</p>\n      {% endfor %}\n    </div>\n\n    <p><a href=\"{% url 'courses:api' %}\">عرض بيانات JSON</a></p>\n  </main>\n</body>\n</html>"
+        },
+        {
+          "type": "heading",
+          "text": "Step 8 — ملف courses/templates/courses/detail.html كامل"
+        },
+        {
+          "type": "code",
+          "code": "<!DOCTYPE html>\n<html lang=\"ar\" dir=\"rtl\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>{{ course.title }}</title>\n  <style>\n    body { font-family: Tahoma, Arial, sans-serif; background: #f4f0fb; color: #231a35; padding: 30px; }\n    main { background: white; max-width: 650px; margin: 50px auto; padding: 28px; border-radius: 18px; }\n    h1, a { color: #6845c5; }\n    a:focus-visible { outline: 3px solid #8056d9; outline-offset: 3px; }\n  </style>\n</head>\n<body>\n  <main>\n    <h1>{{ course.title }}</h1>\n    <p>{{ course.description }}</p>\n    <p>Level: {{ course.level }}</p>\n    <p>Lessons: {{ course.lessons }}</p>\n    <p>Course ID: {{ course.id }}</p>\n    <a href=\"{% url 'courses:list' %}\">الرجوع للكورسات</a>\n  </main>\n</body>\n</html>"
+        },
+        {
+          "type": "heading",
+          "text": "Step 9 — Run Checks and Server"
+        },
+        {
+          "type": "code",
+          "code": "python manage.py check\npython manage.py migrate\npython manage.py runserver"
+        },
+        {
+          "type": "paragraph",
+          "text": "check بتراجع إعدادات المشروع، وmigrate بتجهز جداول Django المدمجة عند الحاجة، وrunserver بتشغل السيرفر المحلية."
+        },
+        {
+          "type": "heading",
+          "text": "Step 10 — Test URLs"
+        },
+        {
+          "type": "code",
+          "code": "http://127.0.0.1:8000/courses/\nhttp://127.0.0.1:8000/courses/?q=css\nhttp://127.0.0.1:8000/courses/1/\nhttp://127.0.0.1:8000/courses/2/\nhttp://127.0.0.1:8000/courses/api/"
+        },
+        {
+          "type": "heading",
+          "text": "النتائج المتوقعة"
+        },
+        {
+          "type": "table",
+          "headers": ["URL", "Expected Result"],
+          "rows": [
+            ["/courses/", "قائمة الكورسات الثلاثة."],
+            ["/courses/?q=css", "كورس CSS فقط."],
+            ["/courses/1/", "تفاصيل HTML Fundamentals."],
+            ["/courses/2/", "تفاصيل CSS Essentials."],
+            ["/courses/api/", "JSON فيها Count وبيانات الكورسات."]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "تجربة 404"
+        },
+        {
+          "type": "code",
+          "code": "http://127.0.0.1:8000/courses/999/"
+        },
+        {
+          "type": "paragraph",
+          "text": "الـURL هتطابق Dynamic Route، لكن course_detail مش هتلاقي ID رقم 999، فهترجع 404."
+        },
+        {
+          "type": "heading",
+          "text": "إيه اللي اتعلمناه؟"
+        },
+        {
+          "type": "table",
+          "headers": ["Concept", "Applied In"],
+          "rows": [
+            ["startapp", "إنشاء Courses App."],
+            ["INSTALLED_APPS", "تسجيل التطبيق."],
+            ["include", "ربط App URLs بالمشروع."],
+            ["path", "تعريف Routes."],
+            ["Function-Based Views", "تنفيذ منطق الصفحات."],
+            ["render", "عرض HTML Templates."],
+            ["Context", "نقل بيانات Python إلى HTML."],
+            ["URL Converter", "قراءة Course ID من Path."],
+            ["request.GET", "البحث باستخدام Query Parameters."],
+            ["JsonResponse", "إرجاع بيانات JSON."],
+            ["Named URLs", "تنقل بين الصفحات بدون Hardcoded Paths."],
+            ["Http404", "التعامل مع Course ID غير موجودة."]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Level Up — تحديات"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "ضيف كورس رابعة داخل COURSES.",
+            "ضيف صفحة About للموقع.",
+            "ضيف فلتر حسب Level باستخدام Query String.",
+            "اعرض عدد الكورسات المطابقة للبحث.",
+            "ضيف رابط رجوع للصفحة الرئيسية داخل Details.",
+            "جرّب عرض JSON باستخدام fetch من صفحة HTML.",
+            "افصل CSS الموجودة داخل Templates إلى Static CSS File لما تتعلم Static Files.",
+            "جرّب تكتب Unit Tests بسيطة للـRoutes."
+          ]
+        },
+        {
+          "type": "note",
+          "title": "حدود المشروع",
+          "text": "الكورسات هنا بيانات ثابتة داخل Python، مش محفوظة في Database. والتطبيق للتدريب المحلي فقط. لسه مش بنضيف Authentication أو Forms تحفظ بيانات أو Models خاصة."
+        },
+        {
+          "type": "heading",
+          "text": "مبروك!"
+        },
+        {
+          "type": "paragraph",
+          "text": "دلوقتي أنت مش بس بتعرف تشغّل Django Project، لكن تقدر تنشئ App منظمة، تربط URL Patterns، تكتب Views، تعرض HTML Templates، تبعت Context، وتعمل Endpoint ترجع JSON. دي خطوة كبيرة نحو بناء Backend حقيقية."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "أنهي Function بتعرض list.html باستخدام Context؟",
+          "options": [
+            "Http404",
+            "render",
+            "startapp",
+            "include"
+          ],
+          "correctIndex": 1,
+          "explanation": "render بتجهز Template وترجع HTML Response."
+        },
+        {
+          "question": "فين بنخزن بيانات الكورسات في المشروع التدريبي ده؟",
+          "options": [
+            "في Database",
+            "داخل CSS",
+            "داخل Python Dictionary",
+            "في Browser Cookies"
+          ],
+          "correctIndex": 2,
+          "explanation": "COURSES Dictionary فيها البيانات الثابتة."
+        },
+        {
+          "question": "أنهي URL بتعرض JSON Response؟",
+          "options": [
+            "/courses/api/",
+            "/courses/1/",
+            "/courses/",
+            "/admin/"
+          ],
+          "correctIndex": 0,
+          "explanation": "course_api بتعيد JsonResponse تحت مسار api/."
+        },
+        {
+          "question": "لو فتحت /courses/999/ والـID مش موجودة، النتيجة المتوقعة إيه؟",
+          "options": [
+            "كورس HTML",
+            "كل الكورسات",
+            "صفحة CSS",
+            "HTTP 404"
+          ],
+          "correctIndex": 3,
+          "explanation": "course_detail بترفع Http404 لو الكورس غير موجود."
+        }
+      ]
+    }
+  }
+}

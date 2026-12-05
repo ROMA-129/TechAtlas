@@ -635,8 +635,461 @@
         "available": true
         }
     ]
+    },
+
+    {
+      "id": "chapter-08",
+      "file": "chapters/chapter-08.json",
+      "title": "Chapter 8 — Python OOP & File Handling",
+      "lessons": [
+        {
+          "id": "oop-why",
+          "title": "8.1 — Why Object-Oriented Programming?",
+          "available": true
+        },
+        {
+          "id": "oop-class-object",
+          "title": "8.2 — Classes and Objects",
+          "available": true
+        },
+        {
+          "id": "oop-self-attributes",
+          "title": "8.3 — Attributes, Methods and self",
+          "available": true
+        },
+        {
+          "id": "oop-constructors",
+          "title": "8.4 — __init__ and Default Values",
+          "available": true
+        },
+        {
+          "id": "oop-methods-state",
+          "title": "8.5 — Methods, Return and Updating Object State",
+          "available": true
+        },
+        {
+          "id": "oop-inheritance",
+          "title": "8.6 — Inheritance: Parent and Child Classes",
+          "available": true
+        },
+        {
+          "id": "oop-super-overriding",
+          "title": "8.7 — super() and Method Overriding",
+          "available": true
+        },
+        {
+          "id": "oop-composition",
+          "title": "8.8 — Composition and Encapsulation Basics",
+          "available": true
+        },
+        {
+          "id": "files-modes",
+          "title": "8.9 — Python Files and File Modes",
+          "available": true
+        },
+        {
+          "id": "files-writing",
+          "title": "8.10 — Writing, Appending and Newlines",
+          "available": true
+        },
+        {
+          "id": "files-reading",
+          "title": "8.11 — read(), readline() and readlines()",
+          "available": true
+        },
+        {
+          "id": "files-with-paths",
+          "title": "8.12 — with, Relative Paths and Working Directories",
+          "available": true
+        },
+        {
+          "id": "files-errors",
+          "title": "8.13 — File Errors and Exception Handling",
+          "available": true
+        },
+        {
+          "id": "files-json-csv",
+          "title": "8.14 — JSON and CSV Files in Python",
+          "available": true
+        },
+        {
+          "id": "oop-serialization",
+          "title": "8.15 — Save and Restore Objects with JSON",
+          "available": true
+        },
+        {
+          "id": "oop-library-project",
+          "title": "8.16 — Build a Persistent Book Library",
+          "available": true
+        }
+      ]
+    },
+
+    {
+      "id": "chapter-09",
+      "file": "chapters/chapter-09.json",
+      "title": "Chapter 9 — Getting Started with Django",
+      "lessons": [
+        {
+          "id": "django-introduction",
+          "title": "9.1 — Django: ليه نستخدم Web Framework؟",
+          "available": true
+        },
+        {
+          "id": "django-mvt",
+          "title": "9.2 — Django MVT and Request Flow",
+          "available": true
+        },
+        {
+          "id": "django-tools",
+          "title": "9.3 — Prepare Python, pip and VS Code",
+          "available": true
+        },
+        {
+          "id": "django-venv",
+          "title": "9.4 — Create and Activate a Virtual Environment",
+          "available": true
+        },
+        {
+          "id": "django-install",
+          "title": "9.5 — Install Django and Verify Installation",
+          "available": true
+        },
+        {
+          "id": "django-startproject",
+          "title": "9.6 — Create Your First Django Project",
+          "available": true
+        },
+        {
+          "id": "django-project-structure",
+          "title": "9.7 — Understand Django Project Structure",
+          "available": true
+        },
+        {
+          "id": "django-manage-py",
+          "title": "9.8 — manage.py: Control Your Project",
+          "available": true
+        },
+        {
+          "id": "django-settings",
+          "title": "9.9 — settings.py: Project Configuration",
+          "available": true
+        },
+        {
+          "id": "django-url-basics",
+          "title": "9.10 — urls.py: How Django Finds a Page",
+          "available": true
+        },
+        {
+          "id": "django-asgi-wsgi",
+          "title": "9.11 — ASGI vs WSGI",
+          "available": true
+        },
+        {
+          "id": "django-runserver",
+          "title": "9.12 — Run Your First Django Server",
+          "available": true
+        },
+        {
+          "id": "django-troubleshooting",
+          "title": "9.13 — Fix Common Django Setup Problems",
+          "available": true
+        },
+        {
+          "id": "django-project-vs-app",
+          "title": "9.14 — Django Project vs Django App",
+          "available": true
+        },
+        {
+          "id": "django-register-app",
+          "title": "9.15 — Create and Register Your First App",
+          "available": true
+        },
+        {
+          "id": "django-first-view",
+          "title": "9.16 — Write Your First Django View",
+          "available": true
+        },
+        {
+          "id": "django-app-urls",
+          "title": "9.17 — Connect App URLs with Project URLs",
+          "available": true
+        },
+        {
+          "id": "django-next-features",
+          "title": "9.18 — Templates, Migrations and Django Admin",
+          "available": true
+        },
+        {
+          "id": "django-mini-project",
+          "title": "9.19 — Build Your First Working Django Website",
+          "available": true
+        }
+      ]
+    },
+
+    {
+      "id": "chapter-10",
+      "file": "chapters/chapter-10.json",
+      "title": "Chapter 10 — Django Apps, URLs & Views",
+      "lessons": [
+        {
+          "id": "django-app-architecture",
+          "title": "10.1 — Organizing Django Projects with Apps",
+          "available": true
+        },
+        {
+          "id": "django-create-course-app",
+          "title": "10.2 — Create an App and Explore Its Files",
+          "available": true
+        },
+        {
+          "id": "django-app-registration",
+          "title": "10.3 — Register Apps and Understand INSTALLED_APPS",
+          "available": true
+        },
+        {
+          "id": "django-request-routing",
+          "title": "10.4 — From Browser Request to Django View",
+          "available": true
+        },
+        {
+          "id": "django-project-urls",
+          "title": "10.5 — Project URLs and include()",
+          "available": true
+        },
+        {
+          "id": "django-app-url-patterns",
+          "title": "10.6 — App URLs and path()",
+          "available": true
+        },
+        {
+          "id": "django-function-views",
+          "title": "10.7 — Function-Based Views and HttpRequest",
+          "available": true
+        },
+        {
+          "id": "django-response-types",
+          "title": "10.8 — HttpResponse, HTML and JsonResponse",
+          "available": true
+        },
+        {
+          "id": "django-render",
+          "title": "10.9 — render(): Your First HTML Template",
+          "available": true
+        },
+        {
+          "id": "django-template-context",
+          "title": "10.10 — Pass Context from Views to Templates",
+          "available": true
+        },
+        {
+          "id": "django-dynamic-paths",
+          "title": "10.11 — Dynamic URLs and Path Converters",
+          "available": true
+        },
+        {
+          "id": "django-route-order",
+          "title": "10.12 — URL Order, Trailing Slashes and 404",
+          "available": true
+        },
+        {
+          "id": "django-named-urls",
+          "title": "10.13 — Named URLs and Reverse Routing",
+          "available": true
+        },
+        {
+          "id": "django-query-parameters",
+          "title": "10.14 — Read Query Parameters with request.GET",
+          "available": true
+        },
+        {
+          "id": "django-view-design",
+          "title": "10.15 — Organize Views and Separate Responsibilities",
+          "available": true
+        },
+        {
+          "id": "django-routing-debug",
+          "title": "10.16 — Debug Routing and Import Errors",
+          "available": true
+        },
+        {
+          "id": "django-course-portal",
+          "title": "10.17 — Build a Mini Course Portal",
+          "available": true
+        }
+      ]
+    },
+
+    {
+      "id": "chapter-11",
+      "file": "chapters/chapter-11.json",
+      "title": "Chapter 11 — Django Templates & Dynamic Pages",
+      "lessons": [
+        {
+          "id": "templates-introduction",
+          "title": "11.1 — Django Templates: HTML بتتغير بالبيانات",
+          "available": true
+        },
+        {
+          "id": "templates-folders",
+          "title": "11.2 — مكان Templates وإعدادات TEMPLATES",
+          "available": true
+        },
+        {
+          "id": "templates-render-context",
+          "title": "11.3 — render() وContext Dictionary",
+          "available": true
+        },
+        {
+          "id": "templates-variables-objects",
+          "title": "11.4 — Variables وObject Attributes في Templates",
+          "available": true
+        },
+        {
+          "id": "templates-loops",
+          "title": "11.5 — for Loops و{% empty %}",
+          "available": true
+        },
+        {
+          "id": "templates-conditions",
+          "title": "11.6 — if وelif وelse داخل HTML",
+          "available": true
+        },
+        {
+          "id": "templates-text-filters",
+          "title": "11.7 — Text Filters وDefault Values",
+          "available": true
+        },
+        {
+          "id": "templates-format-filters",
+          "title": "11.8 — Dates, Lists, Numbers and Logic Filters",
+          "available": true
+        },
+        {
+          "id": "templates-safety-comments",
+          "title": "11.9 — Escaping وComments وأمان المخرجات",
+          "available": true
+        },
+        {
+          "id": "templates-inheritance",
+          "title": "11.10 — Template Inheritance: extends وblock",
+          "available": true
+        },
+        {
+          "id": "templates-include",
+          "title": "11.11 — Reusable Components باستخدام include",
+          "available": true
+        },
+        {
+          "id": "templates-static-files",
+          "title": "11.12 — CSS وImages وStatic Files",
+          "available": true
+        },
+        {
+          "id": "templates-named-links",
+          "title": "11.13 — Named URLs وLinks ديناميكية",
+          "available": true
+        },
+        {
+          "id": "templates-debugging",
+          "title": "11.14 — Common Errors وBest Practices",
+          "available": true
+        },
+        {
+          "id": "templates-mini-project",
+          "title": "11.15 — Build a Student Portal with Inheritance & Static CSS",
+          "available": true
+        }
+      ]
+    },
+    
+    {
+      "id": "chapter-12",
+      "file": "chapters/chapter-12.json",
+      "title": "Chapter 12 — Django Models, Database, Migrations & Admin",
+      "lessons": [
+        {
+          "id": "models-database-need",
+          "title": "12.1 — Database vs Memory: ليه نحتاج تخزين دائم؟",
+          "available": true
+        },
+        {
+          "id": "models-first-model",
+          "title": "12.2 — Model: Class بتوصف جدول بيانات",
+          "available": true
+        },
+        {
+          "id": "models-database-config",
+          "title": "12.3 — SQLite وDATABASES في settings.py",
+          "available": true
+        },
+        {
+          "id": "models-fields",
+          "title": "12.4 — Field Types: اختار النوع الصحيح",
+          "available": true
+        },
+        {
+          "id": "models-primary-str",
+          "title": "12.5 — Primary Key و__str__",
+          "available": true
+        },
+        {
+          "id": "models-field-options",
+          "title": "12.6 — null وblank وdefault وchoices",
+          "available": true
+        },
+        {
+          "id": "models-migrations",
+          "title": "12.7 — Migration Workflow: من Model إلى Table",
+          "available": true
+        },
+        {
+          "id": "models-migration-debug",
+          "title": "12.8 — Migration Tools and Common Problems",
+          "available": true
+        },
+        {
+          "id": "models-relations",
+          "title": "12.9 — Database Relationships: الصورة الكبيرة",
+          "available": true
+        },
+        {
+          "id": "models-foreign-key",
+          "title": "12.10 — ForeignKey and on_delete",
+          "available": true
+        },
+        {
+          "id": "models-one-to-one",
+          "title": "12.11 — OneToOneField: سجل مرتبط بسجل واحد",
+          "available": true
+        },
+        {
+          "id": "models-many-to-many",
+          "title": "12.12 — ManyToManyField: طلاب وكورسات",
+          "available": true
+        },
+        {
+          "id": "models-orm-crud",
+          "title": "12.13 — ORM CRUD: Create, Read, Update, Delete",
+          "available": true
+        },
+        {
+          "id": "models-admin",
+          "title": "12.14 — Django Admin: Register and Manage Records",
+          "available": true
+        },
+        {
+          "id": "models-admin-advanced",
+          "title": "12.15 — ModelAdmin, Choices, Timestamps and Ordering",
+          "available": true
+        },
+        {
+          "id": "models-mini-project",
+          "title": "12.16 — Build a Student–Course Database with Django Admin",
+          "available": true
+        }
+      ]
     }
-
-
   ]
 }

@@ -3,48 +3,67 @@
 <html lang="ar" dir="rtl" data-theme="light">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport"
-        content="width=device-width, initial-scale=1.0">
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
 
   <title>المنهج | TechAtlas</title>
 
-  <meta name="description"
-        content="استكشف المناهج والمحاضرات على TechAtlas.">
+  <meta
+    name="description"
+    content="استكشف المناهج والمحاضرات على TechAtlas."
+  >
 
-  <link rel="icon"
-        href="../assets/icons/favicon.ico">
+  <link rel="icon" href="../assets/icons/favicon.ico">
 
-  <!-- Global Styles -->
-  <link rel="stylesheet"
-        href="../css/global/main.css">
+  <link
+    rel="stylesheet"
+    href="../css/global/main.css"
+  >
 
-  <!-- Learning Template -->
-  <link rel="stylesheet"
-        href="../css/templates/learning.css">
+  <link
+    rel="stylesheet"
+    href="../css/templates/learning.css"
+  >
 
-  <!-- Responsive -->
-  <link rel="stylesheet"
-        href="../css/global/responsive.css">
+  <link
+    rel="stylesheet"
+    href="../css/global/responsive.css"
+  >
 
-  <!-- Global JavaScript -->
-  <script src="../js/global/main.js" defer></script>
+  <link
+    rel="stylesheet"
+    href="../css/templates/curriculum-ui.css"
+  >
 
-  <!-- Learning System -->
-  <script src="../js/templates/learning.js" defer></script>
+  <script
+    src="../js/global/main.js"
+    defer
+  ></script>
+
+  <script
+    src="../js/templates/learning.js"
+    defer
+  ></script>
+
+  <script
+    src="../js/templates/curriculum-ui.js"
+    defer
+  ></script>
 </head>
 
 <body data-root="../" data-page="curriculum">
 
-  <!-- Skip Link -->
   <a class="skip-link" href="#main">
     تخطي إلى المحتوى
   </a>
 
-  <!-- Header -->
   <header class="site-header">
-
-    <nav class="navbar wrap"
-         aria-label="التنقل الرئيسي">
+    <nav
+      class="navbar wrap"
+      aria-label="التنقل الرئيسي"
+    >
 
       <a class="brand" href="../index.html">
         <img
@@ -55,20 +74,20 @@
       </a>
 
       <div class="nav-links">
-
         <a href="../index.html">
           الرئيسية
         </a>
 
-        <a class="active"
-           href="../pages/courses.html">
+        <a
+          class="active"
+          href="../pages/courses.html"
+        >
           المناهج
         </a>
 
         <a href="../pages/about.html">
           عن المشروع
         </a>
-
       </div>
 
       <button
@@ -81,18 +100,15 @@
       </button>
 
     </nav>
-
   </header>
 
-  <!-- Main Content -->
   <main id="main">
-
     <div class="wrap learning-page">
 
-      <!-- Breadcrumb -->
-      <nav class="breadcrumb"
-           aria-label="مسار الصفحة">
-
+      <nav
+        class="breadcrumb"
+        aria-label="مسار الصفحة"
+      >
         <a href="../index.html">
           الرئيسية
         </a>
@@ -108,10 +124,8 @@
         <span id="breadcrumb-course">
           جاري التحميل...
         </span>
-
       </nav>
 
-      <!-- Loading & Error Messages -->
       <div
         id="learning-message"
         class="panel learning-message"
@@ -121,13 +135,10 @@
         جاري تحميل المنهج...
       </div>
 
-      <!-- Course Content -->
       <div id="curriculum-content" hidden>
 
-        <!-- Course Overview -->
         <section class="course-overview">
 
-          <!-- Course Introduction -->
           <article class="panel course-intro">
 
             <span class="eyebrow">
@@ -143,22 +154,21 @@
               class="course-description"
             ></p>
 
-            <!-- Course Information -->
             <div
               id="course-meta"
               class="course-meta"
             ></div>
 
-            <!-- Objectives -->
             <section class="course-objectives">
 
-              <h2>هتتعلم إيه في الكورس؟</h2>
+              <h2>
+                هتتعلم إيه في الكورس؟
+              </h2>
 
               <ul id="course-objectives"></ul>
 
             </section>
 
-            <!-- Reference -->
             <div
               id="course-reference"
               class="notice"
@@ -167,7 +177,6 @@
 
           </article>
 
-          <!-- Course Progress -->
           <aside class="panel progress-card">
 
             <h2>تقدمك في المنهج</h2>
@@ -188,12 +197,10 @@
               aria-valuemax="100"
               aria-valuenow="0"
             >
-
               <div
                 id="course-progress-fill"
                 class="progress-fill"
               ></div>
-
             </div>
 
             <span
@@ -211,7 +218,6 @@
 
         </section>
 
-        <!-- Curriculum -->
         <section
           class="curriculum-section"
           aria-labelledby="curriculum-title"
@@ -230,7 +236,6 @@
 
           </div>
 
-          <!-- Chapters inserted by JavaScript -->
           <div
             id="chapter-list"
             class="chapter-list"
@@ -241,12 +246,9 @@
       </div>
 
     </div>
-
   </main>
 
-  <!-- Footer -->
   <footer class="site-footer">
-
     <div class="wrap">
 
       <strong>TechAtlas</strong>
@@ -262,7 +264,6 @@
       </small>
 
     </div>
-
   </footer>
 
 </body>
