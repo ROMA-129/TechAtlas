@@ -1,0 +1,1654 @@
+{
+  "id": "chapter-02",
+  "title": "Network Models — OSI & TCP/IP",
+  "lessons": {
+    "layered-tasks": {
+      "title": "2.1 — Layered Tasks: ليه بنقسم الاتصال لطبقات؟",
+      "introduction": "تخيّل إنك هتبعت جواب لصاحبك في مدينة تانية. أنت مش بتبني الطريق ولا بتسوق عربية البريد بنفسك؛ كل طرف مسؤول عن خطوة. الشبكات بتشتغل بفكرة مشابهة.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "مثال إرسال جواب بالبريد"
+        },
+        {
+          "type": "code",
+          "code": "Sender -> Write letter -> Put in envelope -> Post office\n                                      |\n                              Transport / Sorting\n                                      |\nReceiver <- Read letter <- Open envelope <- Local delivery"
+        },
+        {
+          "type": "paragraph",
+          "text": "إرسال الجواب عملية كبيرة اتقسمت لمهام أصغر: تجهيز المحتوى، تغليفه، نقله، وتسليمه. كل مستوى بيعتمد على الخدمة اللي تحته وبيقدم خدمة للمستوى اللي فوقه."
+        },
+        {
+          "type": "heading",
+          "text": "Sender, Receiver and Carrier"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "الدور",
+            "مثال البريد",
+            "مثال الشبكات"
+          ],
+          "rows": [
+            [
+              "Sender",
+              "الشخص اللي كتب الجواب",
+              "الجهاز أو التطبيق اللي بيبعت البيانات"
+            ],
+            [
+              "Receiver",
+              "الشخص اللي هيقرأ الجواب",
+              "الجهاز أو التطبيق المستقبِل"
+            ],
+            [
+              "Carrier",
+              "خدمات البريد ونقل الرسائل",
+              "الشبكات والروابط والأجهزة الوسيطة"
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "إيه مكسبنا من Layering؟"
+        },
+        {
+          "type": "list",
+          "items": [
+            "نفهم نظام معقد على شكل مهام صغيرة.",
+            "نغير تقنية في طبقة من غير إعادة تصميم النظام كله، طالما الواجهات متوافقة.",
+            "نقدر نحل مشكلة محددة في الطبقة المسؤولة عنها.",
+            "بروتوكولات مختلفة تتعاون لأن كل واحدة ليها دور واضح."
+          ]
+        },
+        {
+          "type": "example",
+          "title": "تشبيه عملي",
+          "text": "لو كابل الشبكة اتبدل، ده مش معناه إنك لازم تعيد كتابة المتصفح. الطبقات بتقلل الارتباط بين التفاصيل المختلفة."
+        },
+        {
+          "type": "note",
+          "title": "خد بالك",
+          "text": "المثال البريدي مجرد تشبيه لشرح Layered Tasks؛ مش تقسيم رسمي لطبقات OSI."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "ليه بنستخدم Layers في تصميم الشبكات؟",
+          "options": [
+            "عشان نلغي البروتوكولات",
+            "عشان نقسم المهام ونقلل التعقيد",
+            "عشان كل الأجهزة تبقى نوع واحد",
+            "عشان مفيش حاجة تتغير"
+          ],
+          "correctIndex": 1,
+          "explanation": "Layering بتقسم نظام الاتصال لمهام أبسط."
+        },
+        {
+          "question": "مين يمثل Carrier في تشبيه البريد؟",
+          "options": [
+            "صاحب الجواب",
+            "الشخص المستقبِل",
+            "خدمات نقل وتسليم البريد",
+            "محتوى الرسالة"
+          ],
+          "correctIndex": 2,
+          "explanation": "Carrier مسؤولة عن نقل الجواب وتسليمه عبر النظام."
+        },
+        {
+          "question": "لو طبقة بتقدم خدمة للطبقة الأعلى، ده معناه إيه؟",
+          "options": [
+            "الطبقتان لازم تكونا نفس البرنامج",
+            "الطبقة الأعلى تستخدم وظيفة من الطبقة الأقل",
+            "الطبقة الأعلى تنقل الكهرباء بنفسها",
+            "مفيش تفاعل بينهم"
+          ],
+          "correctIndex": 1,
+          "explanation": "كل Layer بتقدم Services للـLayer الأعلى منها."
+        }
+      ]
+    },
+    "osi-overview": {
+      "title": "2.2 — The OSI Model: السبع طبقات بالترتيب",
+      "introduction": "الموديل اللي هنذاكره اسمه OSI. بدل حفظ أسماء السبع طبقات من غير فهم، هنرتبهم من أقرب طبقة للمستخدم لأقرب طبقة لوسط النقل.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "ISO مش OSI"
+        },
+        {
+          "type": "paragraph",
+          "text": "ISO اختصار International Organization for Standardization، وهي جهة معايير دولية. OSI اختصار Open Systems Interconnection، وهو Reference Model بيشرح وظائف الاتصال في سبع طبقات."
+        },
+        {
+          "type": "heading",
+          "text": "طبقات OSI من الأعلى للأسفل"
+        },
+        {
+          "type": "code",
+          "code": "Layer 7 | Application\nLayer 6 | Presentation\nLayer 5 | Session\nLayer 4 | Transport\nLayer 3 | Network\nLayer 2 | Data Link\nLayer 1 | Physical"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Layer",
+            "الاسم",
+            "الكلمة المفتاحية"
+          ],
+          "rows": [
+            [
+              "7",
+              "Application",
+              "خدمات تطبيقات الشبكة"
+            ],
+            [
+              "6",
+              "Presentation",
+              "التمثيل والترجمة"
+            ],
+            [
+              "5",
+              "Session",
+              "إدارة الجلسة"
+            ],
+            [
+              "4",
+              "Transport",
+              "عملية إلى عملية"
+            ],
+            [
+              "3",
+              "Network",
+              "جهاز مصدر إلى جهاز وجهة"
+            ],
+            [
+              "2",
+              "Data Link",
+              "Hop إلى Hop"
+            ],
+            [
+              "1",
+              "Physical",
+              "Bits وإشارات"
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "ازاي تحفظهم بفهم؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "الطبقات 7 و6 و5 قريبة من التطبيق والمحتوى والجلسة. طبقة 4 بتتعامل مع التواصل بين العمليات. طبقتا 3 و2 مسؤوليتهما على مستوى الأجهزة والروابط. طبقة 1 بتنقل البتات كإشارات."
+        },
+        {
+          "type": "note",
+          "title": "مصطلح امتحاني",
+          "text": "OSI هي Model مرجعية لشرح الوظائف، مش شرط إن أي تطبيق حقيقي يطبّق سبع طبقات كبرامج منفصلة."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "عدد طبقات OSI كام؟",
+          "options": [
+            "4",
+            "5",
+            "7",
+            "8"
+          ],
+          "correctIndex": 2,
+          "explanation": "OSI Reference Model فيها 7 Layers."
+        },
+        {
+          "question": "أنهي Layer رقم 3 في OSI؟",
+          "options": [
+            "Data Link",
+            "Network",
+            "Transport",
+            "Session"
+          ],
+          "correctIndex": 1,
+          "explanation": "Layer 3 اسمها Network."
+        },
+        {
+          "question": "ISO تعني إيه بالنسبة لـOSI؟",
+          "options": [
+            "ISO جهة معايير وOSI نموذج",
+            "الاختصارين لنفس النموذج",
+            "OSI هي جهة المعايير",
+            "ISO طبقة رقم 1"
+          ],
+          "correctIndex": 0,
+          "explanation": "ISO جهة المعايير؛ OSI هي النموذج المرجعي."
+        }
+      ]
+    },
+    "osi-interaction-encapsulation": {
+      "title": "2.3 — Layered Architecture, Peer-to-Peer & Encapsulation",
+      "introduction": "تخيل إن Application على جهاز A عايزة تبعت رسالة لـApplication على جهاز B. الرسالة بتعدّي على طبقات جهاز A لتحت، وعلى طبقات جهاز B لفوق.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Vertical vs Logical Communication"
+        },
+        {
+          "type": "paragraph",
+          "text": "داخل نفس الجهاز، كل طبقة بتستخدم خدمات الطبقة اللي تحتها. وبين الجهازين بنتكلم عن Logical Peer-to-Peer Communication: كل طبقة بتتبع بروتوكول مفهوم للطبقة المناظرة على الطرف التاني."
+        },
+        {
+          "type": "code",
+          "code": "Device A                                  Device B\nApplication  . . . . logical peer . . . . Application\nPresentation . . . . logical peer . . . Presentation\nSession      . . . . logical peer . . . Session\nTransport    . . . . logical peer . . . Transport\nNetwork      . . . . logical peer . . . Network\nData Link    . . . . logical peer . . . Data Link\nPhysical     ===== actual signals =====     Physical"
+        },
+        {
+          "type": "heading",
+          "text": "Encapsulation: تغليف البيانات"
+        },
+        {
+          "type": "paragraph",
+          "text": "وإحنا نازلين في Stack، بعض الطبقات بتضيف Control Information مثل Headers، وData Link ممكن تضيف Trailer. وعند الاستقبال بتتقرأ وتتشال المعلومات الخاصة بالطبقات في الاتجاه العكسي."
+        },
+        {
+          "type": "code",
+          "code": "Application Data\n       ↓ add Transport information\n[Transport Header | Data]\n       ↓ add Network header\n[Network Header | Transport Header | Data]\n       ↓ add Link framing\n[Link Header | Network Header | ... | Data | Trailer]\n       ↓ Physical transmission\n              Bits on medium"
+        },
+        {
+          "type": "heading",
+          "text": "Decapsulation"
+        },
+        {
+          "type": "paragraph",
+          "text": "الطرف المستقبِل بيعمل العملية العكسية: كل طبقة بتتعامل مع معلوماتها وتمرّر المحتوى للطبقة اللي فوقها لحد ما التطبيق يستقبل الرسالة."
+        },
+        {
+          "type": "example",
+          "title": "مثال",
+          "text": "في موقع ويب، نص طلب HTTP بيبقى Payload في طبقات أقل. كل طبقة بتضيف المعلومات اللازمة للوظيفة المسؤولة عنها."
+        },
+        {
+          "type": "note",
+          "title": "مهم",
+          "text": "Logical Peer-to-Peer Communication مش معناه إن Transport على جهاز A بتوصل مباشرة بكابل لTransport على جهاز B. الإشارات الفعلية بتمر عبر وسط النقل والطبقات الدنيا."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "إضافة Headers أثناء نزول البيانات في الـStack اسمها إيه؟",
+          "options": [
+            "Filtering",
+            "Encapsulation",
+            "Routing فقط",
+            "Compression فقط"
+          ],
+          "correctIndex": 1,
+          "explanation": "التغليف Encapsulation بيضيف معلومات التحكم اللازمة في طبقات مناسبة."
+        },
+        {
+          "question": "إزالة معلومات الطبقات أثناء الاستقبال اسمها إيه؟",
+          "options": [
+            "Decapsulation",
+            "Multiplexing",
+            "Broadcasting",
+            "Switching"
+          ],
+          "correctIndex": 0,
+          "explanation": "الطرف المستقبِل بيفك التغليف في الاتجاه العكسي."
+        },
+        {
+          "question": "Peer-to-Peer بين طبقات متناظرة معناها إيه؟",
+          "options": [
+            "اتصال مادي مباشر دائمًا",
+            "استخدام منطق وبروتوكولات طبقة مناظرة",
+            "إلغاء الطبقات الأدنى",
+            "أن الطبقات كلها نفس الوظيفة"
+          ],
+          "correctIndex": 1,
+          "explanation": "هي علاقة منطقية بين طبقتين متناظرتين على الطرفين."
+        }
+      ]
+    },
+    "physical-layer": {
+      "title": "2.4 — Physical Layer: نقل البتات عبر الوسط",
+      "introduction": "لو البيانات كلها في الآخر 0 و1، إزاي فعليًا تنتقل من جهاز للتاني؟ الإجابة على مستوى Physical Layer، طبقة رقم 1.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "المهمة الأساسية"
+        },
+        {
+          "type": "paragraph",
+          "text": "Physical Layer مسؤولة عن حركة Individual Bits من Node إلى Node عبر وصلة مادية. بتحدد جوانب فيزيائية مثل مواصفات الإشارة، التوصيلات، التوقيت والسرعات وإزاي نمثل البتات على الوسط."
+        },
+        {
+          "type": "code",
+          "code": "Bits: 1 0 1 1 0 0\n          |\n Physical Layer: signal representation\n          |\n Cable / Fiber / Wireless medium\n          |\n Physical Layer on next node\n          |\n Bits: 1 0 1 1 0 0"
+        },
+        {
+          "type": "heading",
+          "text": "أمثلة لمسؤوليات الطبقة"
+        },
+        {
+          "type": "list",
+          "items": [
+            "تمثيل 0 و1 في إشارات كهربائية أو ضوئية أو لاسلكية.",
+            "خصائص التوصيل الفيزيائي والواجهة.",
+            "Data Rate أو معدل نقل البتات.",
+            "Bit Synchronization وترتيبات النقل الفيزيائي.",
+            "Transmission Mode والاتجاه الفيزيائي للإرسال."
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "المصطلح",
+            "المعنى"
+          ],
+          "rows": [
+            [
+              "Bit",
+              "وحدة بيانات قيمتها 0 أو 1."
+            ],
+            [
+              "Signal",
+              "التمثيل الفيزيائي للمعلومة."
+            ],
+            [
+              "Hop",
+              "وصلة أو خطوة بين عقدتين متجاورتين."
+            ]
+          ]
+        },
+        {
+          "type": "example",
+          "title": "مثال",
+          "text": "لو جهاز متصل بسويتش بكابل، Physical Layer بتتعامل مع إشارات البتات بين الجهاز والسويتش. لكنها مش اللي بتقرر عنوان IP النهائي."
+        },
+        {
+          "type": "note",
+          "title": "مفتاح الحفظ",
+          "text": "Physical = Bits = Hop-to-Hop على مستوى الإشارة. طبقة Data Link هتستخدم Frames بدل البتات المنفردة."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "وحدة البيانات اللي بتركز عليها Physical Layer هي إيه؟",
+          "options": [
+            "Frames",
+            "Packets",
+            "Individual Bits",
+            "Messages"
+          ],
+          "correctIndex": 2,
+          "explanation": "Physical مسؤولة عن نقل البتات على الوسط."
+        },
+        {
+          "question": "أنهي مثال مرتبط بالـPhysical Layer؟",
+          "options": [
+            "اختيار منفذ التطبيق",
+            "تمثيل البتات كإشارات كهربائية",
+            "اختيار اسم دومين",
+            "تنسيق JSON"
+          ],
+          "correctIndex": 1,
+          "explanation": "التمثيل الإشاري من وظائف Physical Layer."
+        },
+        {
+          "question": "Physical Layer رقم كام في OSI؟",
+          "options": [
+            "1",
+            "2",
+            "3",
+            "7"
+          ],
+          "correctIndex": 0,
+          "explanation": "Physical هي Layer 1."
+        }
+      ]
+    },
+    "data-link-layer": {
+      "title": "2.5 — Data Link Layer: Frames وHop-to-Hop Delivery",
+      "introduction": "كل جهاز بينقل بتات للجار اللي متصل بيه، لكن محتاجين نجمع البتات في وحدات ونفهم الإطار رايح لمين على الوصلة. هنا دور Data Link Layer.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "المهمة الأساسية"
+        },
+        {
+          "type": "paragraph",
+          "text": "Data Link Layer مسؤولة عن نقل Frames بين عقدتين متجاورتين على Link، يعني Hop-to-Hop Delivery، مش ضمان توصيل الرسالة لتطبيق الوجهة عبر الإنترنت كله."
+        },
+        {
+          "type": "code",
+          "code": "Host A -- Frame --> Router B -- Frame --> Router C -- Frame --> Host D\n       Hop 1                 Hop 2                Hop 3"
+        },
+        {
+          "type": "heading",
+          "text": "Frame يعني إيه؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "Frame هي وحدة بيانات في Data Link Layer؛ بتحتوي Payload ومعلومات تحكم مناسبة للوصلة، وغالبًا Header وTrailer بحسب التقنية المستخدمة."
+        },
+        {
+          "type": "code",
+          "code": "[ Frame Header | Packet Payload | Frame Trailer ]"
+        },
+        {
+          "type": "heading",
+          "text": "وظائف Data Link الشائعة"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Framing: تقسيم البيانات لإطارات يمكن التعامل معها.",
+            "Physical Addressing مثل MAC في تقنيات LAN.",
+            "Error Detection وأحيانًا معالجة أخطاء وفق البروتوكول.",
+            "Flow Control حسب التقنية.",
+            "Media Access Control لتنظيم استخدام الوسط المشترك."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Hop-to-Hop ≠ Source-to-Destination"
+        },
+        {
+          "type": "example",
+          "title": "مثال",
+          "text": "لو فيه 3 Routers بين جهازين، Frame بتتغير على كل Link حسب تقنية الشبكة وعناوين الوصلة؛ بينما الهدف النهائي للشبكة أوسع من وصلة واحدة."
+        },
+        {
+          "type": "note",
+          "title": "مهم للامتحان",
+          "text": "Data Link = Frames = Hop-to-Hop. في المثال التعليمي، Host-to-Host عبر الإنترنت مسؤولية Network Layer وليست Data Link."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "PDU المشهورة في Data Link Layer إيه؟",
+          "options": [
+            "Packet",
+            "Frame",
+            "Bit فقط",
+            "Process"
+          ],
+          "correctIndex": 1,
+          "explanation": "Data Link بتتعامل مع Frames."
+        },
+        {
+          "question": "Data Link بتقدم أنهي نوع Delivery؟",
+          "options": [
+            "Process-to-process",
+            "Source-host-to-destination-host",
+            "Hop-to-hop",
+            "Application-to-user"
+          ],
+          "correctIndex": 2,
+          "explanation": "Data Link مسؤولة عن نقل Frame بين عقدتين متجاورتين."
+        },
+        {
+          "question": "MAC Address ترتبط عادة بأنهي Layer؟",
+          "options": [
+            "Presentation",
+            "Network",
+            "Data Link",
+            "Session"
+          ],
+          "correctIndex": 2,
+          "explanation": "العناوين الفيزيائية المرتبطة بالوصلات المحلية من مفاهيم Data Link."
+        }
+      ]
+    },
+    "network-layer": {
+      "title": "2.6 — Network Layer: Packets وSource-to-Destination",
+      "introduction": "طيب لو الطرفين مش على نفس LAN، والرسالة محتاجة تعدّي على Routers؟ لازم جهة تشتغل على اختيار المسار والتعامل مع الوجهة النهائية على مستوى Hosts.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "المهمة الأساسية"
+        },
+        {
+          "type": "paragraph",
+          "text": "Network Layer مسؤولة عن توصيل Packets من Source Host إلى Destination Host عبر شبكات وروابط متعددة، باستخدام Logical Addressing وآليات Forwarding وRouting."
+        },
+        {
+          "type": "code",
+          "code": "Source Host A --> Router R1 --> Router R2 --> Destination Host B\n     |              |           |               |\n     +----------- Network Layer delivery -----------+"
+        },
+        {
+          "type": "heading",
+          "text": "فرقها عن Data Link"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Data Link",
+            "Network"
+          ],
+          "rows": [
+            [
+              "Hop-to-Hop على Link واحدة.",
+              "Source-to-Destination عبر الشبكة."
+            ],
+            [
+              "Frame.",
+              "Packet."
+            ],
+            [
+              "Physical Address على الوصلة.",
+              "Logical Address زي IP."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Routing vs Forwarding"
+        },
+        {
+          "type": "paragraph",
+          "text": "Routing هي تحديد أو حساب المسارات المناسبة، وForwarding هي تمرير Packet للخطوة التالية باستخدام معلومات التوجيه. الاتنين مرتبطين بوظائف طبقة الشبكة."
+        },
+        {
+          "type": "example",
+          "title": "مثال",
+          "text": "جهازك يطلب صفحة من سيرفر في بلد أخرى. Router في الطريق بيستخدم معلومات Network Layer لتحديد الخطوة التالية نحو الوجهة."
+        },
+        {
+          "type": "note",
+          "title": "مفتاح الحفظ",
+          "text": "Network = Packets = Source Host to Destination Host. لو سؤال قال Router أو IP أو اختيار المسار، فكّر في Layer 3."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Network Layer بتتعامل غالبًا مع إيه؟",
+          "options": [
+            "Frames فقط",
+            "Packets",
+            "Session Dialogs",
+            "Physical Voltages"
+          ],
+          "correctIndex": 1,
+          "explanation": "Packet هي وحدة البيانات المرتبطة بـNetwork Layer."
+        },
+        {
+          "question": "Network Layer بتقدّم Delivery منين لفين؟",
+          "options": [
+            "Hop واحد بس",
+            "Process إلى Process",
+            "Source Host إلى Destination Host",
+            "User إلى Printer فقط"
+          ],
+          "correctIndex": 2,
+          "explanation": "Network مسؤولة عن توصيل Packets عبر شبكات متعددة حتى Host الوجهة."
+        },
+        {
+          "question": "IP Logical Address بترتبط بأنهي طبقة؟",
+          "options": [
+            "Network",
+            "Application",
+            "Physical",
+            "Presentation"
+          ],
+          "correctIndex": 0,
+          "explanation": "IP عنوان منطقي على مستوى Network Layer."
+        }
+      ]
+    },
+    "transport-layer": {
+      "title": "2.7 — Transport Layer: Process-to-Process Delivery",
+      "introduction": "الـPacket وصلت لجهاز الوجهة. لكن الجهاز ممكن يكون فاتح Browser وEmail App وبرامج تانية. مين يحدد البيانات تروح لأنهي Process؟ هنا تدخل Transport Layer.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "المهمة الأساسية"
+        },
+        {
+          "type": "paragraph",
+          "text": "Transport Layer مسؤولة عن Process-to-Process Delivery. يعني توصيل البيانات للتطبيق أو العملية المناسبة على الجهاز، مش مجرد الوصول للجهاز نفسه."
+        },
+        {
+          "type": "code",
+          "code": "Host A                                Host B\nBrowser process -- Transport Layer --> Web server process\n              (Host-to-host path below)"
+        },
+        {
+          "type": "heading",
+          "text": "ماذا يمكن أن توفر؟"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Service-Point Addressing باستخدام Port Numbers.",
+            "Segmentation وReassembly عند الحاجة.",
+            "Connection Control بحسب بروتوكول النقل.",
+            "Flow Control وError Control أو Reliability لو البروتوكول بيدعمها."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "TCP وUDP كمثال"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "TCP",
+            "UDP"
+          ],
+          "rows": [
+            [
+              "Connection-oriented مع آليات Reliability وترتيب.",
+              "Connectionless ولا يوفر نفس ضمانات TCP."
+            ],
+            [
+              "بيستخدم Port Numbers.",
+              "برضو بيستخدم Port Numbers."
+            ],
+            [
+              "مناسب لتطبيقات تحتاج خدمة TCP.",
+              "مناسب لتطبيقات تستفيد من خصائص UDP."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "فرق ثلاث طبقات في سطر"
+        },
+        {
+          "type": "code",
+          "code": "Data Link  -> Frame  -> Hop to hop\nNetwork    -> Packet -> Host to host\nTransport  -> Data between processes"
+        },
+        {
+          "type": "example",
+          "title": "مثال",
+          "text": "لما جهازك فاتح موقعين، Port Numbers ومعلومات اتصال Transport بتساعد نظام التشغيل يسلّم البيانات للاتصال أو البرنامج المناسب."
+        },
+        {
+          "type": "note",
+          "title": "مهم",
+          "text": "مش كل بروتوكولات Transport بتضمن الاعتمادية. مثلًا TCP بتوفر آليات Reliability لكن UDP لا توفر نفس الضمانات."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Transport Layer مسؤولة عن أي نوع Delivery؟",
+          "options": [
+            "Hop-to-hop",
+            "Process-to-process",
+            "Bit-to-bit",
+            "Color-to-screen"
+          ],
+          "correctIndex": 1,
+          "explanation": "طبقة النقل بتركّز على العمليات بين Source وDestination."
+        },
+        {
+          "question": "Port Numbers ترتبط أساسًا بأي Layer؟",
+          "options": [
+            "Data Link",
+            "Transport",
+            "Physical",
+            "Session"
+          ],
+          "correctIndex": 1,
+          "explanation": "Port Addressing تُستخدم في Transport Layer."
+        },
+        {
+          "question": "هل UDP تقدم نفس ضمانات TCP في Reliability؟",
+          "options": [
+            "أيوه دائمًا",
+            "لأ",
+            "UDP هي OSI Layer",
+            "TCP لا تستخدم Ports"
+          ],
+          "correctIndex": 1,
+          "explanation": "UDP بروتوكول مختلف وبدون نفس ضمانات الاعتمادية والترتيب."
+        }
+      ]
+    },
+    "session-layer": {
+      "title": "2.8 — Session Layer: Dialog Control & Synchronization",
+      "introduction": "لما يكون عندك تبادل معلومات طويل بين برنامجين، ساعات تحتاج تنظيم الحوار بينهم ونقط تقدر ترجع عندها لو الاتصال اتعطّل. ده الدور النظري لـSession Layer.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "المهمة الأساسية"
+        },
+        {
+          "type": "paragraph",
+          "text": "Session Layer في OSI مسؤولة عن Dialog Control وSynchronization. يعني تنظيم وإدارة جلسات الحوار بين العمليات أو الأنظمة في النموذج المرجعي."
+        },
+        {
+          "type": "heading",
+          "text": "Dialog Control"
+        },
+        {
+          "type": "paragraph",
+          "text": "الفكرة هي تنظيم مين يرسل ومتى، وكيف تُدار جلسة التواصل. النموذج يصف خدمات لبدء الحوار وإدارته وإنهائه."
+        },
+        {
+          "type": "heading",
+          "text": "Synchronization"
+        },
+        {
+          "type": "paragraph",
+          "text": "في نقل طويل، ممكن نستخدم Checkpoints أو نقاط مزامنة لتقليل مقدار العمل اللي يحتاج إعادة لو حصل انقطاع، حسب النظام والبروتوكول الفعلي."
+        },
+        {
+          "type": "code",
+          "code": "Transfer: [part 1] -- Checkpoint -- [part 2] -- Checkpoint -- [part 3]\n                                 ^\n                       useful restart point"
+        },
+        {
+          "type": "example",
+          "title": "تشبيه",
+          "text": "بدل ما تعيد كتاب كامل من أوله لو توقفت عند صفحة 80، وجود Bookmark يخليك ترجع لنقطة محفوظة. ده تشبيه لفكرة Synchronization."
+        },
+        {
+          "type": "note",
+          "title": "نقطة مهمة",
+          "text": "في TCP/IP الحديثة مش لازم تلاقي بروتوكول مستقل اسمه Session لكل تطبيق؛ بعض وظائفها بتكون داخل Application أو بروتوكولات أخرى."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Session Layer مسؤولة عن إيه في OSI؟",
+          "options": [
+            "IP Routing",
+            "Dialog Control وSynchronization",
+            "MAC Addresses",
+            "Electric Signals"
+          ],
+          "correctIndex": 1,
+          "explanation": "Session Layer بتنظم الحوار والمزامنة."
+        },
+        {
+          "question": "Checkpoint مثال على أنهي مفهوم؟",
+          "options": [
+            "Framing",
+            "Synchronization",
+            "Physical Encoding",
+            "Port Address"
+          ],
+          "correctIndex": 1,
+          "explanation": "Checkpoints تساعد على استئناف عمل طويل حسب التصميم."
+        },
+        {
+          "question": "رقم Session Layer في OSI كام؟",
+          "options": [
+            "2",
+            "3",
+            "5",
+            "7"
+          ],
+          "correctIndex": 2,
+          "explanation": "Session هي Layer 5."
+        }
+      ]
+    },
+    "presentation-layer": {
+      "title": "2.9 — Presentation Layer: Translation, Compression & Encryption",
+      "introduction": "ممكن جهاز يبعت نص أو صورة أو بيانات مش بنفس التمثيل اللي الجهاز الثاني متوقعه. وممكن نحتاج نقلل حجم البيانات أو نحمي محتواها. ده موضوع Presentation Layer في OSI.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "وظائف Presentation Layer"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Function",
+            "الفكرة"
+          ],
+          "rows": [
+            [
+              "Translation",
+              "التعامل مع شكل وتمثيل البيانات."
+            ],
+            [
+              "Compression",
+              "تقليل حجم التمثيل عند استخدام ضغط مناسب."
+            ],
+            [
+              "Encryption",
+              "تحويل البيانات لصيغة محمية عند تطبيق نظام تشفير مناسب."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Translation"
+        },
+        {
+          "type": "paragraph",
+          "text": "الأجهزة والتطبيقات لازم تتفق على تمثيل البيانات. اختلاف Encoding أو Format قد يحتاج تحويل أو تفسير متفق عليه بين الجانبين."
+        },
+        {
+          "type": "heading",
+          "text": "Compression"
+        },
+        {
+          "type": "example",
+          "title": "مثال",
+          "text": "بدل نقل بيانات صورة بحجم كبير، تقنية ضغط مناسبة ممكن تقلل كمية البتات المطلوبة. الضغط ممكن يكون Lossless أو Lossy حسب التطبيق."
+        },
+        {
+          "type": "heading",
+          "text": "Encryption"
+        },
+        {
+          "type": "paragraph",
+          "text": "Encryption بتحول البيانات باستخدام خوارزمية ومفتاح بحيث الأطراف المصرح لها تقدر تفهمها. وجود تشفير وحده مش ضمان إن كل الجوانب الأمنية متحققة."
+        },
+        {
+          "type": "code",
+          "code": "Original Data -- Translation --> Common representation\n              -- Compression --> Smaller representation\n              -- Encryption  --> Protected representation"
+        },
+        {
+          "type": "note",
+          "title": "احفظها كده",
+          "text": "Presentation = Translation + Compression + Encryption في تقسيم OSI النظري. تطبيق الوظائف عمليًا ممكن يتم داخل بروتوكولات مختلفة في TCP/IP."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "أنهي وظيفة من وظائف Presentation Layer؟",
+          "options": [
+            "Routing",
+            "Compression",
+            "Framing",
+            "Bit Synchronization فقط"
+          ],
+          "correctIndex": 1,
+          "explanation": "Compression ضمن الأدوار الموصوفة في Presentation Layer."
+        },
+        {
+          "question": "Translation هنا معناها إيه؟",
+          "options": [
+            "ترجمة لغات البشر فقط",
+            "تحويل وتمثيل صيغة البيانات",
+            "تغيير مسار Router",
+            "اختيار Port"
+          ],
+          "correctIndex": 1,
+          "explanation": "المقصود تمثيل البيانات بين الأنظمة."
+        },
+        {
+          "question": "أنهي Layer رقم 6 في OSI؟",
+          "options": [
+            "Transport",
+            "Session",
+            "Presentation",
+            "Application"
+          ],
+          "correctIndex": 2,
+          "explanation": "Presentation هي Layer 6."
+        }
+      ]
+    },
+    "application-layer": {
+      "title": "2.10 — Application Layer: خدمات الشبكة للمستخدم",
+      "introduction": "وصلنا لأعلى طبقة في OSI. دي الطبقة اللي بتقدم Network Services للتطبيقات، زي الوصول لخدمة ويب أو إرسال بريد إلكتروني.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "المهمة الأساسية"
+        },
+        {
+          "type": "paragraph",
+          "text": "Application Layer في OSI بتوفر خدمات الشبكة اللازمة لتطبيقات المستخدم. مش معناها إن كل واجهة البرنامج وكل سطر GUI تابعين لها."
+        },
+        {
+          "type": "heading",
+          "text": "أمثلة خدمات وبروتوكولات تطبيقية"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Protocol / Service",
+            "Example"
+          ],
+          "rows": [
+            [
+              "HTTP",
+              "طلب واستجابة صفحات أو بيانات ويب."
+            ],
+            [
+              "FTP",
+              "نقل ملفات وفق بروتوكول FTP."
+            ],
+            [
+              "SMTP",
+              "إرسال بريد إلكتروني بين الأنظمة وفق ترتيبات البريد."
+            ],
+            [
+              "DNS",
+              "الاستعلام عن أسماء النطاقات وسجلاتها."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "أعلى طبقة لا تعمل بمفردها"
+        },
+        {
+          "type": "code",
+          "code": "User opens website\n      ↓\nApplication: HTTP request\n      ↓\nTransport: TCP connection in this example\n      ↓\nNetwork: IP packet\n      ↓\nData Link: Frame\n      ↓\nPhysical: Signals"
+        },
+        {
+          "type": "paragraph",
+          "text": "التطبيق بيحتاج خدمات من كل الطبقات الأدنى عشان البيانات توصل فعلًا. في أمثلة الويب التقليدية، HTTP ممكن يستخدم TCP؛ لكن مش كل تشغيل حديث لـHTTP لازم يكون فوق TCP."
+        },
+        {
+          "type": "example",
+          "title": "مثال",
+          "text": "لما تكتب عنوان موقع في Browser، التطبيق بيستخدم خدمات شبكة مثل DNS وHTTP، والطبقات الأقل مسؤولة عن نقل البيانات."
+        },
+        {
+          "type": "note",
+          "title": "فرق مهم",
+          "text": "Application Layer مش هي نفس برنامج المستخدم كله. هي الطبقة أو البروتوكولات اللي بتقدم خدمات التواصل للتطبيق."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "OSI Layer رقم 7 اسمها إيه؟",
+          "options": [
+            "Physical",
+            "Transport",
+            "Application",
+            "Network"
+          ],
+          "correctIndex": 2,
+          "explanation": "Application هي أعلى طبقة في OSI."
+        },
+        {
+          "question": "HTTP يندرج ضمن بروتوكولات أنهي Layer في العرض الشائع؟",
+          "options": [
+            "Application",
+            "Physical",
+            "Data Link",
+            "Network"
+          ],
+          "correctIndex": 0,
+          "explanation": "HTTP بروتوكول تطبيق."
+        },
+        {
+          "question": "هل Application Layer تقدر تنقل إشارات على الكابل لوحدها؟",
+          "options": [
+            "أيوه",
+            "لأ، بتعتمد على الطبقات الأدنى",
+            "لو الرسالة قصيرة",
+            "لو Port 80"
+          ],
+          "correctIndex": 1,
+          "explanation": "خدمات التطبيق بتعتمد على طبقات أقل لنقل البيانات."
+        }
+      ]
+    },
+    "tcpip-vs-osi": {
+      "title": "2.11 — TCP/IP Protocol Suite vs OSI Model",
+      "introduction": "طب لو OSI سبع طبقات، ليه ساعات بنسمع إن TCP/IP أربع أو خمس طبقات؟ لأن OSI نموذج مرجعي، بينما TCP/IP هي مجموعة بروتوكولات مستخدمة في الإنترنت، وتقسيم طبقاتها بيتعرض بأكثر من طريقة.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "التقسيم التاريخي إلى أربع طبقات"
+        },
+        {
+          "type": "code",
+          "code": "Application\nTransport\nInternet\nHost-to-Network"
+        },
+        {
+          "type": "paragraph",
+          "text": "المحاضرة بتوضح إن الـOriginal TCP/IP Suite اتوصفت بأربع طبقات: Application وTransport وInternet وHost-to-Network."
+        },
+        {
+          "type": "heading",
+          "text": "تقسيم خمس طبقات للمقارنة مع OSI"
+        },
+        {
+          "type": "code",
+          "code": "OSI                 TCP/IP comparison\n--------------------------------------\nApplication   ─┐\nPresentation   ├──> Application\nSession       ─┘\nTransport      ───> Transport\nNetwork        ───> Network / Internet\nData Link      ───> Data Link\nPhysical       ───> Physical"
+        },
+        {
+          "type": "heading",
+          "text": "بروتوكولات موجودة في الشكل التعليمي"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "TCP/IP Layer",
+            "Examples"
+          ],
+          "rows": [
+            [
+              "Application",
+              "HTTP, FTP, SMTP, DNS, SNMP, Telnet."
+            ],
+            [
+              "Transport",
+              "TCP, UDP, SCTP."
+            ],
+            [
+              "Internet / Network",
+              "IP وControl Protocols مرتبطة به مثل ICMP."
+            ],
+            [
+              "Data Link + Physical",
+              "تقنيات الشبكة الأساسية المستخدمة أسفل IP."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "إيه اللي يهمك في الامتحان؟"
+        },
+        {
+          "type": "list",
+          "items": [
+            "لو السؤال عن OSI: جاوب 7 Layers.",
+            "لو السؤال عن Original TCP/IP Model في السلايدات: جاوب 4 Layers.",
+            "لو المقارنة مع OSI بالتفصيل: ممكن تستخدم 5-Layer View.",
+            "OSI Reference Model مش مساوية حرفيًا لـTCP/IP Protocol Suite."
+          ]
+        },
+        {
+          "type": "note",
+          "title": "خد بالك",
+          "text": "الشكل في المحاضرة يذكر بعض البروتوكولات القديمة لأغراض دراسية. مش معنى ظهورها إننا بننصح باستخدامها الآن؛ مثلًا Telnet وRARP تاريخية في سياقات كثيرة."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "OSI Reference Model فيها كام Layer؟",
+          "options": [
+            "4",
+            "5",
+            "7",
+            "9"
+          ],
+          "correctIndex": 2,
+          "explanation": "OSI فيها سبع طبقات."
+        },
+        {
+          "question": "Original TCP/IP Suite كما وردت في المحاضرة فيها كام Layer؟",
+          "options": [
+            "3",
+            "4",
+            "6",
+            "7"
+          ],
+          "correctIndex": 1,
+          "explanation": "العرض الأصلي في السلايدات بأربع طبقات."
+        },
+        {
+          "question": "Session وPresentation في مقارنة TCP/IP بتندمج غالبًا مع أنهي Layer؟",
+          "options": [
+            "Data Link",
+            "Network",
+            "Application",
+            "Physical"
+          ],
+          "correctIndex": 2,
+          "explanation": "أدوارهما بتندرج عادة ضمن Application في المقارنة بخمس طبقات."
+        }
+      ]
+    },
+    "addressing-overview": {
+      "title": "2.12 — Four Levels of Addressing in TCP/IP",
+      "introduction": "دلوقتي فهمنا الطبقات، بس رسالة رايحة عبر الشبكة محتاجة أكتر من نوع عنوان. مين الجهاز على الـLink؟ مين Host الوجهة؟ أنهي برنامج يستقبل؟ وإيه اسم المورد اللي المستخدم عايزه؟",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "الأربع مستويات في السلايدات"
+        },
+        {
+          "type": "code",
+          "code": "Specific address   -> Human/application resource (URL, email)\nPort address       -> Process / service\nLogical address    -> Host / interface across networks\nPhysical address   -> Interface on a local link"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "نوع العنوان",
+            "المستوى المرتبط",
+            "مثال أو وظيفة"
+          ],
+          "rows": [
+            [
+              "Physical Address",
+              "Data Link",
+              "عنوان MAC على وصلة محلية."
+            ],
+            [
+              "Logical Address",
+              "Network",
+              "عنوان IP لتحديد Host أو Interface عبر الشبكات."
+            ],
+            [
+              "Port Address",
+              "Transport",
+              "رقم لتمييز خدمة/Process على جهاز."
+            ],
+            [
+              "Specific Address",
+              "Application",
+              "عنوان مورد أو مستخدم مثل URL أو Email Address."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "ليه IP مش كفاية؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "عنوان IP بيساعدنا نوصل لجهاز أو واجهة، لكن الجهاز الواحد ممكن عليه برامج كثيرة. Port بتحدد جهة التواصل على مستوى النقل. وعلى Link معينة بنحتاج عنوانًا محليًا مناسبًا للوصلـة."
+        },
+        {
+          "type": "example",
+          "title": "مثال قريب",
+          "text": "عشان تبعت رسالة لمكتب داخل مبنى: عنوان الشارع يشبه فكرة Logical Address، ورقم المكتب يشبه Port، وعنوان التسليم في الدور الحالي يشبه عنوان Link. التشبيه مش مطابقة تقنية حرفية."
+        },
+        {
+          "type": "note",
+          "title": "نقطة الامتحان",
+          "text": "اسأل نفسك العنوان ده بيحل مشكلة على أنهي مستوى: Link، Host، Process، ولا مورد محدد؟"
+        }
+      ],
+      "quiz": [
+        {
+          "question": "أنهي عنوان بيحدد Process أو Service غالبًا؟",
+          "options": [
+            "MAC",
+            "IP",
+            "Port",
+            "URL فقط"
+          ],
+          "correctIndex": 2,
+          "explanation": "Port Address مرتبطة بطبقة النقل."
+        },
+        {
+          "question": "أنهي عنوان بنستخدمه عادة عبر شبكات مختلفة لتحديد Host أو Interface؟",
+          "options": [
+            "Logical Address",
+            "Frame Trailer",
+            "Bit Rate",
+            "Checksum فقط"
+          ],
+          "correctIndex": 0,
+          "explanation": "IP Logical Address بتساعد على التوصيل بين الشبكات."
+        },
+        {
+          "question": "عنوان URL يندرج ضمن أنهي نوع في تقسيم السلايدات؟",
+          "options": [
+            "Physical",
+            "Specific",
+            "Port",
+            "Logical فقط"
+          ],
+          "correctIndex": 1,
+          "explanation": "URL مثال على Specific Address."
+        }
+      ]
+    },
+    "physical-logical-addresses": {
+      "title": "2.13 — Physical vs Logical Addresses: MAC وIP",
+      "introduction": "لما Packet تعدّي عبر Routers، هل نفس MAC Address بتفضل مكتوبة على كل الوصلات؟ وليه Router ممكن يبقى ليه أكتر من Address؟ ده هنفهمه بأمثلة المحاضرة.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Physical Address"
+        },
+        {
+          "type": "paragraph",
+          "text": "في كثير من LANs الشائعة، عنوان MAC طوله 48 Bit = 6 Bytes، وغالبًا بنكتبه 12 Hexadecimal Digit، كل بايت بيتكون من رقمين Hex."
+        },
+        {
+          "type": "code",
+          "code": "Example physical address from the lecture:\n07:01:02:01:2C:4B\n\n6 bytes × 8 bits = 48 bits\n6 bytes × 2 hex digits = 12 hex digits"
+        },
+        {
+          "type": "heading",
+          "text": "مثال Hop واحدة"
+        },
+        {
+          "type": "paragraph",
+          "text": "السلايدات بتعرض Node عنوانها الفيزيائي 10 بتبعت Frame إلى Node عنوانها 87 على نفس الـLink. العنوانين هنا مجرد قيم مبسطة للتعليم."
+        },
+        {
+          "type": "code",
+          "code": "Local link:\n[Node MAC=10] ---- Frame ----> [Node MAC=87]"
+        },
+        {
+          "type": "heading",
+          "text": "Logical Address"
+        },
+        {
+          "type": "paragraph",
+          "text": "عنوان IP مستخدم على مستوى Network Layer عشان يحدد Source وDestination عبر Networks. IPv4 عادة 32 Bit وIPv6 128 Bit، ودي معلومات مساعدة لفهم الأمثلة."
+        },
+        {
+          "type": "heading",
+          "text": "ليه MAC تتغير أثناء الرحلة؟"
+        },
+        {
+          "type": "code",
+          "code": "Host A ---- Router 1 ---- Router 2 ---- Host B\nLink 1: Frame uses local source/destination MACs\nLink 2: A NEW frame uses next-link MACs\nLink 3: Another frame for the last link\nIP destination: usually remains Host B throughout"
+        },
+        {
+          "type": "paragraph",
+          "text": "لكل وصلة، Frame الجديدة بتستخدم عناوين Data Link مناسبة للوصلة الحالية. أما Source/Destination IP فعادة بيظلوا نفسهم عبر الرحلة، مع وجود استثناءات مثل NAT أو Tunneling."
+        },
+        {
+          "type": "heading",
+          "text": "Router عنده كام Address؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "الـRouter ممكن يكون عنده واجهات متعددة متصلة بشبكات مختلفة؛ كل Interface قد تملك Logical Address وPhysical Address مناسبة. لذلك مش شرط يكون للـRouter زوج عنوانين واحد لكل الجهاز كله."
+        },
+        {
+          "type": "example",
+          "title": "امتحان سريع",
+          "text": "لو سؤال قال Physical addresses change from hop to hop, logical addresses usually remain the same: الإجابة True في النموذج التعليمي للمحاضرة."
+        },
+        {
+          "type": "note",
+          "title": "إياك تخلطي",
+          "text": "Physical Address بتستخدم على Link المحلية، وLogical Address بتساعد في التوصيل عبر الشبكة. كلمة Physical هنا مش معناها Physical Layer؛ العناوين دي مرتبطة بـData Link Layer."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "MAC 48-bit تساوي كام Byte؟",
+          "options": [
+            "4",
+            "6",
+            "8",
+            "12"
+          ],
+          "correctIndex": 1,
+          "explanation": "48 ÷ 8 = 6 Bytes."
+        },
+        {
+          "question": "عنوان MAC 48-bit بيتكتب عادة بكام Hex Digit؟",
+          "options": [
+            "6",
+            "8",
+            "12",
+            "48"
+          ],
+          "correctIndex": 2,
+          "explanation": "كل Hex Digit يمثل 4 Bits؛ 48 ÷ 4 = 12."
+        },
+        {
+          "question": "في الرسم التعليمي، أي عنوان تتغير عادة من Hop للتانية؟",
+          "options": [
+            "Physical Address على Frame",
+            "Destination IP دائمًا",
+            "Application URL دائمًا",
+            "Server Port دائمًا"
+          ],
+          "correctIndex": 0,
+          "explanation": "إطارات Link المحلية بتستخدم Physical Addresses مختلفة بحسب الوصلة."
+        },
+        {
+          "question": "الـRouter متعددة Interfaces ليها إيه؟",
+          "options": [
+            "Address واحد من كل نوع دائمًا",
+            "عناوين مناسبة لكل واجهة واتصال",
+            "ولا MAC Addresses",
+            "منفذ TCP واحد فقط"
+          ],
+          "correctIndex": 1,
+          "explanation": "كل Interface لها إعدادات وعناوين الشبكة المناسبة."
+        }
+      ]
+    },
+    "port-specific-addresses": {
+      "title": "2.14 — Port & Specific Addresses: Processes, URLs and Emails",
+      "introduction": "حتى لو IP وصلت للجهاز الصحيح، ممكن يكون عليه أكثر من Process. مين يستقبل البيانات؟ وبعد كده: المستخدم أصلًا بيطلب مورد إيه؟",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Port Address"
+        },
+        {
+          "type": "paragraph",
+          "text": "Port Address في TCP وUDP عبارة عن رقم 16 Bit، من 0 لحد 65535. بتساعد على توجيه البيانات للخدمة أو الـSocket المناسبة على Host."
+        },
+        {
+          "type": "code",
+          "code": "16 bits => 2^16 possible values = 65,536\nRange: 0 through 65,535\nExample from lecture: 753"
+        },
+        {
+          "type": "heading",
+          "text": "Port مثال المحاضرة"
+        },
+        {
+          "type": "paragraph",
+          "text": "السلايدات بتعرض Sender عنده Processes أسماؤها a وb وc، وReceiver عنده j وk. Process a عايزة تتواصل مع Process j. Transport بتستخدم Port Addresses للتمييز بين جهات الاتصال."
+        },
+        {
+          "type": "code",
+          "code": "Source Host                          Destination Host\nProcess a -- Transport data ----------> Process j\n         source port                      destination port"
+        },
+        {
+          "type": "heading",
+          "text": "هل 80 و443 مواقع؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "80 و443 أرقام Ports شائعة لخدمات HTTP وHTTPS. لكن رقم Port لوحده مش عنوان موقع ولا كفاية لتحديد اتصال كامل؛ لازم معلومات إضافية زي IP والبروتوكول."
+        },
+        {
+          "type": "heading",
+          "text": "Specific Address"
+        },
+        {
+          "type": "paragraph",
+          "text": "في تقسيم المحاضرة، Specific Addresses تخص الموارد على مستوى التطبيق، مثل Email Address أو URL. دي عناوين مفهومة للمستخدم والتطبيق، مش نفس بنية MAC أو Port."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "العنوان",
+            "مثال",
+            "الغرض"
+          ],
+          "rows": [
+            [
+              "Physical",
+              "07:01:02:01:2C:4B",
+              "توصيل Frame على Link."
+            ],
+            [
+              "Logical",
+              "192.0.2.10",
+              "تحديد Interface/Host على مستوى IP."
+            ],
+            [
+              "Port",
+              "753",
+              "تمييز Service/Process على مستوى النقل."
+            ],
+            [
+              "Specific",
+              "https://example.com/course",
+              "تحديد مورد على مستوى التطبيق."
+            ]
+          ]
+        },
+        {
+          "type": "example",
+          "title": "موقف امتحاني",
+          "text": "لما السؤال يقول 16-bit address represented by one decimal number، فكّر في Port Address. ولما يقول 48-bit represented as 12 hexadecimal digits، فكّر في Physical Address."
+        },
+        {
+          "type": "note",
+          "title": "ملاحظة",
+          "text": "الـPort 753 مجرد رقم للتوضيح في المحاضرة؛ مش لازم تكون خدمة معينة مرتبطة بيه في المثال. العناوين اللي فيها example.com أو 192.0.2.10 أمثلة توثيقية فقط."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Port Address طولها كام Bit في TCP/UDP؟",
+          "options": [
+            "8",
+            "16",
+            "32",
+            "48"
+          ],
+          "correctIndex": 1,
+          "explanation": "Port Number بتتكون من 16 Bit."
+        },
+        {
+          "question": "أقصى رقم Port صالح هو؟",
+          "options": [
+            "1024",
+            "32767",
+            "65535",
+            "99999"
+          ],
+          "correctIndex": 2,
+          "explanation": "أقصى قيمة لـ16 Bit غير موقعة = 65535."
+        },
+        {
+          "question": "Email Address وURL ينتموا لأي مستوى في تقسيم المحاضرة؟",
+          "options": [
+            "Specific",
+            "Physical",
+            "Network فقط",
+            "Data Link فقط"
+          ],
+          "correctIndex": 0,
+          "explanation": "Specific Address على مستوى Application."
+        }
+      ]
+    },
+    "network-models-review": {
+      "title": "2.15 — Mini Project & Chapter 2 Review",
+      "introduction": "دلوقتي هنربط القصة كلها: جهاز A بيطلب صفحة من Web Server عبر Routers. هنشوف مين بيعمل إيه، وإيه اللي بيتغير على الطريق، وإزاي نختار العنوان المناسب.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "المشهد"
+        },
+        {
+          "type": "paragraph",
+          "text": "جهاز Student متصل بـRouter، وبعده شبكة تانية فيها Server. الطالب فتح URL لمورد تعليمي. اعتبر إن المثال مبسط ويستخدم اتصال HTTP فوق TCP عشان نركّز على الطبقات."
+        },
+        {
+          "type": "code",
+          "code": "Student PC -- Frame --> Router -- Frame --> Web Server\n       |                                |\n   Browser Process                 Server Process\n       +----------- HTTP ------------->+"
+        },
+        {
+          "type": "heading",
+          "text": "Step 1 — Specific Address"
+        },
+        {
+          "type": "paragraph",
+          "text": "المستخدم يكتب URL زي https://example.com/course. ده بيحدد المورد المطلوب على مستوى التطبيق، وDNS ممكن تساعد في معرفة عنوان IP المقابل للاسم."
+        },
+        {
+          "type": "heading",
+          "text": "Step 2 — Transport"
+        },
+        {
+          "type": "paragraph",
+          "text": "في مثال اتصال TCP، التطبيق يستخدم بيانات نقل تتضمن Source Port وDestination Port؛ عشان التوصيل يبقى بين Processes المناسبة."
+        },
+        {
+          "type": "heading",
+          "text": "Step 3 — Network"
+        },
+        {
+          "type": "paragraph",
+          "text": "Packet تحمل Logical Addresses مناسبة، وتستخدم الشبكة Routing وForwarding للوصول إلى Host الوجهة."
+        },
+        {
+          "type": "heading",
+          "text": "Step 4 — Data Link and Physical"
+        },
+        {
+          "type": "paragraph",
+          "text": "على كل Hop، Data Link بتكوّن Frame بعناوين Link المحلية، وPhysical Layer تنقل Bits كإشارات. عند Router بتتفك Frame الواردة وبتتكون Frame جديدة مناسبة للوصلة التالية."
+        },
+        {
+          "type": "heading",
+          "text": "لخّص في جدول واحد"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Layer / Address",
+            "تسأل عن إيه؟",
+            "Keyword"
+          ],
+          "rows": [
+            [
+              "Physical",
+              "إزاي تنقل البتات؟",
+              "Bits"
+            ],
+            [
+              "Data Link / Physical address",
+              "ازاي Frame تروح للجار؟",
+              "Frame, MAC, Hop"
+            ],
+            [
+              "Network / Logical address",
+              "ازاي Packet توصل لHost؟",
+              "Packet, IP, Routing"
+            ],
+            [
+              "Transport / Port",
+              "ازاي البيانات توصل لProcess؟",
+              "Process, Port"
+            ],
+            [
+              "Session",
+              "إزاي ندير الحوار والمزامنة؟",
+              "Dialog, Checkpoint"
+            ],
+            [
+              "Presentation",
+              "إزاي نمثل ونضغط ونشفّر؟",
+              "Translation, Compression, Encryption"
+            ],
+            [
+              "Application / Specific address",
+              "إيه خدمة الشبكة أو المورد المطلوب؟",
+              "HTTP, URL"
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "تدريب 1: حدد الطبقة"
+        },
+        {
+          "type": "list",
+          "items": [
+            "إرسال Individual Bits خلال كابل.",
+            "Frame رايحة من Router لجاره.",
+            "اختيار Next Hop على أساس IP.",
+            "إيصال بيانات إلى Process بPort معينة.",
+            "ضغط البيانات أو ترجمة تمثيلها.",
+            "نقطة تزامن لجلسة طويلة."
+          ]
+        },
+        {
+          "type": "example",
+          "title": "الإجابات",
+          "text": "بالترتيب: Physical، Data Link، Network، Transport، Presentation، Session."
+        },
+        {
+          "type": "heading",
+          "text": "تدريب 2: احسب العناوين"
+        },
+        {
+          "type": "paragraph",
+          "text": "MAC Address طولها 6 Bytes: 6 × 8 = 48 Bits، و6 × 2 = 12 Hex Digits. Port Address طولها 16 Bits: 2^16 = 65536 قيمة مختلفة تبدأ من 0 وتنتهي عند 65535."
+        },
+        {
+          "type": "heading",
+          "text": "تدريب 3: قارن النماذج"
+        },
+        {
+          "type": "code",
+          "code": "OSI: 7 layers\nOriginal TCP/IP: 4 layers\nComparison TCP/IP: 5 layers"
+        },
+        {
+          "type": "note",
+          "title": "مهم",
+          "text": "الدرس ده مراجعة على Chapter 2 فقط. قبل ما تدخل Chapter 3 Data and Signals، اتأكد إنك فاهم الفرق بين Layer وProtocol وAddress وPDU."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "مين المسؤول عن Hop-to-Hop Delivery of Frames؟",
+          "options": [
+            "Network",
+            "Transport",
+            "Data Link",
+            "Application"
+          ],
+          "correctIndex": 2,
+          "explanation": "Frames من Hop للتانية وظيفة Data Link."
+        },
+        {
+          "question": "مين المسؤول عن Process-to-Process Delivery؟",
+          "options": [
+            "Transport",
+            "Physical",
+            "Session فقط",
+            "Network فقط"
+          ],
+          "correctIndex": 0,
+          "explanation": "Transport بتخدم التواصل بين Processes."
+        },
+        {
+          "question": "اختيار Next Hop عبر IP أقرب لأنهي طبقة؟",
+          "options": [
+            "Presentation",
+            "Network",
+            "Physical",
+            "Session"
+          ],
+          "correctIndex": 1,
+          "explanation": "Routing وForwarding من أدوار Network."
+        },
+        {
+          "question": "الـMAC على Frame بتفضل ثابتة من أول Host لآخر Host على كل Routers؟",
+          "options": [
+            "أيوه",
+            "لو 48 Bit",
+            "لأ، بتتغير عادة بين Links",
+            "حسب URL فقط"
+          ],
+          "correctIndex": 2,
+          "explanation": "كل Link ليها Framing وPhysical Addresses محلية."
+        },
+        {
+          "question": "طلب صفحة باستخدام HTTP ينتمي لأي Layer من منظور بروتوكول HTTP؟",
+          "options": [
+            "Application",
+            "Physical",
+            "Network",
+            "Data Link"
+          ],
+          "correctIndex": 0,
+          "explanation": "HTTP هو Application-Layer Protocol."
+        },
+        {
+          "question": "لو IP Address بتحدد Host، Port بتحدد إيه؟",
+          "options": [
+            "Transmission Medium",
+            "Application Process/Service",
+            "MAC Length",
+            "Signal Voltage"
+          ],
+          "correctIndex": 1,
+          "explanation": "Port Address بتساعد تحديد جهة التواصل على مستوى النقل."
+        },
+        {
+          "question": "أربع فئات العناوين في المحاضرة هي؟",
+          "options": [
+            "MAC وDNS وHTTP وFTP",
+            "Physical وLogical وPort وSpecific",
+            "Bit وFrame وPacket وMessage",
+            "Application وPresentation وSession وTransport"
+          ],
+          "correctIndex": 1,
+          "explanation": "دي مستويات العناوين الأربعة في موضوع TCP/IP Addressing."
+        },
+        {
+          "question": "ناتج 48 Bits كام Hex Digits؟",
+          "options": [
+            "6",
+            "8",
+            "12",
+            "16"
+          ],
+          "correctIndex": 2,
+          "explanation": "كل 4 Bits يمثلهم Hex Digit واحدة: 48 / 4 = 12."
+        }
+      ]
+    }
+  }
+}

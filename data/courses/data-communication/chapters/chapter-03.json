@@ -1,0 +1,2593 @@
+{
+  "id": "chapter-03",
+  "title": "Data and Signals",
+  "lessons": {
+    "data-vs-signals": {
+      "title": "3.1 — Data vs Signals: Analog & Digital",
+      "introduction": "لما تبعت صوت أو صورة أو ملف، البيانات نفسها لازم تتحوّل لإشارة تقدر تتحرك في وسط النقل. أول خطوة نفصل بين نوع البيانات ونوع الإشارة.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "ليه محتاجين Signals؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "Data هي المعلومات اللي عايزين نوصلها. عشان تنتقل في كابل أو هواء لازم نمثلها بإشارات كهرومغناطيسية مناسبة للوسط. الإشارة هي التمثيل الفيزيائي للبيانات أثناء الاتصال."
+        },
+        {
+          "type": "heading",
+          "text": "Analog Data vs Digital Data"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "النوع",
+            "المعنى",
+            "مثال"
+          ],
+          "rows": [
+            [
+              "Analog Data",
+              "معلومات مستمرة وقيمها ممكن تتغير بسلاسة",
+              "الصوت الطبيعي قبل تحويله لعينات"
+            ],
+            [
+              "Digital Data",
+              "معلومات ذات حالات منفصلة Discrete States",
+              "حروف ملف نصي أو أرقام ثنائية"
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Analog Signal vs Digital Signal"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "الإشارة",
+            "الشكل",
+            "مثال"
+          ],
+          "rows": [
+            [
+              "Analog Signal",
+              "قيم مستمرة داخل مدى",
+              "موجة جهد جيبية"
+            ],
+            [
+              "Digital Signal",
+              "مستويات أو حالات محددة",
+              "0V و5V في تمثيل مبسّط"
+            ]
+          ]
+        },
+        {
+          "type": "code",
+          "code": "Analog waveform:  ~~~~~~ ~~~~~~  (continuous values)\nDigital waveform: __|‾‾|__|‾‾|_ (discrete levels)"
+        },
+        {
+          "type": "paragraph",
+          "text": "خدي بالك: نوع Data مش شرط يساوي نوع Signal. ممكن نمثل بيانات رقمية بإشارة Analog بعد Modulation، وممكن نرقمن صوتًا Analog ونرسله بإشارات Digital."
+        },
+        {
+          "type": "example",
+          "title": "مثال من الموبايل",
+          "text": "صوتك في الأصل Analog Data. الميكروفون والنظام الرقمي ممكن يحوّلوه لعينات وأرقام، وبعدها الجهاز يجهّز إشارة مناسبة للاتصال اللاسلكي."
+        },
+        {
+          "type": "note",
+          "title": "الخلاصة",
+          "text": "Data = المعلومة. Signal = الشكل الفيزيائي اللي هينقل المعلومة. النوعين Analog/Digital موجودين على المستويين."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "إيه الفرق الأساسي بين Data وSignal؟",
+          "options": [
+            "Data هي المعلومة وSignal تمثيلها أثناء النقل",
+            "Data هي الكابل وSignal هي الشاشة",
+            "مفيش فرق",
+            "Signal ملف نصي فقط"
+          ],
+          "correctIndex": 0,
+          "explanation": "الـSignal بتمثل Data على وسط نقل."
+        },
+        {
+          "question": "Analog Data بتوصف معلومات...",
+          "options": [
+            "ثنائية فقط",
+            "مستمرة",
+            "من غير معنى",
+            "لا يمكن إرسالها"
+          ],
+          "correctIndex": 1,
+          "explanation": "Analog Data مستمرة."
+        },
+        {
+          "question": "هل Digital Data ممكن تنتقل بعد تحويلها لإشارة Analog؟",
+          "options": [
+            "لأ نهائيًا",
+            "فقط على الألياف",
+            "أيوه باستخدام Modulation",
+            "لو فيها صور"
+          ],
+          "correctIndex": 2,
+          "explanation": "Modulation بيسمح باستخدام قناة Bandpass لحمل بيانات رقمية."
+        }
+      ]
+    },
+    "sine-wave-basics": {
+      "title": "3.2 — Sine Wave: Amplitude, Frequency & Period",
+      "introduction": "الموجة الجيبية Sine Wave هي أبسط مثال لإشارة Analog دورية. لو فهمتيها، هتفهمي بعد كده Composite Signals والـBandwidth.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "مكونات Sine Wave"
+        },
+        {
+          "type": "code",
+          "code": "           peak (+A)\n             /\\        /\\\n0 ---------/  \\------/  \\------> time\n           \\    /    \\    /\n            \\__/      \\__/\n\nOne full cycle = Period (T)"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "بتعبر عن إيه؟",
+            "الوحدة"
+          ],
+          "rows": [
+            [
+              "Amplitude (A)",
+              "أكبر مقدار للإشارة بالنسبة للمرجع",
+              "Volt مثلًا"
+            ],
+            [
+              "Frequency (f)",
+              "عدد الدورات في الثانية",
+              "Hertz (Hz)"
+            ],
+            [
+              "Period (T)",
+              "زمن دورة واحدة",
+              "second (s)"
+            ],
+            [
+              "Phase (φ)",
+              "إزاحة موضع الموجة بالنسبة لبداية الزمن",
+              "degree أو radian"
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "علاقة Period وFrequency"
+        },
+        {
+          "type": "code",
+          "code": "f = 1 / T\nT = 1 / f\n\nf in Hz, T in seconds"
+        },
+        {
+          "type": "paragraph",
+          "text": "لما Frequency تزيد، زمن الدورة الواحدة بيقل. وده عكس بعض بالضبط."
+        },
+        {
+          "type": "example",
+          "title": "مثال سريع",
+          "text": "لو f = 50 Hz، يبقى T = 1/50 = 0.02 s = 20 ms."
+        },
+        {
+          "type": "note",
+          "title": "فرق مهم",
+          "text": "Amplitude مش هي Frequency. ارتفاع الموجة بيصف سعتها، وعدد لفّاتها في الثانية بيصف ترددها."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Period بتتقاس غالبًا بإيه؟",
+          "options": [
+            "Hz",
+            "seconds",
+            "bps",
+            "dB"
+          ],
+          "correctIndex": 1,
+          "explanation": "Period هي زمن دورة كاملة."
+        },
+        {
+          "question": "لو Frequency = 100 Hz، Period كام؟",
+          "options": [
+            "0.01 s",
+            "100 s",
+            "1000 s",
+            "1 s"
+          ],
+          "correctIndex": 0,
+          "explanation": "T = 1/100 = 0.01 s."
+        },
+        {
+          "question": "Amplitude بتعبّر عن إيه؟",
+          "options": [
+            "عدد الدورات",
+            "عدد الملفات",
+            "ارتفاع/مقدار الإشارة",
+            "سرعة البتات"
+          ],
+          "correctIndex": 2,
+          "explanation": "Amplitude مقدار الإشارة بالنسبة للمرجع."
+        }
+      ]
+    },
+    "frequency-unit-conversion": {
+      "title": "3.3 — Frequency, Period & Unit Conversions",
+      "introduction": "أكتر غلطة في مسائل Signals إننا نعوض بـms أو kHz من غير تحويل. تعالي نربط الوحدات بالقانون بمثالين من نفس نوع أمثلة المحاضرة.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "أهم التحويلات"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Unit",
+            "بالوحدة الأساسية"
+          ],
+          "rows": [
+            [
+              "1 ms",
+              "10^-3 second"
+            ],
+            [
+              "1 μs",
+              "10^-6 second"
+            ],
+            [
+              "1 ns",
+              "10^-9 second"
+            ],
+            [
+              "1 kHz",
+              "10^3 Hz"
+            ],
+            [
+              "1 MHz",
+              "10^6 Hz"
+            ],
+            [
+              "1 GHz",
+              "10^9 Hz"
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "مثال 1 — إشارة كهرباء بتردد 60 Hz"
+        },
+        {
+          "type": "code",
+          "code": "Given: f = 60 Hz\nT = 1/f = 1/60 = 0.016666... s\nT = 16.67 ms"
+        },
+        {
+          "type": "paragraph",
+          "text": "حلّينا بالثواني الأول وبعدين ضربنا في 1000 عشان نحوّل من s إلى ms."
+        },
+        {
+          "type": "heading",
+          "text": "مثال 2 — Period = 100 ms"
+        },
+        {
+          "type": "code",
+          "code": "Given: T = 100 ms\nT = 100 × 10^-3 = 0.1 s\nf = 1/T = 1/0.1 = 10 Hz\nIn kHz: 10/1000 = 0.01 kHz"
+        },
+        {
+          "type": "heading",
+          "text": "مثال 3 — Period = 2 μs"
+        },
+        {
+          "type": "code",
+          "code": "T = 2 × 10^-6 s\nf = 1/(2×10^-6) = 500,000 Hz\nf = 500 kHz = 0.5 MHz"
+        },
+        {
+          "type": "note",
+          "title": "خطة ثابتة لكل مسألة",
+          "text": "1) اكتبي Given. 2) حوّلي للوحدات الأساسية. 3) اكتبي القانون. 4) عوّضي. 5) رجّعي النتيجة للوحدة المطلوبة."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "100 ms تساوي كام ثانية؟",
+          "options": [
+            "100 s",
+            "0.1 s",
+            "0.001 s",
+            "10 s"
+          ],
+          "correctIndex": 1,
+          "explanation": "100 × 10^-3 = 0.1 s."
+        },
+        {
+          "question": "لو Period = 2 ms، Frequency كام؟",
+          "options": [
+            "500 Hz",
+            "2 Hz",
+            "2000 Hz",
+            "5 Hz"
+          ],
+          "correctIndex": 0,
+          "explanation": "T=0.002s ثم f=500 Hz."
+        },
+        {
+          "question": "10 Hz تساوي كام kHz؟",
+          "options": [
+            "10,000",
+            "100",
+            "1",
+            "0.01"
+          ],
+          "correctIndex": 3,
+          "explanation": "نقسم على 1000."
+        }
+      ]
+    },
+    "phase-and-wavelength": {
+      "title": "3.4 — Phase & Wavelength: مكان الموجة وطولها",
+      "introduction": "ممكن موجتين يكون ليهم نفس Amplitude ونفس Frequency لكن يبدأوا في مواضع مختلفة. ده اسمه Phase. وممكن نسأل عن طول دورة واحدة في المكان: Wavelength.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Phase معناها إيه؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "Phase بتحدد موضع الموجة بالنسبة إلى الزمن صفر. تغيير Phase بينقل الشكل أفقيًا من غير ما يغيّر بالضرورة Amplitude أو Frequency."
+        },
+        {
+          "type": "code",
+          "code": "One cycle = 360 degrees = 2π radians\nHalf cycle = 180 degrees = π radians\nQuarter cycle = 90 degrees = π/2 radians"
+        },
+        {
+          "type": "heading",
+          "text": "مثال المحاضرة: إزاحة 1/6 Cycle"
+        },
+        {
+          "type": "code",
+          "code": "Phase = (1/6) × 360° = 60°\nRadians = (1/6) × 2π = π/3 rad"
+        },
+        {
+          "type": "heading",
+          "text": "Wavelength — λ"
+        },
+        {
+          "type": "paragraph",
+          "text": "Wavelength هي المسافة اللي الإشارة بتقطعها خلال دورة واحدة، بشرط إن سرعة انتشارها ثابتة في الوسط."
+        },
+        {
+          "type": "code",
+          "code": "λ = v × T = v / f\nλ = wavelength (m)\nv = propagation speed (m/s)\nf = frequency (Hz)"
+        },
+        {
+          "type": "example",
+          "title": "مثال على Wavelength",
+          "text": "لو سرعة الانتشار v = 2×10^8 m/s والتردد f = 100 MHz = 10^8 Hz، إذن λ = 2×10^8 / 10^8 = 2 m."
+        },
+        {
+          "type": "note",
+          "title": "مهم",
+          "text": "Period زمن بوحدة ثانية. Wavelength طول بوحدة متر. Phase زاوية تحدد الإزاحة."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "ربع Cycle يعادل كام Degree؟",
+          "options": [
+            "45°",
+            "90°",
+            "180°",
+            "360°"
+          ],
+          "correctIndex": 1,
+          "explanation": "360/4=90°."
+        },
+        {
+          "question": "إزاحة 1/6 دورة تساوي كام Radian؟",
+          "options": [
+            "π/3",
+            "π",
+            "2π",
+            "π/2"
+          ],
+          "correctIndex": 0,
+          "explanation": "2π/6=π/3."
+        },
+        {
+          "question": "قانون Wavelength الصحيح؟",
+          "options": [
+            "λ=f/v",
+            "λ=v×f",
+            "λ=v/f",
+            "λ=f×T×T"
+          ],
+          "correctIndex": 2,
+          "explanation": "λ = propagation speed / frequency."
+        }
+      ]
+    },
+    "time-vs-frequency-domain": {
+      "title": "3.5 — Time Domain vs Frequency Domain",
+      "introduction": "لما تبصي لإشارة على شاشة Oscilloscope غالبًا هتشوفي شكلها مع الزمن. لكن لو عايزة تعرف الترددات الموجودة فيها، الأفضل Frequency Domain.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Time Domain"
+        },
+        {
+          "type": "paragraph",
+          "text": "المحور الأفقي Time، والرأسي Amplitude. بنشوف الإشارة بتتغيّر إزاي مع الزمن."
+        },
+        {
+          "type": "code",
+          "code": "Amplitude\n   |  /\\   /\\   /\\\n   | /  \\ /  \\ /  \\  \n---+----------------------> Time"
+        },
+        {
+          "type": "heading",
+          "text": "Frequency Domain"
+        },
+        {
+          "type": "paragraph",
+          "text": "المحور الأفقي Frequency، والرأسي Amplitude. موجة جيبية بسيطة مثالية ذات تردد واحد بتظهر كـSpike واحدة عند ترددها."
+        },
+        {
+          "type": "code",
+          "code": "Amplitude\n   |         |\n   |         |\n---+---------|-------------> Frequency\n             f"
+        },
+        {
+          "type": "heading",
+          "text": "لو عندنا 3 ترددات؟"
+        },
+        {
+          "type": "code",
+          "code": "Amplitude\n   |  |       |     |\n   |  |       |     |\n---+--|-------|-----|------> Frequency\n      f1      f2    f3"
+        },
+        {
+          "type": "paragraph",
+          "text": "Frequency Domain بتبقى مفيدة جدًا لما الإشارة فيها أكثر من مكون جيبي، لأنها بتوضح كل تردد وقد إيه مساهم في الإشارة."
+        },
+        {
+          "type": "note",
+          "title": "مقارنة سريعة",
+          "text": "Time Domain = الإشارة مع الزمن. Frequency Domain = مكونات التردد. الرسمين بيوصفوا نفس الإشارة بطريقتين مختلفتين."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "المحور الأفقي في Frequency Domain بيعبّر عن إيه؟",
+          "options": [
+            "الزمن",
+            "التردد",
+            "المسافة",
+            "الجهد فقط"
+          ],
+          "correctIndex": 1,
+          "explanation": "Frequency على X axis."
+        },
+        {
+          "question": "موجة Sine واحدة مثالية ممكن تظهر في Frequency Domain كـ...",
+          "options": [
+            "Spike واحدة",
+            "1000 ملفات",
+            "خط زمني فقط",
+            "نقاط عشوائية"
+          ],
+          "correctIndex": 0,
+          "explanation": "سعة الموجة عند تردد واحد."
+        },
+        {
+          "question": "أنهي Domain مفيدة لتحديد الترددات الموجودة في Composite Signal؟",
+          "options": [
+            "Time فقط",
+            "Distance",
+            "Frequency",
+            "MAC"
+          ],
+          "correctIndex": 2,
+          "explanation": "Frequency Domain تكشف مكونات التردد."
+        }
+      ]
+    },
+    "composite-signals-fourier": {
+      "title": "3.6 — Composite Signals & Fourier Analysis",
+      "introduction": "الصوت والكلام ومعظم الإشارات الحقيقية مش موجة Sine واحدة. هي إشارات مركبة من ترددات مختلفة، وFourier بتساعدنا نفهم المكونات دي.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Simple vs Composite"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Simple Signal",
+            "Composite Signal"
+          ],
+          "rows": [
+            [
+              "موجة جيبية بتردد واحد",
+              "مجموع مكونات جيبية متعددة"
+            ],
+            [
+              "Frequency Domain فيها تردد واحد",
+              "Spectrum فيها مكونات كثيرة"
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "مفهوم Fourier Analysis"
+        },
+        {
+          "type": "paragraph",
+          "text": "الفكرة إن Composite Signal ممكن نفهمها كجمع مساهمات من موجات جيبية بترددات وسعات وأطوار مختلفة. ده أساس الانتقال بين Time Domain وFrequency Domain."
+        },
+        {
+          "type": "code",
+          "code": "Composite(t) = component_1(t)\n             + component_2(t)\n             + component_3(t) + ...\n\nExample components: 100 Hz, 300 Hz, 500 Hz"
+        },
+        {
+          "type": "heading",
+          "text": "Periodic vs Nonperiodic Composite"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Periodic",
+            "Nonperiodic"
+          ],
+          "rows": [
+            [
+              "تتكرر بعد Period ثابتة",
+              "مش لازم تتكرر دوريًا"
+            ],
+            [
+              "Spectrum من ترددات منفصلة في النموذج الدوري",
+              "Spectrum قد يكون مستمرًا في النموذج غير الدوري"
+            ]
+          ]
+        },
+        {
+          "type": "example",
+          "title": "مثال واقعي",
+          "text": "الصوت الناتج عن نطق جملة قصيرة مركب وغير دوري تقريبًا، بينما إشارة دورية مصنوعة من جمع موجات عند 100 و300 و500 Hz تقدر ترسميها على شكل Spikes منفصلة."
+        },
+        {
+          "type": "note",
+          "title": "للمذاكرة",
+          "text": "Fourier مش معناه لازم نحسب Integrals دلوقتي. المطلوب الأول نفهم ليه Time Domain وFrequency Domain بيمثلوا الإشارة نفسها."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Composite Signal بتتكوّن من...",
+          "options": [
+            "تردد واحد لازم",
+            "أكتر من مكون جيبي",
+            "عنوان IP",
+            "أصفار فقط"
+          ],
+          "correctIndex": 1,
+          "explanation": "Composite Signal ممكن نحللها لمكونات جيبية متعددة."
+        },
+        {
+          "question": "Periodic Composite Signal المثالية ليها غالبًا Spectrum...",
+          "options": [
+            "خطوط تردد منفصلة",
+            "من غير تردد",
+            "نقطة واحدة دايمًا",
+            "MAC Addresses"
+          ],
+          "correctIndex": 0,
+          "explanation": "الدورية تنتج ترددات منفصلة عند التحليل."
+        },
+        {
+          "question": "Fourier Analysis بتساعدنا ننتقل بين إيه؟",
+          "options": [
+            "Bits وBytes",
+            "LAN وWAN",
+            "Time Domain وFrequency Domain",
+            "TCP وUDP"
+          ],
+          "correctIndex": 2,
+          "explanation": "ده محور Fourier Analysis."
+        }
+      ]
+    },
+    "signal-bandwidth": {
+      "title": "3.7 — Signal Bandwidth & Spectrum Problems",
+      "introduction": "Bandwidth في الجزء ده هي مدى الترددات الموجودة في الإشارة، مش سرعة الإنترنت بالـMbps. هنحل مسائل FH وFL زي أمثلة المحاضرة.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "القانون"
+        },
+        {
+          "type": "code",
+          "code": "Bandwidth (B) = f_high - f_low\n\nB, f_high, f_low must use the same frequency unit"
+        },
+        {
+          "type": "heading",
+          "text": "مثال: 5 ترددات منفصلة"
+        },
+        {
+          "type": "code",
+          "code": "Given frequencies: 100, 300, 500, 700, 900 Hz\nf_low = 100 Hz\nf_high = 900 Hz\nB = 900 - 100 = 800 Hz"
+        },
+        {
+          "type": "heading",
+          "text": "لو أعلى تردد وBandwidth معروفين"
+        },
+        {
+          "type": "code",
+          "code": "Given: B = 20 Hz, f_high = 60 Hz\nf_low = f_high - B = 60 - 20 = 40 Hz"
+        },
+        {
+          "type": "heading",
+          "text": "لو Middle Frequency معروفة"
+        },
+        {
+          "type": "paragraph",
+          "text": "لو النطاق متماثل حوالين Center Frequency، بنطرح ونضيف نص الـBandwidth."
+        },
+        {
+          "type": "code",
+          "code": "Given: Center = 140 kHz, B = 200 kHz\nHalf bandwidth = 200/2 = 100 kHz\nf_low = 140 - 100 = 40 kHz\nf_high = 140 + 100 = 240 kHz\nCheck: 240 - 40 = 200 kHz"
+        },
+        {
+          "type": "heading",
+          "text": "رسم Spectrum مبسّط"
+        },
+        {
+          "type": "code",
+          "code": "Amplitude\n  |   |    |    |    |    |\n  |   |    |    |    |    |\n--+---|----|----|----|----|----> Frequency (Hz)\n    100  300  500  700  900\n    <-------- 800 Hz ------>"
+        },
+        {
+          "type": "note",
+          "title": "متخلطيش",
+          "text": "Signal Bandwidth هنا بوحدة Hz. هنشوف لاحقًا كلمة Bandwidth وهي بتستخدم بوحدة bps لوصف معدل نقل بتات في الشبكات."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "إشارة فيها ترددات من 200 إلى 700 Hz، Bandwidth كام؟",
+          "options": [
+            "900 Hz",
+            "500 Hz",
+            "200 Hz",
+            "700 Hz"
+          ],
+          "correctIndex": 1,
+          "explanation": "700-200=500 Hz."
+        },
+        {
+          "question": "إذا FH=80Hz وB=30Hz، FL كام؟",
+          "options": [
+            "50 Hz",
+            "110 Hz",
+            "30 Hz",
+            "80 Hz"
+          ],
+          "correctIndex": 0,
+          "explanation": "80-30=50 Hz."
+        },
+        {
+          "question": "إذا Center=100 kHz وB=40 kHz ومتماثل، FH كام؟",
+          "options": [
+            "80",
+            "100",
+            "120",
+            "140"
+          ],
+          "correctIndex": 2,
+          "explanation": "100+20=120 kHz."
+        }
+      ]
+    },
+    "fourier-series-transform": {
+      "title": "3.8 — Fourier Series vs Fourier Transform",
+      "introduction": "السلايدات بتفرق بين تحليل إشارات دورية وتحليل إشارات غير دورية. هنعرف وظيفة كل أداة من غير ما ندخل في رياضيات أعقد من المستوى ده.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Fourier Series"
+        },
+        {
+          "type": "paragraph",
+          "text": "للإشارة المركبة الدورية Periodic Composite Signal، Fourier Series بتعبر عن الإشارة كمجموع من Sine وCosine بترددات Harmonics مرتبطة بالتردد الأساسي."
+        },
+        {
+          "type": "code",
+          "code": "Fundamental frequency = f0\nHarmonics: f0, 2f0, 3f0, 4f0, ...\n\nPeriodic signal = sum of sine/cosine components"
+        },
+        {
+          "type": "heading",
+          "text": "Fourier Transform"
+        },
+        {
+          "type": "paragraph",
+          "text": "للإشارات غير الدورية Nonperiodic، Fourier Transform بيساعدنا نوصف محتواها الترددي بصورة مستمرة غالبًا."
+        },
+        {
+          "type": "heading",
+          "text": "Inverse Fourier Transform"
+        },
+        {
+          "type": "paragraph",
+          "text": "بتوصف الفكرة العكسية: نرجع من التمثيل الترددي إلى الإشارة في Time Domain."
+        },
+        {
+          "type": "heading",
+          "text": "متى نستخدم كل واحد؟"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Concept",
+            "Use"
+          ],
+          "rows": [
+            [
+              "Fourier Series",
+              "إشارة دورية وتحليلها إلى Harmonics"
+            ],
+            [
+              "Fourier Transform",
+              "تحليل طيف إشارة غير دورية"
+            ],
+            [
+              "Inverse Transform",
+              "إعادة وصف الإشارة زمنيًا من محتواها الترددي"
+            ]
+          ]
+        },
+        {
+          "type": "example",
+          "title": "مثال نظري",
+          "text": "لو Periodic Signal أساسية عند f0=50Hz، ممكن تظهر Harmonics عند 100Hz و150Hz وهكذا، بس مش لازم كل Harmonic تكون موجودة أو بنفس السعة."
+        },
+        {
+          "type": "note",
+          "title": "مهم",
+          "text": "مفيش ضرورة تحفظ معادلات التكامل هنا لو المطلوب من الجزء فهم Domain وPeriodic/Nonperiodic. لو طلبت منك مسألة Fourier رياضية مستقلة هنشتغل عليها بتفاصيلها."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Fourier Series مناسبة غالبًا لأي نوع إشارة؟",
+          "options": [
+            "Periodic",
+            "Noise فقط",
+            "IP Address",
+            "Nonperiodic فقط"
+          ],
+          "correctIndex": 0,
+          "explanation": "Fourier Series بتحلل الإشارات الدورية إلى Harmonics."
+        },
+        {
+          "question": "إذا f0 = 60Hz، التوافق الثالث 3f0 كام؟",
+          "options": [
+            "20",
+            "60",
+            "180",
+            "360"
+          ],
+          "correctIndex": 2,
+          "explanation": "3×60=180Hz."
+        },
+        {
+          "question": "Inverse Fourier Transform فكرتها إيه؟",
+          "options": [
+            "إزالة Header",
+            "العودة من Frequency إلى Time",
+            "تشفير IP",
+            "حساب Delay"
+          ],
+          "correctIndex": 1,
+          "explanation": "بتعيد التمثيل الزمني من الطيف."
+        }
+      ]
+    },
+    "digital-signal-levels": {
+      "title": "3.9 — Digital Signals: Levels & Bits per Level",
+      "introduction": "الإشارة الرقمية مش لازم تبقى مستويين 0 و1 فقط؛ ممكن يبقى عندها 4 أو 8 مستويات مختلفة. كل مستوى يقدر يشيل معلومات أكتر، لكن ده ليه ثمن.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Signal Levels"
+        },
+        {
+          "type": "paragraph",
+          "text": "Level هي قيمة/حالة فيزيائية مميزة للإشارة. لما عدد المستويات يكون L، عدد البتات الممكن تمثيلها في كل Symbol مثاليًا يساوي log2(L)."
+        },
+        {
+          "type": "code",
+          "code": "bits per level (r) = log2(L)\nL = 2^r"
+        },
+        {
+          "type": "heading",
+          "text": "أمثلة"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Levels (L)",
+            "Bits per level (r)"
+          ],
+          "rows": [
+            [
+              "2",
+              "1"
+            ],
+            [
+              "4",
+              "2"
+            ],
+            [
+              "8",
+              "3"
+            ],
+            [
+              "16",
+              "4"
+            ],
+            [
+              "32",
+              "5"
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "مثال المحاضرة: 8 Levels"
+        },
+        {
+          "type": "code",
+          "code": "L = 8\nr = log2(8) = 3 bits/level"
+        },
+        {
+          "type": "heading",
+          "text": "مثال المحاضرة: 9 Levels"
+        },
+        {
+          "type": "code",
+          "code": "L = 9\nr = log2(9) ≈ 3.17 bits/level\n\nTo encode an unrestricted fixed-length binary group in one\nsymbol, use an integer bits/symbol, e.g. 4 bits need 16 levels."
+        },
+        {
+          "type": "paragraph",
+          "text": "الـ3.17 هنا نتيجة رياضية، مش عدد صحيح من البتات في Symbol ثابتة واحدة. عشان تمثل كل مجموعات 4 bits في Symbol واحد محتاج 16 Level، أما استغلال 9 مستويات بطريقة ترميز أخرى فهو موضوع أوسع."
+        },
+        {
+          "type": "note",
+          "title": "العلاقة بالمشاكل الواقعية",
+          "text": "زيادة عدد المستويات ترفع المعلومات في كل Symbol، لكنها بتخلي التمييز بين مستويات قريبة أصعب مع وجود Noise."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "لو Signal فيها 8 Levels، كل Level بتعبر عن كام Bit عند الترميز الثنائي المنتظم؟",
+          "options": [
+            "1",
+            "2",
+            "3",
+            "8"
+          ],
+          "correctIndex": 2,
+          "explanation": "log2(8)=3."
+        },
+        {
+          "question": "4 Bits/Symbol تحتاج كام Level؟",
+          "options": [
+            "4",
+            "8",
+            "16",
+            "32"
+          ],
+          "correctIndex": 2,
+          "explanation": "L=2^4=16."
+        },
+        {
+          "question": "ليه زيادة Levels ممكن تبقى مشكلة؟",
+          "options": [
+            "بتزود Noise Sensitivity",
+            "بتلغي Frequency",
+            "بتمنع Signals",
+            "بتقلل الفولت للصفر دايمًا"
+          ],
+          "correctIndex": 0,
+          "explanation": "تمييز مستويات كثيرة وسط التشويش أصعب."
+        }
+      ]
+    },
+    "bit-rate-applications": {
+      "title": "3.10 — Calculate Bit Rate: Text, Voice & HDTV",
+      "introduction": "بدل ما نحفظ Bit Rate، هنحسبها من كمية المعلومات في الثانية. المحاضرة فيها 3 تطبيقات ممتازة: Text Pages وصوت رقمي وفيديو HDTV.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "الفكرة العامة"
+        },
+        {
+          "type": "code",
+          "code": "Bit Rate = bits per unit × units per second\n\nFor images: width × height × bits/pixel × frames/s"
+        },
+        {
+          "type": "heading",
+          "text": "مثال 1 — تنزيل 100 صفحة نصية/ثانية"
+        },
+        {
+          "type": "code",
+          "code": "100 pages/s\n24 lines/page\n80 characters/line\n8 bits/character\n\nBit Rate = 100 × 24 × 80 × 8\n         = 1,536,000 bps = 1.536 Mbps"
+        },
+        {
+          "type": "heading",
+          "text": "مثال 2 — صوت Digitized"
+        },
+        {
+          "type": "code",
+          "code": "Signal bandwidth ≈ 4 kHz\nSampling rate = 2 × 4000 = 8000 samples/s\n8 bits/sample\n\nBit Rate = 8000 × 8 = 64,000 bps = 64 kbps"
+        },
+        {
+          "type": "paragraph",
+          "text": "دي حسابات بفرض Sampling Rate المذكورة وعدد Bits لكل Sample. فكرة Sampling هتتشرح بتفصيل في Digital Transmission."
+        },
+        {
+          "type": "heading",
+          "text": "مثال 3 — HDTV قبل Compression"
+        },
+        {
+          "type": "code",
+          "code": "1920 × 1080 pixels/frame\n30 frames/s\n24 bits/pixel\n\nBit Rate = 1920×1080×30×24\n         = 1,492,992,000 bps\n         ≈ 1.493 Gbps (uncompressed)"
+        },
+        {
+          "type": "paragraph",
+          "text": "الفيديو الحقيقي بيستخدم Compression، فمعدل النقل الفعلي ممكن يكون أقل بكثير. المثال هنا لبيانات غير مضغوطة وفق الافتراضات المحددة."
+        },
+        {
+          "type": "note",
+          "title": "طريقة الامتحان",
+          "text": "اضربي الوحدات وشيليها مع بعضها: page/s × lines/page × char/line × bits/char = bits/s. ده يساعدك تعرف إنك ماشية صح."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "معدل 100 صفحة/ث، 24 سطر، 80 حرف، 8bits للحرف = ؟",
+          "options": [
+            "153.6 kbps",
+            "1.536 Mbps",
+            "15.36 Mbps",
+            "100 Mbps"
+          ],
+          "correctIndex": 1,
+          "explanation": "100×24×80×8=1,536,000 bps."
+        },
+        {
+          "question": "8000 Sample/s وكل Sample=8bits، Rate كام؟",
+          "options": [
+            "8 kbps",
+            "32 kbps",
+            "64 kbps",
+            "128 kbps"
+          ],
+          "correctIndex": 2,
+          "explanation": "8000×8=64000 bps."
+        },
+        {
+          "question": "ليه Video بعد Compression ممكن تحتاج Bit Rate أقل؟",
+          "options": [
+            "لأنها بتقلل التكرار والمعلومات المرسلة",
+            "لأن Frequency بتختفي",
+            "لأن Width بصفر",
+            "لأن الشاشة اتغيرت"
+          ],
+          "correctIndex": 0,
+          "explanation": "Compression تقلل الحجم المطلوب نقله."
+        }
+      ]
+    },
+    "baseband-broadband": {
+      "title": "3.11 — Baseband vs Broadband Transmission",
+      "introduction": "هل ممكن نبعت Digital Pulses مباشرة في أي قناة؟ لأ. الموضوع بيعتمد على نوع القناة: Low-pass ولا Bandpass.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Baseband Transmission"
+        },
+        {
+          "type": "paragraph",
+          "text": "Baseband معناها إرسال الإشارة الرقمية مباشرة من غير تحويلها أولًا إلى موجة Carrier تماثلية بالمعنى المبسط هنا. بتحتاج Low-pass Channel تسمح بمرور مكونات من قرب Zero Frequency."
+        },
+        {
+          "type": "code",
+          "code": "Digital pulses ---> Low-pass channel ---> Receiver"
+        },
+        {
+          "type": "heading",
+          "text": "Broadband Transmission (in chapter terminology)"
+        },
+        {
+          "type": "paragraph",
+          "text": "لما القناة Bandpass وتسمح بمدى ترددات أعلى من الصفر، غالبًا بنستخدم Modulation عشان نحمل معلومات الإشارة الرقمية على Analog Carrier مناسبة للقناة."
+        },
+        {
+          "type": "code",
+          "code": "Digital data ---> Modulator ---> Analog carrier\n                                       |\n                                 Bandpass channel\n                                       |\nReceiver <------ Demodulator <--------"
+        },
+        {
+          "type": "heading",
+          "text": "فرق القنوات"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Low-pass",
+            "Bandpass"
+          ],
+          "rows": [
+            [
+              "بتمرر ترددات من الصفر تقريبًا إلى حد أعلى",
+              "بتمرر نطاقًا يبدأ من تردد أعلى من الصفر"
+            ],
+            [
+              "مناسبة للـBaseband",
+              "غالبًا تحتاج Modulation للإشارة الرقمية"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "الـDigital Pulse المثالية ذات الحواف الحادة جدًا تحتاج Spectrum واسع جدًا نظريًا. عمليًا القنوات Bandwidth محدودة، فالإشارة المستقبلة بتبقى تقريبية."
+        },
+        {
+          "type": "note",
+          "title": "مهم",
+          "text": "مصطلح Broadband بيُستخدم بمعانٍ مختلفة في الشبكات الحديثة. هنا بنستخدم معنى جزء المحاضرة: إرسال Digital Information بعد Modulation على Bandpass Channel."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Baseband في شرح المحاضرة بتحتاج قناة...",
+          "options": [
+            "Bandpass حصرًا",
+            "Low-pass",
+            "من غير ترددات",
+            "لا تنقل إشارات"
+          ],
+          "correctIndex": 1,
+          "explanation": "Baseband تتوافق مع Low-pass Channel."
+        },
+        {
+          "question": "إيه اللي بنحتاجه عادة قبل Bandpass Channel لنقل Digital Information؟",
+          "options": [
+            "Modulation",
+            "حذف البيانات",
+            "تحويل IP إلى MAC",
+            "تقليل Bits لصفر"
+          ],
+          "correctIndex": 0,
+          "explanation": "الـModulation بتحوّل المعلومات لشكل مناسب للنطاق."
+        },
+        {
+          "question": "ليه شكل Digital Pulse بيتشوّه في قناة محدودة Bandwidth؟",
+          "options": [
+            "لأن Bits مش موجودة",
+            "لأن الإشارة أصلًا ميكانيكية",
+            "لأن الترددات العالية لا تمر كلها",
+            "لأن الـURL غلط"
+          ],
+          "correctIndex": 2,
+          "explanation": "الحواف الحادة تحتاج مكونات ترددية عالية."
+        }
+      ]
+    },
+    "digital-harmonics-bandwidth": {
+      "title": "3.12 — Baseband Harmonics & Required Bandwidth",
+      "introduction": "لو سرعة البتات زادت، الترددات المطلوبة عشان نوصل شكل الإشارة تزيد. المحاضرة بتستخدم First Harmonic وثالث وخامس Harmonic عشان توضح الفكرة.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "الفكرة"
+        },
+        {
+          "type": "paragraph",
+          "text": "سلسلة Bits متبادلة 1010... بتكوّن حالة Worst-case مبسطة لتغيّر الإشارة بسرعة. تردد أول Harmonic فيها يساوي تقريبًا نصف Bit Rate."
+        },
+        {
+          "type": "code",
+          "code": "For alternating bits in a simple baseband model:\nFirst harmonic f1 = bit_rate / 2\nApproximate bandwidth for first harmonic B ≈ bit_rate / 2"
+        },
+        {
+          "type": "heading",
+          "text": "مثال 1 Mbps"
+        },
+        {
+          "type": "code",
+          "code": "Bit rate = 1,000,000 bps\nf1 = 1,000,000 / 2 = 500,000 Hz = 500 kHz\n\nFirst harmonic only: B ≈ 500 kHz\nFirst + third:     B ≈ 3 × 500 kHz = 1.5 MHz\n1st + 3rd + 5th:   B ≈ 5 × 500 kHz = 2.5 MHz"
+        },
+        {
+          "type": "paragraph",
+          "text": "كل ما نسمح بهارمونكس أعلى، شكل الموجة قرب الحواف بيبقى أقرب للنبضات الرقمية الأصلية. ده تقريب خاص بنموذج الإشارة المستخدم في الجزء ده، مش قانونًا عامًا لكل Line Coding."
+        },
+        {
+          "type": "heading",
+          "text": "عكس المسألة"
+        },
+        {
+          "type": "code",
+          "code": "Given: low-pass bandwidth B = 100 kHz\nApproximate first-harmonic bit rate = 2 × B\n                                      = 200 kbps"
+        },
+        {
+          "type": "heading",
+          "text": "ليه Digital Signal محتاجة Bandwidth واسعة؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "الـIdeal Square Wave يمكن تحليلها إلى Harmonics كثيرة بلا نهاية. أما الإشارة الفعلية فبتقتصر على مكونات تمر عبر القناة، وبالتالي الشكل بيختلف عن المثالي."
+        },
+        {
+          "type": "note",
+          "title": "فرق مهم",
+          "text": "B ≈ bit_rate/2 هنا Approximation لتكوين معيّن من الإشارات، مش نفسها معادلة Shannon لقناة فيها Noise."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "لـ1 Mbps، First Harmonic في المثال بتساوي؟",
+          "options": [
+            "1 MHz",
+            "500 kHz",
+            "2 MHz",
+            "100 kHz"
+          ],
+          "correctIndex": 1,
+          "explanation": "1,000,000/2=500,000Hz."
+        },
+        {
+          "question": "لو f1=100 kHz، Fifth Harmonic تساوي؟",
+          "options": [
+            "500 kHz",
+            "50 kHz",
+            "100 kHz",
+            "200 kHz"
+          ],
+          "correctIndex": 0,
+          "explanation": "5×100=500 kHz."
+        },
+        {
+          "question": "زيادة عدد Harmonics المسموحة بتحسن إيه غالبًا؟",
+          "options": [
+            "اسم الملف",
+            "Port Number",
+            "تقريب شكل Digital Pulse",
+            "عدد الأجهزة"
+          ],
+          "correctIndex": 2,
+          "explanation": "الـHarmonics الأعلى تساعد على استعادة الحواف."
+        }
+      ]
+    },
+    "attenuation-decibels": {
+      "title": "3.13 — Transmission Impairment: Attenuation & dB",
+      "introduction": "الإشارة مش بتوصل دايمًا بنفس القوة اللي خرجت بيها. لما طاقتها تقل أثناء النقل بنسمي ده Attenuation، وهنحسبه بوحدة Decibel.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "3 أسباب رئيسية للـImpairment"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Attenuation: فقد في قوة الإشارة.",
+            "Distortion: تغير شكل الإشارة.",
+            "Noise: إشارات غير مرغوبة بتتداخل مع الأصلية."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Attenuation"
+        },
+        {
+          "type": "paragraph",
+          "text": "كابل أو وسط نقل ممكن يسبب فقد طاقة، فتقل Power عند المستقبل. أحيانًا تستخدم Amplifiers للتعويض عن فقد القدرة، لكنها قد تضخّم التشويش أيضًا."
+        },
+        {
+          "type": "heading",
+          "text": "معادلة Power Gain/Loss"
+        },
+        {
+          "type": "code",
+          "code": "dB = 10 log10(P_out / P_in)\nP_out = power after medium\nP_in  = power before medium"
+        },
+        {
+          "type": "heading",
+          "text": "مثال: Power قلت للنصف"
+        },
+        {
+          "type": "code",
+          "code": "P_out = 0.5 × P_in\ndB = 10 log10(0.5)\n   ≈ -3.01 dB"
+        },
+        {
+          "type": "heading",
+          "text": "مثال: Amplifier زوّد Power عشر مرات"
+        },
+        {
+          "type": "code",
+          "code": "P_out = 10 × P_in\ndB = 10 log10(10) = +10 dB"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "نتيجة dB",
+            "المعنى"
+          ],
+          "rows": [
+            [
+              "Negative",
+              "Power Loss"
+            ],
+            [
+              "Positive",
+              "Power Gain"
+            ],
+            [
+              "0 dB",
+              "No power change (ratio = 1)"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "title": "مهم",
+          "text": "هنا بنستخدم نسبة Power، لذلك 10log10. لو بنقارن Voltage مع نفس المقاومة، تظهر 20log10 لنسبة الجهد، وده مش نفس القانون."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "إذا Pout=Pin/2، التغيير تقريبًا كام dB؟",
+          "options": [
+            "+3",
+            "-3",
+            "+10",
+            "0"
+          ],
+          "correctIndex": 1,
+          "explanation": "10log10(0.5)≈-3dB."
+        },
+        {
+          "question": "إذا Power زادت 10 مرات، dB كام؟",
+          "options": [
+            "+10",
+            "-10",
+            "+3",
+            "0"
+          ],
+          "correctIndex": 0,
+          "explanation": "10log10(10)=10."
+        },
+        {
+          "question": "إشارة 0 dB Power Gain معناها؟",
+          "options": [
+            "Power صفر",
+            "ضاع نصفها",
+            "Pout = Pin",
+            "Noise صفر"
+          ],
+          "correctIndex": 2,
+          "explanation": "0dB نسبة القدرة=1."
+        }
+      ]
+    },
+    "decibel-cascades-dbm": {
+      "title": "3.14 — Cascaded dB, dBm & Cable Loss",
+      "introduction": "بدل ما نحسب Power عند كل نقطة في سلسلة كابلات ومكبرات، نقدر نجمع قيم الـdB. ونفرق كمان بين dB كنسبة وdBm كقيمة Power مطلقة.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Cascaded Gains and Losses"
+        },
+        {
+          "type": "code",
+          "code": "Total dB = dB_1 + dB_2 + dB_3 + ...\n\nExample: -3 dB + 10 dB - 2 dB = +5 dB"
+        },
+        {
+          "type": "paragraph",
+          "text": "لو الإشارة عدّت في 3 أجزاء وفقدت/اكتسبت Power، نجمع قيمة كل مرحلة بالديسيبل لأن اللوغاريتم بيحول ضرب النسب إلى جمع."
+        },
+        {
+          "type": "heading",
+          "text": "dBm"
+        },
+        {
+          "type": "code",
+          "code": "dBm = 10 log10(P_mW / 1 mW)\nP_mW = 10^(dBm/10) mW"
+        },
+        {
+          "type": "heading",
+          "text": "مثال -30 dBm"
+        },
+        {
+          "type": "code",
+          "code": "P_mW = 10^(-30/10) mW\n     = 10^-3 mW\n     = 0.001 mW = 1 μW"
+        },
+        {
+          "type": "heading",
+          "text": "Cable Loss per km"
+        },
+        {
+          "type": "code",
+          "code": "Cable loss = -0.3 dB/km\nCable length = 5 km\nTotal change = -0.3 × 5 = -1.5 dB\n\nIf P_in = 2 mW:\nP_out = 2 × 10^(-1.5/10)\n      ≈ 1.416 mW"
+        },
+        {
+          "type": "heading",
+          "text": "dB vs dBm"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "dB",
+            "dBm"
+          ],
+          "rows": [
+            [
+              "نسبة Power بين نقطتين",
+              "Power مقارنة بمرجع 1 mW"
+            ],
+            [
+              "ممكن تكون + أو -",
+              "ممكن تكون + أو - بحسب القيمة مقابل 1mW"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "title": "امتحان",
+          "text": "لو المسألة dB/km اضربي في طول الكابل أولًا. ولو عايزة Pout من dB، حوّلي النسبة بإعادة ترتيب قانون اللوغاريتم."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "ثلاث مراحل -2dB و+5dB و-1dB، النتيجة؟",
+          "options": [
+            "+2 dB",
+            "-8 dB",
+            "+8 dB",
+            "0 dB"
+          ],
+          "correctIndex": 0,
+          "explanation": "-2+5-1=+2dB."
+        },
+        {
+          "question": "0 dBm = كام mW؟",
+          "options": [
+            "0mW",
+            "10mW",
+            "1mW",
+            "100mW"
+          ],
+          "correctIndex": 2,
+          "explanation": "مرجع dBm هو 1mW."
+        },
+        {
+          "question": "-30dBm تقابل كام μW؟",
+          "options": [
+            "30",
+            "1",
+            "1000",
+            "0.001"
+          ],
+          "correctIndex": 1,
+          "explanation": "-30dBm=0.001mW=1μW."
+        }
+      ]
+    },
+    "distortion-and-noise": {
+      "title": "3.15 — Distortion & Noise: ليه شكل الإشارة بيتغيّر؟",
+      "introduction": "مش كل مشكلة في نقل الإشارة معناها إنها ضعفت. ممكن شكلها يتغير، أو يحصل تداخل من إشارات تانية. لازم نميّز التلات حالات.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Distortion"
+        },
+        {
+          "type": "paragraph",
+          "text": "Distortion يعني شكل الإشارة اتغير. في Composite Signals، المكونات الترددية المختلفة ممكن تنتقل بسرعات أو تأخيرات مختلفة، فتتغير علاقتها ببعض عند الوصول."
+        },
+        {
+          "type": "code",
+          "code": "Sent:     /\\/\\____/\\/\\\nReceived: /\\_/\\___/\\__\\   (shape changed)"
+        },
+        {
+          "type": "heading",
+          "text": "Noise"
+        },
+        {
+          "type": "paragraph",
+          "text": "Noise إشارة غير مرغوبة بتتضاف إلى الإشارة الأصلية، فبتصعّب استرجاع البيانات. المحاضرة بتذكر أنواع متعددة."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Type",
+            "الفكرة"
+          ],
+          "rows": [
+            [
+              "Thermal",
+              "حركة إلكترونات عشوائية تخلق تشويشًا"
+            ],
+            [
+              "Induced",
+              "تداخل من أجهزة ومحركات ومصادر كهربائية"
+            ],
+            [
+              "Crosstalk",
+              "تأثير قناة/سلك مجاور على قناة أخرى"
+            ],
+            [
+              "Impulse",
+              "نبضات تشويش سريعة وعالية نسبيًا"
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Attenuation vs Distortion vs Noise"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Problem",
+            "What changes?"
+          ],
+          "rows": [
+            [
+              "Attenuation",
+              "Power تنخفض"
+            ],
+            [
+              "Distortion",
+              "شكل الإشارة يتغير"
+            ],
+            [
+              "Noise",
+              "مكون غير مرغوب يضاف"
+            ]
+          ]
+        },
+        {
+          "type": "example",
+          "title": "مثال ملموس",
+          "text": "لو الصوت واطي جدًا فده يشبه Attenuation؛ لو الكلام اتغيّر إيقاعه أو شكله فده يشبه Distortion؛ لو فيه شوشرة أو طقطقة فوقه فدي Noise."
+        },
+        {
+          "type": "note",
+          "title": "مهم",
+          "text": "بعض وسائل تقوية الإشارة مش هتحل كل مشكلة: Amplifier ممكن تزود Power للإشارة والـNoise مع بعض."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "تغير شكل Composite Signal بسبب اختلاف تأخر مكوناتها اسمه؟",
+          "options": [
+            "Bandwidth",
+            "Distortion",
+            "Port",
+            "Encoding"
+          ],
+          "correctIndex": 1,
+          "explanation": "Distortion تغير شكل الإشارة."
+        },
+        {
+          "question": "تشويش من سلك قريب على سلك تاني اسمه؟",
+          "options": [
+            "Crosstalk",
+            "Sampling",
+            "Wavelength",
+            "Latency"
+          ],
+          "correctIndex": 0,
+          "explanation": "Crosstalk بين قنوات متجاورة."
+        },
+        {
+          "question": "نقص Power أثناء مرور الإشارة في الكابل اسمه؟",
+          "options": [
+            "SNR",
+            "Impulse",
+            "Attenuation",
+            "IP Routing"
+          ],
+          "correctIndex": 2,
+          "explanation": "Attenuation فقد القدرة."
+        }
+      ]
+    },
+    "snr-and-snr-db": {
+      "title": "3.16 — Signal-to-Noise Ratio: SNR & SNRdB",
+      "introduction": "بنحتاج مقياس يوضح الإشارة أقوى من التشويش قد إيه. ده اللي بيعمله SNR، وهنا لازم تفرقي بين النسبة العادية والقيمة بالديسيبل.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "قانون SNR"
+        },
+        {
+          "type": "code",
+          "code": "SNR = Signal_Power / Noise_Power\nSNR_dB = 10 log10(SNR)"
+        },
+        {
+          "type": "heading",
+          "text": "مثال المحاضرة"
+        },
+        {
+          "type": "code",
+          "code": "Signal power = 10 mW\nNoise power  = 1 μW = 0.001 mW\n\nSNR = 10 / 0.001 = 10,000\nSNR_dB = 10 log10(10,000) = 40 dB"
+        },
+        {
+          "type": "paragraph",
+          "text": "لازم Power الإشارة والـNoise تكون بنفس الوحدة قبل القسمة. في المثال حوّلنا 1 μW إلى 0.001 mW."
+        },
+        {
+          "type": "heading",
+          "text": "أعكس الحساب"
+        },
+        {
+          "type": "code",
+          "code": "SNR = 10^(SNR_dB / 10)\n\nIf SNR_dB = 30 dB:\nSNR = 10^(30/10) = 1000"
+        },
+        {
+          "type": "heading",
+          "text": "SNR عالية vs منخفضة"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "High SNR",
+            "Low SNR"
+          ],
+          "rows": [
+            [
+              "Signal قوية مقارنة بالـNoise",
+              "Noise كبيرة بالنسبة للإشارة"
+            ],
+            [
+              "استرجاع الإشارة غالبًا أسهل",
+              "الأخطاء أكثر احتمالًا"
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Noiseless Channel نظريًا"
+        },
+        {
+          "type": "paragraph",
+          "text": "لو Noise Power = 0، SNR بتتجه للمالانهاية في النموذج المثالي، ودي حالة نظرية غير واقعية في الأنظمة الحقيقية."
+        },
+        {
+          "type": "note",
+          "title": "غلط شائع",
+          "text": "في معادلة Shannon لازم نستخدم SNR الخطية، مش SNRdB مباشرة. حولّي الأول: SNR=10^(dB/10)."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Signal = 10mW وNoise = 1μW، SNR كام؟",
+          "options": [
+            "10",
+            "100",
+            "1000",
+            "10000"
+          ],
+          "correctIndex": 3,
+          "explanation": "1μW=0.001mW =>10/0.001=10000."
+        },
+        {
+          "question": "SNR = 1000 تساوي كام dB؟",
+          "options": [
+            "10",
+            "20",
+            "30",
+            "40"
+          ],
+          "correctIndex": 2,
+          "explanation": "10log10(1000)=30dB."
+        },
+        {
+          "question": "ماذا تعني SNR أعلى عادة؟",
+          "options": [
+            "تشويش أقل مقارنة بالإشارة",
+            "Signal أضعف دائمًا",
+            "انعدام Bandwidth",
+            "انخفاض سرعة الضوء"
+          ],
+          "correctIndex": 0,
+          "explanation": "النسبة بين إشارة وضوضاء أكبر."
+        }
+      ]
+    },
+    "nyquist-theorem": {
+      "title": "3.17 — Nyquist Theorem: Noiseless Channel Capacity",
+      "introduction": "عندنا Channel من غير Noise في النموذج المثالي. إزاي نحسب أقصى Bit Rate بناءً على Bandwidth وعدد Levels؟ ده بالضبط سؤال Nyquist.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "معادلة Nyquist"
+        },
+        {
+          "type": "code",
+          "code": "C = 2 × B × log2(L)\n\nC = maximum bit rate (bps)\nB = channel bandwidth (Hz)\nL = number of distinct signal levels"
+        },
+        {
+          "type": "heading",
+          "text": "مسألة 1 — B=3000Hz, L=2"
+        },
+        {
+          "type": "code",
+          "code": "C = 2 × 3000 × log2(2)\n  = 6000 × 1\n  = 6000 bps = 6 kbps"
+        },
+        {
+          "type": "heading",
+          "text": "مسألة 2 — نفس القناة ولكن 4 Levels"
+        },
+        {
+          "type": "code",
+          "code": "C = 2 × 3000 × log2(4)\n  = 6000 × 2\n  = 12,000 bps = 12 kbps"
+        },
+        {
+          "type": "paragraph",
+          "text": "زيادة Levels ممكن ترفع Rate في النموذج المثالي. بس في الواقع مستويات أكثر ممكن تكون حساسة للـNoise."
+        },
+        {
+          "type": "heading",
+          "text": "ليه الرقم 2B؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "في نموذج Nyquist للقناة المثالية ذات النطاق المحدود، أقصى معدل رموز أساسي مرتبط بـ2B Symbols/second، وبعدها بنضرب في عدد Bits لكل Symbol."
+        },
+        {
+          "type": "note",
+          "title": "شروط القانون",
+          "text": "المعادلة دي للسياق النظري للقناة Noiseless مع شروط النموذج المستخدم. في قناة بها Noise لازم نراجع Shannon كمان."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "B=3000Hz وL=2، Nyquist Capacity كام؟",
+          "options": [
+            "3kbps",
+            "6kbps",
+            "12kbps",
+            "24kbps"
+          ],
+          "correctIndex": 1,
+          "explanation": "2×3000×1=6000bps."
+        },
+        {
+          "question": "لو L=4، log2(L) كام؟",
+          "options": [
+            "1",
+            "4",
+            "2",
+            "8"
+          ],
+          "correctIndex": 2,
+          "explanation": "log2(4)=2."
+        },
+        {
+          "question": "Nyquist في الجزء ده بتفترض قناة...",
+          "options": [
+            "Noiseless",
+            "من غير Medium",
+            "من غير Frequency",
+            "Noise عالية جدًا"
+          ],
+          "correctIndex": 0,
+          "explanation": "النموذج المثالي لا يأخذ التشويش بالحسبان."
+        }
+      ]
+    },
+    "nyquist-find-levels": {
+      "title": "3.18 — Inverse Nyquist: Find Signal Levels",
+      "introduction": "أحيانًا السؤال مش بيطلب Bit Rate، لكنه بيديك Rate وBandwidth ويسألك: محتاجين كام Level؟ هنا هنرتب قانون Nyquist بالعكس.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "ابدئي من القانون"
+        },
+        {
+          "type": "code",
+          "code": "R = 2B log2(L)\nlog2(L) = R / (2B)\nL = 2^(R/(2B))"
+        },
+        {
+          "type": "heading",
+          "text": "مثال المحاضرة: 265 kbps و20 kHz"
+        },
+        {
+          "type": "code",
+          "code": "R = 265,000 bps\nB = 20,000 Hz\n\nlog2(L) = 265000 / (2×20000)\n        = 6.625\nL = 2^6.625 ≈ 98.7 levels"
+        },
+        {
+          "type": "heading",
+          "text": "هل ينفع 98.7 Levels؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "عدد مستويات الإشارة لازم يكون صحيح. ولو بنستخدم مجموعات Bits ثابتة لكل Symbol، عادة بنختار Power of Two مثل 64 أو 128. عشان نوصل على الأقل لـ265kbps هنا نحتاج 128 Level."
+        },
+        {
+          "type": "code",
+          "code": "For L = 64:  R = 2×20000×6 = 240 kbps (not enough)\nFor L = 128: R = 2×20000×7 = 280 kbps (enough)"
+        },
+        {
+          "type": "heading",
+          "text": "امتى أختار 64؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "لو ينفع نقلل Target Bit Rate إلى 240 kbps ممكن نستخدم 64 Level وفق النموذج. لكن لو المطلوب 265kbps أو أكثر مع نفس B، 64 Level مش كافية."
+        },
+        {
+          "type": "note",
+          "title": "أهم خطوة",
+          "text": "وحّدي kHz إلى Hz وkbps إلى bps قبل التعويض. النتيجة النهائية لازم تناسب عدد مستويات صحيح."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "R=265kbps وB=20kHz، أنهي عدد Levels يحقق R على الأقل؟",
+          "options": [
+            "32",
+            "64",
+            "128",
+            "16"
+          ],
+          "correctIndex": 2,
+          "explanation": "128 Level تعطي 280kbps بينما 64 تعطي 240kbps."
+        },
+        {
+          "question": "عند L=64، كام Bits/Symbol؟",
+          "options": [
+            "4",
+            "6",
+            "8",
+            "64"
+          ],
+          "correctIndex": 1,
+          "explanation": "log2(64)=6."
+        },
+        {
+          "question": "عكس Nyquist لحساب L هو...",
+          "options": [
+            "L=2^(R/(2B))",
+            "L=2BR",
+            "L=B/R",
+            "L=10^(R/10)"
+          ],
+          "correctIndex": 0,
+          "explanation": "نرتب R=2Blog2L للحصول على L=2^(R/(2B))."
+        }
+      ]
+    },
+    "shannon-capacity": {
+      "title": "3.19 — Shannon Capacity: Noisy Channel",
+      "introduction": "القناة الحقيقية فيها Noise؛ لو Nyquist قالت Rate كبيرة، هل نقدر نوصلها فعلًا؟ Shannon بتحدد حدًا أعلى نظريًا بناءً على Bandwidth وSNR.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "القانون"
+        },
+        {
+          "type": "code",
+          "code": "C = B × log2(1 + SNR)\n\nC = channel capacity in bps\nB = bandwidth in Hz\nSNR = LINEAR signal-to-noise power ratio"
+        },
+        {
+          "type": "heading",
+          "text": "مثال: SNR=0"
+        },
+        {
+          "type": "code",
+          "code": "If SNR = 0:\nC = B×log2(1+0)\n  = B×0 = 0 bps"
+        },
+        {
+          "type": "paragraph",
+          "text": "لو الإشارة ضعيفة جدًا مقارنة بالـNoise، السعة الفعّالة في النموذج بتقل بشدة."
+        },
+        {
+          "type": "heading",
+          "text": "مثال المحاضرة: Telephone Line"
+        },
+        {
+          "type": "code",
+          "code": "B = 3000 Hz\nSNR = 3162 (linear)\nC = 3000 × log2(1 + 3162)\n  ≈ 34,880 bps ≈ 34.9 kbps"
+        },
+        {
+          "type": "heading",
+          "text": "مثال SNR بالديسيبل"
+        },
+        {
+          "type": "code",
+          "code": "SNR_dB = 36 dB\nB = 2 MHz = 2×10^6 Hz\nSNR = 10^(36/10) ≈ 3981\nC = 2×10^6 × log2(1+3981)\n  ≈ 23.9 Mbps"
+        },
+        {
+          "type": "paragraph",
+          "text": "المحاضرة بتقرب نتيجة المثال لـ24 Mbps. الفرق بين 23.9 و24 ناتج عن التقريب."
+        },
+        {
+          "type": "note",
+          "title": "مفتاح المسألة",
+          "text": "لو السؤال قال SNR=3162 يبقى Linear. لو قال SNRdB=36، لازم تحويل قبل تطبيق Shannon."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "أنهي قانون يحسب Capacity مع وجود Noise؟",
+          "options": [
+            "Nyquist فقط",
+            "Shannon",
+            "Wavelength",
+            "Cascaded dB"
+          ],
+          "correctIndex": 1,
+          "explanation": "Shannon تعتمد على Bandwidth وSNR."
+        },
+        {
+          "question": "Shannon بتستخدم SNR بأي صورة؟",
+          "options": [
+            "SNR_dB مباشرة",
+            "Voltage",
+            "Linear Ratio",
+            "Hz"
+          ],
+          "correctIndex": 2,
+          "explanation": "لازم النسبة الخطية."
+        },
+        {
+          "question": "B=1MHz وSNR=63، Capacity كام؟",
+          "options": [
+            "6Mbps",
+            "1Mbps",
+            "63Mbps",
+            "4kbps"
+          ],
+          "correctIndex": 0,
+          "explanation": "log2(64)=6 => 1MHz×6=6Mbps."
+        }
+      ]
+    },
+    "nyquist-vs-shannon": {
+      "title": "3.20 — Nyquist vs Shannon: اختار القانون الصح",
+      "introduction": "نوع سؤال الامتحان بيحدد القانون المناسب. أحيانًا Nyquist وحدها، وأحيانًا Shannon، وأحيانًا الاتنين مع بعض عشان تختاري Rate وLevels معقولين.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "مقارنة سريعة"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Nyquist",
+            "Shannon"
+          ],
+          "rows": [
+            [
+              "C=2B log2(L)",
+              "C=B log2(1+SNR)"
+            ],
+            [
+              "تعتمد على Levels وBandwidth",
+              "تعتمد على SNR وBandwidth"
+            ],
+            [
+              "Noiseless ideal model",
+              "Noise-limited upper bound"
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "مثال المحاضرة: B=1MHz وSNR=63"
+        },
+        {
+          "type": "code",
+          "code": "Step 1 — Shannon upper bound:\nC = 1×10^6 × log2(1+63)\n  = 1×10^6 × 6\n  = 6 Mbps"
+        },
+        {
+          "type": "paragraph",
+          "text": "ده Maximum نظري للقناة تحت افتراضات Shannon. ممكن نختار Target أقل، زي 4 Mbps في المثال."
+        },
+        {
+          "type": "code",
+          "code": "Step 2 — Choose target R = 4 Mbps\nApply Nyquist to find L:\n4×10^6 = 2×1×10^6 × log2(L)\nlog2(L) = 2\nL = 2^2 = 4 levels"
+        },
+        {
+          "type": "heading",
+          "text": "Decision Flow"
+        },
+        {
+          "type": "code",
+          "code": "Question mentions SNR / noisy?\n  YES ---> Shannon for capacity\nQuestion mentions Levels in noiseless model?\n  YES ---> Nyquist\nQuestion asks target bit rate + levels with noise?\n  Use Shannon limit, then Nyquist levels for chosen R"
+        },
+        {
+          "type": "example",
+          "title": "ليه 6 Mbps مش وعد؟",
+          "text": "السعة Shannon Upper Bound نظري. أداء نظام حقيقي أقل غالبًا بسبب Protocol Overhead وقيود الترميز والتشويش المتغير ومصادر أخرى."
+        },
+        {
+          "type": "note",
+          "title": "غلط شائع",
+          "text": "متخديش L من Shannon مباشرة؛ Shannon في الصيغة دي مش فيها عدد Levels. Nyquist هي اللي بتربط Levels بمعدل البتات."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "لو السؤال فيه SNR، تبدأي بأي قانون للسعة القصوى؟",
+          "options": [
+            "Shannon",
+            "Frequency Period",
+            "MAC",
+            "dBm فقط"
+          ],
+          "correctIndex": 0,
+          "explanation": "Shannon تربط السعة بـSNR."
+        },
+        {
+          "question": "B=1MHz وSNR=63، Shannon Maximum كام؟",
+          "options": [
+            "4Mbps",
+            "6Mbps",
+            "63Mbps",
+            "2Mbps"
+          ],
+          "correctIndex": 1,
+          "explanation": "1e6×log2(64)=6Mbps."
+        },
+        {
+          "question": "لو اخترنا R=4Mbps وB=1MHz في Nyquist، Levels كام؟",
+          "options": [
+            "2",
+            "3",
+            "4",
+            "16"
+          ],
+          "correctIndex": 2,
+          "explanation": "log2L=2 => L=4."
+        }
+      ]
+    },
+    "bandwidth-two-meanings": {
+      "title": "3.21 — Bandwidth in Hz vs Bandwidth in bps",
+      "introduction": "كلمة Bandwidth بتتقال بمعنيين حسب السياق. لو خبّطنا بينهم، ممكن نستخدم معادلة صح مع وحدة غلط ونطلع نتيجة غلط.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Bandwidth in Hertz"
+        },
+        {
+          "type": "paragraph",
+          "text": "بتعبر عن نطاق الترددات اللي الإشارة أو القناة بتغطيه/تسمح بيه، ووحدتها Hz أو kHz أو MHz."
+        },
+        {
+          "type": "code",
+          "code": "Frequency Bandwidth (Hz) = f_high - f_low"
+        },
+        {
+          "type": "heading",
+          "text": "Bandwidth in Bits per Second"
+        },
+        {
+          "type": "paragraph",
+          "text": "في كلام الشبكات، بنستخدم Bandwidth أحيانًا للدلالة على معدل النقل الاسمي أو قدرة إرسال Bit Rate، ووحدتها bps أو Mbps أو Gbps."
+        },
+        {
+          "type": "code",
+          "code": "Link nominal rate: 10 Mbps\nFrequency range: 1 MHz to 4 MHz --> 3 MHz bandwidth"
+        },
+        {
+          "type": "heading",
+          "text": "هل 4 kHz = 4000 bps؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "لأ. مفيش تحويل مباشر وثابت من Hz إلى bps؛ لازم نعرف تفاصيل الإشارة والترميز وعدد Levels والتشويش وغيرها. نفس القناة ممكن تدعم معدلات مختلفة حسب التقنية."
+        },
+        {
+          "type": "example",
+          "title": "مثال المحاضرة",
+          "text": "Subscriber Line بنطاق صوت حوالي 4 kHz ممكن تحقق معدل بيانات أعلى من 4 kbps باستخدام Modem مناسبة. ده مش تحويل وحدات، ده نتيجة طريقة إرسال وترميز."
+        },
+        {
+          "type": "note",
+          "title": "علامة السؤال",
+          "text": "لو المسألة بتقول Highest Frequency وLowest Frequency فكري في Hz. لو بتقول عدد Bits أو Frames والزمن فكري في bps."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Bandwidth = 20 kHz تعبر عن...",
+          "options": [
+            "نطاق تردد",
+            "سرعة ثابتة 20kbps",
+            "عدد Packets",
+            "زمن بالثواني"
+          ],
+          "correctIndex": 0,
+          "explanation": "kHz وحدة تردد."
+        },
+        {
+          "question": "10 Mbps وحدة لقياس إيه؟",
+          "options": [
+            "Amplitude",
+            "معدل بتات",
+            "Phase",
+            "Wavelength"
+          ],
+          "correctIndex": 1,
+          "explanation": "Mbps مليون bits per second."
+        },
+        {
+          "question": "هل ممكن نحول kHz إلى kbps مباشرة بلا افتراضات؟",
+          "options": [
+            "أيوه اضربي ×8",
+            "أيوه اقسمي ×10",
+            "لأ",
+            "أيوه هم نفس الوحدة"
+          ],
+          "correctIndex": 2,
+          "explanation": "يعتمد معدل البتات على نظام الاتصال."
+        }
+      ]
+    },
+    "throughput-vs-bandwidth": {
+      "title": "3.22 — Throughput: معدل النقل الفعلي",
+      "introduction": "شبكة مكتوب عليها 10 Mbps، لكن هل معناها إن كل ثانية بيوصل 10 مليون Bit مفيدة؟ مش بالضرورة. الفرق بين Capacity الاسمية وThroughput الفعلية مهم.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Throughput"
+        },
+        {
+          "type": "paragraph",
+          "text": "Throughput هو معدل البيانات اللي عدّت فعلًا خلال وقت معيّن في نقطة أو رابط. يمكن حسابه من كمية البتات المنقولة على الزمن."
+        },
+        {
+          "type": "code",
+          "code": "Throughput (bps) = transmitted_bits / elapsed_seconds"
+        },
+        {
+          "type": "heading",
+          "text": "مثال المحاضرة"
+        },
+        {
+          "type": "code",
+          "code": "Frames = 12,000 frame/min\nBits/frame = 10,000 bits\nTime = 60 s\n\nThroughput = (12,000 × 10,000) / 60\n           = 2,000,000 bps\n           = 2 Mbps"
+        },
+        {
+          "type": "paragraph",
+          "text": "لو الـNominal Link Bandwidth = 10 Mbps، الـThroughput اللي حسبناها هنا = 2 Mbps، يعني حوالي 20% من الرقم الاسمي."
+        },
+        {
+          "type": "heading",
+          "text": "ليه Throughput أقل؟"
+        },
+        {
+          "type": "list",
+          "items": [
+            "الازدحام على الشبكة،",
+            "الـProtocol Overhead،",
+            "وقت الانتظار وإعادة الإرسال،",
+            "قيود الأجهزة أو التطبيقات،",
+            "قدرة جهة الاستقبال."
+          ]
+        },
+        {
+          "type": "note",
+          "title": "مهم",
+          "text": "لو المسألة بتدي Frames per minute، حوّلي الدقيقة إلى 60 ثانية. ولو بتدي Bytes، اضربي في 8 عشان تحولي إلى Bits."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "12000 Frame/min وكل Frame 10000bit: Throughput كام؟",
+          "options": [
+            "2Mbps",
+            "10Mbps",
+            "20Mbps",
+            "120Mbps"
+          ],
+          "correctIndex": 0,
+          "explanation": "12000×10000÷60=2Mbps."
+        },
+        {
+          "question": "Throughput بتعبر عن...",
+          "options": [
+            "سرعة الضوء",
+            "المعدل المحقق فعليًا",
+            "عدد Ports",
+            "SNR"
+          ],
+          "correctIndex": 1,
+          "explanation": "هي البيانات المنقولة لكل وحدة زمن."
+        },
+        {
+          "question": "للتحويل من Byte إلى Bit نضرب في؟",
+          "options": [
+            "2",
+            "4",
+            "8",
+            "10"
+          ],
+          "correctIndex": 2,
+          "explanation": "1 Byte = 8 Bits."
+        }
+      ]
+    },
+    "propagation-vs-transmission": {
+      "title": "3.23 — Propagation Delay vs Transmission Delay",
+      "introduction": "تخيلي إن عندك رسالة كبيرة هتسافِر 12 ألف كيلومتر. فيه زمن لتحريك أول Bit جوه الكابل، وزمن مختلف لدفع كل Bits الرسالة على الخط. دول مش نفس الحاجة.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Propagation Delay"
+        },
+        {
+          "type": "code",
+          "code": "Propagation Delay = Distance / Propagation Speed\nUnit: seconds"
+        },
+        {
+          "type": "paragraph",
+          "text": "الوقت اللي تحتاجه الإشارة عشان تنتقل عبر طول الوسط. بيتأثر بالمسافة وسرعة انتشار الإشارة في الكابل."
+        },
+        {
+          "type": "heading",
+          "text": "Transmission Delay"
+        },
+        {
+          "type": "code",
+          "code": "Transmission Delay = Message Size (bits) / Link Rate (bps)\nUnit: seconds"
+        },
+        {
+          "type": "paragraph",
+          "text": "الوقت اللازم لدفع Bits الرسالة إلى الرابط بمعدل الإرسال المعطى. بيتأثر بحجم الرسالة ومعدل الخط، مش بالمسافة مباشرة."
+        },
+        {
+          "type": "heading",
+          "text": "مثال المحاضرة: 12,000 km"
+        },
+        {
+          "type": "code",
+          "code": "Distance = 12,000 km = 12,000,000 m\nPropagation speed = 2.4×10^8 m/s\n\nPropagation Delay = 12,000,000 / 240,000,000\n                  = 0.05 s = 50 ms"
+        },
+        {
+          "type": "heading",
+          "text": "مثال سريع Transmission"
+        },
+        {
+          "type": "code",
+          "code": "Message = 1,000,000 bits\nLink Rate = 2,000,000 bps\nTransmission Delay = 1,000,000 / 2,000,000\n                   = 0.5 s"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Propagation",
+            "Transmission"
+          ],
+          "rows": [
+            [
+              "Distance ÷ Speed",
+              "Bits ÷ bps"
+            ],
+            [
+              "تأثرها الرئيسي بالمسافة",
+              "تأثرها الرئيسي بالحجم والـBit Rate"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "title": "ممنوع الخلط",
+          "text": "Propagation Speed بوحدة m/s مش Bit Rate بوحدة bps. الاتنين مختلفين تمامًا."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Distance=12000km وv=2.4×10^8m/s، Propagation Delay كام؟",
+          "options": [
+            "5ms",
+            "50ms",
+            "500ms",
+            "5s"
+          ],
+          "correctIndex": 1,
+          "explanation": "12e6/2.4e8=0.05s."
+        },
+        {
+          "question": "Transmission Delay قانونها؟",
+          "options": [
+            "Distance/v",
+            "B×SNR",
+            "Bits / bps",
+            "f_high-f_low"
+          ],
+          "correctIndex": 2,
+          "explanation": "Transmission Delay = message bits / link rate."
+        },
+        {
+          "question": "لو طول الكابل زاد والـRate ثابت، أي تأخير يزيد عادة؟",
+          "options": [
+            "Propagation",
+            "Transmission بسبب الطول فقط",
+            "Queueing لازم",
+            "Processing لازم"
+          ],
+          "correctIndex": 0,
+          "explanation": "المسافة تؤثر على Propagation Delay."
+        }
+      ]
+    },
+    "latency-examples": {
+      "title": "3.24 — Latency: جمع التأخيرات مع مسائل محلولة",
+      "introduction": "الـLatency اللي المستخدم بيحسها مش عامل واحد. هي مجموع أنواع تأخير مختلفة، وعايزين نعرف مين المسيطر على المسألة.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "مكونات Latency المبسطة"
+        },
+        {
+          "type": "code",
+          "code": "Latency ≈ Processing Delay\n        + Queueing Delay\n        + Transmission Delay\n        + Propagation Delay"
+        },
+        {
+          "type": "heading",
+          "text": "مثال 1: رسالة 2.5 kB على 1 Gbps"
+        },
+        {
+          "type": "paragraph",
+          "text": "هنستخدم kB=1000 Byte للتبسيط وبنفس فرض الحساب العشري، والمسافة 12,000km والسرعة 2.4×10^8m/s."
+        },
+        {
+          "type": "code",
+          "code": "Message = 2.5×1000×8 = 20,000 bits\nR = 1 Gbps = 10^9 bps\nTransmission = 20,000 / 10^9 = 0.00002 s = 0.02 ms\nPropagation = 12,000,000 / (2.4×10^8) = 0.05 s = 50 ms"
+        },
+        {
+          "type": "paragraph",
+          "text": "Propagation = 50ms أكبر بكتير من Transmission = 0.02ms؛ يعني المسافة هي العامل المسيطر في المثال ده."
+        },
+        {
+          "type": "heading",
+          "text": "مثال 2: صورة 5 MB على 1 Mbps"
+        },
+        {
+          "type": "code",
+          "code": "Message = 5×10^6 Byte ×8 = 40×10^6 bits\nR = 1×10^6 bps\nTransmission = 40×10^6 / 10^6 = 40 s\nPropagation = 0.05 s = 50 ms"
+        },
+        {
+          "type": "paragraph",
+          "text": "الرسالة كبيرة والـRate ضعيفة نسبيًا، فـ40 ثانية Transmission تهيمن على الـ0.05 ثانية Propagation."
+        },
+        {
+          "type": "heading",
+          "text": "احسبي Total Delay"
+        },
+        {
+          "type": "code",
+          "code": "If processing = 2 ms, queueing = 8 ms,\ntransmission = 5 ms, propagation = 50 ms:\n\nLatency = 2+8+5+50 = 65 ms"
+        },
+        {
+          "type": "note",
+          "title": "مهم في الامتحان",
+          "text": "لما السؤال يقول Ignore Processing/Queueing، ما نضيفهمش. ولما يعطيهم نحسب مجموعهم. أوضحي إننا بنتكلم عن One-way Link Delay في النموذج المبسط مش RTT."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "رسالة 2.5kB على 1Gbps، Transmission Delay تقريبًا كام؟",
+          "options": [
+            "0.02 ms",
+            "20 ms",
+            "50 ms",
+            "2 s"
+          ],
+          "correctIndex": 0,
+          "explanation": "20000/1e9=20μs=0.02ms."
+        },
+        {
+          "question": "5 MB على 1 Mbps، Transmission Delay كام؟",
+          "options": [
+            "0.04s",
+            "5s",
+            "40s",
+            "400s"
+          ],
+          "correctIndex": 2,
+          "explanation": "5e6×8/1e6=40s."
+        },
+        {
+          "question": "Latency الكلية 2+8+5+50 ms تساوي؟",
+          "options": [
+            "55ms",
+            "65ms",
+            "60ms",
+            "75ms"
+          ],
+          "correctIndex": 1,
+          "explanation": "المجموع 65ms."
+        }
+      ]
+    },
+    "bandwidth-delay-product": {
+      "title": "3.25 — Bandwidth-Delay Product: Bits in Flight",
+      "introduction": "تخيلي الرابط زي ماسورة: Bandwidth معدل دخول البيانات، وPropagation Delay طول الوقت اللي بتاخده عشان توصل. حاصل ضربهم يقولك كام Bit ممكن تكون في الطريق.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "المعادلة"
+        },
+        {
+          "type": "code",
+          "code": "Bandwidth-Delay Product (BDP) = Bandwidth (bps) × Propagation Delay (s)\nUnit: bits"
+        },
+        {
+          "type": "heading",
+          "text": "ليه الوحدات Bits؟"
+        },
+        {
+          "type": "code",
+          "code": "(bits/second) × (seconds) = bits"
+        },
+        {
+          "type": "heading",
+          "text": "مثال"
+        },
+        {
+          "type": "code",
+          "code": "Bandwidth = 10 Mbps = 10×10^6 bps\nPropagation Delay = 50 ms = 0.05 s\n\nBDP = 10×10^6 × 0.05\n    = 500,000 bits\n    = 62,500 Bytes ≈ 62.5 kB"
+        },
+        {
+          "type": "heading",
+          "text": "الرسم التخيلي"
+        },
+        {
+          "type": "code",
+          "code": "Sender ==== Bits in flight ==== Receiver\n      <---- propagation ---->\n\nMore bandwidth  -> more bits can be in flight\nMore delay      -> more bits can be in flight"
+        },
+        {
+          "type": "heading",
+          "text": "Bandwidth-Delay Product مش إيه؟"
+        },
+        {
+          "type": "paragraph",
+          "text": "مش Bit Rate، ومش Latency. هي كمية Bits قادرة تكون على الرابط في وقت معيّن عند إرسال مستمر في النموذج المبسط."
+        },
+        {
+          "type": "note",
+          "title": "فرق عملي",
+          "text": "BDP هنا بتستخدم One-way Propagation Delay لعدد البتات داخل الرابط نفسه. في حسابات TCP Window بنستخدم غالبًا RTT، ودي مسألة مختلفة."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "BDP وحدتها إيه؟",
+          "options": [
+            "Hz",
+            "bits",
+            "seconds",
+            "dB"
+          ],
+          "correctIndex": 1,
+          "explanation": "bps×s=bits."
+        },
+        {
+          "question": "B=10Mbps وDelay=0.05s، BDP كام؟",
+          "options": [
+            "500,000 bits",
+            "500 bits",
+            "5 Mbps",
+            "50 ms"
+          ],
+          "correctIndex": 0,
+          "explanation": "10e6×0.05=500000bits."
+        },
+        {
+          "question": "هل BDP هي نفس Transmission Delay؟",
+          "options": [
+            "أيوه",
+            "لو B عالية فقط",
+            "لأ، هي كمية Bits in Flight",
+            "لو الداتا HTML"
+          ],
+          "correctIndex": 2,
+          "explanation": "BDP كمية بالبتات، Transmission Delay زمن."
+        }
+      ]
+    },
+    "data-signals-final-review": {
+      "title": "3.26 — Chapter 3 Review: حل مسائل Signals من غير لخبطة",
+      "introduction": "آخر درس هنربط الموضوع كله: إزاي تعرفي نوع المسألة من الوحدات، تختاري القانون الصحيح، وتعملي Check إن الإجابة منطقية.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "خريطة القوانين"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "المطلوب",
+            "القانون"
+          ],
+          "rows": [
+            [
+              "Period / Frequency",
+              "T=1/f ، f=1/T"
+            ],
+            [
+              "Wavelength",
+              "λ=v/f"
+            ],
+            [
+              "Signal Bandwidth",
+              "B=f_high-f_low"
+            ],
+            [
+              "Bits per Symbol",
+              "r=log2(L)"
+            ],
+            [
+              "Power gain/loss",
+              "dB=10log10(Pout/Pin)"
+            ],
+            [
+              "Signal-to-Noise",
+              "SNR=Ps/Pn ، SNRdB=10log10(SNR)"
+            ],
+            [
+              "Noiseless Capacity",
+              "Nyquist: C=2B log2(L)"
+            ],
+            [
+              "Noisy Capacity",
+              "Shannon: C=B log2(1+SNR)"
+            ],
+            [
+              "Throughput",
+              "bits/time"
+            ],
+            [
+              "Propagation Delay",
+              "distance/speed"
+            ],
+            [
+              "Transmission Delay",
+              "bits/bps"
+            ],
+            [
+              "Latency",
+              "sum of delay components"
+            ],
+            [
+              "Bits in Flight",
+              "BDP=bps×propagation seconds"
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "مسألة مركبة 1 — From dB to Capacity"
+        },
+        {
+          "type": "code",
+          "code": "Given: SNR_dB = 30 dB, B = 1 MHz\nStep 1: SNR = 10^(30/10) = 1000\nStep 2: C = 10^6 × log2(1001)\n        ≈ 9.97×10^6 bps ≈ 9.97 Mbps"
+        },
+        {
+          "type": "heading",
+          "text": "مسألة مركبة 2 — From Bit Rate to Levels"
+        },
+        {
+          "type": "code",
+          "code": "Given: desired R = 8 Mbps, B = 2 MHz\nNyquist: log2(L) = R/(2B)\n                 = 8/(2×2) = 2\nL = 2^2 = 4 levels (noiseless ideal)"
+        },
+        {
+          "type": "heading",
+          "text": "مسألة مركبة 3 — Delay"
+        },
+        {
+          "type": "code",
+          "code": "Distance = 1000 km = 10^6 m\nPropagation speed = 2×10^8 m/s\nMessage = 1 MB = 8×10^6 bits\nLink Rate = 8 Mbps\n\nPropagation = 10^6/(2×10^8) = 0.005 s = 5 ms\nTransmission = (8×10^6)/(8×10^6) = 1 s\nSum (without other delays) = 1.005 s"
+        },
+        {
+          "type": "heading",
+          "text": "3 اختبارات عقلية"
+        },
+        {
+          "type": "list",
+          "items": [
+            "لو Frequency زادت، Period المفروض تقل.",
+            "لو Pout أقل من Pin، dB الناتجة سالبة.",
+            "لو المسافة زادت مع نفس الوسط، Propagation Delay تزيد."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "تحديات للطالب"
+        },
+        {
+          "type": "list",
+          "items": [
+            "احسبي Bandwidth لترددات من 50Hz لحد 550Hz.",
+            "إشارة بقدرة 5mW ومعاها Noise بقدرة 5μW: احسبي SNR وdB.",
+            "قناة B=4kHz وL=16: احسبي Nyquist Capacity.",
+            "قناة B=2MHz وSNR=15: احسبي Shannon Capacity.",
+            "رابط 20Mbps، وFrame 1000Byte، ومحتاج 10000 Frame: احسبي زمن الإرسال المثالي."
+          ],
+          "ordered": true
+        },
+        {
+          "type": "note",
+          "title": "الإجابات السريعة للتحديات",
+          "text": "1) 500Hz. 2) SNR=1000 وSNRdB=30dB. 3) 32kbps. 4) 8Mbps. 5) 4s. حاولي تحليهم قبل ما تبصي للإجابات."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "قناة B=4kHz وL=16، Nyquist Capacity كام؟",
+          "options": [
+            "8kbps",
+            "16kbps",
+            "32kbps",
+            "64kbps"
+          ],
+          "correctIndex": 2,
+          "explanation": "2×4000×log2(16)=32000bps."
+        },
+        {
+          "question": "B=2MHz وSNR=15، Shannon Capacity كام؟",
+          "options": [
+            "2Mbps",
+            "4Mbps",
+            "6Mbps",
+            "8Mbps"
+          ],
+          "correctIndex": 3,
+          "explanation": "2MHz×log2(16)=8Mbps."
+        },
+        {
+          "question": "إذا الإشارة فقدت نصف Power، قيمة dB تقريبًا؟",
+          "options": [
+            "-3dB",
+            "+3dB",
+            "0dB",
+            "+10dB"
+          ],
+          "correctIndex": 0,
+          "explanation": "10log10(0.5)≈-3dB."
+        },
+        {
+          "question": "لما المسافة تكبر والـRate ثابتة، التأخير الأكثر ارتباطًا بالمسافة؟",
+          "options": [
+            "Transmission",
+            "Propagation",
+            "Processing",
+            "Encoding"
+          ],
+          "correctIndex": 1,
+          "explanation": "Propagation=distance/speed."
+        },
+        {
+          "question": "B=20Mbps وdelay=0.01s، BDP كام؟",
+          "options": [
+            "2,000 bits",
+            "20,000 bits",
+            "200,000 bits",
+            "2,000,000 bits"
+          ],
+          "correctIndex": 2,
+          "explanation": "20e6×0.01=200000 bits."
+        }
+      ]
+    }
+  }
+}
