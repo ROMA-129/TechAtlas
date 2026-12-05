@@ -1,4 +1,3 @@
-
 {
   "id": "data-communication",
   "title": "Data Communication",
@@ -21,328 +20,212 @@
       "title": "Chapter 1 — Introduction to Data Communications",
       "lessons": [
         {
-          "id": "communication-introduction",
-          "title": "1.1 — Data Communication: يعني إيه تبادل بيانات؟",
+          "id": "communication-basics",
+          "title": "1.1 — Data Communication & the Five Components",
           "available": true
         },
         {
-          "id": "communication-components",
-          "title": "1.2 — المكونات الخمسة لأي نظام اتصال",
+          "id": "communication-modes",
+          "title": "1.2 — Simplex, Half-Duplex & Full-Duplex",
           "available": true
         },
         {
-          "id": "data-flow-modes",
-          "title": "1.3 — Simplex, Half-Duplex & Full-Duplex",
+          "id": "network-design-basics",
+          "title": "1.3 — Networks, Nodes, Network Quality & Connections",
           "available": true
         },
         {
-          "id": "networks-nodes-links",
-          "title": "1.4 — Networks, Nodes & Links",
+          "id": "mesh-star-topologies",
+          "title": "1.4 — Mesh vs Star Topology & Link Calculations",
           "available": true
         },
         {
-          "id": "network-criteria",
-          "title": "1.5 — Network Criteria: Performance, Reliability & Security",
+          "id": "bus-ring-hybrid-topologies",
+          "title": "1.5 — Bus, Ring & Hybrid Topologies",
           "available": true
         },
         {
-          "id": "point-to-point-multipoint",
-          "title": "1.6 — Physical Structures: Point-to-Point vs Multipoint",
+          "id": "network-scopes-internet",
+          "title": "1.6 — LAN, MAN, WAN, Internet & ISPs",
           "available": true
         },
         {
-          "id": "mesh-topology",
-          "title": "1.7 — Mesh Topology: كل جهاز متصل بمين؟",
+          "id": "communication-protocols",
+          "title": "1.7 — Protocols: Syntax, Semantics & Timing",
           "available": true
         },
         {
-          "id": "star-topology",
-          "title": "1.8 — Star Topology: كل الأجهزة حوالين نقطة مركزية",
-          "available": true
-        },
-        {
-          "id": "bus-ring-hybrid",
-          "title": "1.9 — Bus, Ring & Hybrid Topologies",
-          "available": true
-        },
-        {
-          "id": "lan-man-wan",
-          "title": "1.10 — LAN, MAN & WAN: أحجام الشبكات",
-          "available": true
-        },
-        {
-          "id": "internet-isps",
-          "title": "1.11 — Internet & ISPs: شبكة من شبكات",
-          "available": true
-        },
-        {
-          "id": "protocol-rules",
-          "title": "1.12 — Protocols: Syntax, Semantics & Timing",
-          "available": true
-        },
-        {
-          "id": "chapter-one-review",
-          "title": "1.13 — Mini Project & Chapter 1 Review",
+          "id": "introduction-review",
+          "title": "1.8 — Chapter 1 Review & Network Design",
           "available": true
         }
       ]
     },
-
     {
-    "id": "chapter-02",
-    "file": "chapters/chapter-02.json",
-    "title": "Chapter 2 — Network Models: OSI & TCP/IP",
-    "lessons": [
+      "id": "chapter-02",
+      "file": "chapters/chapter-02.json",
+      "title": "Chapter 2 — Network Models: OSI & TCP/IP",
+      "lessons": [
         {
-        "id": "layered-tasks",
-        "title": "2.1 — Layered Tasks: ليه بنقسم الاتصال لطبقات؟",
-        "available": true
+          "id": "osi-layering-basics",
+          "title": "2.1 — Layering, OSI Model & Encapsulation",
+          "available": true
         },
         {
-        "id": "osi-overview",
-        "title": "2.2 — The OSI Model: السبع طبقات بالترتيب",
-        "available": true
+          "id": "osi-physical-data-link",
+          "title": "2.2 — Physical & Data Link Layers: Bits and Frames",
+          "available": true
         },
         {
-        "id": "osi-interaction-encapsulation",
-        "title": "2.3 — Layered Architecture, Peer-to-Peer & Encapsulation",
-        "available": true
+          "id": "osi-network-transport",
+          "title": "2.3 — Network & Transport Layers: Packets and Ports",
+          "available": true
         },
         {
-        "id": "physical-layer",
-        "title": "2.4 — Physical Layer: نقل البتات عبر الوسط",
-        "available": true
+          "id": "osi-upper-layers",
+          "title": "2.4 — Session, Presentation & Application Layers",
+          "available": true
         },
         {
-        "id": "data-link-layer",
-        "title": "2.5 — Data Link Layer: Frames وHop-to-Hop Delivery",
-        "available": true
+          "id": "tcpip-osi-comparison",
+          "title": "2.5 — TCP/IP vs OSI: Mapping the Layers",
+          "available": true
         },
         {
-        "id": "network-layer",
-        "title": "2.6 — Network Layer: Packets وSource-to-Destination",
-        "available": true
+          "id": "addressing-mac-ip",
+          "title": "2.6 — Addressing I: Physical, Logical, MAC & IP",
+          "available": true
         },
         {
-        "id": "transport-layer",
-        "title": "2.7 — Transport Layer: Process-to-Process Delivery",
-        "available": true
+          "id": "addressing-port-specific",
+          "title": "2.7 — Addressing II: Ports, URLs & Email",
+          "available": true
         },
         {
-        "id": "session-layer",
-        "title": "2.8 — Session Layer: Dialog Control & Synchronization",
-        "available": true
-        },
-        {
-        "id": "presentation-layer",
-        "title": "2.9 — Presentation Layer: Translation, Compression & Encryption",
-        "available": true
-        },
-        {
-        "id": "application-layer",
-        "title": "2.10 — Application Layer: خدمات الشبكة للمستخدم",
-        "available": true
-        },
-        {
-        "id": "tcpip-vs-osi",
-        "title": "2.11 — TCP/IP Protocol Suite vs OSI Model",
-        "available": true
-        },
-        {
-        "id": "addressing-overview",
-        "title": "2.12 — Four Levels of Addressing in TCP/IP",
-        "available": true
-        },
-        {
-        "id": "physical-logical-addresses",
-        "title": "2.13 — Physical vs Logical Addresses: MAC وIP",
-        "available": true
-        },
-        {
-        "id": "port-specific-addresses",
-        "title": "2.14 — Port & Specific Addresses: Processes, URLs and Emails",
-        "available": true
-        },
-        {
-        "id": "network-models-review",
-        "title": "2.15 — Mini Project & Chapter 2 Review",
-        "available": true
+          "id": "network-models-review",
+          "title": "2.8 — Chapter 2 Review: End-to-End Communication",
+          "available": true
         }
-    ]
+      ]
     },
-
     {
-    "id": "chapter-03",
-    "file": "chapters/chapter-03.json",
-    "title": "Chapter 3 — Data and Signals",
-    "lessons": [
+      "id": "chapter-03",
+      "file": "chapters/chapter-03.json",
+      "title": "Chapter 3 — Data and Signals",
+      "lessons": [
         {
-        "id": "data-vs-signals",
-        "title": "3.1 — Data vs Signals: Analog & Digital",
-        "available": true
+          "id": "analog-signal-basics",
+          "title": "3.1 — Data & Analog Signals: Sine Waves and Units",
+          "available": true
         },
         {
-        "id": "sine-wave-basics",
-        "title": "3.2 — Sine Wave: Amplitude, Frequency & Period",
-        "available": true
+          "id": "phase-wavelength-domains",
+          "title": "3.2 — Phase, Wavelength & Time/Frequency Domains",
+          "available": true
         },
         {
-        "id": "frequency-unit-conversion",
-        "title": "3.3 — Frequency, Period & Unit Conversions",
-        "available": true
+          "id": "fourier-and-spectrum",
+          "title": "3.3 — Composite Signals, Fourier & Spectrum Bandwidth",
+          "available": true
         },
         {
-        "id": "phase-and-wavelength",
-        "title": "3.4 — Phase & Wavelength: مكان الموجة وطولها",
-        "available": true
+          "id": "digital-levels-bit-rate",
+          "title": "3.4 — Digital Signal Levels & Bit Rate Calculations",
+          "available": true
         },
         {
-        "id": "time-vs-frequency-domain",
-        "title": "3.5 — Time Domain vs Frequency Domain",
-        "available": true
+          "id": "baseband-broadband-bandwidth",
+          "title": "3.5 — Baseband, Broadband & Digital Bandwidth",
+          "available": true
         },
         {
-        "id": "composite-signals-fourier",
-        "title": "3.6 — Composite Signals & Fourier Analysis",
-        "available": true
+          "id": "attenuation-db-dbm",
+          "title": "3.6 — Attenuation, Decibels, dBm & Cable Loss",
+          "available": true
         },
         {
-        "id": "signal-bandwidth",
-        "title": "3.7 — Signal Bandwidth & Spectrum Problems",
-        "available": true
+          "id": "distortion-noise-snr",
+          "title": "3.7 — Distortion, Noise & Signal-to-Noise Ratio",
+          "available": true
         },
         {
-        "id": "fourier-series-transform",
-        "title": "3.8 — Fourier Series vs Fourier Transform",
-        "available": true
+          "id": "nyquist-levels",
+          "title": "3.8 — Nyquist: Noiseless Capacity & Signal Levels",
+          "available": true
         },
         {
-        "id": "digital-signal-levels",
-        "title": "3.9 — Digital Signals: Levels & Bits per Level",
-        "available": true
+          "id": "shannon-vs-nyquist",
+          "title": "3.9 — Shannon Capacity vs Nyquist",
+          "available": true
         },
         {
-        "id": "bit-rate-applications",
-        "title": "3.10 — Calculate Bit Rate: Text, Voice & HDTV",
-        "available": true
+          "id": "bandwidth-throughput",
+          "title": "3.10 — Bandwidth vs Throughput",
+          "available": true
         },
         {
-        "id": "baseband-broadband",
-        "title": "3.11 — Baseband vs Broadband Transmission",
-        "available": true
+          "id": "delay-latency-bdp",
+          "title": "3.11 — Propagation, Transmission, Latency & BDP",
+          "available": true
         },
         {
-        "id": "digital-harmonics-bandwidth",
-        "title": "3.12 — Baseband Harmonics & Required Bandwidth",
-        "available": true
-        },
-        {
-        "id": "attenuation-decibels",
-        "title": "3.13 — Transmission Impairment: Attenuation & dB",
-        "available": true
-        },
-        {
-        "id": "decibel-cascades-dbm",
-        "title": "3.14 — Cascaded dB, dBm & Cable Loss",
-        "available": true
-        },
-        {
-        "id": "distortion-and-noise",
-        "title": "3.15 — Distortion & Noise: ليه شكل الإشارة بيتغيّر؟",
-        "available": true
-        },
-        {
-        "id": "snr-and-snr-db",
-        "title": "3.16 — Signal-to-Noise Ratio: SNR & SNRdB",
-        "available": true
-        },
-        {
-        "id": "nyquist-theorem",
-        "title": "3.17 — Nyquist Theorem: Noiseless Channel Capacity",
-        "available": true
-        },
-        {
-        "id": "nyquist-find-levels",
-        "title": "3.18 — Inverse Nyquist: Find Signal Levels",
-        "available": true
-        },
-        {
-        "id": "shannon-capacity",
-        "title": "3.19 — Shannon Capacity: Noisy Channel",
-        "available": true
-        },
-        {
-        "id": "nyquist-vs-shannon",
-        "title": "3.20 — Nyquist vs Shannon: اختار القانون الصح",
-        "available": true
-        },
-        {
-        "id": "bandwidth-two-meanings",
-        "title": "3.21 — Bandwidth in Hz vs Bandwidth in bps",
-        "available": true
-        },
-        {
-        "id": "throughput-vs-bandwidth",
-        "title": "3.22 — Throughput: معدل النقل الفعلي",
-        "available": true
-        },
-        {
-        "id": "propagation-vs-transmission",
-        "title": "3.23 — Propagation Delay vs Transmission Delay",
-        "available": true
-        },
-        {
-        "id": "latency-examples",
-        "title": "3.24 — Latency: جمع التأخيرات مع مسائل محلولة",
-        "available": true
-        },
-        {
-        "id": "bandwidth-delay-product",
-        "title": "3.25 — Bandwidth-Delay Product: Bits in Flight",
-        "available": true
-        },
-        {
-        "id": "data-signals-final-review",
-        "title": "3.26 — Chapter 3 Review: حل مسائل Signals من غير لخبطة",
-        "available": true
+          "id": "data-signals-review",
+          "title": "3.12 — Chapter 3 Review & Solved Problems",
+          "available": true
         }
-    ]
+      ]
     },
-
     {
-    "id": "chapter-04",
-    "file": "chapters/chapter-04.json",
-    "title": "Chapter 4 — Digital Transmission",
-    "lessons": [
-        {"id": "digital-transmission-overview", "title": "4.1 — Digital Transmission: الفكرة والتقسيمات", "available": true},
-        {"id": "line-coding-data-signal", "title": "4.2 — Line Coding: Data Elements vs Signal Elements", "available": true},
-        {"id": "baud-rate-and-bandwidth", "title": "4.3 — Bit Rate, Baud Rate & Required Bandwidth", "available": true},
-        {"id": "good-line-coding", "title": "4.4 — Good Line Coding: DC, Clock & Synchronization", "available": true},
-        {"id": "unipolar-nrz", "title": "4.5 — Unipolar NRZ: أبسط تمثيل للإشارة", "available": true},
-        {"id": "polar-nrz", "title": "4.6 — Polar NRZ-L vs NRZ-I", "available": true},
-        {"id": "polar-rz", "title": "4.7 — Polar RZ: Return to Zero", "available": true},
-        {"id": "manchester-differential", "title": "4.8 — Manchester & Differential Manchester", "available": true},
-        {"id": "bipolar-ami-pseudoternary", "title": "4.9 — Bipolar AMI & Pseudoternary", "available": true},
-        {"id": "line-coding-review", "title": "4.10 — Line Coding Comparison & Drawing Practice", "available": true},
-        {"id": "block-coding-4b5b", "title": "4.11 — Block Coding: 4B/5B", "available": true},
-        {"id": "scrambling-b8zs", "title": "4.12 — Scrambling & B8ZS", "available": true},
-        {"id": "pcm-overview", "title": "4.13 — PCM: من Analog إلى Digital", "available": true},
-        {"id": "sampling-types", "title": "4.14 — Sampling: Ideal, Natural & Flat-top", "available": true},
-        {"id": "sampling-nyquist", "title": "4.15 — Nyquist Sampling & Solved Problems", "available": true},
-        {"id": "aliasing-undersampling", "title": "4.16 — Aliasing, Undersampling & Signal Recovery", "available": true},
-        {"id": "quantization-levels", "title": "4.17 — Quantization: Zones, Midpoints & Binary Codes", "available": true},
-        {"id": "quantization-error", "title": "4.18 — Quantization Error, SQNR & Companding", "available": true},
-        {"id": "pcm-bit-rate", "title": "4.19 — PCM Bit Rate & Bandwidth Problems", "available": true},
-        {"id": "pcm-decoder", "title": "4.20 — PCM Decoder & Reconstructing Signals", "available": true},
-        {"id": "delta-modulation", "title": "4.21 — Delta Modulation: One Bit per Change", "available": true},
-        {"id": "dpcm", "title": "4.22 — DPCM: Encode the Difference", "available": true},
-        {"id": "parallel-serial", "title": "4.23 — Parallel vs Serial Transmission", "available": true},
-        {"id": "asynchronous-serial", "title": "4.24 — Asynchronous Transmission: Start & Stop Bits", "available": true},
-        {"id": "synchronous-isochronous", "title": "4.25 — Synchronous vs Isochronous Transmission", "available": true},
-        {"id": "transmission-final-review", "title": "4.26 — Chapter 4 Final Review & Solved Exercises", "available": true}
-    ]
+      "id": "chapter-04",
+      "file": "chapters/chapter-04.json",
+      "title": "Chapter 4 — Digital Transmission",
+      "lessons": [
+        {
+          "id": "digital-transmission-line-basics",
+          "title": "4.1 — Digital Transmission & Line Coding Fundamentals",
+          "available": true
+        },
+        {
+          "id": "unipolar-polar-line-coding",
+          "title": "4.2 — Unipolar & Polar Line Coding: NRZ and RZ",
+          "available": true
+        },
+        {
+          "id": "manchester-bipolar-drawing",
+          "title": "4.3 — Manchester, AMI, Pseudoternary & Drawing",
+          "available": true
+        },
+        {
+          "id": "block-coding-scrambling",
+          "title": "4.4 — Block Coding (4B/5B) & Scrambling (B8ZS)",
+          "available": true
+        },
+        {
+          "id": "pcm-sampling",
+          "title": "4.5 — PCM Overview, Sampling, Nyquist & Aliasing",
+          "available": true
+        },
+        {
+          "id": "pcm-quantization-encoding",
+          "title": "4.6 — PCM: Quantization, Encoding, Bit Rate & Decoding",
+          "available": true
+        },
+        {
+          "id": "delta-dpcm",
+          "title": "4.7 — Delta Modulation & DPCM",
+          "available": true
+        },
+        {
+          "id": "serial-transmission-modes",
+          "title": "4.8 — Parallel, Serial, Async, Sync & Isochronous",
+          "available": true
+        },
+        {
+          "id": "digital-transmission-review",
+          "title": "4.9 — Chapter 4 Review, Drawings & Solved Problems",
+          "available": true
+        }
+      ]
     }
-
-
   ]
 }

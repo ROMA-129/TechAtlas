@@ -1,11 +1,15 @@
 {
   "id": "chapter-01",
-  "title": "Introduction to Data Communications & Networks",
+  "title": "Introduction to Data Communications",
   "lessons": {
-    "communication-introduction": {
-      "title": "1.1 — Data Communication: يعني إيه تبادل بيانات؟",
+    "communication-basics": {
+      "title": "1.1 — Data Communication & the Five Components",
       "introduction": "لما تبعت رسالة من موبايلك لموبايل تاني، أو جهاز يطبع ورقة على طابعة متصلة بالشبكة، فيه معلومة بتتحرك من مكان لمكان. إيه اللي لازم يحصل عشان المعلومة دي توصل؟",
       "blocks": [
+        {
+          "type": "heading",
+          "text": "Data Communication: يعني إيه تبادل بيانات؟"
+        },
         {
           "type": "heading",
           "text": "المعنى الأساسي"
@@ -82,48 +86,15 @@
         {
           "type": "paragraph",
           "text": "في مكالمة صوتية عبر الإنترنت، صوتك بيتحول لبيانات رقمية، ثم إشارات بتمشي خلال الشبكة، وفي الطرف الآخر بيتم تحويل البيانات لصوت مسموع مرة تانية."
-        }
-      ],
-      "quiz": [
-        {
-          "question": "Data Communication معناها إيه؟",
-          "options": [
-            "تبادل البيانات بين الأجهزة عبر وسط نقل",
-            "تشغيل برنامج بدون شبكة",
-            "نوع كابل فقط",
-            "ضغط الصور فقط"
-          ],
-          "correctIndex": 0,
-          "explanation": "المقصود هو تبادل البيانات بين أجهزة باستخدام وسيلة نقل."
         },
         {
-          "question": "أنهي واحدة تعتبر Transmission Medium؟",
-          "options": [
-            "Word Document",
-            "صورة PNG",
-            "كابل ألياف ضوئية",
-            "اسم المستخدم"
-          ],
-          "correctIndex": 2,
-          "explanation": "الكابل هو الوسط الفيزيائي اللي بينقل إشارات تحمل المعلومات."
+          "type": "heading",
+          "text": "المكونات الخمسة لأي نظام اتصال"
         },
         {
-          "question": "الفرق بين Data وSignal إيه؟",
-          "options": [
-            "مفيش فرق",
-            "Data المعلومة وSignal تمثيلها للنقل",
-            "Signal لازم تكون نص",
-            "Data لازم تكون كابل"
-          ],
-          "correctIndex": 1,
-          "explanation": "Data هي المحتوى، والإشارة تمثيله الفيزيائي وقت النقل."
-        }
-      ]
-    },
-    "communication-components": {
-      "title": "1.2 — المكونات الخمسة لأي نظام اتصال",
-      "introduction": "تخيل إنك بتبعت صورة من لابتوب لطابعة. الصورة مش بتطير لوحدها؛ فيه عناصر لازم تكون موجودة عشان عملية الإرسال تتم بشكل صحيح.",
-      "blocks": [
+          "type": "paragraph",
+          "text": "تخيل إنك بتبعت صورة من لابتوب لطابعة. الصورة مش بتطير لوحدها؛ فيه عناصر لازم تكون موجودة عشان عملية الإرسال تتم بشكل صحيح."
+        },
         {
           "type": "heading",
           "text": "الـ5 Components"
@@ -212,6 +183,17 @@
       ],
       "quiz": [
         {
+          "question": "Data Communication معناها إيه؟",
+          "options": [
+            "تبادل البيانات بين الأجهزة عبر وسط نقل",
+            "تشغيل برنامج بدون شبكة",
+            "نوع كابل فقط",
+            "ضغط الصور فقط"
+          ],
+          "correctIndex": 0,
+          "explanation": "المقصود هو تبادل البيانات بين أجهزة باستخدام وسيلة نقل."
+        },
+        {
           "question": "في إرسال صورة من موبايل للابتوب، الصورة تعتبر إيه؟",
           "options": [
             "Medium",
@@ -223,6 +205,17 @@
           "explanation": "الصورة هي المعلومة المطلوبة، أي Message."
         },
         {
+          "question": "أنهي واحدة تعتبر Transmission Medium؟",
+          "options": [
+            "Word Document",
+            "صورة PNG",
+            "كابل ألياف ضوئية",
+            "اسم المستخدم"
+          ],
+          "correctIndex": 2,
+          "explanation": "الكابل هو الوسط الفيزيائي اللي بينقل إشارات تحمل المعلومات."
+        },
+        {
           "question": "مين المسؤول عن القواعد المتفق عليها؟",
           "options": [
             "Sender فقط",
@@ -232,6 +225,17 @@
           ],
           "correctIndex": 2,
           "explanation": "Protocol بتحدد قواعد التواصل بين الأجهزة."
+        },
+        {
+          "question": "الفرق بين Data وSignal إيه؟",
+          "options": [
+            "مفيش فرق",
+            "Data المعلومة وSignal تمثيلها للنقل",
+            "Signal لازم تكون نص",
+            "Data لازم تكون كابل"
+          ],
+          "correctIndex": 1,
+          "explanation": "Data هي المحتوى، والإشارة تمثيله الفيزيائي وقت النقل."
         },
         {
           "question": "Wi-Fi في المثال تعتبر إيه؟",
@@ -246,8 +250,8 @@
         }
       ]
     },
-    "data-flow-modes": {
-      "title": "1.3 — Simplex, Half-Duplex & Full-Duplex",
+    "communication-modes": {
+      "title": "1.2 — Simplex, Half-Duplex & Full-Duplex",
       "introduction": "مش أي جهازين متصلين بيقدروا يتكلموا في نفس الوقت. ساعات اتجاه واحد بس، وساعات الاتجاهين لكن بالتبادل، وساعات الاتنين مع بعض. ده جوهر Data Flow.",
       "blocks": [
         {
@@ -395,10 +399,14 @@
         }
       ]
     },
-    "networks-nodes-links": {
-      "title": "1.4 — Networks, Nodes & Links",
+    "network-design-basics": {
+      "title": "1.3 — Networks, Nodes, Network Quality & Connections",
       "introduction": "عايز تربط 4 أجهزة في معمل صغير أو تعمل شبكة تربط فرعين شركة في مدينتين مختلفتين؟ قبل أنواع الشبكات، لازم نفهم معنى Network وNode وLink.",
       "blocks": [
+        {
+          "type": "heading",
+          "text": "Networks, Nodes & Links"
+        },
         {
           "type": "heading",
           "text": "Network يعني إيه؟"
@@ -468,48 +476,15 @@
           "type": "note",
           "title": "فرق أساسي",
           "text": "Network هي البنية اللي بتربط الأجهزة. Internet هو شبكة ضخمة من شبكات متعددة مترابطة، مش كل Network بالضرورة جزء منها."
-        }
-      ],
-      "quiz": [
-        {
-          "question": "Node في الشبكة تعني إيه؟",
-          "options": [
-            "جهاز أو نقطة مشاركة في الاتصال",
-            "نوع بروتوكول فقط",
-            "ملف PDF",
-            "قياس سرعة"
-          ],
-          "correctIndex": 0,
-          "explanation": "الـNode تمثل جهازًا أو نقطة مرتبطة بالشبكة."
         },
         {
-          "question": "Link تعني إيه؟",
-          "options": [
-            "اسم المستخدم",
-            "وصلة اتصال",
-            "محتوى صورة",
-            "عدد البتات فقط"
-          ],
-          "correctIndex": 1,
-          "explanation": "Link هي الوصلة اللي بتربط نقاط الشبكة."
+          "type": "heading",
+          "text": "Network Criteria: Performance, Reliability & Security"
         },
         {
-          "question": "هل شبكة داخلية ممكن تشتغل من غير إنترنت؟",
-          "options": [
-            "مستحيل",
-            "فقط لو فيها 100 جهاز",
-            "أيوه",
-            "لو فيها فيديو بس"
-          ],
-          "correctIndex": 2,
-          "explanation": "الشبكة المحلية ممكن تربط أجهزة ببعض بشكل مستقل عن الإنترنت."
-        }
-      ]
-    },
-    "network-criteria": {
-      "title": "1.5 — Network Criteria: Performance, Reliability & Security",
-      "introduction": "لو عندك شبكتين، الأولى سريعة بس بتفصل كتير، والتانية مستقرة لكن بطيئة جدًا؛ مين الأفضل؟ الإجابة تعتمد على المعايير اللي بنقيس بيها جودة الشبكة.",
-      "blocks": [
+          "type": "paragraph",
+          "text": "لو عندك شبكتين، الأولى سريعة بس بتفصل كتير، والتانية مستقرة لكن بطيئة جدًا؛ مين الأفضل؟ الإجابة تعتمد على المعايير اللي بنقيس بيها جودة الشبكة."
+        },
         {
           "type": "heading",
           "text": "3 معايير رئيسية"
@@ -593,48 +568,15 @@
           "type": "note",
           "title": "مهم",
           "text": "الشبكة الجيدة مش بالضرورة الأعلى سرعة على الورق؛ لازم توازن بين الأداء والموثوقية والأمان حسب الاستخدام."
-        }
-      ],
-      "quiz": [
-        {
-          "question": "Network بتفصل كل ساعة؛ ده غالبًا ضعف في؟",
-          "options": [
-            "Security فقط",
-            "Reliability",
-            "Topology الاسم",
-            "Syntax"
-          ],
-          "correctIndex": 1,
-          "explanation": "تكرار الانقطاع مشكلة في موثوقية الشبكة."
         },
         {
-          "question": "Throughput وDelay أقرب لمعيار؟",
-          "options": [
-            "Performance",
-            "Security",
-            "Timing Protocol",
-            "عدد الكابلات فقط"
-          ],
-          "correctIndex": 0,
-          "explanation": "الأداء بيتقاس بمؤشرات زي معدل النقل والتأخير."
+          "type": "heading",
+          "text": "Physical Structures: Point-to-Point vs Multipoint"
         },
         {
-          "question": "منع وصول أشخاص غير مصرح لهم للبيانات مثال على؟",
-          "options": [
-            "Reliability",
-            "WAN",
-            "Security",
-            "Simplex"
-          ],
-          "correctIndex": 2,
-          "explanation": "ده جزء من حماية الشبكة."
-        }
-      ]
-    },
-    "point-to-point-multipoint": {
-      "title": "1.6 — Physical Structures: Point-to-Point vs Multipoint",
-      "introduction": "أحيانًا كل جهازين بينهم وصلة مخصصة، وأحيانًا أجهزة متعددة بتشارك نفس قناة الاتصال. ده فرق مهم قبل ما ندرس أشكال الشبكات.",
-      "blocks": [
+          "type": "paragraph",
+          "text": "أحيانًا كل جهازين بينهم وصلة مخصصة، وأحيانًا أجهزة متعددة بتشارك نفس قناة الاتصال. ده فرق مهم قبل ما ندرس أشكال الشبكات."
+        },
         {
           "type": "heading",
           "text": "Connection Types"
@@ -717,6 +659,28 @@
       ],
       "quiz": [
         {
+          "question": "Node في الشبكة تعني إيه؟",
+          "options": [
+            "جهاز أو نقطة مشاركة في الاتصال",
+            "نوع بروتوكول فقط",
+            "ملف PDF",
+            "قياس سرعة"
+          ],
+          "correctIndex": 0,
+          "explanation": "الـNode تمثل جهازًا أو نقطة مرتبطة بالشبكة."
+        },
+        {
+          "question": "Network بتفصل كل ساعة؛ ده غالبًا ضعف في؟",
+          "options": [
+            "Security فقط",
+            "Reliability",
+            "Topology الاسم",
+            "Syntax"
+          ],
+          "correctIndex": 1,
+          "explanation": "تكرار الانقطاع مشكلة في موثوقية الشبكة."
+        },
+        {
           "question": "Link مخصصة لجهازين فقط: اسمها إيه؟",
           "options": [
             "Multipoint",
@@ -728,6 +692,28 @@
           "explanation": "الوصلة بين طرفين فقط هي Point-to-Point."
         },
         {
+          "question": "Link تعني إيه؟",
+          "options": [
+            "اسم المستخدم",
+            "وصلة اتصال",
+            "محتوى صورة",
+            "عدد البتات فقط"
+          ],
+          "correctIndex": 1,
+          "explanation": "Link هي الوصلة اللي بتربط نقاط الشبكة."
+        },
+        {
+          "question": "Throughput وDelay أقرب لمعيار؟",
+          "options": [
+            "Performance",
+            "Security",
+            "Timing Protocol",
+            "عدد الكابلات فقط"
+          ],
+          "correctIndex": 0,
+          "explanation": "الأداء بيتقاس بمؤشرات زي معدل النقل والتأخير."
+        },
+        {
           "question": "عدة أجهزة على وسط اتصال مشترك: ده؟",
           "options": [
             "Multipoint",
@@ -737,24 +723,17 @@
           ],
           "correctIndex": 0,
           "explanation": "Multipoint بتشير لمشاركة أكثر من جهاز للوسط."
-        },
-        {
-          "question": "Topology بتوصف أساسًا؟",
-          "options": [
-            "سرعة المعالج",
-            "ترتيب الأجهزة والوصلات",
-            "صيغة رسالة HTTP",
-            "حجم الملف"
-          ],
-          "correctIndex": 1,
-          "explanation": "Topology هي البنية أو الشكل اللي الشبكة مترتبة بيه."
         }
       ]
     },
-    "mesh-topology": {
-      "title": "1.7 — Mesh Topology: كل جهاز متصل بمين؟",
+    "mesh-star-topologies": {
+      "title": "1.4 — Mesh vs Star Topology & Link Calculations",
       "introduction": "تخيل خمسة أجهزة، وكل جهاز متصل مباشرة بكل جهاز تاني. الشبكة هتحتاج كام وصلة؟ وإيه ميزة التوصيل الكثيف ده؟",
       "blocks": [
+        {
+          "type": "heading",
+          "text": "Mesh Topology: كل جهاز متصل بمين؟"
+        },
         {
           "type": "heading",
           "text": "Mesh Topology"
@@ -833,48 +812,15 @@
           "type": "note",
           "title": "خد بالك",
           "text": "Partial Mesh مش لازم كل جهاز يبقى متصل بكل الأجهزة. قانون n(n−1)/2 خاص بـFully Connected Mesh فقط."
-        }
-      ],
-      "quiz": [
-        {
-          "question": "Fully Connected Mesh فيها 5 أجهزة: كام Link؟",
-          "options": [
-            "5",
-            "10",
-            "15",
-            "20"
-          ],
-          "correctIndex": 1,
-          "explanation": "n(n−1)/2 = 5×4/2 = 10."
         },
         {
-          "question": "كل جهاز في Full Mesh مكوّنة من 8 أجهزة يحتاج كام وصلة مباشرة؟",
-          "options": [
-            "8",
-            "4",
-            "7",
-            "28"
-          ],
-          "correctIndex": 2,
-          "explanation": "كل جهاز متصل بالسبعة الآخرين؛ أي n−1 = 7."
+          "type": "heading",
+          "text": "Star Topology: كل الأجهزة حوالين نقطة مركزية"
         },
         {
-          "question": "أكبر Tradeoff شائع في Fully Connected Mesh؟",
-          "options": [
-            "عدم وجود أجهزة",
-            "ممنوع الإرسال",
-            "لا يمكن استقبال بيانات",
-            "ارتفاع عدد الوصلات والتكلفة"
-          ],
-          "correctIndex": 3,
-          "explanation": "عدد الروابط بيزيد بسرعة مع زيادة الأجهزة."
-        }
-      ]
-    },
-    "star-topology": {
-      "title": "1.8 — Star Topology: كل الأجهزة حوالين نقطة مركزية",
-      "introduction": "في معمل عندك 20 كمبيوتر، بدل ما توصل كل جهاز بكل جهاز، ممكن توصلهم كلهم بجهاز مركزي. دي فكرة Star Topology.",
-      "blocks": [
+          "type": "paragraph",
+          "text": "في معمل عندك 20 كمبيوتر، بدل ما توصل كل جهاز بكل جهاز، ممكن توصلهم كلهم بجهاز مركزي. دي فكرة Star Topology."
+        },
         {
           "type": "heading",
           "text": "إزاي Star بتشتغل؟"
@@ -966,6 +912,17 @@
       ],
       "quiz": [
         {
+          "question": "Fully Connected Mesh فيها 5 أجهزة: كام Link؟",
+          "options": [
+            "5",
+            "10",
+            "15",
+            "20"
+          ],
+          "correctIndex": 1,
+          "explanation": "n(n−1)/2 = 5×4/2 = 10."
+        },
+        {
           "question": "Star Topology بتعتمد عادة على؟",
           "options": [
             "نقطة مركزية",
@@ -977,6 +934,17 @@
           "explanation": "الأطراف بتتصل بمركز."
         },
         {
+          "question": "كل جهاز في Full Mesh مكوّنة من 8 أجهزة يحتاج كام وصلة مباشرة؟",
+          "options": [
+            "8",
+            "4",
+            "7",
+            "28"
+          ],
+          "correctIndex": 2,
+          "explanation": "كل جهاز متصل بالسبعة الآخرين؛ أي n−1 = 7."
+        },
+        {
           "question": "في Star بخمسة أجهزة طرفية، عدد Links للمركز يساوي؟",
           "options": [
             "10",
@@ -986,6 +954,17 @@
           ],
           "correctIndex": 1,
           "explanation": "كل جهاز طرفي يحتاج Link واحدة للمركز."
+        },
+        {
+          "question": "أكبر Tradeoff شائع في Fully Connected Mesh؟",
+          "options": [
+            "عدم وجود أجهزة",
+            "ممنوع الإرسال",
+            "لا يمكن استقبال بيانات",
+            "ارتفاع عدد الوصلات والتكلفة"
+          ],
+          "correctIndex": 3,
+          "explanation": "عدد الروابط بيزيد بسرعة مع زيادة الأجهزة."
         },
         {
           "question": "عطل الجهاز المركزي في Star قد يؤدي إلى؟",
@@ -1000,8 +979,8 @@
         }
       ]
     },
-    "bus-ring-hybrid": {
-      "title": "1.9 — Bus, Ring & Hybrid Topologies",
+    "bus-ring-hybrid-topologies": {
+      "title": "1.5 — Bus, Ring & Hybrid Topologies",
       "introduction": "الـStar مش الشكل الوحيد. فيه شبكات قديمة أو متخصصة بتستخدم وسطًا مشتركًا، وشبكات بتربط الأجهزة في دائرة، وشبكات بتخلط أكثر من Topology.",
       "blocks": [
         {
@@ -1124,10 +1103,14 @@
         }
       ]
     },
-    "lan-man-wan": {
-      "title": "1.10 — LAN, MAN & WAN: أحجام الشبكات",
+    "network-scopes-internet": {
+      "title": "1.6 — LAN, MAN, WAN, Internet & ISPs",
       "introduction": "شبكة معمل الكلية مش بنفس حجم شبكة تربط فروع شركات في دول مختلفة. خلينا نصنف الشبكات حسب النطاق الجغرافي.",
       "blocks": [
+        {
+          "type": "heading",
+          "text": "LAN, MAN & WAN: أحجام الشبكات"
+        },
         {
           "type": "heading",
           "text": "LAN — Local Area Network"
@@ -1218,48 +1201,15 @@
           "type": "note",
           "title": "فخ مهم",
           "text": "الإنترنت مش مرادف WAN بشكل حرفي؛ الإنترنت شبكة عالمية مترابطة تتكون من شبكات وأنظمة مستقلة كثيرة."
-        }
-      ],
-      "quiz": [
-        {
-          "question": "شبكة أجهزة داخل معمل صغير تُصنّف عادة؟",
-          "options": [
-            "WAN",
-            "MAN",
-            "LAN",
-            "ISP"
-          ],
-          "correctIndex": 2,
-          "explanation": "LAN شبكة محلية."
         },
         {
-          "question": "ربط فروع في دول مختلفة أقرب إلى؟",
-          "options": [
-            "WAN",
-            "LAN",
-            "Simplex",
-            "Star فقط"
-          ],
-          "correctIndex": 0,
-          "explanation": "WAN تغطي مناطق جغرافية واسعة."
+          "type": "heading",
+          "text": "Internet & ISPs: شبكة من شبكات"
         },
         {
-          "question": "MAN غالبًا مرتبطة بنطاق؟",
-          "options": [
-            "كابل واحد",
-            "مدينة أو نطاق حضري",
-            "قارة واحدة فقط",
-            "شخص واحد"
-          ],
-          "correctIndex": 1,
-          "explanation": "MAN عادة تغطي نطاقًا حضريًا."
-        }
-      ]
-    },
-    "internet-isps": {
-      "title": "1.11 — Internet & ISPs: شبكة من شبكات",
-      "introduction": "لما تفتح موقع موجود على سيرفر بعيد، جهازك مش لازم يكون موصول بالسيرفر بكابل مباشر. إزاي شبكتك المحلية بتوصل لشبكات كثيرة حول العالم؟",
-      "blocks": [
+          "type": "paragraph",
+          "text": "لما تفتح موقع موجود على سيرفر بعيد، جهازك مش لازم يكون موصول بالسيرفر بكابل مباشر. إزاي شبكتك المحلية بتوصل لشبكات كثيرة حول العالم؟"
+        },
         {
           "type": "heading",
           "text": "Internet مش شبكة واحدة بسيطة"
@@ -1325,6 +1275,17 @@
       ],
       "quiz": [
         {
+          "question": "شبكة أجهزة داخل معمل صغير تُصنّف عادة؟",
+          "options": [
+            "WAN",
+            "MAN",
+            "LAN",
+            "ISP"
+          ],
+          "correctIndex": 2,
+          "explanation": "LAN شبكة محلية."
+        },
+        {
           "question": "ISP اختصار لإيه؟",
           "options": [
             "Internet Service Provider",
@@ -1336,6 +1297,17 @@
           "explanation": "ISP هي الجهة اللي بتوفر خدمة الاتصال بالإنترنت."
         },
         {
+          "question": "ربط فروع في دول مختلفة أقرب إلى؟",
+          "options": [
+            "WAN",
+            "LAN",
+            "Simplex",
+            "Star فقط"
+          ],
+          "correctIndex": 0,
+          "explanation": "WAN تغطي مناطق جغرافية واسعة."
+        },
+        {
           "question": "Internet هي؟",
           "options": [
             "جهاز واحد",
@@ -1345,6 +1317,17 @@
           ],
           "correctIndex": 1,
           "explanation": "الإنترنت مجموعة شبكات متصلة ببعض."
+        },
+        {
+          "question": "MAN غالبًا مرتبطة بنطاق؟",
+          "options": [
+            "كابل واحد",
+            "مدينة أو نطاق حضري",
+            "قارة واحدة فقط",
+            "شخص واحد"
+          ],
+          "correctIndex": 1,
+          "explanation": "MAN عادة تغطي نطاقًا حضريًا."
         },
         {
           "question": "أنهي جهاز يساعد في توجيه الحزم بين الشبكات؟",
@@ -1359,8 +1342,8 @@
         }
       ]
     },
-    "protocol-rules": {
-      "title": "1.12 — Protocols: Syntax, Semantics & Timing",
+    "communication-protocols": {
+      "title": "1.7 — Protocols: Syntax, Semantics & Timing",
       "introduction": "تخيل إنك وصاحبتك اتفقتوا تبعتوا أرقام، لكن إنتِ فاهمة أول رقم يعني طول الرسالة، وهي فاهمته يعني رقم الجهاز! الرسالة وصلت، لكن تفسيرها غلط. ده سبب وجود Protocols.",
       "blocks": [
         {
@@ -1500,8 +1483,8 @@
         }
       ]
     },
-    "chapter-one-review": {
-      "title": "1.13 — Mini Project & Chapter 1 Review",
+    "introduction-review": {
+      "title": "1.8 — Chapter 1 Review & Network Design",
       "introduction": "دلوقتي عندك الصورة الكاملة: أجهزة بتتصل، بيانات بتتحرك، Links بأشكال مختلفة، وشبكات بتتوسع لحد الإنترنت. يلا نجمع كل ده في سيناريو واحد.",
       "blocks": [
         {
