@@ -28,15 +28,15 @@
   </p>
 
 
-    <!-- Hero — Dark Mode -->
-    <img
+<!-- Hero — Dark Mode -->
+<img
     src="assets/images/hero-dark.webp#gh-dark-mode-only"
     alt="TechAtlas Hero"
     width="720"
     />
 
-    <!-- Hero — Light Mode -->
-    <img
+<!-- Hero — Light Mode -->
+<img
     src="assets/images/hero-light.webp#gh-light-mode-only"
     alt="TechAtlas Hero"
     width="720"
