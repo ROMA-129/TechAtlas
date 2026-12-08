@@ -3,7 +3,10 @@
 <html lang="ar" dir="rtl" data-theme="light">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
 
   <title>TechAtlas</title>
 
@@ -19,6 +22,7 @@
   <link rel="stylesheet" href="css/global/responsive.css">
 
   <script src="js/global/main.js" defer></script>
+  <script src="js/pages/homepage.js" defer></script>
 </head>
 
 <body data-root="">
@@ -31,7 +35,6 @@
   <header class="site-header">
     <nav class="navbar wrap" aria-label="التنقل الرئيسي">
 
-      <!-- Logo -->
       <a
         class="brand"
         href="index.html"
@@ -44,9 +47,12 @@
         >
       </a>
 
-      <!-- Navigation -->
       <div class="nav-links">
-        <a class="active" href="index.html" aria-current="page">
+        <a
+          class="active"
+          href="index.html"
+          aria-current="page"
+        >
           الرئيسية
         </a>
 
@@ -59,7 +65,6 @@
         </a>
       </div>
 
-      <!-- Theme Toggle -->
       <button
         id="theme-toggle"
         class="theme-toggle"
@@ -99,7 +104,6 @@
 
           <div class="hero-actions">
 
-            <!-- Start Learning -->
             <a
               class="btn"
               href="pages/courses.html"
@@ -107,7 +111,6 @@
               ابدأ المذاكرة
             </a>
 
-            <!-- Learn More Page -->
             <a
               class="btn secondary"
               href="pages/learn-more.html"
@@ -119,7 +122,6 @@
 
         </div>
 
-        <!-- Hero Image -->
         <div class="hero-visual">
 
           <img
@@ -138,14 +140,11 @@
 
         <div class="section-heading">
           <h2>هتتعلم إزاي؟</h2>
-          <p>
-            شرح منظم، وتطبيق، واختبار للفهم.
-          </p>
+          <p>شرح منظم، وتطبيق، واختبار للفهم.</p>
         </div>
 
         <div class="grid">
 
-          <!-- Feature 1 -->
           <article class="panel feature-card">
 
             <span class="feature-number">01</span>
@@ -159,7 +158,6 @@
 
           </article>
 
-          <!-- Feature 2 -->
           <article class="panel feature-card">
 
             <span class="feature-number">02</span>
@@ -173,7 +171,6 @@
 
           </article>
 
-          <!-- Feature 3 -->
           <article class="panel feature-card">
 
             <span class="feature-number">03</span>
@@ -192,77 +189,33 @@
       </section>
 
       <!-- Available Courses -->
-      <section class="section">
+      <section
+        class="section"
+        aria-labelledby="home-courses-title"
+      >
 
         <div class="section-heading">
-          <h2>المناهج المتاحة</h2>
-          <p>ابدأ بالكورس اللي محتاجه.</p>
+          <h2 id="home-courses-title">
+            المناهج المتاحة
+          </h2>
+
+          <p>
+            ابدأ بالكورس اللي محتاجه.
+          </p>
         </div>
 
-        <div class="grid">
-
-          <!-- Computer Networks -->
-          <article class="panel course-card">
-
-            <span class="tag">Academic</span>
-
-            <h3>Computer Networks</h3>
-
-            <p>
-              مبادئ الشبكات وبروتوكولات الاتصال.
-            </p>
-
-            <a
-              class="btn secondary"
-              href="courses/index.html?course=networking"
-            >
-              افتح المنهج
-            </a>
-
-          </article>
-
-          <!-- Web Technology -->
-          <article class="panel course-card">
-
-            <span class="tag">Academic</span>
-
-            <h3>Web Technology</h3>
-
-            <p>
-              HTML وCSS وJavaScript
-              وPython وDjango.
-            </p>
-
-            <a
-              class="btn secondary"
-              href="courses/index.html?course=web-technology"
-            >
-              افتح المنهج
-            </a>
-
-          </article>
-
-          <!-- Data Structures -->
-          <article class="panel course-card">
-
-            <span class="tag">Academic</span>
-
-            <h3>Data Structures</h3>
-
-            <p>
-              الخوارزميات وهياكل البيانات
-              باستخدام C++.
-            </p>
-
-            <a
-              class="btn secondary"
-              href="courses/index.html?course=data-structures"
-            >
-              افتح المنهج
-            </a>
-
-          </article>
-
+        <!--
+          Courses are loaded automatically
+          from data/courses/catalog.json
+        -->
+        <div
+          id="home-course-grid"
+          class="grid"
+          aria-live="polite"
+        >
+          <p class="muted">
+            جاري تحميل المناهج...
+          </p>
         </div>
 
       </section>

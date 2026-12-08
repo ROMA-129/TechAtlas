@@ -477,12 +477,16 @@
     );
 
     switch (block.type) {
-      case "heading":
-        section.appendChild(
-          make("h2", block.text || "")
-        );
-        break;
+      
+      case "heading": {
+        const heading = make("h2", block.text || "");
 
+        heading.setAttribute("dir", "auto");
+
+        section.appendChild(heading);
+        break;
+      }
+      
       case "paragraph":
         section.appendChild(
           make("p", block.text || "")

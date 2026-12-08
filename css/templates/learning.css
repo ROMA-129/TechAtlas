@@ -723,3 +723,47 @@
     flex: 1;
   }
 }
+
+
+/* =========================================
+   TechAtlas — English Text Direction
+   Curriculum & Lesson Pages
+   ========================================= */
+
+/* Main English titles */
+#course-title,
+#lesson-title {
+    direction: ltr;
+    unicode-bidi: isolate;
+    text-align: center;
+}
+
+/* Small English headings above titles */
+.course-intro > .eyebrow,
+#lesson-chapter {
+    display: block;
+    width: 100%;
+
+    direction: ltr;
+    unicode-bidi: isolate;
+    text-align: center;
+}
+
+/* English chapter title in lesson sidebar */
+.sidebar-current-title strong {
+    direction: ltr;
+    unicode-bidi: isolate;
+    text-align: left;
+}
+
+/* Automatically respect Arabic or English headings */
+.lesson-section > h2[dir="auto"] {
+    text-align: start;
+}
+
+/* English breadcrumbs */
+#breadcrumb-course,
+#breadcrumb-lesson {
+    direction: ltr;
+    unicode-bidi: isolate;
+}

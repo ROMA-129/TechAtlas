@@ -549,3 +549,31 @@ textarea::placeholder {
     transition-duration: 0.01ms !important;
   }
 }
+
+
+/* =========================================
+   Course Titles — Homepage & Library
+   ========================================= */
+
+.grid .course-card h3,
+.grid .library-card h2 {
+    width: 100%;
+    margin: 0;
+
+    text-align: center;
+    direction: ltr;
+    unicode-bidi: isolate;
+
+    font-size: 1.1rem;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+
+/* Course card badges */
+.course-card > .tag,
+.library-card > .tag {
+    align-self: center;
+    direction: ltr;
+    text-align: center;
+}
