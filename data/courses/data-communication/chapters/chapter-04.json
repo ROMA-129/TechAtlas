@@ -1,754 +1,253 @@
+
 {
   "id": "chapter-04",
   "title": "Digital Transmission",
   "lessons": {
-    "digital-transmission-line-basics": {
-      "title": "4.1 — Digital Transmission & Line Coding Fundamentals",
-      "introduction": "بعد ما عرفنا في الفصل اللي فات الفرق بين Data وSignals، هنبدأ نفهم إزاي نحضّر البيانات عشان تتنقل في قناة اتصال. كلمة Digital Transmission هنا بتجمع أكتر من عملية، ومش معنى إن المصدر Digital إن نوع الإشارة على السلك دايمًا واحد.",
+    "digital-basics": {
+      "title": "4.1 — Digital Transmission Fundamentals",
+      "introduction": "إحنا عندنا بيانات عبارة عن 0 و1، بس السلك مش بينقل أرقام مكتوبة؛ بينقل إشارة كهربائية أو ضوئية. في الدرس ده هنفهم تحويل البيانات لإشارات، وإيه اللي بيحدد جودة طريقة التمثيل.",
       "blocks": [
         {
           "type": "heading",
-          "text": "Digital Transmission: الفكرة والتقسيمات"
-        },
-        {
-          "type": "heading",
-          "text": "الصورة الكبيرة"
+          "text": "Digital Transmission Overview"
         },
         {
           "type": "paragraph",
-          "text": "عندك نوعين مهمين من التحويل: Digital-to-Digital Conversion لتمثيل الـBits بإشارة رقمية مناسبة، وAnalog-to-Digital Conversion لتحويل إشارة مستمرة لبيانات رقمية. وبعد كده بنختار Transmission Mode لإرسال الـBits."
+          "text": "الفصل فيه 3 أجزاء: Digital-to-Digital Conversion لتمثيل الـBits بإشارات رقمية، وAnalog-to-Digital Conversion لتحويل صوت أو موجة مستمرة إلى Bits، وTransmission Modes لتحديد إزاي الـBits تتبعت عبر القناة. دلوقتي هنبدأ بالنوع الأول."
         },
         {
           "type": "code",
-          "code": "Digital Data -- Line Coding --> Digital Signal --> Channel\n                        ^\n                   Block coding / Scrambling (if needed)\n\nAnalog Signal --> Sampling --> Quantization --> Encoding\n              --> Digital Data --> Digital Transmission"
+          "code": "Digital data (1010) → Line Coding → Digital signal → Channel\nAnalog sound → Sampling → Quantization → Binary Encoding → Bits"
         },
         {
           "type": "heading",
-          "text": "أجزاء الفصل"
+          "text": "Data Elements vs Signal Elements"
         },
         {
-          "type": "table",
-          "headers": [
-            "الجزء",
-            "السؤال اللي بيجاوب عنه"
-          ],
-          "rows": [
-            [
-              "Digital-to-Digital",
-              "إزاي نمثل 0 و1 بمستويات جهد وانتقالات؟"
-            ],
-            [
-              "Analog-to-Digital",
-              "إزاي نحوّل الموجة المستمرة إلى Samples وBits؟"
-            ],
-            [
-              "Transmission Modes",
-              "هنبعت الـBits على خطوط متوازية ولا خط واحد؟ وبأي تنظيم زمني؟"
-            ]
-          ]
-        },
-        {
-          "type": "heading",
-          "text": "افصل بين Data وSignal"
+          "type": "paragraph",
+          "text": "Data Element هي وحدة المعلومات، وغالبًا Bit. Signal Element هي جزء من الإشارة بيستمر مدة معينة عند مستوى محدد أو بنمط انتقالات. مش لازم كل Bit تقابل Signal Element واحدة؛ ده بيعتمد على Encoding Scheme."
         },
         {
           "type": "example",
-          "title": "مثال",
-          "text": "كلمة HELLO تتحول لBits؛ الـBits دي ممكن نمثلها بمستويات جهد على وسيط سلكي. ولو المصدر صوتًا Analog، غالبًا هنحتاج Sampling وQuantization قبل التمثيل الرقمي."
-        },
-        {
-          "type": "note",
-          "title": "هدف الفصل",
-          "text": "مش كفاية تعرف اسم تقنية؛ لازم تقدر تقرأ رسم إشارة، وتحسب Baud Rate وPCM Bit Rate، وتختار Transmission Mode من وصف المشكلة."
+          "title": "Example",
+          "text": "في Polar NRZ-L: Bits = 1010، ومع قاعدة الدكتورة 1 = +V و0 = −V، مستويات الجهد تبقى +V ثم −V ثم +V ثم −V. دي أول مرة نحول أرقام لتغيّر ملموس في الإشارة."
         },
         {
           "type": "heading",
-          "text": "Line Coding: Data Elements vs Signal Elements"
-        },
-        {
-          "type": "paragraph",
-          "text": "في الأسئلة هتلاقي مرة Bit Rate ومرة Signal Rate. الاتنين مش نفس الحاجة، ومش كل Bit لازم يقابله Signal Element واحد."
-        },
-        {
-          "type": "heading",
-          "text": "Line Coding"
-        },
-        {
-          "type": "paragraph",
-          "text": "هي عملية تمثيل سلسلة الـ0 والـ1 بمستويات جهد أو انتقالات زمنية يقدر المستقبل يميزها ويفكّها إلى Data من جديد."
-        },
-        {
-          "type": "heading",
-          "text": "الفرق الأساسي"
+          "text": "Bit Rate, Baud Rate & Bandwidth"
         },
         {
           "type": "table",
           "headers": [
-            "المصطلح",
-            "معناه",
-            "وحدته"
+            "Term",
+            "Meaning",
+            "Unit"
           ],
           "rows": [
             [
-              "Data Element",
-              "أصغر وحدة بيانات هنا: الـBit",
-              "bit"
-            ],
-            [
-              "Signal Element",
-              "جزء من الإشارة بيحمل رمزًا أو أكثر",
-              "signal element"
-            ],
-            [
               "Bit Rate (N)",
-              "عدد الـBits في الثانية",
+              "عدد Data Bits المرسلة كل ثانية",
               "bps"
             ],
             [
               "Signal Rate (S)",
-              "عدد Signal Elements في الثانية",
+              "عدد Signal Elements كل ثانية",
               "baud"
+            ],
+            [
+              "Bandwidth (B)",
+              "مدى الترددات المطلوبة لمرور الإشارة",
+              "Hz"
             ]
           ]
         },
         {
           "type": "code",
-          "code": "Bits (Data Elements):  1 | 0 | 1 | 1 | 0\n                          |   |   |   |   |\nVoltage (illustration): +V|-V |+V |+V |-V"
-        },
-        {
-          "type": "heading",
-          "text": "يعني إيه r؟"
-        },
-        {
-          "type": "paragraph",
-          "text": "في نموذج المحاضرة r هو عدد Data Elements اللي بيحملها Signal Element الواحد. لو كل Symbol بيمثل Bit واحدة، r = 1. ولو عنصر إشارة واحد يحمل بتّين، r = 2."
+          "code": "S = (c × N) / r\nN: data rate (bps)\nS: signal rate (baud)\nr: data elements per signal element\nc: case factor (depends on scheme / assumptions)"
         },
         {
           "type": "example",
-          "title": "فهم سريع",
-          "text": "لو 4 حالات مميزة للإشارة تمثل 00 و01 و10 و11، يبقى كل عنصر إشارة يقدر يحمل 2 Bits، بشرط تصميم ترميز يحددها بوضوح."
-        },
-        {
-          "type": "note",
-          "title": "خد بالك",
-          "text": "مش كل Line Code بتتقرأ من مستوى الجهد؛ في NRZ-I مثلًا التغيير نفسه جزء من معنى الـBit."
-        },
-        {
-          "type": "heading",
-          "text": "Bit Rate, Baud Rate & Required Bandwidth"
+          "title": "Solved Example",
+          "text": "المعطيات: N = 100 kbps وr = 1 وc = 1/2. المطلوب S. التعويض: S = (0.5 × 100000) / 1 = 50000 baud = 50 kbaud. متختاريش c = 1/2 تلقائيًا؛ لازم السؤال يحدده أو تكوني عارفة افتراض الـScheme."
         },
         {
           "type": "paragraph",
-          "text": "فيه مسائل بتديك N وc وr، وتطلب S. هنفك القانون ونحسب بدل حفظه من غير معنى."
+          "text": "Bandwidth المطلوبة مش رقم ثابت لكل Bit Rate؛ بتعتمد على التغيّرات في الإشارة وطريقة الـLine Coding وخصائص القناة. الـNRZ مثلًا مختلفة عن Manchester في عدد الانتقالات وعرض النطاق المتوقع."
         },
         {
           "type": "heading",
-          "text": "قانون Signal Rate في المحاضرة"
-        },
-        {
-          "type": "code",
-          "code": "S = ( c × N )/ r\n\nS = Signal Rate in baud\nN = Data Rate in bps\nr = Data Elements per Signal Element\nc = Case Factor (depends on encoding and data pattern)"
-        },
-        {
-          "type": "paragraph",
-          "text": "عامل c بيمثل تأثير نمط البيانات والترميز على عدد العناصر المطلوبة. في أمثلة NRZ بالمحاضرة متوسط c = 1/2، ومع r = 1 يبقى S = N/2. متفترضش نفس c لأي تقنية من غير ما السؤال يحدد."
-        },
-        {
-          "type": "heading",
-          "text": "مسألة 1: 100 kbps"
-        },
-        {
-          "type": "example",
-          "title": "المعطيات → القانون → التعويض → النتيجة",
-          "text": "N = 100 kbps، وr = 1، وc = 0.5. إذن S = 0.5 × 100,000 / 1 = 50,000 baud = 50 kbaud."
-        },
-        {
-          "type": "heading",
-          "text": "مسألة 2: NRZ-I بسرعة 1 Mbps"
-        },
-        {
-          "type": "example",
-          "title": "الخطوات",
-          "text": "N = 1,000,000 bps، وc = 0.5، وr = 1. S = 0.5 × 1,000,000 = 500,000 baud = 500 kbaud. في نموذج الـBandwidth المبسط المستخدم في المثال: B_min ≈ 500 kHz."
-        },
-        {
-          "type": "heading",
-          "text": "ليه ما ينفعش أساوي Baud بـbps دائمًا؟"
-        },
-        {
-          "type": "paragraph",
-          "text": "لأن عنصر الإشارة ممكن يحمل أكثر من Bit، ومعدل الانتقالات الفعلي كمان بيتأثر بالـCoding Scheme. لازم تميز N عن S وتستخدم معطيات السؤال."
+          "text": "What Makes a Good Line Code?"
         },
         {
           "type": "table",
           "headers": [
-            "المعطى",
-            "القيمة",
-            "المعنى"
-          ],
-          "rows": [
-            [
-              "N",
-              "100 kbps",
-              "100,000 bit/s"
-            ],
-            [
-              "c",
-              "1/2",
-              "Case Factor افتراضية في المثال"
-            ],
-            [
-              "r",
-              "1",
-              "Bit واحدة لكل Signal Element"
-            ],
-            [
-              "S",
-              "50 kbaud",
-              "50,000 عناصر إشارة/ثانية"
-            ]
-          ]
-        },
-        {
-          "type": "note",
-          "title": "لا تخلطي القوانين",
-          "text": "قانون S = cN/r خاص بالتمثيل في هذا الجزء، أما Nyquist N_max = 2B log2(L) فخاص بالسعة النظرية لقناة Ideal Noiseless في الفصل السابق."
-        },
-        {
-          "type": "heading",
-          "text": "Good Line Coding: DC, Clock & Synchronization"
-        },
-        {
-          "type": "paragraph",
-          "text": "ليه ما نستخدمش +V للواحد و0 للفاضي وخلاص؟ لأن الإشارة ممكن تواجه مشاكل في المستقبل حتى لو الـBits نفسها اتحددت نظريًا."
-        },
-        {
-          "type": "heading",
-          "text": "Baseline Wandering"
-        },
-        {
-          "type": "paragraph",
-          "text": "المستقبل ممكن يعتمد على مستوى مرجعي لتحديد الـBits. لو الجهد فضل ثابت لفترة طويلة، المستوى المرجعي ممكن يتحرك ويزيد احتمال تفسير الـBits غلط."
-        },
-        {
-          "type": "heading",
-          "text": "DC Component"
-        },
-        {
-          "type": "paragraph",
-          "text": "استمرار قيمة جهد في اتجاه واحد فترات طويلة بيزيد المحتوى عند الترددات المنخفضة جدًا، وده ممكن يكون غير مناسب لقنوات Bandpass أو دوائر الربط."
-        },
-        {
-          "type": "heading",
-          "text": "Self-Synchronization"
-        },
-        {
-          "type": "paragraph",
-          "text": "مرسل ومستقبل لازم يتفقوا على توقيت بداية ونهاية كل Bit. الانتقالات المتكررة في الإشارة بتساعد المستقبل يسترجع Clock بدل ما يقدّر الزمن لوحده."
-        },
-        {
-          "type": "code",
-          "code": "Sender clock:   |----|----|----|----|\nReceiver clock: |---|---|---|---|---|   (too fast)\n\n=> Receiver may sample the wrong number of bits."
-        },
-        {
-          "type": "heading",
-          "text": "مسألة Clock Drift"
-        },
-        {
-          "type": "example",
-          "title": "مستقبل أسرع بـ0.1%",
-          "text": "لو N = 1,000 bps، فالفرق = 0.001 × 1,000 = 1 bit/s؛ تقديره 1,001 bps. ولو N = 1,000,000 bps، الفرق = 1,000 bit/s؛ تقديره 1,001,000 bps. دي فكرة المثال عن تراكم خطأ التوقيت."
-        },
-        {
-          "type": "heading",
-          "text": "معايير تانية"
-        },
-        {
-          "type": "table",
-          "headers": [
-            "Criterion",
-            "المطلوب"
-          ],
-          "rows": [
-            [
-              "Error Detection",
-              "بعض أنماط الترميز تساعد في اكتشاف مخالفات للقواعد."
-            ],
-            [
-              "Noise & Interference",
-              "تقليل الحساسية للضوضاء وفق الوسط وتصميم النظام."
-            ],
-            [
-              "Complexity",
-              "نوازن بين أداء الترميز وتكلفته وتنفيذه."
-            ],
-            [
-              "Bandwidth",
-              "كلما كترت الانتقالات قد تزيد متطلبات الـBandwidth."
-            ]
-          ]
-        },
-        {
-          "type": "note",
-          "title": "الفكرة الأساسية",
-          "text": "مافيش تقنية واحدة هي الأفضل في كل الحالات. بنختار حسب Clock Recovery وDC والـBandwidth والتكلفة."
-        }
-      ],
-      "quiz": [
-        {
-          "question": "أي تقنية بتحوّل Digital Data إلى Digital Signal مناسبة للنقل؟",
-          "options": [
-            "Line Coding",
-            "Quantization",
-            "File Compression",
-            "Routing"
-          ],
-          "correctIndex": 0,
-          "explanation": "Line Coding بتمثل البتات باستخدام عناصر إشارة."
-        },
-        {
-          "question": "الـBit Rate بتتقاس بإيه؟",
-          "options": [
-            "baud",
-            "bps",
-            "Hz فقط",
-            "Volt"
-          ],
-          "correctIndex": 1,
-          "explanation": "Bit Rate عدد البتات المرسلة في الثانية."
-        },
-        {
-          "question": "إذا N=100 kbps وc=0.5 وr=1، فما S؟",
-          "options": [
-            "100 kbaud",
-            "25 kbaud",
-            "50 kbaud",
-            "200 kbaud"
-          ],
-          "correctIndex": 2,
-          "explanation": "S = 0.5 × 100 / 1 = 50 kbaud."
-        },
-        {
-          "question": "مشكلة Clock Synchronization معناها إيه؟",
-          "options": [
-            "المستقبل مش عارف يحدد حدود الـBits بدقة",
-            "السيرفر مش متصل بـDNS",
-            "البيانات مش متخزنة",
-            "IP Address غلط"
-          ],
-          "correctIndex": 0,
-          "explanation": "حدود الـBit الزمنية لو اتفهمت غلط، هيتفسر الـStream بشكل خاطئ."
-        },
-        {
-          "question": "لو عندنا Analog Signal وعايزين نحولها لبيانات رقمية، ده اسمه أنهي نوع تحويل؟",
-          "options": [
-            "Digital-to-Digital Conversion",
-            "Analog-to-Digital Conversion",
-            "Serial Transmission",
-            "Network Routing"
-          ],
-          "correctIndex": 1,
-          "explanation": "Analog-to-Digital Conversion بتحوّل الإشارة المستمرة إلى بيانات رقمية. تفاصيل المراحل هنتعلمها في درس PCM."
-        },
-        {
-          "question": "Signal Rate بتتقاس بإيه؟",
-          "options": [
-            "baud",
-            "Byte",
-            "Joule",
-            "Watt"
-          ],
-          "correctIndex": 0,
-          "explanation": "Baud هو عدد Signal Elements في الثانية."
-        },
-        {
-          "question": "إذا N=1 Mbps ونستخدم متوسط نموذج NRZ بالمحاضرة، فما Signal Rate؟",
-          "options": [
-            "500 kbaud",
-            "1 Mbaud",
-            "2 Mbaud",
-            "50 kbaud"
-          ],
-          "correctIndex": 0,
-          "explanation": "المتوسط c=0.5 وr=1، إذن S=N/2."
-        },
-        {
-          "question": "لو المستقبل أسرع بـ0.1% ومعدل الإرسال 1 Mbps، الفرق كام؟",
-          "options": [
-            "10 bps",
-            "100 bps",
-            "1,000 bps",
-            "10,000 bps"
-          ],
-          "correctIndex": 2,
-          "explanation": "0.001 × 1,000,000 = 1,000 bit/s."
-        }
-      ]
-    },
-    "unipolar-polar-line-coding": {
-      "title": "4.2 — Unipolar & Polar Line Coding: NRZ and RZ",
-      "introduction": "خلينا نبدأ بأبسط رسم: 1 = جهد موجب، و0 = صفر. ده مثال على Unipolar NRZ، لكنه يكشف فورًا ليه اختيار Line Code مش مجرد رسم.",
-      "blocks": [
-        {
-          "type": "heading",
-          "text": "Unipolar NRZ: أبسط تمثيل للإشارة"
-        },
-        {
-          "type": "heading",
-          "text": "Unipolar معناها إيه؟"
-        },
-        {
-          "type": "paragraph",
-          "text": "مستويات الإشارة في اتجاه واحد من محور الصفر؛ في مثالنا +V أو 0. وNRZ اختصار Non-Return-to-Zero: مش لازم المستوى يرجع للصفر داخل كل فترة Bit."
-        },
-        {
-          "type": "heading",
-          "text": "قاعدة الترميز"
-        },
-        {
-          "type": "table",
-          "headers": [
-            "Bit",
-            "Voltage"
-          ],
-          "rows": [
-            [
-              "1",
-              "+V"
-            ],
-            [
-              "0",
-              "0 V"
-            ]
-          ]
-        },
-        {
-          "type": "heading",
-          "text": "مثال ترميز 10110"
-        },
-        {
-          "type": "code",
-          "code": "Bits:    1 | 0 | 1 | 1 | 0\nVoltage: +V| 0 |+V |+V | 0\n\nكل خانة بتمثل Bit Interval بنفس المدة."
-        },
-        {
-          "type": "heading",
-          "text": "إيه المشاكل؟"
-        },
-        {
-          "type": "list",
-          "items": [
-            "Long Run of 1s يخلي الجهد الموجب ثابتًا؛ ده يعمل DC وBaseline Wandering.",
-            "Long Run من نفس الرمز يخلي استرجاع التوقيت صعبًا.",
-            "الترميز بسيط لكنه لا يقدّم Error Detection بذاته.",
-            "وجود +V لفترات طويلة له تكلفة في القدرة مقارنة ببعض البدائل."
-          ]
-        },
-        {
-          "type": "example",
-          "title": "جرّبي بإيدك",
-          "text": "اكتبي 11110000، ورسّمي 4 خانات عند +V ثم 4 عند 0. لاحظي إن الخط فضل ساكن فترات طويلة بدون انتقالات."
-        },
-        {
-          "type": "note",
-          "title": "فرق مهم",
-          "text": "Unipolar NRZ مش هو نفس Polar NRZ. Polar بيستخدم عادة جهتين +V و-V بدل +V و0."
-        },
-        {
-          "type": "heading",
-          "text": "Polar NRZ-L vs NRZ-I"
-        },
-        {
-          "type": "paragraph",
-          "text": "الاتنين أسمهم NRZ، لكن طريقة تحديد 0 و1 مختلفة جدًا. في NRZ-L ببص على Level، وفي NRZ-I ببص على Inversion عند بداية الـBit."
-        },
-        {
-          "type": "heading",
-          "text": "Polar NRZ"
-        },
-        {
-          "type": "paragraph",
-          "text": "بنستخدم مستويين على جانبي الصفر، مثل +V و-V. في NRZ-L قيمة الجهد نفسها تحدد الـBit؛ أما NRZ-I فالانتقال أو عدمه هو اللي يحمل المعنى."
-        },
-        {
-          "type": "heading",
-          "text": "NRZ-L"
-        },
-        {
-          "type": "code",
-          "code": "Convention used here:\nBit 1 => +V\nBit 0 => -V\n\nBits:    1 | 0 | 1 | 1 | 0\nLevel:  +V |-V |+V |+V |-V"
-        },
-        {
-          "type": "heading",
-          "text": "NRZ-I"
-        },
-        {
-          "type": "paragraph",
-          "text": "هنفترض القاعدة المستخدمة في المحاضرة: 1 يعمل Inversion في بداية فترة الـBit، و0 يخلي المستوى كما هو. لازم تعرف المستوى السابق قبل ما ترسم."
-        },
-        {
-          "type": "code",
-          "code": "Previous level = -V\nBits:              1 | 0 | 1 | 1 | 0\nAt bit boundary:  flip|hold|flip|flip|hold\nResulting level:   +V |+V  |-V  |+V  |+V"
-        },
-        {
-          "type": "heading",
-          "text": "قارن"
-        },
-        {
-          "type": "table",
-          "headers": [
-            "NRZ-L",
-            "NRZ-I"
-          ],
-          "rows": [
-            [
-              "معنى Bit مرتبط بمستوى الجهد.",
-              "معنى Bit مرتبط بانتقال الجهد."
-            ],
-            [
-              "1 و0 ممكن يحصل معاهم Long Runs.",
-              "Long Runs of 0s قد تمنع الانتقالات."
-            ],
-            [
-              "يتأثر بتبدّل قطبية الإشارة.",
-              "أكثر اعتمادًا على التغيّر النسبي عند حدود الـBits."
-            ]
-          ]
-        },
-        {
-          "type": "example",
-          "title": "مسألة المحاضرة",
-          "text": "نموذج NRZ-I بسرعة 1 Mbps، مع c = 1/2 وr = 1: S = 500 kbaud، وفي نموذج المحاضرة المبسط B_min ≈ 500 kHz."
-        },
-        {
-          "type": "note",
-          "title": "خطأ رسومات شائع",
-          "text": "في NRZ-I متبدئيش برسم +V للـ1 و-V للـ0. حددي الـInitial Level ثم طبّقي Flip أو Hold مع كل Bit."
-        },
-        {
-          "type": "heading",
-          "text": "Polar RZ: Return to Zero"
-        },
-        {
-          "type": "paragraph",
-          "text": "NRZ ممكن تخلي الإشارة ثابتة زمن طويل. RZ بتحاول تساعد Clock Recovery بإضافة انتقال جوه كل Bit، لكن ده له ثمن."
-        },
-        {
-          "type": "heading",
-          "text": "يعني إيه Return to Zero؟"
-        },
-        {
-          "type": "paragraph",
-          "text": "في Polar RZ بنستخدم +V و-V و0. كل Bit بتبدأ عند المستوى الخاص بها، وبعدين ترجع للصفر في الجزء الثاني من فترة الـBit."
-        },
-        {
-          "type": "heading",
-          "text": "اتفاقية رسم توضيحية"
-        },
-        {
-          "type": "code",
-          "code": "Bit:       1         0         1\nFirst half: +V       -V        +V\nSecond:    0        0         0\n\n1 => [+V | 0]   0 => [-V | 0]"
-        },
-        {
-          "type": "heading",
-          "text": "إيه اللي كسبناه؟"
-        },
-        {
-          "type": "list",
-          "items": [
-            "انتقال داخل كل Bit يساعد Self-Synchronization.",
-            "حسب النموذج بالمحاضرة، مشاكل DC والـBaseline بتقل."
-          ]
-        },
-        {
-          "type": "heading",
-          "text": "إيه اللي خسرناه؟"
-        },
-        {
-          "type": "list",
-          "items": [
-            "عدد الانتقالات أكبر من NRZ، فمتطلبات Bandwidth بتزيد.",
-            "3 Voltage Levels بدل مستويين.",
-            "الترميز في صورته الأساسية لا يوفر Error Detection."
-          ]
-        },
-        {
-          "type": "table",
-          "headers": [
-            "النوع",
-            "مستويات الجهد",
-            "الانتقال في منتصف الـBit"
-          ],
-          "rows": [
-            [
-              "Polar NRZ",
-              "+V و-V",
-              "مش مضمون"
-            ],
-            [
-              "Polar RZ",
-              "+V و0 و-V",
-              "موجود للرجوع للصفر"
-            ]
-          ]
-        },
-        {
-          "type": "example",
-          "title": "سؤال رسم",
-          "text": "لو الـBits هي 101، ارسمها كخانات، كل خانة نصفها الأول مستوى +V أو -V، والنصف الثاني 0. متنساش إن الرمز بيتقسم إلى جزئين زمنيين."
-        },
-        {
-          "type": "note",
-          "title": "RZ مش Manchester",
-          "text": "Manchester فيها Transition بين +V و-V في منتصف كل Bit؛ أما Polar RZ فبترجع لجهد 0 في منتصف الـBit."
-        }
-      ],
-      "quiz": [
-        {
-          "question": "Unipolar NRZ في المثال بتمثل 0 بإيه؟",
-          "options": [
-            "-V",
-            "0 V",
-            "+V",
-            "Transition"
-          ],
-          "correctIndex": 1,
-          "explanation": "المثال بيمثل 1 بجهد موجب و0 بجهد صفري."
-        },
-        {
-          "question": "NRZ-L بتحدد قيمة Bit اعتمادًا على إيه؟",
-          "options": [
-            "مستوى الجهد",
-            "عدد الملفات",
-            "نوع Browser",
-            "IP Address"
-          ],
-          "correctIndex": 0,
-          "explanation": "L = Level."
-        },
-        {
-          "question": "Polar RZ بتستخدم كام مستوى جهد في المثال؟",
-          "options": [
-            "1",
-            "2",
-            "3",
-            "8"
-          ],
-          "correctIndex": 2,
-          "explanation": "بنستخدم +V و0 و-V."
-        },
-        {
-          "question": "NRZ اختصار لإيه؟",
-          "options": [
-            "Non-Return-to-Zero",
-            "Noise Reduction Zone",
-            "New Radio Zigzag",
-            "Network Routing Zero"
-          ],
-          "correctIndex": 0,
-          "explanation": "الإشارة لا تعود للصفر داخل كل فترة رمز بالطريقة المطلوبة في RZ."
-        },
-        {
-          "question": "في اتفاقية NRZ-I المستخدمة هنا، Bit 1 بتعمل إيه؟",
-          "options": [
-            "دايمًا 0 Volt",
-            "Inversion في بداية الـBit",
-            "تضيف Start Bit",
-            "تعمل Reset للساعة"
-          ],
-          "correctIndex": 1,
-          "explanation": "NRZ-I معناها ترميز معتمد على الانقلاب."
-        },
-        {
-          "question": "RZ بترجع لفين داخل كل Bit؟",
-          "options": [
-            "لـ0 V",
-            "لـIP",
-            "لنفس الجهد دائمًا",
-            "لـPrevious Byte"
-          ],
-          "correctIndex": 0,
-          "explanation": "Return-to-Zero بتعيد الإشارة إلى الصفر."
-        }
-      ]
-    },
-    "manchester-bipolar-drawing": {
-      "title": "4.3 — Manchester, AMI, Pseudoternary & Drawing",
-      "introduction": "لو عايز المستقبل يلاقي Clock بسهولة، يبقى الانتقال في منتصف كل Bit فكرة ممتازة. دي الفكرة المشتركة في Manchester وDifferential Manchester.",
-      "blocks": [
-        {
-          "type": "heading",
-          "text": "Manchester & Differential Manchester"
-        },
-        {
-          "type": "heading",
-          "text": "Manchester"
-        },
-        {
-          "type": "paragraph",
-          "text": "كل Bit فيها انتقال عند المنتصف بين مستويين +V و-V. اتجاه الانتقال بيحدد قيمة الـBit بحسب Convention المتفق عليها."
-        },
-        {
-          "type": "heading",
-          "text": "اتفاقية بنستخدمها للرسم"
-        },
-        {
-          "type": "code",
-          "code": "Manchester (example convention):\n0 => [+V | -V]  (high to low)\n1 => [-V | +V]  (low to high)\n\nBits: 1        0        1\n      [-|+]    [+|-]    [-|+]"
-        },
-        {
-          "type": "paragraph",
-          "text": "اتجاه 0 و1 ممكن يتعكس حسب النظام أو المرجع، فلازم تقري مفتاح الرسم. الثابت في Manchester هو وجود Mid-bit Transition."
-        },
-        {
-          "type": "heading",
-          "text": "Differential Manchester"
-        },
-        {
-          "type": "paragraph",
-          "text": "فيها انتقال ثابت عند منتصف كل Bit للتزامن، لكن قيمة الـBit بتتحدد من وجود أو عدم وجود Transition عند بداية الـBit. في الاتفاقية الموضحة هنا: 0 تعمل Transition عند البداية، و1 لا تعمل."
-        },
-        {
-          "type": "code",
-          "code": "Differential Manchester (example convention):\nEvery bit: middle transition\nBit 0: also transition at start\nBit 1: no transition at start\n\nRead: start boundary for data + middle for clock."
-        },
-        {
-          "type": "heading",
-          "text": "الميزات والعيوب"
-        },
-        {
-          "type": "table",
-          "headers": [
-            "النقطة",
-            "Manchester / Differential Manchester"
+            "Issue",
+            "الفكرة"
           ],
           "rows": [
             [
               "Synchronization",
-              "قوية لأن هناك انتقالًا بمنتصف كل Bit."
+              "المستقبل لازم يعرف حدود كل Bit؛ الانتقالات بتساعده يظبط توقيته."
             ],
             [
-              "Bandwidth",
-              "المحاضرة تقارن الحد الأدنى المطلوب بأنه ضعف NRZ."
+              "DC Component",
+              "مستويات الجهد الثابتة لفترة طويلة بتزود المكونات منخفضة التردد اللي بعض القنوات مش بتدعمها."
             ],
             [
-              "DC/Baseline",
-              "يتجنبان المشاكل المرتبطة بثبات الجهد طويلًا."
+              "Baseline Wandering",
+              "خط تقدير المستوى المرجعي ممكن يتحرك بسبب سلاسل ثابتة طويلة."
             ],
             [
               "Error Detection",
-              "ليس لديهما قدرة كشف أخطاء عامة في صورتهما الأساسية."
+              "بعض طرق الترميز تسمح بملاحظة أنماط غير صالحة عند حدوث خطأ."
+            ],
+            [
+              "Noise & Complexity",
+              "نحتاج مقاومة مناسبة للتشويش من غير زيادة غير ضرورية في التعقيد أو الـBandwidth."
             ]
           ]
         },
         {
           "type": "example",
-          "title": "سؤال مهم",
-          "text": "لما تشوفي انتقالًا في منتصف كل خانة، فكري أولًا في Biphase. لو الاتجاه في المنتصف بيحدد الـBit فهي Manchester؛ لو بداية الخانة هي اللي تحدد فالنوع Differential Manchester."
+          "title": "Clock Example",
+          "text": "لو ساعة المستقبل أسرع 0.1% من المرسل: عند 1 kbps الفرق = 1000 × 0.001 = 1 Bit كل ثانية، وعند 1 Mbps الفرق = 1000000 × 0.001 = 1000 Bit في الثانية. عشان كده Synchronization مش حاجة ثانوية."
         },
         {
           "type": "note",
-          "title": "التوقيت قبل المستوى",
-          "text": "في رسوم Biphase اقسمي كل Bit Interval إلى نصفين، وحددي كل انتقال زمنيًا قبل ما توصلي الخطوط."
+          "title": "Remember",
+          "text": "الـBit هي المعلومة، والـWaveform هي طريقة إرسالها. في الدرس الجاي هنغيّر الـBits بنفسنا ونشوف شكل كل Encoding."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Line Coding بتحوّل إيه لإيه؟",
+          "options": [
+            "Digital data إلى Digital signal",
+            "Analog sound إلى Analog signal فقط",
+            "Voltage إلى IP Address",
+            "Packet إلى Frame"
+          ],
+          "correctIndex": 0,
+          "explanation": "Line Coding بتمثل تسلسل الـBits كإشارة رقمية قابلة للإرسال."
+        },
+        {
+          "question": "Bit Rate وحدتها إيه؟",
+          "options": [
+            "Hz",
+            "bps",
+            "Volt",
+            "Second"
+          ],
+          "correctIndex": 1,
+          "explanation": "Bit Rate هي عدد البتات في الثانية."
+        },
+        {
+          "question": "لو N=200 kbps وc=0.5 وr=1، كام S؟",
+          "options": [
+            "400 kbaud",
+            "200 kbaud",
+            "100 kbaud",
+            "50 kbaud"
+          ],
+          "correctIndex": 2,
+          "explanation": "S = cN/r = 0.5 × 200/1 = 100 kbaud."
+        },
+        {
+          "question": "ليه Synchronization مهمة؟",
+          "options": [
+            "لتغيير ألوان الإشارة",
+            "لمعرفة توقيت قراءة كل Bit",
+            "لإنشاء Database",
+            "لزيادة طول الكابل"
+          ],
+          "correctIndex": 1,
+          "explanation": "المستقبل لازم يتفق مع المرسل على حدود أزمنة البتات."
+        },
+        {
+          "question": "هل كل Bit لازم تقابل Signal Element واحدة؟",
+          "options": [
+            "أيوه دائمًا",
+            "في Manchester فقط",
+            "لأ، حسب Encoding Scheme",
+            "في كل قنوات Analog فقط"
+          ],
+          "correctIndex": 2,
+          "explanation": "العلاقة بين Data Elements وSignal Elements بتختلف حسب طريقة الترميز."
+        }
+      ]
+    },
+    "line-coding-and-scrambling": {
+      "title": "4.2 — Line Coding, Block Coding & Scrambling",
+      "introduction": "ده الجزء اللي لازم تشوفيه بعينك. هنرسم نفس سلسلة الـBits بطرق مختلفة ونفهم ليه الـWaveform بتتغير مع إن البيانات واحدة. غيري الأصفار والآحاد في الرسمة بنفسك.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Line Coding Schemes"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Scheme",
+            "Rule"
+          ],
+          "rows": [
+            [
+              "Unipolar NRZ",
+              "1 = +V، 0 = 0V"
+            ],
+            [
+              "Polar NRZ-L",
+              "1 = +V، 0 = −V (اتفاقية الدكتورة)"
+            ],
+            [
+              "Polar NRZ-I",
+              "1 = Transition عند بداية الـBit؛ 0 = بدون Transition"
+            ],
+            [
+              "Polar RZ",
+              "1 = +V ثم 0V؛ 0 = −V ثم 0V"
+            ],
+            [
+              "Manchester",
+              "انتقال دائمًا في المنتصف؛ الاتجاه بيميز قيمة الـBit"
+            ],
+            [
+              "Differential Manchester",
+              "انتقال في المنتصف دائمًا؛ والانتقال عند البداية بيعتمد على قيمة الـBit"
+            ],
+            [
+              "Bipolar AMI",
+              "1 = نبضات +V/−V بالتبادل؛ 0 = صفر"
+            ],
+            [
+              "Pseudoternary",
+              "0 = نبضات +V/−V بالتبادل؛ 1 = صفر"
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Polar NRZ-L"
+        },
+        {
+          "type": "paragraph",
+          "text": "هنا بنبص على المستوى نفسه: 1 معناها موجب و0 معناها سالب. مثلًا 1100 = +V، +V، −V، −V. مفيش رجوع للصفر في منتصف الـBit."
+        },
+        {
+          "type": "heading",
+          "text": "Polar NRZ-I"
+        },
+        {
+          "type": "paragraph",
+          "text": "هنا بنبص على التغيير، مش قيمة الجهد الثابتة. هنبدأ عند −V: لو الـBit تساوي 1 نقلب المستوى عند بدايتها، ولو 0 نخليه زي ما هو. مثال 101: أول 1 تقلب +V، وبعد 0 تفضل +V، وبعد 1 تقلب −V."
+        },
+        {
+          "type": "heading",
+          "text": "Polar RZ & Manchester"
+        },
+        {
+          "type": "paragraph",
+          "text": "Polar RZ بترجع للصفر في نص كل Bit: 1 تمضي نصف الزمن عند +V ثم 0V، و0 تمضي نصف الزمن عند −V ثم 0V. Manchester فيها Transition في منتصف كل Bit، فبتساعد Clock Synchronization، لكنها غالبًا تحتاج Bandwidth أكبر من NRZ. اتجاه الانتقال في Manchester مختلف حسب المرجع؛ المحاكي موضّح الاتفاقية المستخدمة."
         },
         {
           "type": "heading",
@@ -756,1917 +255,540 @@
         },
         {
           "type": "paragraph",
-          "text": "في Bipolar Coding بنستخدم 3 مستويات جهد، لكن مش بنرجع للصفر داخل كل Bit زي RZ. هنا الصفر نفسه بيمثل رمزًا كاملًا."
+          "text": "AMI: كل 1 جديدة بتاخد نبضة معكوسة عن الـ1 اللي قبلها، والـ0 مستوى صفر. Pseudoternary بالعكس: الصفر هو اللي بياخد نبضات متبادلة. الفكرة تقلل DC، لكن سلاسل طويلة عند 0V ممكن تصعّب مزامنة التوقيت."
         },
         {
           "type": "heading",
-          "text": "AMI = Alternate Mark Inversion"
+          "text": "Interactive Line Coding"
         },
         {
           "type": "paragraph",
-          "text": "Bit 0 تتمثل بجهد 0، وBit 1 بتستخدم نبضات تتناوب بين +V و-V. لو أول 1 موجبة، اللي بعدها لازم سالبة، ثم موجبة، وهكذا."
-        },
-        {
-          "type": "heading",
-          "text": "مثال عملي"
+          "text": "اكتبي Bits زي 101100، واختاري Scheme، واضغطي على أي رقم عشان يتبدل. تابعي ارتفاع الخط أو انخفاضه داخل زمن كل Bit. جربي NRZ-L ثم NRZ-I بنفس البيانات وشوفي الفرق."
         },
         {
           "type": "code",
-          "code": "Bits:   1 | 0 | 1 | 1 | 0 | 1\nAMI:   +V | 0 |-V |+V | 0 |-V\n\nكل 1 جديدة تعكس قطبية الـ1 السابقة."
-        },
-        {
-          "type": "heading",
-          "text": "Pseudoternary"
-        },
-        {
-          "type": "paragraph",
-          "text": "بنعكس القاعدة: Bit 1 جهدها 0، وBit 0 هي اللي بتتناوب بين +V و-V."
-        },
-        {
-          "type": "code",
-          "code": "Bits:         1 | 0 | 1 | 0 | 0\nPseudoternary: 0 |+V | 0 |-V |+V"
-        },
-        {
-          "type": "heading",
-          "text": "المميزات والقيود"
-        },
-        {
-          "type": "table",
-          "headers": [
-            "النقطة",
-            "AMI / Pseudoternary"
-          ],
-          "rows": [
-            [
-              "DC",
-              "التناوب بين الجهد الموجب والسالب يقلل DC Component."
-            ],
-            [
-              "Baseline",
-              "أفضل من Unipolar وNRZ في هذا الجانب."
-            ],
-            [
-              "Synchronization",
-              "Long Runs من الرمز اللي بياخد 0 V ممكن تسبب مشكلة."
-            ],
-            [
-              "Errors",
-              "يمكن ملاحظة بعض Bipolar Violations غير المتوقعة، لكن الترميز وحده ليس نظام كشف أخطاء شاملًا."
-            ]
-          ]
-        },
-        {
-          "type": "note",
-          "title": "ركزي في الامتحان",
-          "text": "AMI: الـ1 هي اللي بتتبادل + و-. Pseudoternary: الـ0 هي اللي بتتبادل. مش العكس."
-        },
-        {
-          "type": "heading",
-          "text": "Line Coding Comparison & Drawing Practice"
-        },
-        {
-          "type": "paragraph",
-          "text": "جه وقت المقارنة. بدل حفظ أسماء متشابهة، هنربط كل نوع بسؤاله الأساسي: المستوى؟ الانتقال؟ أول الفترة؟ منتصفها؟"
-        },
-        {
-          "type": "heading",
-          "text": "خريطة القرار"
-        },
-        {
-          "type": "code",
-          "code": "Does 1/0 depend on the LEVEL?\n  - Unipolar NRZ: +V / 0\n  - Polar NRZ-L: +V / -V\n\nDoes a boundary inversion carry DATA?\n  - Polar NRZ-I: 1 => invert (here)\n\nDoes each bit return to ZERO at midpoint?\n  - Polar RZ\n\nDoes each bit have middle polarity transition?\n  - Manchester; Differential Manchester\n\nAre alternating pulses used?\n  - AMI: 1 pulses; Pseudoternary: 0 pulses"
-        },
-        {
-          "type": "heading",
-          "text": "جدول شامل"
-        },
-        {
-          "type": "table",
-          "headers": [
-            "Line Code",
-            "المبدأ",
-            "أهم مشكلة/ميزة"
-          ],
-          "rows": [
-            [
-              "Unipolar NRZ",
-              "1=+V،0=0",
-              "DC وغياب تزامن تلقائي."
-            ],
-            [
-              "Polar NRZ-L",
-              "القيمة من المستوى",
-              "ثبات المستوى مع runs طويلة."
-            ],
-            [
-              "Polar NRZ-I",
-              "القيمة من انقلاب البداية",
-              "مشكلة مع runs طويلة بلا انقلاب."
-            ],
-            [
-              "Polar RZ",
-              "رجوع إلى 0 بمنتصف الـBit",
-              "Clock أفضل، Bandwidth أكبر."
-            ],
-            [
-              "Manchester",
-              "اتجاه انتقال المنتصف",
-              "Clock جيد وBandwidth أعلى."
-            ],
-            [
-              "Differential Manchester",
-              "انتقال البداية يحدد القيمة",
-              "Clock جيد، يحتاج Initial Level."
-            ],
-            [
-              "AMI",
-              "الـ1 تتناوب + و-",
-              "Long Runs of 0 تضر بالتزامن."
-            ],
-            [
-              "Pseudoternary",
-              "الـ0 تتناوب + و-",
-              "Long Runs of 1 تضر بالتزامن."
-            ]
-          ]
-        },
-        {
-          "type": "heading",
-          "text": "تدريب رسم: 10110"
-        },
-        {
-          "type": "list",
-          "items": [
-            "قسمي Time Axis إلى 5 خانات متساوية.",
-            "اكتبي قيم الـBits أعلى كل خانة.",
-            "لـNRZ-L اختاري Mapping واضحة +V/−V.",
-            "لـNRZ-I اكتبي Initial Level الأول، ثم Flip عند كل 1.",
-            "لـManchester اقسمي كل خانة نصفين وطبقي اتفاقية الاتجاه.",
-            "لـAMI ضعي 0 عند كل Bit=0، وتناوب +V و-V في الـ1."
-          ],
-          "ordered": true
+          "code": "[DC-SIM:LINE]"
         },
         {
           "type": "example",
-          "title": "تحقق ذاتي",
-          "text": "لـ10110، وبافتراض NRZ-I يبدأ -V: المستويات بعد حدود الخانات = +V,+V,-V,+V,+V. ولـAMI بافتراض أول 1 = +V: +V,0,-V,+V,0."
+          "title": "Drawing Practice",
+          "text": "ارسمي 1010 أولًا بطريقة Polar NRZ-L: +V، −V، +V، −V. بعدها RZ: (+V ثم 0)، (−V ثم 0)، (+V ثم 0)، (−V ثم 0). وآخر حاجة NRZ-I بافتراض البداية −V: +V، +V، −V، −V. طابقي الإجابات مع المحاكي."
         },
-        {
-          "type": "note",
-          "title": "خلاصة",
-          "text": "لما السؤال يطلب Draw، لازم يحدد أو تفترضي بوضوح Initial Level واتفاقية الـMapping؛ لأن بعض الرسوم تختلف حسب الاتفاقية."
-        }
-      ],
-      "quiz": [
-        {
-          "question": "إيه المشترك بين Manchester وDifferential Manchester؟",
-          "options": [
-            "مستوى 0 ثابت دائمًا",
-            "Mid-bit Transition في كل Bit",
-            "3 Levels دائمًا",
-            "مفيش انتقالات"
-          ],
-          "correctIndex": 1,
-          "explanation": "انتقال المنتصف يساعد في استرجاع Clock."
-        },
-        {
-          "question": "في AMI، Bit 0 قيمتها؟",
-          "options": [
-            "+V",
-            "-V",
-            "0 V",
-            "Transition بالمنتصف"
-          ],
-          "correctIndex": 2,
-          "explanation": "AMI بتمثل الصفر بمستوى جهد صفري."
-        },
-        {
-          "question": "أي تقنية تعتمد على انتقال بمنتصف كل Bit؟",
-          "options": [
-            "NRZ-L",
-            "Manchester",
-            "Unipolar NRZ",
-            "AMI فقط"
-          ],
-          "correctIndex": 1,
-          "explanation": "Manchester فيها Mid-bit Transition ثابت."
-        },
-        {
-          "question": "في Differential Manchester، بنعرف قيمة Bit منين حسب الاتفاقية هنا؟",
-          "options": [
-            "من وجود/عدم وجود انتقال ببداية الفترة",
-            "من درجة حرارة السلك",
-            "من طول اسم الـPacket",
-            "من عنوان IP"
-          ],
-          "correctIndex": 0,
-          "explanation": "البيانات تعتمد على Transition ببداية الـBit."
-        },
-        {
-          "question": "لو أول 1 في AMI كانت +V، فالـ1 اللي بعدها تكون؟",
-          "options": [
-            "+V دائمًا",
-            "-V",
-            "0 V",
-            "حسب الـMAC"
-          ],
-          "correctIndex": 1,
-          "explanation": "النبضات ذات الواحد تتناوب في القطبية."
-        },
-        {
-          "question": "أي تقنية تمثل 1 بنبضات متناوبة +V و-V؟",
-          "options": [
-            "AMI",
-            "Pseudoternary",
-            "Unipolar NRZ",
-            "PCM"
-          ],
-          "correctIndex": 0,
-          "explanation": "AMI بتناوب علامة الـ1."
-        }
-      ]
-    },
-    "block-coding-scrambling": {
-      "title": "4.4 — Block Coding (4B/5B) & Scrambling (B8ZS)",
-      "introduction": "ممكن يكون Line Code بسيط لكنه بيواجه Runs طويلة تبوّظ Clock. Block Coding بتضيف Redundancy منظمة لتجنب بعض الأنماط غير المناسبة قبل Line Coding.",
-      "blocks": [
         {
           "type": "heading",
           "text": "Block Coding: 4B/5B"
         },
         {
-          "type": "heading",
-          "text": "يعني إيه mB/nB؟"
-        },
-        {
           "type": "paragraph",
-          "text": "كل مجموعة m Bits بتتحول إلى n Bits وفق جدول Mapping، وغالبًا n أكبر من m لإضافة Redundancy. العملية بتمر بـDivision ثم Substitution ثم Combination."
-        },
-        {
-          "type": "heading",
-          "text": "4B/5B"
+          "text": "Block Coding بتضيف Redundancy عشان تختار Codewords تساعد في وجود انتقالات مناسبة. في 4B/5B كل 4 Data Bits بتتحول إلى 5 Bits حسب جدول Mapping ثابت، وبعدها بنستخدم Line Coding مثل NRZ-I. يعني 4B/5B مش رسم موجة لوحدها."
         },
         {
           "type": "code",
-          "code": "Input:   4 bits  -> lookup table -> 5 bits\nExample: 0000      ->              11110\nExample: 0001      ->              01001\nExample: 1010      ->              10110\n\nThen use a line coder such as NRZ-I."
+          "code": "4 Data Bits → 5-bit Code → Line Coding\n0000 → 11110\n0011 → 10101\n1010 → 10110"
+        },
+        {
+          "type": "code",
+          "code": "[DC-SIM:4B5B]"
         },
         {
           "type": "heading",
-          "text": "ليه بنستخدمها؟"
+          "text": "Scrambling: B8ZS"
         },
         {
-          "type": "list",
-          "items": [
-            "نستبعد أنماط معينة ضعيفة في التزامن.",
-            "نعمل ترميز يحد من سلاسل طويلة غير مرغوبة من الـ0.",
-            "بعض الأنماط غير المستخدمة ممكن تساعد في اكتشاف أخطاء معينة."
-          ]
+          "type": "paragraph",
+          "text": "B8ZS مفيدة مع AMI لما يظهر 8 أصفار متتالية؛ لأن الصفر في AMI مفيهوش نبضة. بنستبدل الثمانية بنمط 000VB0VB: V نبضة فيها Violation متعمدة لقاعدة AMI، وB نبضة بتحترم الـAlternation. اتجاه النبضات بيعتمد على آخر نبضة غير صفرية قبل السلسلة."
+        },
+        {
+          "type": "code",
+          "code": "Eight consecutive zeros: 00000000\nB8ZS replacement:       000VB0VB\nV = deliberate bipolar violation\nB = normal bipolar pulse"
+        },
+        {
+          "type": "code",
+          "code": "[DC-SIM:B8ZS]"
+        },
+        {
+          "type": "note",
+          "title": "Remember",
+          "text": "Polar NRZ-L بالاتفاقية المعتمدة: 1 = +V و0 = −V. متعمميش نفس القاعدة على NRZ-I أو Manchester أو AMI؛ كل Scheme ليها قواعد رسم مختلفة."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "في Polar NRZ-L عندنا، تمثيل 101 إيه؟",
+          "options": [
+            "+V، −V، +V",
+            "−V، +V، −V",
+            "+V، 0V، +V",
+            "−V، 0V، −V"
+          ],
+          "correctIndex": 0,
+          "explanation": "قاعدة الدكتورة: 1 موجبة و0 سالبة."
+        },
+        {
+          "question": "في NRZ-I، Bit = 1 معناها إيه؟",
+          "options": [
+            "مستوى +V دائمًا",
+            "الرجوع إلى الصفر",
+            "Inversion عند بداية زمن الـBit",
+            "نبضة سالبة دائمًا"
+          ],
+          "correctIndex": 2,
+          "explanation": "NRZ-I بتميز الـ1 بالتغيير عند بداية البت."
+        },
+        {
+          "question": "في Polar RZ، الإشارة بتعمل إيه في منتصف كل Bit؟",
+          "options": [
+            "تفضل موجبة",
+            "ترجع إلى Zero",
+            "تتضاعف",
+            "تختفي كل البيانات"
+          ],
+          "correctIndex": 1,
+          "explanation": "Return to Zero يعني الرجوع للصفر داخل كل فترة Bit."
+        },
+        {
+          "question": "Manchester بتساعد Synchronization ليه؟",
+          "options": [
+            "عشان كل Bits صفر",
+            "عشان فيها Transition بمنتصف كل Bit",
+            "عشان مفيهاش أي انتقالات",
+            "عشان بتستخدم IP"
+          ],
+          "correctIndex": 1,
+          "explanation": "انتقال المنتصف بيساعد المستقبل يسترجع Clock."
+        },
+        {
+          "question": "AMI بتمثل الـ1 إزاي؟",
+          "options": [
+            "0V دايمًا",
+            "+V فقط",
+            "−V فقط",
+            "نبضات +V و−V بالتبادل"
+          ],
+          "correctIndex": 3,
+          "explanation": "الـ1 غير الصفرية بتتناوب في القطبية في AMI."
+        },
+        {
+          "question": "4B/5B بتحول إيه؟",
+          "options": [
+            "4 Bits إلى 5 Bits",
+            "5 Bits إلى 4 Bits قبل الإرسال",
+            "Analog إلى Digital",
+            "Voltage إلى Current"
+          ],
+          "correctIndex": 0,
+          "explanation": "4B/5B Block Coding بتضيف Bit إضافية لكل مجموعة من أربع Bits."
+        },
+        {
+          "question": "B8ZS بتستخدم مع إيه لحل مشكلة 8 أصفار؟",
+          "options": [
+            "ASCII",
+            "AMI",
+            "IPv6",
+            "PCM Decoder"
+          ],
+          "correctIndex": 1,
+          "explanation": "B8ZS بتستبدل سلسلة طويلة من أصفار AMI بنمط نبضات قابل للتعرف."
+        }
+      ]
+    },
+    "pcm-delta": {
+      "title": "4.3 — PCM, Delta Modulation & DPCM",
+      "introduction": "دلوقتي البيانات مش Bits جاهزة؛ عندنا صوت أو موجة Analog مستمرة. هنحوّلها إلى Digital Data خطوة بخطوة، ونشوف تأثير عدد العينات ومستويات التقريب على الرسمة.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "PCM: The Three Stages"
+        },
+        {
+          "type": "paragraph",
+          "text": "Pulse Code Modulation بتعمل 3 مراحل أساسية: Sampling (ناخد قياسات عبر الزمن)، Quantization (نقرب كل قياس لمستوى محدد)، Binary Encoding (نمثل رقم المستوى بـBits). قبلهم غالبًا بنستخدم Anti-aliasing Filter لتحديد أعلى تردد."
+        },
+        {
+          "type": "code",
+          "code": "Analog Signal\n   ↓ Anti-aliasing Filter\n1) Sampling → measured amplitudes\n2) Quantization → nearest allowed levels\n3) Binary Encoding → 0s and 1s"
         },
         {
           "type": "heading",
-          "text": "مسألة Overhead"
+          "text": "Sampling & Nyquist Rate"
+        },
+        {
+          "type": "paragraph",
+          "text": "كل Ts ثانية بناخد Sample، إذن fs = 1/Ts. طرق Sampling: Ideal (نقاط لحظية)، Natural (نبضات تتبع شكل الإشارة خلال فتحتها)، Flat-top (قيمة ثابتة خلال زمن النبضة). لإشارة Low-pass محدودة التردد، حد Nyquist النظري: fs ≥ 2 × fmax. عمليًا بنختار معدلًا أعلى مع Filter مناسب."
+        },
+        {
+          "type": "code",
+          "code": "fs = 1 / Ts\nNyquist: fs ≥ 2 × fmax  (low-pass band-limited signal)"
         },
         {
           "type": "example",
-          "title": "من 4 إلى 5",
-          "text": "لو عندك 80 Data Bits، بتقسمها إلى 20 Groups من 4. الناتج = 20 × 5 = 100 Transmitted Bits. الزيادة = 20 Bit، والـEfficiency = 80/100 = 80%. والـOverhead نسبةً للـOriginal Data = 25%."
+          "title": "Solved Example",
+          "text": "إشارة صوتية أعلى تردد فيها fmax = 4 kHz. أقل Sampling Rate نظريًا = 2 × 4000 = 8000 sample/s. فترة كل Sample: Ts = 1/8000 = 0.000125 s = 125 µs."
+        },
+        {
+          "type": "paragraph",
+          "text": "لو عيناتنا أقل من اللازم يحصل Aliasing: موجات مختلفة تبان كأنها نفس الموجة بعد Sampling. زي حركة عجلة عربية في فيديو بتبان أحيانًا راجعة لورا. ولو عندك Bandpass Signal ومعروف الـBandwidth فقط، مش دايمًا تقدر تطبق نفس معادلة 2B من غير معرفة نطاق الترددات."
         },
         {
           "type": "heading",
-          "text": "اختبار جدول Mapping"
+          "text": "Interactive PCM Diagram"
+        },
+        {
+          "type": "paragraph",
+          "text": "غيّري Samples per Cycle وQuantization Levels. البنفسجي هو الموجة الأصلية، والنقاط عينات، والبرتقالي مستويات التقريب. كل ما زوّدتي العينات هيتغير تمثيل الزمن؛ وكل ما زوّدتي المستويات هيبقى التقريب أدق."
+        },
+        {
+          "type": "code",
+          "code": "[DC-SIM:PCM]"
+        },
+        {
+          "type": "heading",
+          "text": "Quantization & Binary Encoding"
+        },
+        {
+          "type": "paragraph",
+          "text": "Quantization بتقسّم مدى الجهد إلى L Zones. كل Sample تُنسب لمستوى يمثل المنطقة اللي وقعت فيها، غالبًا Midpoint. Binary Encoding بتكتب رقم المنطقة بالنظام الثنائي. لو L = 2^n، يبقى n = log2(L) Bits لكل Sample."
+        },
+        {
+          "type": "code",
+          "code": "Δ = (Vmax − Vmin) / L\nn = log2(L)      when L = 2^n\nPCM bit rate R = fs × n"
+        },
+        {
+          "type": "example",
+          "title": "Quantization Example",
+          "text": "Vmin = −20V وVmax = +20V وL = 8. عرض كل Zone: Δ = 40/8 = 5V. Sample قيمتها +7V تقع في [5,10)، منتصفها 7.5V. المنطقة رقم 5 لو بدأنا من 0، إذن Binary Code = 101. Quantization Error = 7 − 7.5 = −0.5V، ومقداره 0.5V."
+        },
+        {
+          "type": "paragraph",
+          "text": "في Uniform Quantization الحد الأعلى لمقدار الخطأ في الحالات داخل المجال تقريبًا Δ/2. زيادة L بتقلل التقريب الخاطئ، لكنها بتزود Bits/Sample. Companding أحيانًا بيحسن تمثيل الإشارات ذات السعات الصغيرة. ولـUniform PCM في افتراضات مناسبة، العلاقة التقريبية SQNR(dB) ≈ 6.02n + 1.76."
+        },
+        {
+          "type": "heading",
+          "text": "PCM Bit Rate & Decoder"
+        },
+        {
+          "type": "example",
+          "title": "PCM Bit Rate Example",
+          "text": "لو fmax = 4 kHz وكل Sample من 8 Bits: fs = 8000 Sample/s، وبالتالي R = 8000 × 8 = 64000 bps = 64 kbps. الـBandwidth اللازمة للإرسال بتعتمد على Line Coding ونوع القناة؛ متعتبريش 32 kHz قاعدة ثابتة لكل الحالات."
+        },
+        {
+          "type": "paragraph",
+          "text": "PCM Decoder بتفك Binary Code إلى قيم Quantized، وبعدها DAC/Hold Circuit وReconstruction Filter بيقربوا شكل الإشارة المستمرة. الجودة النهائية بتتأثر بـSampling وQuantization."
+        },
+        {
+          "type": "heading",
+          "text": "Delta Modulation vs DPCM"
+        },
+        {
+          "type": "paragraph",
+          "text": "Delta Modulation مش بتبعت قيمة كل Sample كاملة؛ بتبعت غالبًا 1 لو التقدير لازم يطلع خطوة و0 لو لازم ينزل خطوة. لو التغير سريع جدًا والخطوة صغيرة، ممكن يحصل Slope Overload. DPCM بتبعث فرقًا مُكمّمًا بين العينة الحقيقية والقيمة المتوقعة باستخدام أكثر من مستوى؛ مش مجرد Bit اتجاه واحدة."
         },
         {
           "type": "table",
           "headers": [
-            "Original 4 Bits",
-            "Encoded 5 Bits"
+            "Technique",
+            "What is sent?"
           ],
           "rows": [
             [
-              "0000",
-              "11110"
+              "PCM",
+              "Quantized sample value"
             ],
             [
-              "0001",
-              "01001"
+              "Delta Modulation",
+              "Up/down step (1 bit in the basic model)"
             ],
             [
-              "0010",
-              "10100"
-            ],
-            [
-              "0011",
-              "10101"
-            ],
-            [
-              "1010",
-              "10110"
-            ],
-            [
-              "1111",
-              "11101"
+              "DPCM",
+              "Quantized prediction error"
             ]
           ]
         },
         {
           "type": "note",
-          "title": "مهم جدًا",
-          "text": "4B/5B لوحدها مش موجة جهد؛ هي Mapping للـBits قبل ما Line Coding مثل NRZ-I تحولها إلى Signal."
-        },
-        {
-          "type": "heading",
-          "text": "Scrambling & B8ZS"
-        },
-        {
-          "type": "paragraph",
-          "text": "في AMI المشكلة إن سلسلة طويلة من الـ0 بتطلع جهد صفر لفترة كبيرة، وبالتالي المستقبل يفقد انتقالات تساعده على التزامن. Scrambling بتعالج أنماطًا معينة أثناء الإرسال."
-        },
-        {
-          "type": "heading",
-          "text": "Scrambling بتعمل إيه؟"
-        },
-        {
-          "type": "paragraph",
-          "text": "بتستبدل أنماط Bits غير مناسبة للإرسال بسلسلة إشارات فيها انتقالات يمكن تمييزها. في هذا السياق بتستفيد من Bipolar Violations بدل إضافة Bits إضافية مثل 4B/5B."
-        },
-        {
-          "type": "heading",
-          "text": "B8ZS"
-        },
-        {
-          "type": "paragraph",
-          "text": "B8ZS اختصار Bipolar with 8-Zero Substitution. عند 8 أصفار متتالية، بتستبدلها بنمط مخصوص فيه V وB لإعادة الانتقالات."
-        },
-        {
-          "type": "code",
-          "code": "8 consecutive zeros: 00000000\nB8ZS pattern:       000VB0VB\n\nV = deliberate violation of AMI alternation\nB = normal bipolar pulse (respects alternation)\n\nSigns (+ / -) depend on the polarity before the run."
-        },
-        {
-          "type": "heading",
-          "text": "إزاي نفهم V وB؟"
-        },
-        {
-          "type": "list",
-          "items": [
-            "B نبضة بتتبع قاعدة التناوب العادية للـAMI.",
-            "V نبضة مقصودة بتخالف التناوب المعتاد.",
-            "المستقبل يميّز النمط ويعيد الأصفار الأصلية.",
-            "لو المطلوب رسم + و-، لازم تعرف آخر نبضة قبل الأصفار."
-          ]
-        },
-        {
-          "type": "heading",
-          "text": "ليه مش بنزود Bits؟"
-        },
-        {
-          "type": "paragraph",
-          "text": "الاستبدال بيحصل على مستوى شكل الإشارة/الترميز مع الحفاظ على عدد الفترات الزمنية في النمط المذكور، بخلاف Block Coding التي تزيد عدد الـBits على الرابط."
-        },
-        {
-          "type": "example",
-          "title": "فهم الرسم",
-          "text": "لو مطلوب تحديد شكل B8ZS، ابدئي بـAMI العادية واكتشفي أي 8 أصفار متتالية. بدّليها بـ000VB0VB، ثم حددي قطبية V وB انطلاقًا من آخر نبضة."
-        },
-        {
-          "type": "note",
-          "title": "تمييز الامتحان",
-          "text": "Block Coding = Redundancy قبل Line Coding. Scrambling مثل B8ZS = استبدال أنماط عند التمثيل عشان نحافظ على انتقالات وتزامن أفضل."
+          "title": "Remember",
+          "text": "Sampling = إمتى نقيس؟ Quantization = نقرب القيمة لإيه؟ Encoding = نمثل رقم المستوى بكام Bit؟ جاوبي على دول الأول قبل أي مسألة PCM."
         }
       ],
       "quiz": [
         {
-          "question": "4B/5B بتحول كل 4 Bits إلى كام؟",
+          "question": "المراحل الثلاث الأساسية في PCM إيه؟",
           "options": [
-            "3",
+            "Sampling, Quantization, Binary Encoding",
+            "Routing, Switching, Framing",
+            "Compression, Encryption, DNS",
+            "Analog Modulation, AM, FM"
+          ],
+          "correctIndex": 0,
+          "explanation": "PCM بتبدأ بأخذ عينات، ثم تقريب قيمها، ثم تمثيل مستوياتها بالأرقام الثنائية."
+        },
+        {
+          "question": "لإشارة Low-pass أقصى تردد فيها 3 kHz، أقل fs نظريًا كام؟",
+          "options": [
+            "3 kHz",
+            "6 kHz",
+            "1.5 kHz",
+            "12 Hz"
+          ],
+          "correctIndex": 1,
+          "explanation": "Nyquist: fs ≥ 2 × fmax = 6 kHz."
+        },
+        {
+          "question": "لو Vmax = 10 وVmin = −10 وL = 4، قيمة Δ كام؟",
+          "options": [
+            "20V",
+            "10V",
+            "5V",
+            "2V"
+          ],
+          "correctIndex": 2,
+          "explanation": "Δ = (10 − (−10))/4 = 20/4 = 5V."
+        },
+        {
+          "question": "L = 16 محتاجة كام Bit لكل Sample؟",
+          "options": [
+            "2",
             "4",
-            "5",
-            "8"
-          ],
-          "correctIndex": 2,
-          "explanation": "كل 4 بتات بتستبدل بخمس بتات."
-        },
-        {
-          "question": "B8ZS بتتعامل مع إيه؟",
-          "options": [
-            "8 أصفار متتالية",
-            "8 واحدات متتالية فقط",
-            "أي 5 Bits",
-            "عدد 8 Packets"
-          ],
-          "correctIndex": 0,
-          "explanation": "B8ZS بتحل مشكلة Long Run of 8 Zeros."
-        },
-        {
-          "question": "لو دخل 80 Bit على 4B/5B، هيخرج كام Bit؟",
-          "options": [
-            "64",
-            "80",
-            "100",
-            "160"
-          ],
-          "correctIndex": 2,
-          "explanation": "80/4 = 20 بلوك × 5 = 100 Bit."
-        },
-        {
-          "question": "في B8ZS، الرمز V معناه إيه؟",
-          "options": [
-            "Valid URL",
-            "Violation مقصودة لقاعدة AMI",
-            "Voltage = 0 دائمًا",
-            "Very High Frequency"
+            "8",
+            "16"
           ],
           "correctIndex": 1,
-          "explanation": "V هي Bipolar Violation متعمدة."
+          "explanation": "n = log2(16) = 4 Bits."
         },
         {
-          "question": "أنهي وصف أدق لـ4B/5B؟",
-          "options": [
-            "Voltage Encoding فقط",
-            "Block Mapping يضيف Redundancy",
-            "تحويل Analog إلى Samples",
-            "تشفير كلمات المرور"
-          ],
-          "correctIndex": 1,
-          "explanation": "دي Block Coding قبل تمثيل الإشارة على الوسط."
-        },
-        {
-          "question": "هل Scrambling زي B8ZS تضيف Bit لكل 4 Bits زي 4B/5B؟",
-          "options": [
-            "أيوه دائمًا",
-            "لأ",
-            "لو الموقع فيه CSS",
-            "لو الإشارة Analog فقط"
-          ],
-          "correctIndex": 1,
-          "explanation": "B8ZS استبدال نمط وليس زيادة ثابتة في عدد Bits."
-        }
-      ]
-    },
-    "pcm-sampling": {
-      "title": "4.5 — PCM Overview, Sampling, Nyquist & Aliasing",
-      "introduction": "لو عندك صوت شخص، فهو Analog Signal مستمرة. عشان نخزنها أو نتعامل معاها رقميًا، لازم ناخد Measurements على فترات ونحوّلها لأرقام. دي فكرة Pulse Code Modulation.",
-      "blocks": [
-        {
-          "type": "heading",
-          "text": "PCM: من Analog إلى Digital"
-        },
-        {
-          "type": "heading",
-          "text": "PCM اختصار لإيه؟"
-        },
-        {
-          "type": "paragraph",
-          "text": "Pulse Code Modulation. بتحول إشارة Analog إلى سلسلة Bits باستخدام 3 مراحل أساسية: Sampling، ثم Quantization، ثم Binary Encoding."
-        },
-        {
-          "type": "code",
-          "code": "Analog wave\n   |\n   v\nAnti-aliasing / low-pass filtering\n   |\n   v\nSampling (take values at time intervals)\n   |\n   v\nQuantization (approximate values to levels)\n   |\n   v\nBinary Encoding (assign bits to levels)\n   |\n   v\nDigital Bit Stream"
-        },
-        {
-          "type": "heading",
-          "text": "الفرق بين المراحل"
-        },
-        {
-          "type": "table",
-          "headers": [
-            "المرحلة",
-            "اللي بيتغير"
-          ],
-          "rows": [
-            [
-              "Sampling",
-              "بنحدد قيم الإشارة في أوقات منفصلة."
-            ],
-            [
-              "Quantization",
-              "بنقرب قيم العينات إلى عدد محدود من المستويات."
-            ],
-            [
-              "Binary Encoding",
-              "بنمثّل رقم المستوى بـBits."
-            ]
-          ]
-        },
-        {
-          "type": "heading",
-          "text": "ليه فلتر قبل Sampling؟"
-        },
-        {
-          "type": "paragraph",
-          "text": "إشارة المصدر ممكن تحتوي ترددات عالية. بنحدّ تردداتها قبل أخذ العينات بحيث تتناسب مع Sampling Rate ونقلل خطر Aliasing، مع مراعاة عدم فقد مكونات مهمة من الإشارة المطلوبة."
-        },
-        {
-          "type": "example",
-          "title": "سكة حفظ بدون خلط",
-          "text": "Sampling تسأل: إمتى آخد قراءة؟ Quantization تسأل: القيمة دي تقرب لأقرب مستوى إيه؟ Encoding تسأل: المستوى ده رمزه Binary إيه؟"
-        },
-        {
-          "type": "note",
-          "title": "PCM مش خط اتصال لوحدها",
-          "text": "بعد تحويل الإشارة إلى Bits، لسه محتاجين طريقة للإرسال الفعلي مثل Line Coding أو Modulation حسب القناة."
-        },
-        {
-          "type": "heading",
-          "text": "Sampling: Ideal, Natural & Flat-top"
-        },
-        {
-          "type": "paragraph",
-          "text": "Sampling يعني ناخد قيمة الإشارة كل فترة زمنية Ts. لكن حتى شكل العينة نفسها ممكن يختلف، وده اللي بيقسم طرق Sampling إلى ثلاثة أنواع."
-        },
-        {
-          "type": "heading",
-          "text": "Sampling Interval وSampling Rate"
-        },
-        {
-          "type": "code",
-          "code": "Ts = Time between consecutive samples (seconds)\nfs = 1 / Ts   (samples per second)\nTs = 1 / fs"
-        },
-        {
-          "type": "heading",
-          "text": "طرق Sampling"
-        },
-        {
-          "type": "table",
-          "headers": [
-            "Method",
-            "شكل العينة"
-          ],
-          "rows": [
-            [
-              "Ideal Sampling",
-              "Impulse رياضية عند لحظة أخذ العينة."
-            ],
-            [
-              "Natural Sampling",
-              "Pulse بعرض صغير تتبع تغير الإشارة أثناء عرض النبضة."
-            ],
-            [
-              "Flat-top Sampling",
-              "Sample-and-Hold: نحتفظ بقيمة ثابتة خلال عرض النبضة."
-            ]
-          ]
-        },
-        {
-          "type": "heading",
-          "text": "تصور رسومي بسيط"
-        },
-        {
-          "type": "code",
-          "code": "Analog wave:    ~~~/\\~~/\\~~  (continuous)\nSample times:    |   |   |   |\nIdeal:           ^   ^   ^   ^    narrow impulses\nNatural:         /|  /|  \\|  /|    short pulse follows wave\nFlat-top:        ==  ==  ==  ==    held height per sample"
-        },
-        {
-          "type": "paragraph",
-          "text": "الرسم ده توضيحي مش Plot بمقياس. الأهم تلاحظي إن Flat-top تحتفظ بقيمة واحدة خلال مدة الـPulse، بينما Natural تتابع تغيّر الإشارة داخلها."
-        },
-        {
-          "type": "heading",
-          "text": "مسألة صغيرة"
-        },
-        {
-          "type": "example",
-          "title": "Ts = 125 µs، فما fs؟",
-          "text": "Ts = 125 × 10^-6 s = 0.000125 s. إذن fs = 1/0.000125 = 8,000 samples/s = 8 kHz."
-        },
-        {
-          "type": "note",
-          "title": "متخلطيش Samples وBits",
-          "text": "fs بوحدة Samples/s. لسه بعد Sampling هنحدد Bits لكل Sample؛ وقتها نحسب الـBit Rate."
-        },
-        {
-          "type": "heading",
-          "text": "Nyquist Sampling & Solved Problems"
-        },
-        {
-          "type": "paragraph",
-          "text": "هنا لازم نفرّق بين Nyquist الخاصة بحد أقصى Bit Rate في فصل سابق، وNyquist Sampling Rule اللي بتحدد أقل عدد عينات في الثانية لإعادة بناء إشارة محدودة التردد في الحالة المثالية."
-        },
-        {
-          "type": "heading",
-          "text": "قانون Nyquist Sampling المستخدم في المحاضرة"
-        },
-        {
-          "type": "code",
-          "code": "fs >= 2 × fmax\n\nfs = Sampling Frequency (samples/s)\nfmax = Highest Frequency of the signal (Hz)"
-        },
-        {
-          "type": "heading",
-          "text": "مسألة 1 — Human Voice"
-        },
-        {
-          "type": "example",
-          "title": "fmax = 4,000 Hz",
-          "text": "fs_min = 2 × 4,000 = 8,000 samples/s. وTs = 1/8000 = 0.000125 s = 125 µs."
-        },
-        {
-          "type": "heading",
-          "text": "مسألة 2 — Low-pass Bandwidth"
-        },
-        {
-          "type": "example",
-          "title": "Low-pass signal من 0 إلى 200 kHz",
-          "text": "في Low-pass يبدأ عند 0، فأعلى تردد fmax = 200 kHz. إذن fs_min = 2 × 200 = 400 ksample/s."
-        },
-        {
-          "type": "heading",
-          "text": "ليه Bandpass سؤال مختلف؟"
-        },
-        {
-          "type": "paragraph",
-          "text": "في مثال المحاضرة: Bandpass Bandwidth = 200 kHz فقط. مينفعش نعرف fmax من الرقم ده وحده، لأن نطاق القناة ممكن يكون 100–300 kHz أو 500–700 kHz. لذلك لا نستطيع تحديد معدل fs بقانون 2fmax دون معرفة موضع التردد الأعلى."
-        },
-        {
-          "type": "code",
-          "code": "Low-pass:  0 -------- 200 kHz => fmax = 200 kHz\nBandpass:   ? ----(width 200 kHz)---- ?\n            fmax not known from width alone"
-        },
-        {
-          "type": "heading",
-          "text": "النتيجة مثالية مش ضمان عملي مطلق"
-        },
-        {
-          "type": "paragraph",
-          "text": "المعادلة الحد النظري للإشارات محدودة التردد وبشروط Sampling مثالية. عمليًا بنستخدم Filter ونختار هامشًا مناسبًا لتجنب مشاكل عند الحد الفاصل."
-        },
-        {
-          "type": "note",
-          "title": "حل مسائل بسرعة",
-          "text": "أول ما تشوفي Sampling، اكتبي fs >= 2fmax. لو السؤال عن Low-pass من 0، غالبًا B = fmax؛ لو Bandpass وادالك B بس، لسه ناقص fmax في إطار القانون المستخدم هنا."
-        },
-        {
-          "type": "heading",
-          "text": "Aliasing, Undersampling & Signal Recovery"
-        },
-        {
-          "type": "paragraph",
-          "text": "ممكن الإشارة تكون بتتحرك بسرعة، لكن لما تصورها بعينات قليلة تظهر أبطأ، أو كأنها راجعة لورا! ده مش خدعة؛ ده نتيجة Sampling غير كافية."
-        },
-        {
-          "type": "heading",
-          "text": "يعني إيه Aliasing؟"
-        },
-        {
-          "type": "paragraph",
-          "text": "لما Samples غير كافية لتمييز ترددات الإشارة، ممكن ترددات مختلفة تظهر بنفس العينات أو بتردد ظاهر غلط. الاستعادة الدقيقة تصبح غير ممكنة من العينات وحدها."
-        },
-        {
-          "type": "heading",
-          "text": "3 سيناريوهات"
-        },
-        {
-          "type": "table",
-          "headers": [
-            "Sampling Rate",
-            "الملاحظة في المثال المثالي"
-          ],
-          "rows": [
-            [
-              "fs = 4f",
-              "Oversampling: عينات أكثر من الحد."
-            ],
-            [
-              "fs = 2f",
-              "Nyquist Rate: الحد النظري."
-            ],
-            [
-              "fs = f",
-              "Undersampling: عينات قليلة وقد ينتج Aliasing."
-            ]
-          ]
-        },
-        {
-          "type": "heading",
-          "text": "مثال عقرب الساعة"
-        },
-        {
-          "type": "example",
-          "title": "عقرب بيلف دورة كل 60 ثانية",
-          "text": "تردده f = 1/60 Hz؛ Nyquist Rate = 2/60 sample/s، يعني عينة كل 30 ثانية نظريًا. لكن أخذ عينة كل 60 ثانية عند نفس الموضع لا يوضح حركة العقرب إطلاقًا، وأخذ عينات غير مناسبة قد يجعل الاتجاه يبدو معكوسًا."
-        },
-        {
-          "type": "heading",
-          "text": "عجلات العربيات في الفيديو"
-        },
-        {
-          "type": "paragraph",
-          "text": "العجلة ممكن تبدو بتدور للخلف رغم إنها للأمام لو معدل التصوير أخذ عينات في أوقات تخدع العين. المثال يوضح Aliasing زمنيًا."
-        },
-        {
-          "type": "heading",
-          "text": "إزاي نقلل المشكلة؟"
-        },
-        {
-          "type": "list",
-          "items": [
-            "اختيار Sampling Rate مناسبة لأعلى تردد مطلوب.",
-            "تطبيق Anti-aliasing Filter قبل Sampling.",
-            "فهم إن زيادة Samples بعد حدوث فقد المعلومات مش بترجع الأصل تلقائيًا."
-          ]
-        },
-        {
-          "type": "code",
-          "code": "Actual motion:  fast, continuous rotations\nSampling:       sparse snapshots\nObserved:       slow / stopped / apparently reversed"
-        },
-        {
-          "type": "note",
-          "title": "ملاحظة دقيقة",
-          "text": "عند fs = 2f بالضبط وفي بعض الظروف الخاصة للطور، إعادة بناء موجة جيبية قد تكون ملتبسة؛ عشان كده الأنظمة العملية تستخدم هامشًا فوق الحد النظري."
-        }
-      ],
-      "quiz": [
-        {
-          "question": "أول مرحلة من مراحل PCM الثلاثة؟",
-          "options": [
-            "Binary Encoding",
-            "Quantization",
-            "Sampling",
-            "Routing"
-          ],
-          "correctIndex": 2,
-          "explanation": "أولًا بناخد عينات من الإشارة."
-        },
-        {
-          "question": "لو Ts = 0.001 s، تبقى fs كام؟",
-          "options": [
-            "100 Hz",
-            "1,000 Hz",
-            "10 Hz",
-            "0.001 Hz"
-          ],
-          "correctIndex": 1,
-          "explanation": "fs=1/Ts=1000 sample/s."
-        },
-        {
-          "question": "إشارة أعلى تردد فيها 4 kHz، أقل fs نظريًا؟",
-          "options": [
-            "4 ksample/s",
-            "8 ksample/s",
-            "2 ksample/s",
-            "16 samples/s"
-          ],
-          "correctIndex": 1,
-          "explanation": "fs_min = 2 × 4 kHz = 8 ksample/s."
-        },
-        {
-          "question": "Aliasing بتحصل غالبًا بسبب إيه؟",
-          "options": [
-            "Sampling Rate غير كافية بالنسبة لمحتوى الإشارة",
-            "إضافة CSS",
-            "زيادة RAM",
-            "استخدام JSON"
-          ],
-          "correctIndex": 0,
-          "explanation": "الترددات العالية قد تبدو كترددات مختلفة عند Sampling ضعيفة."
-        },
-        {
-          "question": "الـQuantization بتعمل إيه؟",
-          "options": [
-            "تقريب Amplitudes لمستويات محددة",
-            "تغيير عنوان IP",
-            "اختيار Route",
-            "قياس المسافة بين الأجهزة"
-          ],
-          "correctIndex": 0,
-          "explanation": "بتستبدل القيم المستمرة بقيم من عدد محدود من المستويات."
-        },
-        {
-          "question": "أنهي نوع بيستخدم Sample-and-Hold بقيمة ثابتة خلال عرض النبضة؟",
-          "options": [
-            "Ideal",
-            "Natural",
-            "Flat-top",
-            "Manchester"
-          ],
-          "correctIndex": 2,
-          "explanation": "Flat-top بتثبت ارتفاع النبضة لفترة."
-        },
-        {
-          "question": "Low-pass Bandwidth = 200 kHz، معدل Nyquist Sampling كام؟",
-          "options": [
-            "100 ksample/s",
-            "200 ksample/s",
-            "400 ksample/s",
-            "800 sample/s"
-          ],
-          "correctIndex": 2,
-          "explanation": "fmax = 200 kHz، والحد = 400 ksample/s."
-        },
-        {
-          "question": "عجلة سيارة بتظهر راجعة للخلف في فيلم ده مثال على؟",
-          "options": [
-            "Block Coding",
-            "Aliasing",
-            "B8ZS",
-            "Pseudoternary"
-          ],
-          "correctIndex": 1,
-          "explanation": "الصور المتقطعة قد توحي بحركة غير حقيقية."
-        }
-      ]
-    },
-    "pcm-quantization-encoding": {
-      "title": "4.6 — PCM: Quantization, Encoding, Bit Rate & Decoding",
-      "introduction": "بعد Sampling عندك قيم جهد ممكن تكون 7.13 أو -9.81 أو أي قيمة بين حدين. أجهزة التمثيل الرقمي بتحتاج عددًا محدودًا من المستويات، وهنا Quantization.",
-      "blocks": [
-        {
-          "type": "heading",
-          "text": "Quantization: Zones, Midpoints & Binary Codes"
-        },
-        {
-          "type": "heading",
-          "text": "عدد Quantization Levels"
-        },
-        {
-          "type": "paragraph",
-          "text": "بنقسم مجال الجهد من Vmin إلى Vmax إلى L مناطق أو Zones متساوية العرض في Uniform Quantization، ونقرب كل Sample إلى Midpoint منطقي للـZone بتاعتها."
-        },
-        {
-          "type": "code",
-          "code": "Delta = (Vmax - Vmin) / L\n\nIf L = 2^n, bits per sample n = log2(L)"
-        },
-        {
-          "type": "heading",
-          "text": "المسألة الرئيسية"
-        },
-        {
-          "type": "example",
-          "title": "Vmin = -20 V، Vmax = +20 V، L = 8",
-          "text": "مدى الجهد = 20 - (-20) = 40 V. عرض كل Zone: Delta = 40/8 = 5 V. عدد Bits لكل Sample = log2(8) = 3 Bits."
-        },
-        {
-          "type": "heading",
-          "text": "الـZones ورموزها"
-        },
-        {
-          "type": "table",
-          "headers": [
-            "Zone",
-            "Midpoint",
-            "Code"
-          ],
-          "rows": [
-            [
-              "-20 إلى أقل من -15",
-              "-17.5",
-              "000"
-            ],
-            [
-              "-15 إلى أقل من -10",
-              "-12.5",
-              "001"
-            ],
-            [
-              "-10 إلى أقل من -5",
-              "-7.5",
-              "010"
-            ],
-            [
-              "-5 إلى أقل من 0",
-              "-2.5",
-              "011"
-            ],
-            [
-              "0 إلى أقل من 5",
-              "+2.5",
-              "100"
-            ],
-            [
-              "5 إلى أقل من 10",
-              "+7.5",
-              "101"
-            ],
-            [
-              "10 إلى أقل من 15",
-              "+12.5",
-              "110"
-            ],
-            [
-              "15 إلى +20",
-              "+17.5",
-              "111"
-            ]
-          ]
-        },
-        {
-          "type": "heading",
-          "text": "نمشي على Sample حقيقية"
-        },
-        {
-          "type": "example",
-          "title": "عينة جهدها +6.2 V",
-          "text": "القيمة تقع في Zone من +5 إلى أقل من +10، فنقربها إلى Midpoint = +7.5 V، ونكتب Code = 101. Quantization Error = 6.2 - 7.5 = -1.3 V."
-        },
-        {
-          "type": "note",
-          "title": "انتبه للحدود",
-          "text": "التقسيم هنا Equal-Width والـMidpoints هي Reconstruction Values. عند الحدود بالضبط لازم نعرف قاعدة اختيار Zone، وآخر Zone تشمل الحد الأقصى."
-        },
-        {
-          "type": "heading",
-          "text": "Quantization Error, SQNR & Companding"
-        },
-        {
-          "type": "paragraph",
-          "text": "كل ما نقرب قيمة حقيقية إلى Midpoint بنخسر جزءًا من الدقة. عشان كده لازم نفهم Quantization Error وعلاقة عدد المستويات بالجودة."
-        },
-        {
-          "type": "heading",
-          "text": "Quantization Error"
-        },
-        {
-          "type": "code",
-          "code": "Error = Actual sample - Quantized midpoint\n\nFor uniform mid-tread/midpoint zones:\nMaximum absolute error = Delta / 2"
-        },
-        {
-          "type": "heading",
-          "text": "مسألة على نفس مثال -20 إلى +20"
-        },
-        {
-          "type": "example",
-          "title": "L=8، Delta=5 V",
-          "text": "أقصى مقدار خطأ ضمن Zone منتظمة = 5/2 = 2.5 V. لو Sample = +6.2 V وتم تقريبها إلى +7.5 V، فالخطأ = -1.3 V ومقداره 1.3 V."
-        },
-        {
-          "type": "heading",
-          "text": "لو زوّدنا L"
-        },
-        {
-          "type": "paragraph",
-          "text": "عدد Zones أكبر يعني Delta أصغر، وبالتالي الخطأ الأقصى عادة يقل. لكن كل ما L تكبر، Bits per Sample بتزيد، وبالتالي Bit Rate الناتجة من PCM بتزيد."
-        },
-        {
-          "type": "table",
-          "headers": [
-            "L",
-            "Bits per sample",
-            "Delta لنفس مدى 40 V",
-            "Max |error|"
-          ],
-          "rows": [
-            [
-              "8",
-              "3",
-              "5 V",
-              "2.5 V"
-            ],
-            [
-              "16",
-              "4",
-              "2.5 V",
-              "1.25 V"
-            ],
-            [
-              "32",
-              "5",
-              "1.25 V",
-              "0.625 V"
-            ]
-          ]
-        },
-        {
-          "type": "heading",
-          "text": "SQNR / SNQR"
-        },
-        {
-          "type": "paragraph",
-          "text": "SQNR اختصار Signal-to-Quantization-Noise Ratio: بيقارن قدرة الإشارة بضوضاء التقريب. كل ما الخطأ يقل بالنسبة للإشارة، عادة الجودة تتحسن. المحاضرة تستخدم الاختصار SNQR لنفس الفكرة."
-        },
-        {
-          "type": "heading",
-          "text": "Nonuniform Quantization وCompanding"
-        },
-        {
-          "type": "paragraph",
-          "text": "في إشارات الصوت، القيم الصغيرة بتتأثر بخطأ ثابت نسبيًا بدرجة أكبر. لذلك ممكن نستخدم Zones أدق عند المستويات الصغيرة، أو Companding: ضغط ديناميكي للقيم قبل Quantization ثم توسيعها عند الاستقبال."
-        },
-        {
-          "type": "code",
-          "code": "Small amplitudes --> finer effective steps\nLarge amplitudes --> coarser effective steps\n\nCompressor -> Quantizer -> Bits -> Expander"
-        },
-        {
-          "type": "note",
-          "title": "مبدأ الاختيار",
-          "text": "Quality أعلى غالبًا تحتاج Levels أكثر وBits أكثر؛ لازم نوازن الجودة ضد Data Rate والمتطلبات العملية."
-        },
-        {
-          "type": "heading",
-          "text": "PCM Bit Rate & Bandwidth Problems"
-        },
-        {
-          "type": "paragraph",
-          "text": "دي من أشهر مسائل الفصل: طالما عارف Sampling Rate وعدد Bits per Sample، تقدر تطلع معدل بيانات PCM في خطوتين."
-        },
-        {
-          "type": "heading",
-          "text": "القانون الأساسي"
-        },
-        {
-          "type": "code",
-          "code": "PCM Bit Rate (R) = fs × nb\n\nfs = samples per second\nnb = bits per sample\nR  = bits per second"
-        },
-        {
-          "type": "heading",
-          "text": "مسألة 1: Digitizing Voice"
-        },
-        {
-          "type": "example",
-          "title": "Voice fmax=4 kHz، و8 bits/sample",
-          "text": "Sampling: fs = 2 × 4,000 = 8,000 samples/s. ثم R = 8,000 × 8 = 64,000 bps = 64 kbps."
-        },
-        {
-          "type": "heading",
-          "text": "مسألة 2: Levels مع Sampling"
-        },
-        {
-          "type": "example",
-          "title": "fs = 10,000 sample/s، وL=16",
-          "text": "nb = log2(16) = 4 bits/sample. إذن R = 10,000 × 4 = 40,000 bps = 40 kbps."
-        },
-        {
-          "type": "heading",
-          "text": "إيه علاقة Bandwidth؟"
-        },
-        {
-          "type": "paragraph",
-          "text": "ده معدل الـBits الناتج. أما Bandwidth المطلوبة على القناة فبتعتمد على Line Coding وطريقة الإرسال. مينفعش نستنتج Frequency Bandwidth من PCM Bit Rate من غير افتراضات إضافية."
-        },
-        {
-          "type": "heading",
-          "text": "مثال Bandwidth بالمحاضرة"
-        },
-        {
-          "type": "example",
-          "title": "4 kHz Analog، و8 bits/sample",
-          "text": "بعد Sampling عند 8 ksample/s، الـPCM Bit Rate = 64 kbps. في نموذج Binary Baseband مثالي بالـMinimum Spectral Bandwidth تقريبًا B_min = R/2 = 32 kHz. ده افتراض خاص بطريقة نقل مناسبة، مش قانون ثابت لكل Line Code."
-        },
-        {
-          "type": "table",
-          "headers": [
-            "الكمية",
-            "القانون",
-            "الناتج في مثال الصوت"
-          ],
-          "rows": [
-            [
-              "fs",
-              "2 × fmax",
-              "8,000 sample/s"
-            ],
-            [
-              "nb",
-              "معطى",
-              "8 bits/sample"
-            ],
-            [
-              "R",
-              "fs × nb",
-              "64,000 bps"
-            ],
-            [
-              "B_min",
-              "R/2 في نموذج مثالي محدد",
-              "32 kHz"
-            ]
-          ]
-        },
-        {
-          "type": "note",
-          "title": "لا تقفزي بين الوحدات",
-          "text": "Hz ≠ bps. لما نضرب Samples/s × Bits/Sample نصل إلى bps، وبعدها فقط نناقش Channel Bandwidth."
-        },
-        {
-          "type": "heading",
-          "text": "PCM Decoder & Reconstructing Signals"
-        },
-        {
-          "type": "paragraph",
-          "text": "بعد ما المستقبل يستقبل Bits الناتجة من PCM، إزاي يرجّعها لشكل صوت Analog؟ محتاج يفك الأكواد ويقرب الإشارة المستمرة من العينات."
-        },
-        {
-          "type": "heading",
-          "text": "تسلسل الاسترجاع"
-        },
-        {
-          "type": "code",
-          "code": "Received PCM Bits\n      |\n      v\nDecode quantization levels\n      |\n      v\nSamples at reconstructed amplitudes\n      |\n      v\nHold circuit (sample-and-hold)\n      |\n      v\nLow-pass reconstruction filter\n      |\n      v\nApproximate analog waveform"
-        },
-        {
-          "type": "heading",
-          "text": "Hold Circuit"
-        },
-        {
-          "type": "paragraph",
-          "text": "بتحتفظ بقيمة Sample لحد ما العينة اللي بعدها توصل، فالإشارة في المرحلة دي بتبقى على شكل درجات Staircase بدل موجة سلسة."
-        },
-        {
-          "type": "heading",
-          "text": "Reconstruction Filter"
-        },
-        {
-          "type": "paragraph",
-          "text": "Low-pass Filter بتخفف المكونات العالية الناتجة من شكل الدرجات، وبتساعد على استرجاع الشكل المستمر في النطاق المطلوب."
-        },
-        {
-          "type": "heading",
-          "text": "هل رجعنا الأصل 100%؟"
-        },
-        {
-          "type": "paragraph",
-          "text": "مش بالضرورة. Quantization ضافت Error، وممكن تكون فيه حدود Sampling وFiltering. زيادة Levels عادة تقلل خطأ التقريب لكنها تزود Bit Rate."
-        },
-        {
-          "type": "example",
-          "title": "مقارنة",
-          "text": "8 Levels أفضل دقةً من 4 Levels لنفس مدى القياس في Quantization منتظمة، لكن قد تحتاج Bits أكثر لكل Sample."
-        },
-        {
-          "type": "note",
-          "title": "أهم نقطة",
-          "text": "PCM Encoder بتحوّل Analog إلى Bits. PCM Decoder بتستخدم Levels مسترجعة وHold وFilter للحصول على Analog Approximation."
-        }
-      ],
-      "quiz": [
-        {
-          "question": "لو Vmin=-20 وVmax=20 وL=8، عرض Zone كام؟",
-          "options": [
-            "2.5 V",
-            "4 V",
-            "5 V",
-            "8 V"
-          ],
-          "correctIndex": 2,
-          "explanation": "Delta = (20 - -20)/8 = 5 V."
-        },
-        {
-          "question": "Uniform Quantization بمقدار Delta=5 V، أقصى Absolute Error نظريًا تقريبًا؟",
-          "options": [
-            "5 V",
-            "2.5 V",
-            "10 V",
-            "0.5 V"
-          ],
-          "correctIndex": 1,
-          "explanation": "أقصى خطأ تقريب إلى Midpoint هو نصف عرض Zone."
-        },
-        {
-          "question": "PCM عند fs=8,000 وnb=8، معدل البيانات كام؟",
+          "question": "fs = 8000 Sample/s وn = 8 Bits، PCM Bit Rate كام؟",
           "options": [
             "8 kbps",
-            "32 kbps",
-            "64 kbps",
-            "128 kbps"
-          ],
-          "correctIndex": 2,
-          "explanation": "8000×8 = 64,000 bps."
-        },
-        {
-          "question": "وظيفة Hold Circuit في Decoder؟",
-          "options": [
-            "تحفظ قيمة العينة حتى التالية",
-            "تضيف IP Address",
-            "تحذف كل الضوضاء",
-            "تزيد عدد الـBits"
-          ],
-          "correctIndex": 0,
-          "explanation": "Hold بيحتفظ بقيمة كل Sample لفترة."
-        },
-        {
-          "question": "L = 8 مستويات، عدد Bits لكل Sample كام؟",
-          "options": [
-            "2",
-            "3",
-            "4",
-            "8"
-          ],
-          "correctIndex": 1,
-          "explanation": "log2(8) = 3."
-        },
-        {
-          "question": "لو ضاعفنا L من 8 إلى 16 لنفس المدى، يحصل إيه؟",
-          "options": [
-            "Delta تكبر",
-            "Delta تقل وBits/Sample تزيد",
-            "Bit Rate تبقى صفر",
-            "Signal تتحول إلى Digital بدون Sampling"
-          ],
-          "correctIndex": 1,
-          "explanation": "عرض Zone بيتنصف مع زيادة عدد المستويات والـBits تزيد من 3 إلى 4."
-        },
-        {
-          "question": "لو fs=10,000 وL=16، الـBit Rate كام؟",
-          "options": [
-            "10 kbps",
-            "40 kbps",
             "16 kbps",
-            "160 kbps"
+            "32 kbps",
+            "64 kbps"
           ],
-          "correctIndex": 1,
-          "explanation": "4 bits/sample × 10,000 = 40 kbps."
+          "correctIndex": 3,
+          "explanation": "8000 × 8 = 64000 bps = 64 kbps."
         },
         {
-          "question": "ليه نستخدم Low-pass Filter بعد إعادة العينات؟",
+          "question": "Delta Modulation الأساسية بتبعت إيه؟",
           "options": [
-            "لتنعيم Reconstruction وإزالة مكونات عالية غير مرغوبة",
-            "لعمل Block Coding",
-            "لتغيير baud إلى Byte",
-            "لتشفير الملف"
+            "IP Address",
+            "خطوة زيادة أو نقصان",
+            "قيمة كل Sample كاملة",
+            "Frame Header"
           ],
-          "correctIndex": 0,
-          "explanation": "بيساعد في تشكيل موجة مستمرة من الإشارة المقربة."
+          "correctIndex": 1,
+          "explanation": "Delta Modulation بتمثل اتجاه التغيّر بين العينة والتقدير السابق."
         }
       ]
     },
-    "delta-dpcm": {
-      "title": "4.7 — Delta Modulation & DPCM",
-      "introduction": "بدل ما كل Sample تتكتب بثمانية Bits مثل PCM، فيه فكرة تانية: ابعت هل الإشارة محتاجة تطلع خطوة ولا تنزل خطوة. ده أساس Delta Modulation.",
-      "blocks": [
-        {
-          "type": "heading",
-          "text": "Delta Modulation: One Bit per Change"
-        },
-        {
-          "type": "heading",
-          "text": "الفكرة"
-        },
-        {
-          "type": "paragraph",
-          "text": "Delta Modulation بتقارن قيمة الإشارة مع مستوى تقديري سابق، وتستخدم Bit واحدة لتحدد هل نطلع خطوة +Delta أو ننزل خطوة -Delta."
-        },
-        {
-          "type": "code",
-          "code": "Rule (chosen convention):\n1 => estimated level increases by Delta\n0 => estimated level decreases by Delta\n\nEstimated output follows the source as a staircase."
-        },
-        {
-          "type": "heading",
-          "text": "مثال رقمي مبسط"
-        },
-        {
-          "type": "example",
-          "title": "Step size = 1 V، البداية 0 V، وBits: 1 1 0 1",
-          "text": "تقدير الإشارة بعد كل Bit: 1→1 V، 1→2 V، 0→1 V، 1→2 V. دي Staircase بتحاول تتبع Analog Wave."
-        },
-        {
-          "type": "heading",
-          "text": "إيه الميزة؟"
-        },
-        {
-          "type": "paragraph",
-          "text": "المبدأ أبسط من إرسال مستوى Quantization كامل لكل Sample، لأنه يشفّر اتجاه التغير بBit واحدة في أبسط صورة."
-        },
-        {
-          "type": "heading",
-          "text": "إيه المشاكل؟"
-        },
-        {
-          "type": "table",
-          "headers": [
-            "المشكلة",
-            "المعنى"
-          ],
-          "rows": [
-            [
-              "Slope Overload",
-              "الإشارة بتتغير أسرع من قدرة خطوات Delta على اللحاق بيها."
-            ],
-            [
-              "Granular Noise",
-              "لو Step كبيرة بالنسبة لتغيرات صغيرة، التقدير يتذبذب حول الإشارة."
-            ]
-          ]
-        },
-        {
-          "type": "heading",
-          "text": "رسم فكرة"
-        },
-        {
-          "type": "code",
-          "code": "Original:     /\\\nEstimated:  _|¯|¯|_|¯|__   (staircase illustration)\n\nStep size + sampling rate affect tracking."
-        },
-        {
-          "type": "note",
-          "title": "المحاضرة ركزت على إيه؟",
-          "text": "الـDM بترسل اختلاف الاتجاه بين القياسات؛ بتشتغل أفضل عندما تتغير Amplitude تدريجيًا، وتكبر أخطاؤها عند التغيرات الحادة."
-        },
-        {
-          "type": "heading",
-          "text": "DPCM: Encode the Difference"
-        },
-        {
-          "type": "paragraph",
-          "text": "Delta Modulation كانت تستخدم Bit واحدة توضح اتجاه الفرق. طب لو عايزين نعرف مقدار التغير نفسه، مش بس طالع ولا نازل؟ ده دور Differential PCM."
-        },
-        {
-          "type": "heading",
-          "text": "DPCM يعني إيه؟"
-        },
-        {
-          "type": "paragraph",
-          "text": "Differential Pulse Code Modulation. بدل تشفير قيمة كل Sample كاملة، بنشفّر الفرق بين القيمة الحالية وقيمة متوقعة أو سابقة، باستخدام Quantization للفرق."
-        },
-        {
-          "type": "code",
-          "code": "Current sample - Predictor estimate = Difference\nDifference -> Quantization -> Binary code\nReceiver reconstructs using predictor + decoded difference"
-        },
-        {
-          "type": "heading",
-          "text": "فرقها عن Delta Modulation"
-        },
-        {
-          "type": "table",
-          "headers": [
-            "Delta Modulation",
-            "DPCM"
-          ],
-          "rows": [
-            [
-              "اتجاه تغير بخطوة ثابتة غالبًا.",
-              "قيمة فرق تُكمَّم إلى عدة مستويات."
-            ],
-            [
-              "في أبسط صورة 1 bit/sample.",
-              "قد تستخدم عدة Bits لكل Difference."
-            ],
-            [
-              "بسيطة لكن قد تخطئ مع تغيرات حادة.",
-              "يمكن تحسين دقة تمثيل الفروق بBits إضافية."
-            ]
-          ]
-        },
-        {
-          "type": "heading",
-          "text": "مثال"
-        },
-        {
-          "type": "example",
-          "title": "القيمة المتوقعة 10، والحقيقية 13",
-          "text": "الفرق = 13 - 10 = +3. لو DPCM تدعم Level لفرق +3، بنبعث رمزه الثنائي، والمستقبل يضيف الفرق إلى تقديره 10، فيعيد 13 تقريبًا."
-        },
-        {
-          "type": "note",
-          "title": "افتكر",
-          "text": "PCM بتشفّر Sample نفسها، DPCM بتشفّر Difference من Predictor، وDM من أبسط أشكال الإرسال التفاضلي بخطوة واحدة الاتجاه."
-        }
-      ],
-      "quiz": [
-        {
-          "question": "في أبسط Delta Modulation، كام Bit لتحديد اتجاه خطوة؟",
-          "options": [
-            "1",
-            "2",
-            "4",
-            "8"
-          ],
-          "correctIndex": 0,
-          "explanation": "الأسلوب الأساسي يعتمد على Bit واحدة صعود/هبوط."
-        },
-        {
-          "question": "DPCM بتركز على ترميز إيه؟",
-          "options": [
-            "Absolute Sample فقط",
-            "Difference بين العينة والتقدير",
-            "MAC Address",
-            "Start Bit"
-          ],
-          "correctIndex": 1,
-          "explanation": "DPCM بتشفّر الفرق."
-        },
-        {
-          "question": "لو الإشارة تتغير بسرعة أكبر من قدرة الخطوات على اللحاق، المشكلة اسمها؟",
-          "options": [
-            "Baseline Wandering",
-            "Slope Overload",
-            "DNS Timeout",
-            "Bipolar Violation"
-          ],
-          "correctIndex": 1,
-          "explanation": "Slope Overload بسبب بطء التقدير النسبي عن التغير."
-        },
-        {
-          "question": "DPCM غالبًا تسمح بتحسين الدقة عن DM بإيه؟",
-          "options": [
-            "إلغاء Sampling",
-            "استخدام Bits إضافية لمستويات فرق أكثر",
-            "إلغاء Decoder",
-            "استخدام CSS"
-          ],
-          "correctIndex": 1,
-          "explanation": "زيادة مستويات Quantization للفروق تمثل قيمًا أكثر بدقة."
-        },
-        {
-          "question": "في الاتفاقية المستخدمة هنا، 0 معناها إيه في DM؟",
-          "options": [
-            "زيادة Delta",
-            "نقصان Delta",
-            "مستوى ثابت 0 V دومًا",
-            "مفتاح تشفير"
-          ],
-          "correctIndex": 1,
-          "explanation": "0 تعني نزول خطوة في مثالنا."
-        },
-        {
-          "question": "لو Actual=13 وPredicted=10، Difference كام؟",
-          "options": [
-            "3",
-            "10",
-            "13",
-            "23"
-          ],
-          "correctIndex": 0,
-          "explanation": "الفرق = 13 - 10 = 3."
-        }
-      ]
-    },
-    "serial-transmission-modes": {
-      "title": "4.8 — Parallel, Serial, Async, Sync & Isochronous",
-      "introduction": "عندك Byte من 8 Bits، ممكن تبعتها على 8 خطوط بالتوازي، أو على خط واحد واحدة واحدة. الاتنين بيؤدوا نفس الهدف لكن بتصميم مختلف.",
+    "modes-and-review": {
+      "title": "4.4 — Transmission Modes & Chapter Review",
+      "introduction": "فهمنا إزاي نمثل البيانات بإشارة رقمية، وإزاي نحول Analog إلى Bits. فاضل نعرف هنرسل البتات دي إزاي، وبعدها نربط أهم الأفكار بمسائل مراجعة.",
       "blocks": [
         {
           "type": "heading",
           "text": "Parallel vs Serial Transmission"
         },
         {
-          "type": "heading",
-          "text": "Parallel Transmission"
-        },
-        {
-          "type": "paragraph",
-          "text": "عدة Bits بتتنقل في نفس Clock Tick على قنوات أو أسلاك متوازية. نموذج 8-bit Parallel Link ممكن يبعت Byte في نبضة واحدة عبر 8 مسارات بيانات."
-        },
-        {
-          "type": "code",
-          "code": "Parallel (illustrative 8-bit bus):\nBit 7 ----Bit 6 -----Bit 5 ------...          ===> Receiver  (same clock tick)\nBit 0 ------/"
-        },
-        {
-          "type": "heading",
-          "text": "Serial Transmission"
-        },
-        {
-          "type": "paragraph",
-          "text": "الـBits بتتنقل بالتتابع على مسار إرسال واحد في النموذج الأساسي. المستقبل يجمعها بالترتيب لتكوين Bytes أو Frames."
-        },
-        {
-          "type": "code",
-          "code": "Serial:\nSender --[1][0][1][1][0][0][1][0]--> Receiver\n            time --->"
-        },
-        {
-          "type": "heading",
-          "text": "إزاي نختار؟"
-        },
-        {
-          "type": "table",
-          "headers": [
-            "Parallel",
-            "Serial"
-          ],
-          "rows": [
-            [
-              "عدة خطوط بيانات بتشتغل معًا.",
-              "مسار بيانات تسلسلي في المثال المبسط."
-            ],
-            [
-              "قد تظهر مشاكل Skew بين الأسلاك مع السرعات/المسافات.",
-              "أسهل في توصيلات مسافات أطول مع تصميمات مناسبة."
-            ],
-            [
-              "مفيد لواجهات قريبة ومحددة.",
-              "شائع في وصلات اتصال كثيرة."
-            ]
-          ]
-        },
-        {
-          "type": "note",
-          "title": "توضيح",
-          "text": "وجود Serial Link لا يعني دائمًا أن النقل أبطأ عمليًا؛ بعض الوصلات التسلسلية الحديثة أسرع من واجهات متوازية قديمة. المقارنة هنا عن طريقة إرسال الـBits."
-        },
-        {
-          "type": "heading",
-          "text": "Asynchronous Transmission: Start & Stop Bits"
-        },
-        {
-          "type": "paragraph",
-          "text": "في Asynchronous Serial Transmission، كل Character أو Byte غالبًا بتتبعت بإطار قصير فيه Bits للتنبيه عن بدايتها ونهايتها، وممكن يكون فيه Gap بين وحدتين."
-        },
-        {
-          "type": "heading",
-          "text": "الإطار الأساسي"
-        },
-        {
-          "type": "code",
-          "code": "Idle = 1 (example convention)\n\nStart bit | Data bits       | Stop bit\n    0     | d0 d1 ... d7   |   1\n\nThere may be a gap before the next character."
-        },
-        {
-          "type": "paragraph",
-          "text": "Start Bit بتساعد المستقبل يعرف إن فيه Character جديدة بدأت. Stop Bit أو أكثر بتحدد نهاية الإرسال، والـGaps بين Characters ممكن تختلف."
-        },
-        {
-          "type": "heading",
-          "text": "Asynchronous على أي مستوى؟"
-        },
-        {
-          "type": "paragraph",
-          "text": "المحاضرة بتوضح إن المقصود عدم التزامن على مستوى Bytes، مش إن Bits داخل الحرف ملهاش Timing. داخل كل Character الـReceiver بيعتمد على Bit Duration متفق عليها."
-        },
-        {
-          "type": "heading",
-          "text": "مسألة Efficiency"
-        },
-        {
-          "type": "example",
-          "title": "8 Data Bits + 1 Start + 1 Stop",
-          "text": "إجمالي Bits المرسلة لكل Character = 10 Bits. Efficiency = 8/10 × 100 = 80%. عند Raw Link Rate = 10 kbps، الحد قبل فواصل إضافية = 10,000×0.8 = 8,000 Data bps."
-        },
-        {
-          "type": "heading",
-          "text": "لو فيه Parity أو Stop Bits إضافية"
-        },
-        {
-          "type": "paragraph",
-          "text": "الحساب يتغير. مثال 8 Data + 1 Start + 1 Parity + 2 Stop = 12 Bits/Character، فتكون Efficiency = 8/12 ≈ 66.7% قبل حساب الـGaps."
-        },
-        {
-          "type": "table",
-          "headers": [
-            "Component",
-            "وظيفته"
-          ],
-          "rows": [
-            [
-              "Start Bit",
-              "إعلان بداية Character."
-            ],
-            [
-              "Data Bits",
-              "البيانات الفعلية."
-            ],
-            [
-              "Stop Bits",
-              "إنهاء Character وتوفير شرط التوقف."
-            ],
-            [
-              "Optional Gap",
-              "زمن فاصل بين Characters."
-            ]
-          ]
-        },
-        {
-          "type": "note",
-          "title": "خطأ شائع",
-          "text": "Asynchronous هنا مش معناها إرسال Bits بدون نظام زمني؛ معناها عدم الحاجة إلى Stream متصلة لعدد كبير من الـBytes."
-        },
-        {
-          "type": "heading",
-          "text": "Synchronous vs Isochronous Transmission"
-        },
-        {
-          "type": "paragraph",
-          "text": "آخر نوعين قريبين في الاسم، لكن هدف كل واحد مختلف. Synchronous بتنظم Stream من Bits في Frames، وIsochronous بتهتم بتوقيت منتظم بين وحدات الإرسال."
-        },
-        {
-          "type": "heading",
-          "text": "Synchronous Serial Transmission"
-        },
-        {
-          "type": "paragraph",
-          "text": "الـBits بتتبعت تباعًا ضمن Stream أو Frames منظمة، من غير Start/Stop Bits على كل Byte بالشكل المعروف في Asynchronous. مستقبل البيانات يحدد حدود البيانات اعتمادًا على Framing وآليات التزامن في البروتوكول."
-        },
-        {
-          "type": "code",
-          "code": "Synchronous:\n[ Frame Header | Data Data Data | Frame End ]\n[ Frame Header | Data Data Data | Frame End ]\n\nNo per-byte start/stop bits in this example."
-        },
-        {
-          "type": "heading",
-          "text": "Isochronous Transmission"
-        },
-        {
-          "type": "paragraph",
-          "text": "Isochronous بتركز على انتظام مواعيد إرسال/وصول وحدات البيانات بحيث ما يبقاش فيه Gaps غير متوقعة كبيرة بين Frames. ده مهم في تطبيقات زمنية معينة."
-        },
-        {
-          "type": "code",
-          "code": "Isochronous timing illustration:\nFrame A     Frame B     Frame C     Frame D\n  |----------|----------|----------|\n       Equal time intervals (concept)"
-        },
-        {
-          "type": "heading",
-          "text": "مقارنة نهائية"
-        },
-        {
           "type": "table",
           "headers": [
             "Mode",
-            "الفكرة"
+            "Explanation"
+          ],
+          "rows": [
+            [
+              "Parallel",
+              "أكثر من Bit بتتبعت في نفس اللحظة باستخدام أكثر من Line."
+            ],
+            [
+              "Serial",
+              "الـBits بتتبعت واحدة بعد التانية عبر مسار Serial مناسب."
+            ]
+          ]
+        },
+        {
+          "type": "code",
+          "code": "Parallel:    Line A ── 1 ──▶\n             Line B ── 0 ──▶   same time\n             Line C ── 1 ──▶\n\nSerial:      1 → 0 → 1 → 1 → 0    one after another"
+        },
+        {
+          "type": "heading",
+          "text": "Asynchronous, Synchronous & Isochronous"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Type",
+            "Main idea"
           ],
           "rows": [
             [
               "Asynchronous",
-              "Start/Stop لكل Character، وممكن Gaps متفاوتة."
+              "كل Character/Byte تتحدد غالبًا بـStart Bit وStop Bit، وممكن توجد فواصل زمنية بين الـCharacters."
             ],
             [
               "Synchronous",
-              "Stream/Frames بتزامن منظم، من غير Start/Stop لكل Byte."
+              "تدفق منتظم من Bits في Frames؛ مش بنضيف Start/Stop لكل Byte بنفس طريقة Asynchronous."
             ],
             [
               "Isochronous",
-              "حفاظ على توقيت دوري منتظم لوحدات البيانات."
+              "التوقيت والفواصل بين مجموعات الإرسال منتظمة ومهمة لتطبيقات حساسة للوقت."
             ]
           ]
         },
         {
-          "type": "heading",
-          "text": "مثال مناسب لكل واحدة"
+          "type": "paragraph",
+          "text": "كلمة Asynchronous هنا تخص تجميع البايتات، مش معناها إن الـBits داخل البايت ملهاش توقيت. مدة كل Bit لازم تكون معروفة للمستقبل أثناء استقبالها."
         },
-        {
-          "type": "list",
-          "items": [
-            "Asynchronous: إرسال Characters متفرقة عبر Interface Serial كلاسيكية.",
-            "Synchronous: بث Frames متتابعة في Link منظمة.",
-            "Isochronous: سيناريو يحتاج توقيتًا منتظمًا للصوت/الفيديو في بعض الأنظمة."
-          ]
-        },
-        {
-          "type": "note",
-          "title": "خد بالك",
-          "text": "Isochronous مش اختصار لـAsynchronous ولا هي نفس معنى Synchronous. أسئلة المقارنة بتركز على التوقيت ووجود/عدم وجود Gaps غير منتظمة."
-        }
-      ],
-      "quiz": [
-        {
-          "question": "Parallel Transmission بترسل إيه في نفس Clock Tick؟",
-          "options": [
-            "Bit واحدة فقط",
-            "أكثر من Bit عبر مسارات متوازية",
-            "Packet واحدة دائمًا",
-            "Analog Wave فقط"
-          ],
-          "correctIndex": 1,
-          "explanation": "الـParallel بتستعمل مسارات متعددة بالتوازي."
-        },
-        {
-          "question": "في Frame فيها 8 Data Bits + 1 Start + 1 Stop، إجمالي Bits كام؟",
-          "options": [
-            "8",
-            "9",
-            "10",
-            "11"
-          ],
-          "correctIndex": 2,
-          "explanation": "8+1+1=10."
-        },
-        {
-          "question": "أنهي Mode تعتمد Start وStop لكل Byte عادة؟",
-          "options": [
-            "Asynchronous",
-            "Synchronous",
-            "Isochronous",
-            "Parallel فقط"
-          ],
-          "correctIndex": 0,
-          "explanation": "Asynchronous Serial تستخدم Framing لكل Character."
-        },
-        {
-          "question": "Serial Transmission في النموذج الأساسي بتستخدم إيه؟",
-          "options": [
-            "مسار متتابع للـBits",
-            "8 أسلاك لكل Bit دائمًا",
-            "لا تحتاج Timing",
-            "لا ترسل Binary"
-          ],
-          "correctIndex": 0,
-          "explanation": "الـBits بتتحرك بالتتابع على مسار الإرسال."
-        },
-        {
-          "question": "Efficiency في المثال السابق كام؟",
-          "options": [
-            "100%",
-            "80%",
-            "50%",
-            "20%"
-          ],
-          "correctIndex": 1,
-          "explanation": "Data bits / total = 8/10 = 80%."
-        },
-        {
-          "question": "في Synchronous Transmission، هل فيه Start/Stop Bits لكل Byte بشكل الإطار غير المتزامن؟",
-          "options": [
-            "أيوه دائمًا",
-            "لأ",
-            "في كل PCM Sample",
-            "حسب نوع الـFont"
-          ],
-          "correctIndex": 1,
-          "explanation": "Synchronous تستخدم Framing وتزامن على مستوى Stream/Frame."
-        },
-        {
-          "question": "Parallel وSerial بيتكلموا عن إيه؟",
-          "options": [
-            "نوع Database",
-            "عدد أسلاك/مسارات نقل الـBits وطريقة إرسالها",
-            "أسماء OSI Layers",
-            "قيمة الجهد فقط"
-          ],
-          "correctIndex": 1,
-          "explanation": "دي Transmission Modes لتنظيم إرسال Bits عبر الوسط."
-        }
-      ]
-    },
-    "digital-transmission-review": {
-      "title": "4.9 — Chapter 4 Review, Drawings & Solved Problems",
-      "introduction": "جه وقت الربط بين كل أجزاء الفصل. هنا هنراجع القوانين بنفس منهج حل المسائل: المعطيات، القانون، التعويض، الوحدات، النتيجة، وبعدين نعرف نوع المسألة من سؤال الامتحان.",
-      "blocks": [
         {
           "type": "heading",
-          "text": "الخريطة النهائية"
+          "text": "Asynchronous Frame Efficiency"
+        },
+        {
+          "type": "code",
+          "code": "8N1 = 1 Start Bit + 8 Data Bits + 1 Stop Bit\nTotal = 10 Bits / Character\nEfficiency = Data Bits / Total Bits × 100%"
+        },
+        {
+          "type": "example",
+          "title": "Solved Example",
+          "text": "لو عندنا 8 Data Bits و1 Start و1 Stop، يبقى 10 Bits لكل Character، والكفاءة = 8/10 × 100 = 80%. إرسال 100 Byte محتاج 100 × 10 = 1000 Bit على الخط (مع افتراض مفيش Parity أو Overhead تاني)."
+        },
+        {
+          "type": "heading",
+          "text": "Chapter Summary"
         },
         {
           "type": "table",
           "headers": [
-            "لو السؤال بيقول...",
-            "فكري في..."
+            "Topic",
+            "Key takeaway"
           ],
           "rows": [
             [
-              "Data Bits إلى Voltage/Transitions",
-              "Line Coding."
+              "Line Coding",
+              "نحوّل الـBits إلى Waveform بقواعد محددة."
             ],
             [
-              "Data Rate وBaud Rate",
-              "S = cN/r."
+              "Polar NRZ-L",
+              "1 = +V و0 = −V في اتفاقيتنا."
             ],
             [
-              "Long Runs of Zeros في AMI",
-              "B8ZS Scrambling."
+              "4B/5B",
+              "كل 4 Bits بتتحول إلى 5 Bits قبل Line Coding."
             ],
             [
-              "4 Bits إلى 5 Bits",
-              "4B/5B Block Coding."
+              "B8ZS",
+              "استبدال 8 أصفار بنمط AMI فيه Violations متعمدة."
             ],
             [
-              "Analog Signal إلى Bits",
-              "Sampling → Quantization → Binary Encoding."
+              "Sampling",
+              "fs ≥ 2fmax لإشارات Low-pass محدودة التردد نظريًا."
             ],
             [
-              "أعلى تردد أو Sampling Interval",
-              "fs>=2fmax وTs=1/fs."
+              "Quantization",
+              "Δ = (Vmax − Vmin)/L."
             ],
             [
-              "عدد Levels أو Quantization Zones",
-              "n=log2(L)، Delta=(Vmax-Vmin)/L."
+              "PCM",
+              "R = fs × n Bits/s."
             ],
             [
-              "PCM Bit Rate",
-              "R=fs×n."
-            ],
-            [
-              "Start/Stop Bits",
-              "Asynchronous Serial Transmission."
+              "Transmission Modes",
+              "Parallel أو Serial؛ وفي Serial فيه Asynchronous وSynchronous وIsochronous."
             ]
           ]
         },
         {
           "type": "heading",
-          "text": "مسألة 1 — Baud"
+          "text": "Solved Review Problems"
         },
         {
           "type": "example",
-          "title": "N=200 kbps، c=1/2، r=1",
-          "text": "S = 0.5×200/1 = 100 kbaud. متكتبيش 100 kbps؛ المطلوب Signal Rate بوحدة Baud."
-        },
-        {
-          "type": "heading",
-          "text": "مسألة 2 — Sampling"
+          "title": "Problem 1: Signal Rate",
+          "text": "N = 200 kbps، وc = 0.5، وr = 1. المطلوب S. القانون S = cN/r = 0.5 × 200/1 = 100 kbaud. مهم نفرق بين Baud وbps."
         },
         {
           "type": "example",
-          "title": "fmax = 6 kHz",
-          "text": "fs_min = 2×6 = 12 ksample/s. Sampling Interval Ts = 1/12,000 ≈ 83.33 µs."
-        },
-        {
-          "type": "heading",
-          "text": "مسألة 3 — Quantization"
+          "title": "Problem 2: PCM",
+          "text": "fmax = 3 kHz وL = 16: Nyquist Sampling Rate = 2 × 3000 = 6000 Sample/s. عدد Bits لكل Sample = log2(16) = 4. PCM Bit Rate = 6000 × 4 = 24000 bps = 24 kbps."
         },
         {
           "type": "example",
-          "title": "Vmin=-12 V، Vmax=+12 V، L=16",
-          "text": "Delta=(12-(-12))/16 = 24/16 = 1.5 V، وn=log2(16)=4 bits/sample، وأقصى |error|≈0.75 V."
+          "title": "Problem 3: Quantization",
+          "text": "المدى [0,16]V وL = 8. عرض Zone = 16/8 = 2V. العينة 5.3V داخل Zone [4,6) ومتوسطها 5V؛ Error = 5.3 − 5 = +0.3V."
         },
         {
           "type": "heading",
-          "text": "مسألة 4 — PCM"
-        },
-        {
-          "type": "example",
-          "title": "fs=12,000 samples/s، n=4",
-          "text": "R = 12,000×4 = 48,000 bps = 48 kbps. لو مطلوب Channel Bandwidth، لازم يحدد Line Coding أو افتراض إضافي."
-        },
-        {
-          "type": "heading",
-          "text": "مسألة 5 — Async Efficiency"
-        },
-        {
-          "type": "example",
-          "title": "7 Data Bits + 1 Parity + 1 Start + 2 Stop",
-          "text": "Total = 7+1+1+2=11 Bits/Character. Efficiency = 7/11×100 ≈ 63.64% قبل أي Gaps."
-        },
-        {
-          "type": "heading",
-          "text": "تحديات الرسم"
+          "text": "Drawing Practice"
         },
         {
           "type": "list",
+          "ordered": true,
           "items": [
-            "ارسم 10110 باستخدام Unipolar NRZ ثم Polar NRZ-L.",
-            "ارسم نفس السلسلة بـNRZ-I وافترض Initial Level=-V.",
-            "ارسم Manchester بعد كتابة اتفاقية اتجاه الانتقال.",
-            "ارسم AMI مع أول 1=+V، وبيّن تناوب النبضات.",
-            "ارسم نموذج B8ZS بعد 8 أصفار ووضح معنى V وB."
-          ],
-          "ordered": true
-        },
-        {
-          "type": "heading",
-          "text": "قائمة مراجعة قبل ما تخلص"
-        },
-        {
-          "type": "list",
-          "items": [
-            "أقدر أفرّق Data Rate عن Baud Rate.",
-            "أعرف تمييز كل Line Coding من الرسم.",
-            "أعرف ليه Clock/DC مشاكل حقيقية.",
-            "أحسب Sampling Rate من fmax بدون خلطها مع Bit Rate.",
-            "أحسب Delta وMidpoints وCode وعدد Bits.",
-            "أحل PCM Bit Rate وأذكر افتراض Bandwidth.",
-            "أفرق Parallel/Serial وأنواع Serial الثلاثة."
+            "ارجعي لمحاكي Line Coding وارسمي 10110 بطريقة NRZ-L، ثم RZ، ثم NRZ-I.",
+            "جربي 0000 في 4B/5B وشوفي النتيجة قبل Line Coding.",
+            "جربي 8 أصفار في B8ZS وراقبي شكل الـViolations.",
+            "جربي 8 Samples و16 Quantization Levels في PCM، وفسّري معنى كل قيمة."
           ]
         },
         {
           "type": "note",
-          "title": "رسالة أخيرة",
-          "text": "لو جالك سؤال فيه رقم، اكتبي Units مع كل خطوة. ولو جالك رسم، ابدئي بـBit Boundaries واتفاقية الترميز؛ كده نص اللخبطة بتختفي."
+          "title": "Study Tip",
+          "text": "في الرسم: اكتبي قاعدة Scheme الأول، وبعدها ارسمِي Bit وراء Bit. في المسائل: حددي المعطيات والوحدات، واختاري القانون المناسب، ثم عوضي. مفيش داعي لحفظ الرسم نفسه."
         }
       ],
       "quiz": [
         {
-          "question": "Signal Rate لو N=200 kbps وc=0.5 وr=1؟",
+          "question": "Parallel Transmission معناها إيه؟",
           "options": [
-            "200 kbaud",
-            "100 kbaud",
-            "400 kbaud",
-            "50 kbaud"
+            "Bit واحدة في كل ثانية",
+            "أكثر من Bit في نفس الوقت عبر خطوط متعددة",
+            "كل Bits قيمتها 1",
+            "إرسال البيانات على شكل صوت"
           ],
           "correctIndex": 1,
-          "explanation": "S=cN/r=100 kbaud."
+          "explanation": "Parallel بتستخدم Lines متعددة لإرسال عدة Bits في وقت واحد."
         },
         {
-          "question": "أعلى تردد 6 kHz، Nyquist Sampling Rate كام؟",
+          "question": "في Asynchronous 8N1 عدد Bits المرسلة لكل Byte كام؟",
           "options": [
-            "3 ksample/s",
-            "6 ksample/s",
-            "12 ksample/s",
-            "24 samples/s"
-          ],
-          "correctIndex": 2,
-          "explanation": "fs_min=2fmax=12 ksample/s."
-        },
-        {
-          "question": "L=16، كام Bit لكل Sample؟",
-          "options": [
-            "2",
-            "3",
-            "4",
+            "8",
+            "9",
+            "10",
             "16"
           ],
           "correctIndex": 2,
-          "explanation": "log2(16)=4."
+          "explanation": "1 Start + 8 Data + 1 Stop = 10 Bits."
         },
         {
-          "question": "fs=12,000 sample/s وn=4، PCM R كام؟",
+          "question": "كفاءة Asynchronous 8N1 بدون Overhead إضافي كام؟",
           "options": [
-            "3 kbps",
-            "12 kbps",
-            "48 kbps",
-            "96 kbps"
-          ],
-          "correctIndex": 2,
-          "explanation": "12000×4=48000 bps."
-        },
-        {
-          "question": "أي Technique مناسبة للتغلب على 8 أصفار متتالية في AMI؟",
-          "options": [
-            "PCM",
-            "NRZ-L",
-            "B8ZS",
-            "Quantization"
-          ],
-          "correctIndex": 2,
-          "explanation": "B8ZS تستبدل 8 Zeros بنمط يحتوي انتقالات."
-        },
-        {
-          "question": "ما الفرق الرئيسي بين Synchronous وIsochronous؟",
-          "options": [
-            "Synchronous تركز على تنظيم Stream/Frames وIsochronous على انتظام التوقيت",
-            "الاتنين هما نفس النوع تمامًا",
-            "Isochronous تستخدم 8 أسلاك دائمًا",
-            "Synchronous هي Quantization"
+            "80%",
+            "100%",
+            "50%",
+            "90%"
           ],
           "correctIndex": 0,
-          "explanation": "المحور الأساسي هو تنظيم Frames مقابل انتظام الفواصل الزمنية."
+          "explanation": "8/10 × 100 = 80%."
+        },
+        {
+          "question": "Isochronous بتركز على إيه؟",
+          "options": [
+            "تغيير Voltage فقط",
+            "ثبات التوقيت بين البيانات/الفريمات",
+            "حذف كل Headers",
+            "تحويل Analog إلى Bits"
+          ],
+          "correctIndex": 1,
+          "explanation": "انتظام التوقيت مهم في Isochronous Transmission."
+        },
+        {
+          "question": "لو fs = 6000 وn = 4، Bit Rate كام؟",
+          "options": [
+            "10 kbps",
+            "12 kbps",
+            "24 kbps",
+            "48 kbps"
+          ],
+          "correctIndex": 2,
+          "explanation": "PCM Bit Rate = fs × n = 24000 bps = 24 kbps."
         }
       ]
     }

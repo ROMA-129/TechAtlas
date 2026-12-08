@@ -175,57 +175,34 @@
         }
       ]
     },
+    
     {
       "id": "chapter-04",
       "file": "chapters/chapter-04.json",
       "title": "Chapter 4 — Digital Transmission",
       "lessons": [
         {
-          "id": "digital-transmission-line-basics",
-          "title": "4.1 — Digital Transmission & Line Coding Fundamentals",
+          "id": "digital-basics",
+          "title": "4.1 — Digital Transmission Fundamentals",
           "available": true
         },
         {
-          "id": "unipolar-polar-line-coding",
-          "title": "4.2 — Unipolar & Polar Line Coding: NRZ and RZ",
+          "id": "line-coding-and-scrambling",
+          "title": "4.2 — Line Coding, Block Coding & Scrambling",
           "available": true
         },
         {
-          "id": "manchester-bipolar-drawing",
-          "title": "4.3 — Manchester, AMI, Pseudoternary & Drawing",
+          "id": "pcm-delta",
+          "title": "4.3 — PCM, Delta Modulation & DPCM",
           "available": true
         },
         {
-          "id": "block-coding-scrambling",
-          "title": "4.4 — Block Coding (4B/5B) & Scrambling (B8ZS)",
-          "available": true
-        },
-        {
-          "id": "pcm-sampling",
-          "title": "4.5 — PCM Overview, Sampling, Nyquist & Aliasing",
-          "available": true
-        },
-        {
-          "id": "pcm-quantization-encoding",
-          "title": "4.6 — PCM: Quantization, Encoding, Bit Rate & Decoding",
-          "available": true
-        },
-        {
-          "id": "delta-dpcm",
-          "title": "4.7 — Delta Modulation & DPCM",
-          "available": true
-        },
-        {
-          "id": "serial-transmission-modes",
-          "title": "4.8 — Parallel, Serial, Async, Sync & Isochronous",
-          "available": true
-        },
-        {
-          "id": "digital-transmission-review",
-          "title": "4.9 — Chapter 4 Review, Drawings & Solved Problems",
+          "id": "modes-and-review",
+          "title": "4.4 — Transmission Modes & Chapter Review",
           "available": true
         }
       ]
     }
+
   ]
 }
