@@ -1,15 +1,15 @@
 
 <div align="center">
 
-    <!-- Logo — Dark Mode -->
-    <img
+<!-- Logo — Dark Mode -->
+ <img
     src="assets/images/logo-dark1.png#gh-dark-mode-only"
     alt="TechAtlas Logo"
     width="185"
-    />
+   />
 
-    <!-- Logo — Light Mode -->
-    <img
+  <!-- Logo — Light Mode -->
+   <img
     src="assets/images/logo-light1.png#gh-light-mode-only"
     alt="TechAtlas Logo"
     width="185"
