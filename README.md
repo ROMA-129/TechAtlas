@@ -1,7 +1,19 @@
 
 <div align="center">
 
-  <img src="assets/images/logo-light1.png" alt="TechAtlas Logo" width="185" />
+    <!-- Logo — Dark Mode -->
+    <img
+    src="assets/images/logo-dark1.png#gh-dark-mode-only"
+    alt="TechAtlas Logo"
+    width="185"
+    />
+
+    <!-- Logo — Light Mode -->
+    <img
+    src="assets/images/logo-light1.png#gh-light-mode-only"
+    alt="TechAtlas Logo"
+    width="185"
+    />
 
   <h1><a href="https://roma-129.github.io/TechAtlas/">TechAtlas</a></h1>
 
@@ -15,7 +27,20 @@
     <strong>Built for understanding</strong>
   </p>
 
-  <img src="assets/images/hero-light.webp" alt="TechAtlas learning experience" width="720" />
+
+    <!-- Hero — Dark Mode -->
+    <img
+    src="assets/images/hero-dark.webp#gh-dark-mode-only"
+    alt="TechAtlas Hero"
+    width="720"
+    />
+
+    <!-- Hero — Light Mode -->
+    <img
+    src="assets/images/hero-light.webp#gh-light-mode-only"
+    alt="TechAtlas Hero"
+    width="720"
+    />
 
 </div>
 
