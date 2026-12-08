@@ -21,6 +21,13 @@
       "description": "هياكل البيانات والخوارزميات والتعقيد باستخدام C++.",
       "status": "المحتوى قيد الإضافة",
       "track": "Academic Course"
+    },
+    {
+      "id": "data-communication",
+      "title": "Data Communication",
+      "description": "Data Communications, Network Models, Signals, Transmission and Media. شرح ومسائل بالمصري.",
+      "status": "المحتوى قيد الإضافة",
+      "track": "Academic Course"
     }
   ]
 }
