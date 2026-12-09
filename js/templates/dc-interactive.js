@@ -835,6 +835,704 @@
     return section;
   }
 
+
+/* =========================================
+   Chapter 1 — Static SVG Diagrams
+   ========================================= */
+
+function makeDiagram(title, width, height, aria) {
+  const section = createShell(title);
+  section.classList.add("dc-diagram");
+
+  const wrap = el("div", "dc-svg-wrap");
+
+  const svg = svgEl("svg", {
+    viewBox: `0 0 ${width} ${height}`,
+    role: "img",
+    "aria-label": aria || title
+  });
+
+  wrap.appendChild(svg);
+  section.appendChild(wrap);
+
+  return { section, svg };
+}
+
+function diagramText(svg, x, y, value, options = {}) {
+  const node = svgEl("text", {
+    x,
+    y,
+    "text-anchor": options.anchor || "middle",
+    "dominant-baseline": "middle",
+    "font-size": options.size || 13,
+    "font-weight": options.weight || 500,
+    fill: options.fill || "currentColor"
+  });
+
+  node.textContent = value;
+  svg.appendChild(node);
+
+  return node;
+}
+
+function diagramBox(svg, x, y, w, h, title, subtitle = "") {
+  svg.appendChild(svgEl("rect", {
+    x, y,
+    width: w,
+    height: h,
+    rx: 11,
+    fill: "var(--surface, #fff)",
+    stroke: "var(--border, #aaa)",
+    "stroke-width": 1.5
+  }));
+
+  if (subtitle) {
+    diagramText(svg, x + w / 2, y + h / 2 - 9, title, {
+      size: 14,
+      weight: 700
+    });
+
+    diagramText(svg, x + w / 2, y + h / 2 + 13, subtitle, {
+      size: 11
+    });
+  } else {
+    diagramText(svg, x + w / 2, y + h / 2, title, {
+      size: 14,
+      weight: 700
+    });
+  }
+}
+
+function diagramLine(svg, x1, y1, x2, y2, options = {}) {
+  const props = {
+    x1, y1, x2, y2,
+    stroke: options.stroke || "var(--text-secondary, #888)",
+    "stroke-width": options.width || 2
+  };
+
+  if (options.dash) {
+    props["stroke-dasharray"] = "5 5";
+  }
+
+  svg.appendChild(svgEl("line", props));
+}
+
+function diagramArrow(svg, x1, y1, x2, y2, options = {}) {
+  const dx = x2 - x1;
+  const dy = y2 - y1;
+  const length = Math.hypot(dx, dy);
+
+  if (!length) return;
+
+  const ux = dx / length;
+  const uy = dy / length;
+  const size = options.size || 9;
+  const color = options.color || "#8056d9";
+
+  const bx = x2 - ux * size;
+  const by = y2 - uy * size;
+
+  diagramLine(svg, x1, y1, bx, by, {
+    stroke: color,
+    width: options.width || 2.5
+  });
+
+  const px = -uy;
+  const py = ux;
+
+  svg.appendChild(svgEl("polygon", {
+    points:
+      `${x2},${y2} ` +
+      `${bx + px * size * .6},${by + py * size * .6} ` +
+      `${bx - px * size * .6},${by - py * size * .6}`,
+    fill: color
+  }));
+}
+
+function diagramNode(svg, x, y, label, caption = "") {
+  svg.appendChild(svgEl("circle", {
+    cx: x,
+    cy: y,
+    r: 17,
+    fill: "#8056d9"
+  }));
+
+  diagramText(svg, x, y, label, {
+    size: 11,
+    weight: 700,
+    fill: "#fff"
+  });
+
+  if (caption) {
+    diagramText(svg, x, y + 28, caption, {
+      size: 11
+    });
+  }
+}
+
+function diagramPanel(svg, x, y, w, h, title) {
+  svg.appendChild(svgEl("rect", {
+    x, y,
+    width: w,
+    height: h,
+    rx: 13,
+    fill: "var(--surface-secondary, #f6f3fd)",
+    stroke: "var(--border, #ddd)"
+  }));
+
+  diagramText(svg, x + w / 2, y + 23, title, {
+    size: 15,
+    weight: 700
+  });
+}
+
+
+/* =========================================
+   1. Data Communication Model
+   ========================================= */
+
+function communicationDiagram() {
+  const { section, svg } = makeDiagram(
+    "Data Communication Model",
+    820,
+    245
+  );
+
+  diagramBox(svg, 25, 95, 150, 75,
+    "Sender", "Source device");
+
+  diagramBox(svg, 645, 95, 150, 75,
+    "Receiver", "Destination device");
+
+  diagramBox(svg, 310, 95, 200, 75,
+    "Message", "Content to be sent");
+
+  diagramBox(svg, 310, 18, 200, 44,
+    "Protocol: shared rules");
+
+  diagramLine(svg, 355, 62, 100, 95, { dash: true });
+  diagramLine(svg, 465, 62, 720, 95, { dash: true });
+
+  diagramArrow(svg, 175, 132, 310, 132);
+  diagramArrow(svg, 510, 132, 645, 132);
+
+  diagramText(svg, 242, 110, "Signal", {
+    size: 11
+  });
+
+  diagramText(svg, 575, 110, "Signal", {
+    size: 11
+  });
+
+  diagramBox(svg, 220, 190, 380, 38,
+    "Transmission Medium — Wired / Wireless");
+
+  return section;
+}
+
+
+/* =========================================
+   2. Data Flow Modes
+   ========================================= */
+
+function dataFlowDiagram() {
+  const { section, svg } = makeDiagram(
+    "Simplex, Half-Duplex & Full-Duplex",
+    780,
+    235
+  );
+
+  const panels = [
+    { x: 10, title: "Simplex" },
+    { x: 270, title: "Half-Duplex" },
+    { x: 530, title: "Full-Duplex" }
+  ];
+
+  panels.forEach(({ x, title }) => {
+    diagramPanel(svg, x, 12, 240, 210, title);
+
+    diagramBox(svg, x + 20, 75, 65, 40, "A");
+    diagramBox(svg, x + 155, 75, 65, 40, "B");
+  });
+
+  // Simplex
+  diagramArrow(svg, 95, 135, 165, 135);
+
+  diagramText(svg, 130, 175, "One direction only");
+
+  // Half Duplex
+  diagramArrow(svg, 355, 135, 425, 135);
+  diagramArrow(svg, 425, 165, 355, 165);
+
+  diagramText(svg, 390, 195, "One direction at a time", {
+    size: 11
+  });
+
+  // Full Duplex
+  diagramArrow(svg, 615, 135, 685, 135);
+  diagramArrow(svg, 685, 165, 615, 165);
+
+  diagramText(svg, 650, 195, "Both directions together", {
+    size: 11
+  });
+
+  return section;
+}
+
+
+/* =========================================
+   3. Network, Nodes & Links
+   ========================================= */
+
+function networkDiagram() {
+  const { section, svg } = makeDiagram(
+    "Network: Nodes & Links",
+    800,
+    245
+  );
+
+  // Connections first
+  diagramLine(svg, 170, 70, 325, 115);
+  diagramLine(svg, 170, 180, 325, 140);
+  diagramLine(svg, 475, 115, 630, 70);
+  diagramLine(svg, 475, 140, 630, 180);
+
+  // Devices
+  diagramBox(svg, 35, 42, 135, 55, "PC A", "Node");
+  diagramBox(svg, 35, 152, 135, 55, "PC B", "Node");
+
+  diagramBox(svg, 325, 90, 150, 75,
+    "Switch", "Network node");
+
+  diagramBox(svg, 630, 42, 135, 55, "Printer", "Node");
+  diagramBox(svg, 630, 152, 135, 55, "Laptop", "Node");
+
+  diagramText(svg, 400, 220,
+    "Nodes = connected devices     |     Links = connections", {
+      size: 12
+    }
+  );
+
+  return section;
+}
+
+
+/* =========================================
+   4. Point-to-Point & Multipoint
+   ========================================= */
+
+function connectionsDiagram() {
+  const { section, svg } = makeDiagram(
+    "Point-to-Point vs Multipoint",
+    800,
+    230
+  );
+
+  diagramPanel(svg, 12, 12, 375, 205, "Point-to-Point");
+  diagramPanel(svg, 412, 12, 375, 205, "Multipoint");
+
+  // Point-to-Point
+  diagramBox(svg, 50, 90, 95, 55, "Node A");
+  diagramBox(svg, 250, 90, 95, 55, "Node B");
+
+  diagramLine(svg, 145, 117, 250, 117, {
+    stroke: "#8056d9",
+    width: 3
+  });
+
+  diagramText(svg, 197, 83, "Dedicated Link", {
+    size: 11
+  });
+
+  // Multipoint
+  diagramLine(svg, 465, 145, 745, 145, {
+    stroke: "#8056d9",
+    width: 4
+  });
+
+  [485, 580, 675, 735].forEach((x, i) => {
+    diagramLine(svg, x, 100, x, 145);
+    diagramNode(svg, x, 82, String.fromCharCode(65 + i));
+  });
+
+  diagramText(svg, 605, 177, "Shared Medium", {
+    size: 12,
+    weight: 700
+  });
+
+  return section;
+}
+
+
+/* =========================================
+   5. Network Topologies
+   ========================================= */
+
+function topologiesDiagram() {
+  const { section, svg } = makeDiagram(
+    "Network Topologies",
+    850,
+    410
+  );
+
+  const cards = [
+    { x: 10, y: 10, title: "Mesh" },
+    { x: 295, y: 10, title: "Star" },
+    { x: 580, y: 10, title: "Bus" },
+    { x: 150, y: 215, title: "Ring" },
+    { x: 435, y: 215, title: "Hybrid" }
+  ];
+
+  cards.forEach(p =>
+    diagramPanel(svg, p.x, p.y, 260, 180, p.title)
+  );
+
+  // Mesh: every pair is connected
+  {
+    const x = 10, y = 10;
+
+    const points = [
+      [x + 75, y + 82],
+      [x + 185, y + 82],
+      [x + 75, y + 145],
+      [x + 185, y + 145]
+    ];
+
+    for (let i = 0; i < points.length; i++) {
+      for (let j = i + 1; j < points.length; j++) {
+        diagramLine(
+          svg,
+          points[i][0], points[i][1],
+          points[j][0], points[j][1]
+        );
+      }
+    }
+
+    points.forEach((p, i) =>
+      diagramNode(svg, p[0], p[1], String.fromCharCode(65 + i))
+    );
+  }
+
+  // Star: one central node
+  {
+    const x = 295, y = 10;
+    const center = [x + 130, y + 118];
+
+    const leaves = [
+      [x + 65, y + 78],
+      [x + 195, y + 78],
+      [x + 65, y + 155],
+      [x + 195, y + 155]
+    ];
+
+    leaves.forEach(p =>
+      diagramLine(svg, center[0], center[1], p[0], p[1])
+    );
+
+    leaves.forEach((p, i) =>
+      diagramNode(svg, p[0], p[1], String.fromCharCode(65 + i))
+    );
+
+    diagramNode(svg, center[0], center[1], "SW");
+  }
+
+  // Bus: shared backbone
+  {
+    const x = 580, y = 10;
+
+    diagramLine(svg, x + 40, y + 130, x + 220, y + 130, {
+      stroke: "#8056d9",
+      width: 3
+    });
+
+    [x + 70, x + 130, x + 190].forEach((cx, i) => {
+      diagramLine(svg, cx, y + 82, cx, y + 130);
+      diagramNode(svg, cx, y + 68, String.fromCharCode(65 + i));
+    });
+
+    diagramText(svg, x + 130, y + 155, "Shared Backbone", {
+      size: 11
+    });
+  }
+
+  // Ring: closed loop
+  {
+    const x = 150, y = 215;
+
+    const points = [
+      [x + 75, y + 82],
+      [x + 185, y + 82],
+      [x + 185, y + 145],
+      [x + 75, y + 145]
+    ];
+
+    for (let i = 0; i < points.length; i++) {
+      const next = points[(i + 1) % points.length];
+
+      diagramLine(
+        svg,
+        points[i][0], points[i][1],
+        next[0], next[1]
+      );
+    }
+
+    points.forEach((p, i) =>
+      diagramNode(svg, p[0], p[1], String.fromCharCode(65 + i))
+    );
+  }
+
+  // Hybrid: two star groups joined together
+  {
+    const x = 435, y = 215;
+
+    const left = [x + 85, y + 115];
+    const right = [x + 175, y + 115];
+
+    const leaves = [
+      [x + 55, y + 75],
+      [x + 55, y + 155],
+      [x + 205, y + 75],
+      [x + 205, y + 155]
+    ];
+
+    diagramLine(svg, left[0], left[1], right[0], right[1], {
+      stroke: "#8056d9",
+      width: 3
+    });
+
+    diagramLine(svg, left[0], left[1], leaves[0][0], leaves[0][1]);
+    diagramLine(svg, left[0], left[1], leaves[1][0], leaves[1][1]);
+
+    diagramLine(svg, right[0], right[1], leaves[2][0], leaves[2][1]);
+    diagramLine(svg, right[0], right[1], leaves[3][0], leaves[3][1]);
+
+    diagramNode(svg, left[0], left[1], "SW");
+    diagramNode(svg, right[0], right[1], "SW");
+
+    leaves.forEach((p, i) =>
+      diagramNode(svg, p[0], p[1], String.fromCharCode(65 + i))
+    );
+  }
+
+  return section;
+}
+
+
+/* =========================================
+   6. LAN, MAN & WAN
+   ========================================= */
+
+function scopesDiagram() {
+  const { section, svg } = makeDiagram(
+    "LAN, MAN & WAN",
+    780,
+    230
+  );
+
+  diagramPanel(svg, 10, 12, 240, 205, "LAN");
+  diagramPanel(svg, 270, 12, 240, 205, "MAN");
+  diagramPanel(svg, 530, 12, 240, 205, "WAN");
+
+  // LAN
+  svg.appendChild(svgEl("rect", {
+    x: 38, y: 75, width: 185, height: 105,
+    rx: 12,
+    fill: "none",
+    stroke: "#8056d9",
+    "stroke-width": 2
+  }));
+
+  diagramText(svg, 130, 94, "Office / Building", {
+    size: 12
+  });
+
+  diagramNode(svg, 80, 145, "A");
+  diagramNode(svg, 130, 145, "B");
+  diagramNode(svg, 180, 145, "C");
+
+  // MAN
+  svg.appendChild(svgEl("ellipse", {
+    cx: 390, cy: 137, rx: 95, ry: 65,
+    fill: "none",
+    stroke: "#8056d9",
+    "stroke-width": 2
+  }));
+
+  diagramText(svg, 390, 82, "City Area", { size: 12 });
+
+  diagramLine(svg, 330, 140, 390, 115);
+  diagramLine(svg, 390, 115, 450, 140);
+
+  diagramNode(svg, 330, 145, "A");
+  diagramNode(svg, 390, 115, "B");
+  diagramNode(svg, 450, 145, "C");
+
+  // WAN
+  svg.appendChild(svgEl("ellipse", {
+    cx: 650, cy: 132, rx: 100, ry: 65,
+    fill: "none",
+    stroke: "#8056d9",
+    "stroke-width": 2
+  }));
+
+  diagramLine(svg, 590, 135, 710, 135, {
+    dash: true,
+    width: 2.5,
+    stroke: "#8056d9"
+  });
+
+  diagramNode(svg, 590, 135, "A", "City A");
+  diagramNode(svg, 710, 135, "B", "City B");
+
+  return section;
+}
+
+
+/* =========================================
+   7. Internet & ISP
+   ========================================= */
+
+function internetDiagram() {
+  const { section, svg } = makeDiagram(
+    "Internet & ISP Connectivity",
+    850,
+    230
+  );
+
+  const nodes = [
+    { x: 10, title: "User Device" },
+    { x: 175, title: "Home Router" },
+    { x: 340, title: "ISP Network" },
+    { x: 505, title: "Other Networks" },
+    { x: 670, title: "Web Server" }
+  ];
+
+  nodes.forEach(n =>
+    diagramBox(svg, n.x, 78, 140, 72, n.title)
+  );
+
+  for (let i = 0; i < nodes.length - 1; i++) {
+    const start = nodes[i].x + 140;
+    const end = nodes[i + 1].x;
+
+    diagramArrow(svg, start + 2, 105, end - 2, 105);
+
+    diagramArrow(svg, end - 2, 132, start + 2, 132);
+  }
+
+  diagramText(svg, 425, 35, "Request  →", {
+    size: 13,
+    weight: 700
+  });
+
+  diagramText(svg, 425, 190, "←  Response", {
+    size: 13,
+    weight: 700
+  });
+
+  return section;
+}
+
+
+/* =========================================
+   8. Protocol Components
+   ========================================= */
+
+function protocolDiagram() {
+  const { section, svg } = makeDiagram(
+    "Protocol: Syntax, Semantics & Timing",
+    780,
+    230
+  );
+
+  diagramPanel(svg, 10, 12, 240, 205, "Syntax");
+  diagramPanel(svg, 270, 12, 240, 205, "Semantics");
+  diagramPanel(svg, 530, 12, 240, 205, "Timing");
+
+  // Syntax: message structure
+  diagramBox(svg, 25, 95, 60, 45, "TYPE");
+  diagramBox(svg, 95, 95, 60, 45, "LENGTH");
+  diagramBox(svg, 165, 95, 70, 45, "DATA");
+
+  diagramText(svg, 130, 165, "Field order & format", {
+    size: 11
+  });
+
+  // Semantics: meaning
+  diagramBox(svg, 290, 80, 55, 40, "01");
+  diagramArrow(svg, 350, 100, 390, 100);
+  diagramBox(svg, 395, 80, 95, 40, "START");
+
+  diagramBox(svg, 290, 140, 55, 40, "10");
+  diagramArrow(svg, 350, 160, 390, 160);
+  diagramBox(svg, 395, 140, 95, 40, "STOP");
+
+  // Timing: clock / signal rhythm
+  diagramLine(svg, 550, 155, 750, 155);
+
+  const wave = svgEl("path", {
+    d: "M550 155 H575 V105 H605 V155 H635 V105 H665 V155 H695 V105 H725 V155",
+    fill: "none",
+    stroke: "#8056d9",
+    "stroke-width": 3,
+    "stroke-linejoin": "round"
+  });
+
+  svg.appendChild(wave);
+
+  diagramText(svg, 650, 185, "Agreed timing & rate", {
+    size: 11
+  });
+
+  return section;
+}
+
+
+  /* =========================================
+    9. Network Design Review
+    ========================================= */
+
+  function labDiagram() {
+    const { section, svg } = makeDiagram(
+      "Network Design: Training Lab",
+      850,
+      245
+    );
+
+    // Links behind devices
+    diagramLine(svg, 105, 65, 270, 120);
+    diagramLine(svg, 105, 122, 270, 120);
+    diagramLine(svg, 105, 180, 270, 120);
+    diagramLine(svg, 215, 122, 270, 120);
+
+    diagramLine(svg, 380, 120, 430, 120);
+    diagramLine(svg, 540, 120, 590, 120);
+    diagramLine(svg, 695, 120, 735, 120);
+
+    // Lab devices
+    diagramBox(svg, 15, 45, 90, 40, "PC 1");
+    diagramBox(svg, 15, 102, 90, 40, "PC 2");
+    diagramBox(svg, 15, 160, 90, 40, "PC 3");
+    diagramBox(svg, 125, 102, 90, 40, "Printer");
+
+    diagramBox(svg, 270, 88, 110, 65, "Switch");
+    diagramBox(svg, 430, 88, 110, 65, "Router");
+    diagramBox(svg, 590, 88, 105, 65, "ISP");
+    diagramBox(svg, 735, 88, 100, 65, "Internet");
+
+    diagramText(svg, 325, 190, "LAN", {
+      size: 12,
+      weight: 700
+    });
+
+    diagramText(svg, 650, 190, "WAN / Internet Access", {
+      size: 12
+    });
+
+    return section;
+  }
+
+  
   const simulators = {
     LINE: lineCodingSimulator,
     "4B5B": blockCodingSimulator,
@@ -842,11 +1540,22 @@
     PCM: pcmSimulator
   };
 
-  // The existing learning.js already renders "code" blocks.
-  // We replace special markers with interactive SVGs.
+  // Replace special markers with interactive SVG diagrams.
   const lessonBody = document.getElementById("lesson-body");
 
   if (!lessonBody) return;
+
+  const diagrams = {
+    COMMUNICATION: communicationDiagram,
+    DATAFLOW: dataFlowDiagram,
+    NETWORK: networkDiagram,
+    CONNECTIONS: connectionsDiagram,
+    TOPOLOGIES: topologiesDiagram,
+    SCOPES: scopesDiagram,
+    INTERNET: internetDiagram,
+    PROTOCOL: protocolDiagram,
+    LAB: labDiagram
+  };
 
   function mountSimulators() {
     const codeBlocks = lessonBody.querySelectorAll(
@@ -854,19 +1563,30 @@
     );
 
     for (const code of codeBlocks) {
-      const match = /^\[DC-SIM:(LINE|4B5B|B8ZS|PCM)\]$/
-        .exec(code.textContent.trim());
+      const marker = code.textContent.trim();
 
-      if (!match) continue;
+      const simMatch =
+        /^\[DC-SIM:(LINE|4B5B|B8ZS|PCM)\]$/.exec(marker);
+
+      const diagramMatch =
+        /^\[DC-DIAGRAM:(COMMUNICATION|DATAFLOW|NETWORK|CONNECTIONS|TOPOLOGIES|SCOPES|INTERNET|PROTOCOL|LAB)\]$/.exec(marker);
+
+      let replacement = null;
+
+      if (simMatch) {
+        replacement = simulators[simMatch[1]]();
+      } else if (diagramMatch) {
+        replacement = diagrams[diagramMatch[1]]();
+      }
+
+      if (!replacement) continue;
 
       const section = code.closest(
         "section.lesson-section"
       );
 
       if (section) {
-        section.replaceWith(
-          simulators[match[1]]()
-        );
+        section.replaceWith(replacement);
       }
     }
   }
@@ -879,4 +1599,5 @@
   });
 
   mountSimulators();
+
 })();

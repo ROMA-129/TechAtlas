@@ -47,23 +47,85 @@
     return node;
   }
 
-  function splitTitle(text) {
-    const match = text.match(
-      /^\s*(\d+(?:\.\d+)+)\s*[—–-]?\s*(.+)$/
-    );
+  // Expand lesson ranges:
+  // 1.1–1.3 becomes 1.1 + 1.2 + 1.3
 
-    return match
-      ? {
-          number: match[1],
-          title: match[2].trim()
+  function expandLessonNumbers(expression) {
+    const groups = expression.split(/\s*\+\s*/);
+    const numbers = [];
+
+    groups.forEach((group) => {
+      const range = group.match(
+        /^(\d+)\.(\d+)\s*[–—-]\s*(\d+)\.(\d+)$/
+      );
+
+      if (range) {
+        const chapterStart = Number(range[1]);
+        const lessonStart = Number(range[2]);
+        const chapterEnd = Number(range[3]);
+        const lessonEnd = Number(range[4]);
+
+        if (
+          chapterStart === chapterEnd &&
+          lessonEnd >= lessonStart &&
+          lessonEnd - lessonStart <= 20
+        ) {
+          for (
+            let i = lessonStart;
+            i <= lessonEnd;
+            i++
+          ) {
+            numbers.push(`${chapterStart}.${i}`);
+          }
+        } else {
+          numbers.push(group.trim());
         }
-      : {
-          number: "",
-          title: text.trim()
-        };
+      } else {
+        numbers.push(group.trim());
+      }
+    });
+
+    return [...new Set(numbers)];
   }
 
-  function makeLessonRow(oldRow, index, completed, visited) {
+  // Supports:
+  // 1.1 — Single lesson
+  // 1.1–1.3 — Grouped lessons
+  // 1.1 + 1.2 + 1.3 — Grouped lessons
+
+  function splitTitle(text) {
+    const match = text.match(
+      /^\s*(?:(\d+)\s+lessons?\s+(?:combined|grouped)\s*:\s*)?((?:\d+\.\d+)(?:\s*(?:\+|–|—|-)\s*\d+\.\d+)*)\s*[—–-]\s*(.+)$/i
+    );
+
+    if (!match) {
+      return {
+        numbers: [],
+        numberCount: 0,
+        isCombined: false,
+        title: text.trim()
+      };
+    }
+
+    const numbers = expandLessonNumbers(match[2]);
+
+    return {
+      numbers,
+      numberCount: numbers.length,
+      isCombined: numbers.length > 1 || Boolean(match[1]),
+      title: match[3].trim()
+    };
+  }
+
+  function getCombinedLabel(count) {
+    if (count === 2) {
+      return "درسين مجمعين";
+    }
+
+    return `${count} دروس مجمعة`;
+  }
+
+  function makeLessonRow(oldRow, index, visited) {
     const oldLink = oldRow.querySelector("a[href]");
 
     const oldTitle = oldRow.querySelector(
@@ -74,7 +136,12 @@
       ? oldTitle.textContent.trim()
       : "درس بدون عنوان";
 
-    const { number, title } = splitTitle(rawTitle);
+    const {
+      numbers,
+      numberCount,
+      isCombined,
+      title
+    } = splitTitle(rawTitle);
 
     const isLocked = !oldLink;
 
@@ -134,6 +201,8 @@
       });
     }
 
+    // Status icon
+
     const symbol = element(
       "span",
       "atlas-lesson-icon",
@@ -148,28 +217,48 @@
 
     symbol.setAttribute("aria-hidden", "true");
 
-    const copy = element("span", "atlas-lesson-copy");
-    const heading = element("strong", "atlas-lesson-name");
-    const bidi = element("bdi", "", title);
+    // Lesson title
 
+    const copy = element("span", "atlas-lesson-copy");
+
+    const heading = element(
+      "strong",
+      "atlas-lesson-name"
+    );
+
+    const bidi = element("", "", title);
     bidi.dir = "auto";
+
     heading.appendChild(bidi);
+
+    // Lesson metadata
 
     const meta = element("span", "atlas-lesson-meta");
 
-    if (number) {
+    if (numbers.length) {
+      if (isCombined) {
+        meta.appendChild(
+          element(
+            "span",
+            "atlas-lesson-combined",
+            getCombinedLabel(numberCount)
+          )
+        );
+
+        meta.appendChild(
+          element("span", "atlas-meta-dot", "·")
+        );
+      }
+
       const count = element(
         "bdi",
         "atlas-lesson-number",
-        number
+        numbers.join(" + ")
       );
 
       count.dir = "ltr";
-      meta.appendChild(count);
 
-      meta.appendChild(
-        element("span", "atlas-meta-dot", "·")
-      );
+      meta.appendChild(count);
     } else {
       meta.appendChild(
         element(
@@ -178,14 +267,19 @@
           `درس ${index + 1}`
         )
       );
-
-      meta.appendChild(
-        element("span", "atlas-meta-dot", "·")
-      );
     }
 
-    meta.appendChild(element("span", "", state));
+    meta.appendChild(
+      element("span", "atlas-meta-dot", "·")
+    );
+
+    meta.appendChild(
+      element("span", "", state)
+    );
+
     copy.append(heading, meta);
+
+    // Action
 
     const end = element(
       "span",
@@ -209,7 +303,11 @@
     return row;
   }
 
-  function improveChapter(details, chapterIndex, completed, visited) {
+  function improveChapter(
+    details,
+    chapterIndex,
+    visited
+  ) {
     if (details.dataset.atlasEnhanced === "true") {
       return;
     }
@@ -231,7 +329,9 @@
     }
 
     const oldRows = [
-      ...list.querySelectorAll(":scope > .lesson-item")
+      ...list.querySelectorAll(
+        ":scope > .lesson-item"
+      )
     ];
 
     const total = oldRows.length;
@@ -243,6 +343,8 @@
     const percentage = total
       ? Math.round((done / total) * 100)
       : 0;
+
+    // Chapter heading
 
     const heading = element(
       "span",
@@ -274,6 +376,7 @@
     );
 
     name.dir = "auto";
+
     chapterTitle.appendChild(name);
 
     const caption = element(
@@ -281,6 +384,8 @@
       "atlas-chapter-caption",
       `${total} درس · ${done} مكتمل`
     );
+
+    // Progress bar
 
     const track = element(
       "span",
@@ -291,6 +396,7 @@
     track.setAttribute("aria-label", "تقدم الفصل");
     track.setAttribute("aria-valuemin", "0");
     track.setAttribute("aria-valuemax", "100");
+
     track.setAttribute(
       "aria-valuenow",
       String(percentage)
@@ -302,9 +408,15 @@
     );
 
     fill.style.width = `${percentage}%`;
+
     track.appendChild(fill);
 
-    content.append(chapterTitle, caption, track);
+    content.append(
+      chapterTitle,
+      caption,
+      track
+    );
+
     heading.append(icon, content);
 
     const chevron = element(
@@ -316,20 +428,27 @@
     chevron.setAttribute("aria-hidden", "true");
 
     summary.classList.add("atlas-chapter-summary");
-    summary.replaceChildren(heading, chevron);
+
+    summary.replaceChildren(
+      heading,
+      chevron
+    );
+
+    // Rebuild lesson rows
 
     const rows = document.createDocumentFragment();
 
     oldRows.forEach((oldRow, i) => {
       rows.appendChild(
-        makeLessonRow(oldRow, i, completed, visited)
+        makeLessonRow(oldRow, i, visited)
       );
     });
 
     list.replaceChildren(rows);
 
-    // Collapsed by default.
-    details.open = false;
+    // Keep the first chapter open.
+
+    details.open = chapterIndex === 0;
 
     details.dataset.atlasEnhanced = "true";
     details.dataset.chapterIndex = String(chapterIndex);
@@ -342,10 +461,6 @@
 
     if (!chapters) return;
 
-    const completed = new Set(
-      getIds("progress-" + courseId)
-    );
-
     const visited = new Set(
       getIds("visited-" + courseId)
     );
@@ -355,14 +470,11 @@
         ":scope > details.chapter"
       )
     ].forEach((item, i) => {
-      improveChapter(
-        item,
-        i,
-        completed,
-        visited
-      );
+      improveChapter(item, i, visited);
     });
   }
+
+  // Curriculum page
 
   if (page === "curriculum") {
     const chapters = document.getElementById(
@@ -371,7 +483,8 @@
 
     if (!chapters) return;
 
-    // learning.js loads and renders chapters asynchronously.
+    // learning.js renders chapters asynchronously.
+
     new MutationObserver(improveCurriculum).observe(
       chapters,
       {
@@ -387,6 +500,8 @@
     );
   }
 
+  // Lesson page
+
   if (page === "lesson" && validId(lessonId)) {
     const layout = document.getElementById(
       "lesson-layout"
@@ -395,7 +510,6 @@
     if (!layout) return;
 
     const recordOpenedLesson = () => {
-      // Only record successfully displayed lessons.
       if (!layout.hidden) {
         rememberVisit(lessonId);
       }

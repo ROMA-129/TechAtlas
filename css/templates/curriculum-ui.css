@@ -199,6 +199,27 @@ body[data-page="curriculum"] .atlas-lesson-meta {
 
 body[data-page="curriculum"] .atlas-lesson-number {
   font-variant-numeric: tabular-nums;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+/* Grouped lessons badge */
+
+body[data-page="curriculum"] .atlas-lesson-combined {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: color-mix(
+    in srgb,
+    var(--primary) 12%,
+    var(--surface)
+  );
+  color: var(--primary);
+  font-size: 0.75rem;
+  font-weight: 800;
+  white-space: nowrap;
 }
 
 body[data-page="curriculum"] .atlas-meta-dot {
