@@ -1,11 +1,16 @@
+
 /* =========================================
    Seller of Years — Animation Engine
    Scene 01: September Market
-   Layered 2.5D Prototype
+   Cinematic 2.5D Prototype
    ========================================= */
 
 (() => {
   "use strict";
+
+  /* =====================================
+     1. CANVAS SETUP
+     ===================================== */
 
   const canvas = document.getElementById("movie-canvas");
   const placeholder = document.getElementById("movie-placeholder");
@@ -26,45 +31,55 @@
   ).matches;
 
   /* =====================================
-     1. IMAGE ASSETS
+     2. IMAGE ASSETS
      ===================================== */
 
   const background = new Image();
-  background.src = "assets/backgrounds/september-market.png";
-
   const heroine = new Image();
-  heroine.src = "assets/characters/heroine.png";
 
   let backgroundLoaded = false;
   let heroineLoaded = false;
 
+  let animationStarted = false;
+  let startTime = null;
+
+  // Background events
   background.onload = () => {
     backgroundLoaded = true;
     tryStart();
   };
 
-  heroine.onload = () => {
-    heroineLoaded = true;
-    tryStart();
+  background.onerror = () => {
+    console.error("September market background failed to load.");
+
+    if (placeholder) {
+      placeholder.hidden = false;
+    }
   };
 
-  background.onerror = () => {
-    console.error(
-      "Could not load background image."
-    );
+  // Heroine events
+  heroine.onload = () => {
+    heroineLoaded = true;
+
+    if (reduceMotion && backgroundLoaded) {
+      render(8);
+    }
+
+    tryStart();
   };
 
   heroine.onerror = () => {
     console.warn(
-      "Could not load heroine image. The scene will run without the heroine layer."
+      "Heroine image not found. Showing background only."
     );
-
-    heroineLoaded = false;
-    tryStart();
   };
 
+  // Image paths
+  background.src = "assets/backgrounds/september-market.png";
+  heroine.src = "assets/characters/heroine.png";
+
   /* =====================================
-     2. LEAF SYSTEM
+     3. LEAF SYSTEM
      ===================================== */
 
   const leaves = [];
@@ -73,17 +88,20 @@
     leaves.push({
       x: Math.random() * W,
       y: Math.random() * H,
+
       size: 5 + Math.random() * 10,
       speed: 10 + Math.random() * 20,
       drift: 10 + Math.random() * 20,
+
       angle: Math.random() * Math.PI * 2,
       rotation: Math.random() * 1.5 - 0.75,
+
       alpha: 0.35 + Math.random() * 0.4
     });
   }
 
   /* =====================================
-     3. BACKGROUND
+     4. BACKGROUND
      ===================================== */
 
   function drawBackground() {
@@ -107,17 +125,23 @@
   }
 
   /* =====================================
-     4. FOG LAYERS
+     5. MOVING FOG
      ===================================== */
 
   function drawFog(time, front = false) {
     const count = front ? 6 : 5;
 
     for (let i = 0; i < count; i++) {
-      const radius = front ? 190 + i * 24 : 160 + i * 28;
+
+      const radius = front
+        ? 190 + i * 24
+        : 160 + i * 28;
+
+      const speed = front ? 20 : 14;
+      const spacing = front ? 260 : 310;
 
       const x =
-        ((i * (front ? 260 : 310) + time * (front ? 20 : 14)) % (W + 500)) - 250;
+        ((i * spacing + time * speed) % (W + 500)) - 250;
 
       const y =
         (front ? 500 : 440) +
@@ -132,16 +156,17 @@
       gradient.addColorStop(
         0,
         front
-          ? "rgba(178, 184, 220, 0.12)"
-          : "rgba(143, 155, 201, 0.12)"
+          ? "rgba(178,184,220,0.12)"
+          : "rgba(143,155,201,0.12)"
       );
 
       gradient.addColorStop(
         1,
-        "rgba(143, 155, 201, 0)"
+        "rgba(143,155,201,0)"
       );
 
       ctx.fillStyle = gradient;
+
       ctx.fillRect(
         x - radius,
         y - radius,
@@ -152,11 +177,13 @@
   }
 
   /* =====================================
-     5. FALLING LEAVES
+     6. FALLING LEAVES
      ===================================== */
 
   function drawLeaves(time) {
+
     leaves.forEach((leaf) => {
+
       const x =
         leaf.x +
         Math.sin(time * 0.8 + leaf.angle) * leaf.drift +
@@ -171,93 +198,134 @@
 
       ctx.translate(wrappedX, y);
       ctx.rotate(leaf.angle + time * leaf.rotation);
-      ctx.globalAlpha = leaf.alpha;
 
+      ctx.globalAlpha = leaf.alpha;
       ctx.fillStyle = "#5b3148";
 
       ctx.beginPath();
+
       ctx.moveTo(0, -leaf.size);
+
       ctx.quadraticCurveTo(
         leaf.size,
         0,
         0,
         leaf.size
       );
+
       ctx.quadraticCurveTo(
         -leaf.size,
         0,
         0,
         -leaf.size
       );
-      ctx.fill();
 
+      ctx.fill();
       ctx.restore();
     });
   }
 
   /* =====================================
-     6. HEROINE LAYER
+     7. HEROINE SHADOW
+     ===================================== */
+
+  function drawCharacterShadow(x, y) {
+
+    ctx.save();
+
+    ctx.translate(x, y);
+    ctx.scale(1, 0.24);
+
+    const shadow = ctx.createRadialGradient(
+      0, 0, 5,
+      0, 0, 95
+    );
+
+    shadow.addColorStop(
+      0,
+      "rgba(4,6,18,0.55)"
+    );
+
+    shadow.addColorStop(
+      1,
+      "rgba(4,6,18,0)"
+    );
+
+    ctx.fillStyle = shadow;
+
+    ctx.beginPath();
+    ctx.arc(0, 0, 95, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.restore();
+  }
+
+  /* =====================================
+     8. HEROINE LAYER
      ===================================== */
 
   function drawHeroine(time) {
     if (!heroineLoaded) return;
 
+    // Entrance duration
     const entranceDuration = 7;
-    const stillStart = 7;
 
-    let progress = Math.min(time / entranceDuration, 1);
+    const progress = Math.min(
+      Math.max(time / entranceDuration, 0),
+      1
+    );
 
-    // Character position:
-    // starts more left, then moves slightly inward
-    const startX = 40;
-    const endX = 120;
-    const x = startX + (endX - startX) * progress;
+    // Smooth entrance
+    const smoothProgress =
+      progress * progress * (3 - 2 * progress);
 
-    // Slight breathing / floating motion
-    const breatheY = Math.sin(time * 1.8) * 4;
+    // Character horizontal position
+    const startX = 20;
+    const endX = 100;
 
-    // Slight cloth sway
-    const swayX = Math.sin(time * 1.2) * 3;
+    const x =
+      startX +
+      (endX - startX) * smoothProgress;
 
-    // Slight head/look stillness after arrival
-    const settle =
-      time > stillStart
-        ? Math.sin((time - stillStart) * 1.6) * 1.5
-        : 0;
+    // Very subtle horizontal sway
+    const swayX =
+      Math.sin(time * 1.2) * 1.5;
 
-    // Desired displayed size
+    // Character display size
     const targetHeight = 620;
-    const scale = targetHeight / heroine.height;
+
+    const scale =
+      targetHeight / heroine.height;
+
     const width = heroine.width * scale;
     const height = heroine.height * scale;
 
-    const drawX = x + swayX;
-    const drawY = H - height - 18 + breatheY + settle;
+    // Ground position in the scene
+    const groundY = H - 40;
 
+    // The supplied PNG has a small
+    // transparent margin below the boots
+    const bottomTransparent = 15 * scale;
+
+    // Character stays grounded
+    const drawX = x + swayX;
+
+    const drawY =
+      groundY - height + bottomTransparent;
+
+    // Shadow follows the feet
+    const footX =
+      drawX + width * 0.74;
+
+    drawCharacterShadow(
+      footX,
+      groundY + 2
+    );
+
+    // Draw character
     ctx.save();
 
-    // character shadow
-    const shadowX = drawX + width * 0.44;
-    const shadowY = H - 10;
-
-    const shadow = ctx.createRadialGradient(
-      shadowX, shadowY, 8,
-      shadowX, shadowY, 75
-    );
-
-    shadow.addColorStop(0, "rgba(0, 0, 0, 0.28)");
-    shadow.addColorStop(1, "rgba(0, 0, 0, 0)");
-
-    ctx.fillStyle = shadow;
-    ctx.fillRect(
-      shadowX - 90,
-      shadowY - 30,
-      180,
-      60
-    );
-
-    // subtle cinematic presence
-    ctx.globalAlpha = 0.98;
+    ctx.globalAlpha = 1;
 
     ctx.drawImage(
       heroine,
@@ -271,10 +339,11 @@
   }
 
   /* =====================================
-     7. MOONLIGHT / VIGNETTE
+     9. CINEMATIC LIGHTING
      ===================================== */
 
-  function drawLighting(time) {
+  function drawLighting() {
+
     // Moon glow
     const moonGlow = ctx.createRadialGradient(
       1020, 115, 20,
@@ -283,65 +352,73 @@
 
     moonGlow.addColorStop(
       0,
-      "rgba(175, 188, 240, 0.10)"
+      "rgba(175,188,240,0.10)"
     );
 
     moonGlow.addColorStop(
       1,
-      "rgba(175, 188, 240, 0)"
+      "rgba(175,188,240,0)"
     );
 
     ctx.fillStyle = moonGlow;
     ctx.fillRect(770, 0, 450, 320);
 
-    // Heroine-side soft glow
+    // Soft light from left
     const sideGlow = ctx.createLinearGradient(
       0, 0, 320, 0
     );
 
     sideGlow.addColorStop(
       0,
-      "rgba(136, 117, 183, 0.07)"
+      "rgba(136,117,183,0.07)"
     );
 
     sideGlow.addColorStop(
       1,
-      "rgba(136, 117, 183, 0)"
+      "rgba(136,117,183,0)"
     );
 
     ctx.fillStyle = sideGlow;
     ctx.fillRect(0, 0, 320, H);
 
-    // Global vignette
+    // Cinematic vignette
     const vignette = ctx.createRadialGradient(
       W / 2, H / 2, 220,
       W / 2, H / 2, 790
     );
 
-    vignette.addColorStop(0, "rgba(0, 0, 0, 0)");
-    vignette.addColorStop(1, "rgba(7, 9, 26, 0.40)");
+    vignette.addColorStop(
+      0,
+      "rgba(0,0,0,0)"
+    );
+
+    vignette.addColorStop(
+      1,
+      "rgba(7,9,26,0.40)"
+    );
 
     ctx.fillStyle = vignette;
     ctx.fillRect(0, 0, W, H);
   }
 
   /* =====================================
-     8. FINAL CINEMATIC HAZE
+     10. FINAL HAZE
      ===================================== */
 
   function drawFinalHaze() {
+
     const haze = ctx.createLinearGradient(
       0, 410, 0, H
     );
 
     haze.addColorStop(
       0,
-      "rgba(92, 93, 138, 0)"
+      "rgba(92,93,138,0)"
     );
 
     haze.addColorStop(
       1,
-      "rgba(78, 81, 126, 0.16)"
+      "rgba(78,81,126,0.16)"
     );
 
     ctx.fillStyle = haze;
@@ -349,33 +426,43 @@
   }
 
   /* =====================================
-     9. RENDER
+     11. RENDER SCENE
      ===================================== */
 
   function render(time) {
+
     ctx.clearRect(0, 0, W, H);
 
+    // Background layer
     drawBackground();
+
+    // Back atmosphere
     drawFog(time, false);
+
+    // Character layer
     drawHeroine(time);
+
+    // Foreground movement
     drawLeaves(time);
     drawFog(time, true);
+
+    // Cinematic effects
     drawFinalHaze();
-    drawLighting(time);
+    drawLighting();
   }
 
   /* =====================================
-     10. LOOP
+     12. ANIMATION LOOP
      ===================================== */
 
-  let startTime = null;
-
   function animate(timestamp) {
+
     if (startTime === null) {
       startTime = timestamp;
     }
 
-    const time = (timestamp - startTime) / 1000;
+    const time =
+      (timestamp - startTime) / 1000;
 
     render(time);
 
@@ -383,11 +470,17 @@
   }
 
   /* =====================================
-     11. START
+     13. START ANIMATION
      ===================================== */
 
   function tryStart() {
+
     if (!backgroundLoaded) return;
+
+    // Prevent multiple animation loops
+    if (animationStarted) return;
+
+    animationStarted = true;
 
     if (placeholder) {
       placeholder.hidden = true;
@@ -399,7 +492,7 @@
     canvas.style.height = "auto";
 
     if (reduceMotion) {
-      render(6);
+      render(8);
     } else {
       requestAnimationFrame(animate);
     }
