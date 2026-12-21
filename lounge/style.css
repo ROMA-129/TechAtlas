@@ -1,0 +1,208 @@
+
+/* =========================================
+   TechAtlas — Atlas Lounge
+   ========================================= */
+
+
+/* =========================================
+   1. LOUNGE HERO
+   ========================================= */
+
+.lounge-hero {
+  margin-top: 45px;
+  padding: 65px 30px;
+  text-align: center;
+
+  border: 1px solid var(--border);
+  border-radius: 28px;
+
+  background:
+    radial-gradient(
+      circle at 50% 0%,
+      rgba(139, 92, 246, 0.16),
+      transparent 65%
+    ),
+    var(--surface);
+}
+
+.lounge-hero .eyebrow {
+  letter-spacing: 3px;
+  font-size: 0.85rem;
+}
+
+.lounge-hero h1 {
+  margin: 15px 0;
+  color: var(--text);
+}
+
+.lounge-hero h1 span {
+  color: var(--primary);
+}
+
+.lounge-hero p {
+  max-width: 620px;
+  margin: 0 auto;
+
+  color: var(--text-secondary);
+  font-size: 1.05rem;
+}
+
+
+/* =========================================
+   2. LOUNGE SECTIONS
+   ========================================= */
+
+.lounge-section {
+  padding-top: 55px;
+}
+
+.lounge-heading {
+  margin-bottom: 25px;
+  text-align: center;
+}
+
+.lounge-heading p {
+  color: var(--text-secondary);
+}
+
+
+/* =========================================
+   3. CATEGORY CARDS
+   ========================================= */
+
+.lounge-categories {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.lounge-card {
+  padding: 35px 25px;
+  text-align: center;
+
+  border-radius: 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+
+  transition:
+    transform 0.25s,
+    border-color 0.25s;
+}
+
+.lounge-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--primary);
+}
+
+.lounge-icon {
+  display: block;
+  font-size: 2.5rem;
+  margin-bottom: 15px;
+}
+
+.lounge-card h3 {
+  margin-bottom: 10px;
+  color: var(--text);
+}
+
+.lounge-card p {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+}
+
+
+/* =========================================
+   4. STATUS LABELS
+   ========================================= */
+
+.lounge-status {
+  display: inline-block;
+  padding: 5px 15px;
+
+  border-radius: 30px;
+  background: var(--surface-secondary);
+  color: var(--text-secondary);
+
+  font-size: 0.8rem;
+}
+
+.lounge-status.available {
+  background: var(--secondary-button-bg);
+  color: var(--secondary-button-text);
+}
+
+
+/* =========================================
+   5. FEATURED PROJECT
+   ========================================= */
+
+.lounge-feature {
+  margin-top: 25px;
+  padding: 35px;
+
+  border-radius: 22px;
+  border: 1px solid var(--border);
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(108, 75, 180, 0.12),
+      rgba(60, 75, 115, 0.08)
+    ),
+    var(--surface);
+}
+
+.lounge-feature-content {
+  max-width: 750px;
+}
+
+.lounge-feature .eyebrow {
+  font-size: 0.85rem;
+}
+
+.lounge-feature h3 {
+  margin: 12px 0;
+  font-size: 1.6rem;
+}
+
+.lounge-feature p {
+  color: var(--text-secondary);
+}
+
+.lounge-feature .btn {
+  margin-top: 15px;
+}
+
+.lounge-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+
+  margin-top: 15px;
+
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+}
+
+
+/* =========================================
+   6. RESPONSIVE DESIGN
+   ========================================= */
+
+@media (max-width: 768px) {
+
+  .lounge-hero {
+    margin-top: 25px;
+    padding: 45px 20px;
+  }
+
+  .lounge-categories {
+    grid-template-columns: 1fr;
+  }
+
+  .lounge-feature {
+    padding: 25px 20px;
+  }
+
+}

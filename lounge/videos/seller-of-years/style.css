@@ -1,0 +1,418 @@
+
+/* =========================================
+   TechAtlas — Seller of Years
+   Dark Fantasy Movie Experience
+   ========================================= */
+
+
+/* =========================================
+   1. MOVIE COLORS
+   ========================================= */
+
+body {
+  --movie-bg: #f0edf8;
+  --movie-surface: #ffffff;
+  --movie-border: #dcd5eb;
+  --movie-accent: #7052ad;
+  --movie-muted: #68617a;
+  --movie-shadow: 0 15px 45px rgba(35, 22, 76, 0.1);
+}
+
+html[data-theme="dark"] body {
+  --movie-bg: #100d24;
+  --movie-surface: #1b1729;
+  --movie-border: #403555;
+  --movie-accent: #b4a0ee;
+  --movie-muted: #b7aecb;
+  --movie-shadow: 0 18px 50px rgba(0, 0, 0, 0.3);
+}
+
+
+/* =========================================
+   2. BACK LINK
+   ========================================= */
+
+main > .wrap > .section {
+  padding-block: 28px 12px;
+}
+
+main > .wrap > .section > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  color: var(--movie-accent);
+  font-weight: 600;
+  text-decoration: none;
+
+  transition: opacity 0.2s ease;
+}
+
+main > .wrap > .section > a:hover {
+  opacity: 0.7;
+  text-decoration: underline;
+}
+
+
+/* =========================================
+   3. MOVIE INTRODUCTION
+   ========================================= */
+
+.movie-intro {
+  position: relative;
+  overflow: hidden;
+
+  padding: 65px 25px 55px;
+  text-align: center;
+
+  border: 1px solid var(--movie-border);
+  border-radius: 26px;
+
+  background:
+    radial-gradient(
+      ellipse at 50% 0%,
+      rgba(122, 83, 191, 0.18),
+      transparent 70%
+    ),
+    var(--movie-surface);
+}
+
+.movie-intro .eyebrow {
+  color: var(--movie-accent);
+  letter-spacing: 3px;
+  font-size: 0.8rem;
+}
+
+.movie-intro h1 {
+  margin: 20px 0 12px;
+
+  color: var(--text);
+
+  font-size: clamp(2.5rem, 6vw, 4.2rem);
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.movie-subtitle {
+  margin: 0 auto 24px;
+
+  color: var(--movie-muted);
+
+  font-size: 1.15rem;
+  line-height: 2;
+}
+
+.movie-info {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.movie-info span {
+  padding: 7px 17px;
+
+  border: 1px solid var(--movie-border);
+  border-radius: 25px;
+
+  background: var(--surface-secondary);
+  color: var(--text-secondary);
+
+  font-size: 0.85rem;
+}
+
+
+/* =========================================
+   4. MOVIE SECTIONS
+   ========================================= */
+
+.movie-section {
+  margin-top: 45px;
+}
+
+.movie-section h2 {
+  margin-bottom: 18px;
+  color: var(--text);
+  font-size: 1.65rem;
+}
+
+
+/* =========================================
+   5. CINEMATIC MOVIE SCREEN
+   ========================================= */
+
+.movie-screen {
+  position: relative;
+  isolation: isolate;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  min-height: 300px;
+
+  overflow: hidden;
+
+  border: 1px solid #403655;
+  border-radius: 20px;
+
+  background:
+    radial-gradient(
+      ellipse at 50% 80%,
+      rgba(89, 67, 145, 0.38),
+      transparent 65%
+    ),
+    linear-gradient(
+      180deg,
+      #080d20 0%,
+      #15152c 45%,
+      #29213e 75%,
+      #0b1020 100%
+    );
+
+  box-shadow:
+    0 20px 60px rgba(8, 8, 30, 0.28),
+    inset 0 0 90px rgba(0, 0, 0, 0.25);
+}
+
+/* Atmospheric light */
+
+.movie-screen::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      circle at 28% 25%,
+      rgba(184, 177, 222, 0.15),
+      transparent 25%
+    ),
+    radial-gradient(
+      circle at 75% 65%,
+      rgba(112, 87, 173, 0.18),
+      transparent 35%
+    );
+}
+
+/* Cinematic vignette */
+
+.movie-screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      ellipse at center,
+      transparent 35%,
+      rgba(0, 0, 0, 0.45) 100%
+    );
+}
+
+
+/* =========================================
+   6. MOVIE PLACEHOLDER
+   ========================================= */
+
+.movie-placeholder {
+  position: relative;
+  z-index: 1;
+
+  padding: 30px;
+  text-align: center;
+}
+
+.movie-placeholder h2 {
+  margin-bottom: 15px;
+
+  color: #e9e4f7;
+
+  font-size: clamp(2rem, 5vw, 4rem);
+  font-weight: 700;
+  letter-spacing: 2px;
+
+  text-shadow:
+    0 3px 25px rgba(173, 151, 223, 0.35);
+}
+
+.movie-placeholder p {
+  color: #c0bad1;
+  font-size: 1.05rem;
+}
+
+.movie-placeholder span {
+  display: inline-block;
+
+  margin-top: 15px;
+  padding: 7px 23px;
+
+  border: 1px solid rgba(186, 171, 220, 0.35);
+  border-radius: 30px;
+
+  color: #c6bbdf;
+
+  font-size: 0.8rem;
+  letter-spacing: 2px;
+}
+
+
+/* =========================================
+   7. ORIGINAL SONG SECTION
+   ========================================= */
+
+.music-section {
+  padding: 35px;
+
+  border: 1px solid var(--movie-border);
+  border-radius: 22px;
+
+  background: var(--movie-surface);
+  box-shadow: var(--movie-shadow);
+}
+
+.music-section h2 {
+  color: var(--text);
+}
+
+.music-section > p {
+  color: var(--movie-muted);
+  line-height: 2;
+}
+
+.audio-player {
+  margin-top: 25px;
+  padding: 20px;
+
+  border: 1px solid var(--movie-border);
+  border-radius: 16px;
+
+  background: var(--surface-secondary);
+}
+
+.audio-player audio {
+  display: block;
+  width: 100%;
+  min-width: 0;
+
+  accent-color: var(--movie-accent);
+}
+
+
+/* =========================================
+   8. STORY SECTION
+   ========================================= */
+
+.story-section {
+  padding: 40px;
+
+  border: 1px solid var(--movie-border);
+  border-radius: 22px;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(116, 86, 169, 0.07),
+      transparent
+    ),
+    var(--movie-surface);
+}
+
+.story-section h2 {
+  margin-bottom: 25px;
+}
+
+.story-section p {
+  max-width: 850px;
+  margin-bottom: 22px;
+
+  color: var(--text-secondary);
+
+  font-size: 1.05rem;
+  line-height: 2.2;
+}
+
+.story-section p:last-child {
+  margin-bottom: 0;
+}
+
+
+/* =========================================
+   9. RESPONSIVE DESIGN
+   ========================================= */
+
+@media (max-width: 768px) {
+
+  .movie-intro {
+    padding: 45px 20px;
+  }
+
+  .movie-intro h1 {
+    font-size: 2.5rem;
+  }
+
+  .movie-subtitle {
+    font-size: 1rem;
+  }
+
+  .movie-section {
+    margin-top: 30px;
+  }
+
+  .movie-screen {
+    min-height: 230px;
+    border-radius: 14px;
+  }
+
+  .movie-placeholder h2 {
+    font-size: 2rem;
+  }
+
+  .music-section,
+  .story-section {
+    padding: 25px 20px;
+  }
+
+  .audio-player {
+    padding: 12px;
+  }
+
+  .story-section p {
+    font-size: 0.95rem;
+    line-height: 2;
+  }
+
+}
+
+@media (max-width: 420px) {
+
+  .movie-screen {
+    min-height: 200px;
+  }
+
+  .movie-placeholder {
+    padding: 12px;
+  }
+
+  .movie-placeholder h2 {
+    font-size: 1.6rem;
+  }
+
+  .movie-info {
+    gap: 8px;
+  }
+
+  .movie-info span {
+    font-size: 0.75rem;
+    padding: 6px 12px;
+  }
+
+}
