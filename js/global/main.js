@@ -9,6 +9,91 @@
 
   const root = document.body.dataset.root || "";
 
+
+    /* =====================================
+      Dynamic Navbar & Footer
+      ===================================== */
+
+    function renderSharedLayout() {
+
+      const header = document.querySelector(".site-header");
+      const footer = document.querySelector(".site-footer");
+
+      const path = window.location.pathname;
+
+      let activePage = "home";
+
+      if (path.includes("/lounge/")) {
+        activePage = "lounge";
+      } else if (
+        path.includes("/courses/") ||
+        path.endsWith("/pages/courses.html")
+      ) {
+        activePage = "courses";
+      } else if (path.endsWith("/pages/about.html")) {
+        activePage = "about";
+      }
+
+      const links = [
+        { name: "الرئيسية", url: "index.html", id: "home" },
+        { name: "المناهج", url: "pages/courses.html", id: "courses" },
+        { name: "الاستراحة", url: "lounge/index.html", id: "lounge" },
+        { name: "عن المشروع", url: "pages/about.html", id: "about" }
+      ];
+
+      if (header) {
+        header.innerHTML = `
+          <nav class="navbar wrap" aria-label="التنقل الرئيسي">
+
+            <a class="brand" href="${root}index.html">
+              <img
+                id="site-logo"
+                src="${root}assets/images/logo-light1.png"
+                alt="TechAtlas Logo"
+              >
+            </a>
+
+            <div class="nav-links">
+              ${links.map(link => `
+                <a
+                  href="${root}${link.url}"
+                  class="${activePage === link.id ? "active" : ""}"
+                  ${activePage === link.id ? 'aria-current="page"' : ""}
+                >
+                  ${link.name}
+                </a>
+              `).join("")}
+            </div>
+
+            <button
+              id="theme-toggle"
+              class="theme-toggle"
+              type="button"
+              aria-label="تغيير الثيم"
+            >☾</button>
+
+          </nav>
+        `;
+      }
+
+      if (footer) {
+        footer.innerHTML = `
+          <div class="wrap">
+            <strong>TechAtlas</strong>
+
+            <p>Founded &amp; Developed by Mariam Said Hanafy</p>
+
+            <small>
+              © 2026 TechAtlas. All Rights Reserved.
+            </small>
+          </div>
+        `;
+      }
+    }
+
+    renderSharedLayout();
+
+
   const themeButton =
     document.getElementById("theme-toggle");
 
