@@ -1,7 +1,7 @@
 
 /* =========================================
    TechAtlas — Shared Learning System
-   Founder: Mariam Said Hanafy
+   Curriculum + Lessons + Formulas + Diagrams
    ========================================= */
 
 (async () => {
@@ -9,26 +9,21 @@
 
   const app = window.TechAtlas;
   const page = document.body.dataset.page;
-  const params = new URLSearchParams(window.location.search);
+  const params = new URLSearchParams(location.search);
 
   const courseId = params.get("course");
   const lessonId = params.get("lesson");
-
-  const messageBox =
-    document.getElementById("learning-message");
+  const byId = (id) => document.getElementById(id);
+  const messageBox = byId("learning-message");
 
   if (!app || !messageBox) {
-    console.error(
-      "TechAtlas: global script or learning elements missing."
-    );
+    console.error("TechAtlas: Learning system is not ready.");
     return;
   }
 
   /* =========================================
-     1. General helpers
+     1. General Helpers
      ========================================= */
-
-  const byId = (id) => document.getElementById(id);
 
   const validId = (id) =>
     typeof id === "string" &&
@@ -43,87 +38,73 @@
     "&lesson=" +
     encodeURIComponent(lesson);
 
-  function make(tag, text = "", className = "") {
-    const node = document.createElement(tag);
+  function make(tag, value = "", className = "") {
+    const el = document.createElement(tag);
 
-    if (text !== "") {
-      node.textContent = String(text);
+    if (value !== "") {
+      el.textContent = String(value);
     }
 
     if (className) {
-      node.className = className;
+      el.className = className;
     }
 
-    return node;
+    return el;
   }
 
-  function labeledText(text) {
-    const bdi = make("bdi", text);
+  function bdi(value) {
+    const el = make("bdi", value);
 
-    bdi.dir = /[A-Za-z]/.test(text)
+    el.dir = /[A-Za-z]/.test(String(value))
       ? "ltr"
       : "auto";
 
-    return bdi;
+    return el;
   }
 
-  function showError(text) {
+  function showError(error) {
     messageBox.hidden = false;
     messageBox.classList.add("error");
-    messageBox.textContent = text;
+    messageBox.textContent = error;
   }
 
   function hideMessage() {
     messageBox.hidden = true;
+    messageBox.classList.remove("error");
   }
 
   /* =========================================
-     2. Progress system
+     2. Progress System
      ========================================= */
 
-  function getCompleted(id) {
-    const data = app.read("progress-" + id, []);
+  const completed = (id) => {
+    const list = app.read("progress-" + id, []);
 
-    return Array.isArray(data)
-      ? data.filter(validId)
+    return Array.isArray(list)
+      ? list.filter(validId)
       : [];
-  }
+  };
 
-  function isCompleted(id, lesson) {
-    return getCompleted(id).includes(lesson);
-  }
+  const isCompleted = (id, lesson) =>
+    completed(id).includes(lesson);
 
-  function completeLesson(id, lesson) {
-    const list = new Set(getCompleted(id));
-
-    list.add(lesson);
-
-    return app.write(
-      "progress-" + id,
-      [...list]
+  const allLessons = (data) =>
+    data.chapters.flatMap((chapter) =>
+      chapter.lessons.map((lesson) => ({
+        ...lesson,
+        chapterId: chapter.id,
+        chapterTitle: chapter.title,
+        chapterFile: chapter.file
+      }))
     );
-  }
 
-  function allLessons(curriculum) {
-    return curriculum.chapters.flatMap(
-      (chapter) =>
-        chapter.lessons.map((lesson) => ({
-          ...lesson,
-          chapterId: chapter.id,
-          chapterTitle: chapter.title,
-          chapterFile: chapter.file
-        }))
-    );
-  }
-
-  function availableLessons(curriculum) {
-    return allLessons(curriculum).filter(
+  const availableLessons = (data) =>
+    allLessons(data).filter(
       (lesson) => lesson.available === true
     );
-  }
 
   /* =========================================
-     3. Load course
+     3. Load Course
      ========================================= */
 
   async function loadCourse() {
@@ -172,7 +153,7 @@
   }
 
   /* =========================================
-     4. Load selected lesson
+     4. Load Lesson
      ========================================= */
 
   async function loadLesson(curriculum, base) {
@@ -181,32 +162,30 @@
     }
 
     const meta = allLessons(curriculum).find(
-      (lesson) =>
-        lesson.id === lessonId &&
-        lesson.available === true
+      (item) =>
+        item.id === lessonId &&
+        item.available === true
     );
 
     if (!meta) {
-      throw new Error("Lesson is unavailable");
+      throw new Error("Lesson unavailable");
     }
 
     let data;
 
     if (meta.chapterFile) {
       if (
-        typeof meta.chapterFile !== "string" ||
         !/^chapters\/[a-zA-Z0-9_-]+\.json$/.test(
           meta.chapterFile
         )
       ) {
-        throw new Error("Invalid chapter file");
+        throw new Error("Invalid chapter path");
       }
 
       data = await app.loadJSON(
         base + meta.chapterFile
       );
     } else {
-      // Support old courses temporarily
       data = await app.loadJSON(
         base + "lessons.json"
       );
@@ -218,7 +197,7 @@
         )
       : data.lessons?.[lessonId];
 
-    if (!lesson || typeof lesson !== "object") {
+    if (!lesson) {
       throw new Error("Lesson content missing");
     }
 
@@ -229,7 +208,7 @@
   }
 
   /* =========================================
-     5. Curriculum page
+     5. Curriculum Renderer
      ========================================= */
 
   function renderCurriculum(course, curriculum) {
@@ -247,8 +226,8 @@
     document.title =
       course.title + " | TechAtlas";
 
-    const metaBox = byId("course-meta");
-    metaBox.replaceChildren();
+    const info = byId("course-meta");
+    info.replaceChildren();
 
     [
       curriculum.level,
@@ -257,14 +236,10 @@
     ]
       .filter(Boolean)
       .forEach((item) => {
-        metaBox.appendChild(
-          make("span", item)
-        );
+        info.appendChild(make("span", item));
       });
 
-    const objectives =
-      byId("course-objectives");
-
+    const objectives = byId("course-objectives");
     objectives.replaceChildren();
 
     (curriculum.objectives || []).forEach(
@@ -275,8 +250,7 @@
       }
     );
 
-    const reference =
-      byId("course-reference");
+    const reference = byId("course-reference");
 
     reference.hidden =
       !curriculum.reference;
@@ -289,20 +263,16 @@
     /* Progress */
 
     const total = allLessons(curriculum);
-
-    const published =
-      availableLessons(curriculum);
-
-    const completed =
-      getCompleted(courseId);
+    const published = availableLessons(curriculum);
+    const done = completed(courseId);
 
     const count = published.filter(
-      (item) => completed.includes(item.id)
+      (item) => done.includes(item.id)
     ).length;
 
     const percent = total.length
       ? Math.round(
-          (100 * count) / total.length
+          count * 100 / total.length
         )
       : 0;
 
@@ -318,11 +288,7 @@
     );
 
     byId("course-progress-caption").textContent =
-      count +
-      " من " +
-      total.length +
-      " دروس مكتملة — المتاح الآن: " +
-      published.length;
+      `${count} من ${total.length} دروس مكتملة — المتاح الآن: ${published.length}`;
 
     /* Chapters */
 
@@ -337,26 +303,20 @@
           "panel chapter"
         );
 
-        if (chapterIndex === 0) {
-          details.open = true;
-        }
+        details.open = chapterIndex === 0;
 
         const summary = make("summary");
-
         const title = make(
           "div",
           "",
           "chapter-title"
         );
 
-        const name = make("strong");
-
-        name.appendChild(
-          labeledText(chapter.title)
-        );
+        const heading = make("strong");
+        heading.appendChild(bdi(chapter.title));
 
         title.append(
-          name,
+          heading,
           make(
             "small",
             chapter.lessons.length + " دروس"
@@ -374,12 +334,11 @@
 
         chapter.lessons.forEach(
           (lesson, index) => {
-            const published =
+            const active =
               lesson.available === true;
 
             const finished =
-              published &&
-              completed.includes(lesson.id);
+              active && done.includes(lesson.id);
 
             const item = make(
               "div",
@@ -391,7 +350,7 @@
               item.classList.add("completed");
             }
 
-            if (!published) {
+            if (!active) {
               item.classList.add("unavailable");
             }
 
@@ -404,23 +363,19 @@
             label.appendChild(
               make(
                 "span",
-                String(index + 1).padStart(
-                  2,
-                  "0"
-                )
+                String(index + 1).padStart(2, "0")
               )
             );
 
             const strong = make("strong");
-
             strong.appendChild(
-              labeledText(lesson.title)
+              bdi(lesson.title)
             );
 
             label.appendChild(strong);
             item.appendChild(label);
 
-            if (published) {
+            if (active) {
               const link = make(
                 "a",
                 finished
@@ -459,14 +414,126 @@
   }
 
   /* =========================================
-     6. Lesson content renderer
+     6. MathML Formulas
+     ========================================= */
+
+  const mathNS =
+    "http://www.w3.org/1998/Math/MathML";
+
+  function mathTag(tag, value) {
+    const el = document.createElementNS(
+      mathNS,
+      tag
+    );
+
+    if (value !== undefined) {
+      el.textContent = String(value);
+    }
+
+    return el;
+  }
+
+  function mathRow(expression) {
+    const row = mathTag("mrow");
+
+    const tokens = String(expression ?? "")
+      .match(
+        /[A-Za-z]+|\d+(?:\.\d+)?|[^\s]/g
+      ) || [];
+
+    tokens.forEach((token) => {
+      const kind =
+        /^\d+(?:\.\d+)?$/.test(token)
+          ? "mn"
+          : /^[A-Za-z]+$/.test(token)
+            ? "mi"
+            : "mo";
+
+      row.appendChild(
+        mathTag(kind, token)
+      );
+    });
+
+    return row;
+  }
+
+  function renderFormula(block) {
+    const card = make(
+      "div",
+      "",
+      "formula-card"
+    );
+
+    if (block.title) {
+      card.appendChild(
+        make("h3", block.title)
+      );
+    }
+
+    const math = mathTag("math");
+    math.setAttribute("display", "block");
+    math.setAttribute("dir", "ltr");
+
+    const row = mathTag("mrow");
+
+    row.append(
+      mathRow(block.variable || "L"),
+      mathTag("mo", "=")
+    );
+
+    if (
+      block.numerator != null &&
+      block.denominator != null
+    ) {
+      const fraction = mathTag("mfrac");
+
+      fraction.append(
+        mathRow(block.numerator),
+        mathRow(block.denominator)
+      );
+
+      row.appendChild(fraction);
+    } else {
+      row.appendChild(
+        mathRow(block.expression ?? "0")
+      );
+    }
+
+    /* Result after the equation */
+
+    if (
+      block.result != null &&
+      String(block.result).trim() !== ""
+    ) {
+      row.append(
+        mathTag("mo", "="),
+        mathRow(block.result)
+      );
+    }
+
+    math.appendChild(row);
+    card.appendChild(math);
+
+    if (block.description) {
+      const desc = make(
+        "p",
+        block.description
+      );
+
+      desc.style.whiteSpace = "pre-line";
+
+      card.appendChild(desc);
+    }
+
+    return card;
+  }
+
+  /* =========================================
+     7. Lesson Blocks
      ========================================= */
 
   function renderBlock(block) {
-    if (
-      !block ||
-      typeof block !== "object"
-    ) {
+    if (!block || typeof block !== "object") {
       return null;
     }
 
@@ -477,16 +544,17 @@
     );
 
     switch (block.type) {
-      
       case "heading": {
-        const heading = make("h2", block.text || "");
+        const h = make(
+          "h2",
+          block.text || ""
+        );
 
-        heading.setAttribute("dir", "auto");
-
-        section.appendChild(heading);
+        h.setAttribute("dir", "auto");
+        section.appendChild(h);
         break;
       }
-      
+
       case "paragraph":
         section.appendChild(
           make("p", block.text || "")
@@ -515,9 +583,7 @@
           "div",
           "",
           "lesson-note" +
-            (block.warning
-              ? " warning"
-              : "")
+            (block.warning ? " warning" : "")
         );
 
         if (block.title) {
@@ -533,6 +599,12 @@
         section.appendChild(note);
         break;
       }
+
+      case "formula":
+        section.appendChild(
+          renderFormula(block)
+        );
+        break;
 
       case "code": {
         const pre = make(
@@ -598,39 +670,40 @@
           "lesson-table"
         );
 
-        const head = make("thead");
+        const thead = make("thead");
         const headerRow = make("tr");
 
         (block.headers || []).forEach(
-          (text) => {
-            const th = make("th", text);
+          (name) => {
+            const th = make("th", name);
             th.scope = "col";
+
             headerRow.appendChild(th);
           }
         );
 
-        head.appendChild(headerRow);
+        thead.appendChild(headerRow);
 
-        const body = make("tbody");
+        const tbody = make("tbody");
 
         (block.rows || []).forEach(
           (values) => {
-            const row = make("tr");
+            const tr = make("tr");
 
-            values.forEach((text) => {
-              row.appendChild(
-                make("td", text)
+            values.forEach((value) => {
+              tr.appendChild(
+                make("td", value)
               );
             });
 
-            body.appendChild(row);
+            tbody.appendChild(tr);
           }
         );
 
-        table.append(head, body);
+        table.append(thead, tbody);
         wrapper.appendChild(table);
-        section.appendChild(wrapper);
 
+        section.appendChild(wrapper);
         break;
       }
 
@@ -642,14 +715,449 @@
   }
 
   /* =========================================
-     7. Quiz system
+     8. SVG Diagrams
+     ========================================= */
+
+  const svgNS =
+    "http://www.w3.org/2000/svg";
+
+  function svgTag(tag, props = {}, text = "") {
+    const el = document.createElementNS(
+      svgNS,
+      tag
+    );
+
+    Object.entries(props).forEach(
+      ([key, value]) => {
+        el.setAttribute(
+          key,
+          String(value)
+        );
+      }
+    );
+
+    if (text !== "") {
+      el.textContent = text;
+    }
+
+    return el;
+  }
+
+  function drawLine(
+    svg,
+    a,
+    b,
+    c,
+    d,
+    arrow = false
+  ) {
+    svg.appendChild(
+      svgTag("line", {
+        x1: a,
+        y1: b,
+        x2: c,
+        y2: d,
+        stroke: "currentColor",
+        "stroke-width": 2.7,
+        "stroke-linecap": "round"
+      })
+    );
+
+    if (!arrow) return;
+
+    const angle = Math.atan2(
+      d - b,
+      c - a
+    );
+
+    const length = 10;
+    const width = 5;
+
+    const p1 = [
+      c - length * Math.cos(angle)
+        + width * Math.sin(angle),
+      d - length * Math.sin(angle)
+        - width * Math.cos(angle)
+    ];
+
+    const p2 = [
+      c - length * Math.cos(angle)
+        - width * Math.sin(angle),
+      d - length * Math.sin(angle)
+        + width * Math.cos(angle)
+    ];
+
+    svg.appendChild(
+      svgTag("polygon", {
+        points:
+          `${c},${d} ` +
+          `${p1[0]},${p1[1]} ` +
+          `${p2[0]},${p2[1]}`,
+        fill: "currentColor"
+      })
+    );
+  }
+
+  function drawNode(svg, x, y, label) {
+    svg.appendChild(
+      svgTag("circle", {
+        cx: x,
+        cy: y,
+        r: 15,
+        fill:
+          "var(--surface-secondary, #242036)",
+        stroke: "currentColor",
+        "stroke-width": 2.7
+      })
+    );
+
+    svg.appendChild(
+      svgTag(
+        "text",
+        {
+          x,
+          y: y + 4,
+          fill: "var(--text, #eee)",
+          "text-anchor": "middle",
+          "font-family":
+            "Arial, sans-serif",
+          "font-size": 11,
+          "font-weight": 700
+        },
+        label
+      )
+    );
+  }
+
+  function drawDiagram(type) {
+    const svg = svgTag("svg", {
+      viewBox: "0 0 260 155",
+      role: "img",
+      "aria-label": type,
+      width: "100%",
+      height: "155"
+    });
+
+    svg.style.cssText =
+      "color:var(--primary,#9772ed);" +
+      "display:block;" +
+      "max-width:300px;" +
+      "margin:auto;";
+
+    if (
+      type === "Mesh" ||
+      type === "Star" ||
+      type === "Ring"
+    ) {
+      let nodes;
+
+      if (type === "Mesh") {
+        nodes = [
+          [55, 35],
+          [205, 35],
+          [55, 118],
+          [205, 118]
+        ];
+
+        nodes.forEach(([x, y], i) => {
+          nodes.slice(i + 1).forEach(
+            ([a, b]) => {
+              drawLine(
+                svg,
+                x,
+                y,
+                a,
+                b
+              );
+            }
+          );
+        });
+      } else if (type === "Star") {
+        nodes = [
+          [130, 23],
+          [208, 77],
+          [130, 130],
+          [52, 77]
+        ];
+
+        nodes.forEach(([x, y]) => {
+          drawLine(
+            svg,
+            130,
+            77,
+            x,
+            y
+          );
+        });
+
+        drawNode(
+          svg,
+          130,
+          77,
+          "C"
+        );
+      } else {
+        nodes = Array.from(
+          { length: 6 },
+          (_, i) => {
+            const angle =
+              -Math.PI / 2 +
+              i * Math.PI / 3;
+
+            return [
+              130 +
+                80 * Math.cos(angle),
+              77 +
+                54 * Math.sin(angle)
+            ];
+          }
+        );
+
+        nodes.forEach(([x, y], i) => {
+          const [a, b] =
+            nodes[(i + 1) % nodes.length];
+
+          drawLine(
+            svg,
+            x,
+            y,
+            a,
+            b
+          );
+        });
+      }
+
+      nodes.forEach(([x, y], i) => {
+        drawNode(
+          svg,
+          x,
+          y,
+          String(i + 1)
+        );
+      });
+    } else if (
+      type === "Bus" ||
+      type === "Multipoint"
+    ) {
+      drawLine(
+        svg,
+        22,
+        116,
+        238,
+        116
+      );
+
+      [48, 103, 158, 213].forEach(
+        (x, i) => {
+          drawLine(
+            svg,
+            x,
+            57,
+            x,
+            116
+          );
+
+          drawNode(
+            svg,
+            x,
+            40,
+            String(i + 1)
+          );
+        }
+      );
+    } else if (
+      type === "Point-to-Point"
+    ) {
+      drawLine(
+        svg,
+        75,
+        77,
+        185,
+        77
+      );
+
+      drawNode(svg, 55, 77, "A");
+      drawNode(svg, 205, 77, "B");
+    } else {
+      drawNode(svg, 38, 77, "A");
+      drawNode(svg, 222, 77, "B");
+
+      if (type === "Simplex") {
+        drawLine(
+          svg,
+          58,
+          77,
+          201,
+          77,
+          true
+        );
+      } else {
+        drawLine(
+          svg,
+          58,
+          61,
+          201,
+          61,
+          true
+        );
+
+        drawLine(
+          svg,
+          202,
+          95,
+          58,
+          95,
+          true
+        );
+
+        if (type === "Half-Duplex") {
+          svg.appendChild(
+            svgTag(
+              "text",
+              {
+                x: 130,
+                y: 128,
+                fill:
+                  "var(--text-secondary,#aaa)",
+                "text-anchor": "middle",
+                "font-size": 11
+              },
+              "One direction at a time"
+            )
+          );
+        }
+      }
+    }
+
+    return svg;
+  }
+
+  /* Diagrams per section */
+
+  const diagramGroups = {
+    "Data Flow": [
+      [
+        "Simplex",
+        "اتجاه واحد"
+      ],
+      [
+        "Half-Duplex",
+        "الاتجاهين بالتبادل"
+      ],
+      [
+        "Full-Duplex",
+        "الاتجاهين في نفس الوقت"
+      ]
+    ],
+
+    "Types of Connections": [
+      [
+        "Point-to-Point",
+        "وصلة مخصصة لجهازين"
+      ],
+      [
+        "Multipoint",
+        "عدة أجهزة على نفس الوصلة"
+      ]
+    ],
+
+    "Network Topologies": [
+      [
+        "Mesh",
+        "كل جهاز متصل بباقي الأجهزة"
+      ],
+      [
+        "Star",
+        "وصلة لكل جهاز مع المركز"
+      ],
+      [
+        "Bus",
+        "خط رئيسي مشترك"
+      ],
+      [
+        "Ring",
+        "الأجهزة متصلة في حلقة"
+      ]
+    ]
+  };
+
+  function renderDiagrams(items) {
+    const section = make(
+      "section",
+      "",
+      "lesson-section"
+    );
+
+    section.style.cssText =
+      "width:100%;" +
+      "min-width:0;" +
+      "margin:10px 0 16px;";
+
+    const grid = make("div");
+
+    grid.style.cssText =
+      "display:grid;" +
+      "grid-template-columns:" +
+      "repeat(auto-fit," +
+      "minmax(min(100%,205px),1fr));" +
+      "gap:12px;";
+
+    items.forEach(
+      ([name, description]) => {
+        const card = make("figure");
+
+        card.style.cssText =
+          "margin:0;" +
+          "padding:14px 10px;" +
+          "border:1px solid var(--border);" +
+          "border-radius:16px;" +
+          "background:var(--surface-secondary);" +
+          "display:flex;" +
+          "flex-direction:column;" +
+          "align-items:center;" +
+          "gap:8px;";
+
+        const title = make(
+          "strong",
+          name
+        );
+
+        title.style.color =
+          "var(--primary)";
+
+        const caption = make(
+          "figcaption",
+          description
+        );
+
+        caption.style.cssText =
+          "text-align:center;" +
+          "color:var(--text-secondary);" +
+          "font-size:.88rem;" +
+          "line-height:1.6;";
+
+        card.append(
+          title,
+          drawDiagram(name),
+          caption
+        );
+
+        grid.appendChild(card);
+      }
+    );
+
+    section.appendChild(grid);
+
+    return section;
+  }
+
+  /* =========================================
+     9. Quiz System
      ========================================= */
 
   function renderQuiz(quiz) {
     const container = byId("lesson-quiz");
-    const questionsBox =
-      byId("quiz-questions");
-
+    const questionsBox = byId("quiz-questions");
     const result = byId("quiz-result");
     const check = byId("check-quiz");
 
@@ -660,9 +1168,7 @@
     questionsBox.replaceChildren();
     result.textContent = "";
 
-    if (container.hidden) {
-      return;
-    }
+    if (container.hidden) return;
 
     quiz.forEach((question, index) => {
       const box = make(
@@ -674,9 +1180,7 @@
       box.appendChild(
         make(
           "h3",
-          (index + 1) +
-            ". " +
-            question.question
+          `${index + 1}. ${question.question}`
         )
       );
 
@@ -687,7 +1191,7 @@
       );
 
       (question.options || []).forEach(
-        (answer, answerIndex) => {
+        (answer, j) => {
           const label = make(
             "label",
             "",
@@ -695,13 +1199,10 @@
           );
 
           const input = make("input");
+
           input.type = "radio";
-
-          input.name =
-            "question-" + index;
-
-          input.value =
-            String(answerIndex);
+          input.name = "question-" + index;
+          input.value = String(j);
 
           label.append(
             input,
@@ -726,7 +1227,11 @@
         "polite"
       );
 
-      box.append(options, feedback);
+      box.append(
+        options,
+        feedback
+      );
+
       questionsBox.appendChild(box);
     });
 
@@ -734,81 +1239,67 @@
       let score = 0;
       let unanswered = 0;
 
-      quiz.forEach(
-        (question, index) => {
-          const input =
-            questionsBox.querySelector(
-              'input[name="question-' +
-                index +
-                '"]:checked'
-            );
-
-          const feedback = byId(
-            "feedback-" + index
+      quiz.forEach((q, i) => {
+        const selected =
+          questionsBox.querySelector(
+            `input[name="question-${i}"]:checked`
           );
 
-          feedback.className =
-            "quiz-feedback";
+        const feedback = byId(
+          "feedback-" + i
+        );
 
-          if (!input) {
-            unanswered++;
+        feedback.className =
+          "quiz-feedback";
 
-            feedback.textContent =
-              "اختاري إجابة الأول.";
+        if (!selected) {
+          unanswered++;
 
-            return;
-          }
+          feedback.textContent =
+            "اختاري إجابة الأول.";
 
-          if (
-            Number(input.value) ===
-            question.correctIndex
-          ) {
-            score++;
-
-            feedback.classList.add(
-              "correct"
-            );
-
-            feedback.textContent =
-              "✓ صح! " +
-              (question.explanation || "");
-          } else {
-            feedback.classList.add(
-              "incorrect"
-            );
-
-            feedback.textContent =
-              "✗ الإجابة الصحيحة: " +
-              question.options[
-                question.correctIndex
-              ] +
-              ". " +
-              (question.explanation || "");
-          }
+          return;
         }
-      );
+
+        if (
+          Number(selected.value) ===
+          q.correctIndex
+        ) {
+          score++;
+
+          feedback.classList.add(
+            "correct"
+          );
+
+          feedback.textContent =
+            "✓ صح! " +
+            (q.explanation || "");
+        } else {
+          feedback.classList.add(
+            "incorrect"
+          );
+
+          feedback.textContent =
+            "✗ الإجابة الصحيحة: " +
+            q.options[q.correctIndex] +
+            ". " +
+            (q.explanation || "");
+        }
+      });
 
       if (unanswered) {
         result.textContent =
-          "فاضل " +
-          unanswered +
-          " سؤال من غير إجابة.";
+          `فاضل ${unanswered} سؤال من غير إجابة.`;
 
         return;
       }
 
-      const percent = Math.round(
-        (100 * score) / quiz.length
+      const pct = Math.round(
+        score * 100 / quiz.length
       );
 
       result.textContent =
-        "نتيجتك: " +
-        score +
-        " / " +
-        quiz.length +
-        " (" +
-        percent +
-        "%)";
+        `نتيجتك: ${score} / ${quiz.length} (${pct}%)`;
 
       const saved = app.write(
         "quiz-" +
@@ -818,7 +1309,7 @@
         {
           score,
           total: quiz.length,
-          percent,
+          percent: pct,
           completedAt:
             new Date().toISOString()
         }
@@ -832,7 +1323,7 @@
   }
 
   /* =========================================
-     8. Contextual sidebar
+     10. Sidebar
      ========================================= */
 
   function renderSidebar(curriculum) {
@@ -840,46 +1331,40 @@
       "lesson-sidebar-links"
     );
 
-    /* Find current chapter */
-    const chapter =
-      curriculum.chapters.find(
-        (item) =>
-          item.lessons.some(
-            (lesson) =>
-              lesson.id === lessonId
-          )
-      );
+    const chapter = curriculum.chapters.find(
+      (item) =>
+        item.lessons.some(
+          (lesson) =>
+            lesson.id === lessonId
+        )
+    );
 
-    if (!chapter) {
-      return;
-    }
+    if (!chapter) return;
 
     sidebar.replaceChildren();
 
-    const asideTitle =
-      sidebar
-        .closest("aside")
-        ?.querySelector("h2");
+    const asideHeading = sidebar
+      .closest("aside")
+      ?.querySelector("h2");
 
-    if (asideTitle) {
-      asideTitle.textContent =
+    if (asideHeading) {
+      asideHeading.textContent =
         "دروس الفصل الحالي";
     }
 
-    /* Current chapter title */
     const current = make(
       "div",
       "",
       "sidebar-current"
     );
 
-    const currentTitle = make(
+    const card = make(
       "div",
       "",
       "sidebar-current-title"
     );
 
-    currentTitle.appendChild(
+    card.appendChild(
       make(
         "span",
         "بتذاكري دلوقتي",
@@ -887,94 +1372,101 @@
       )
     );
 
-    const heading = make("strong");
-
-    heading.appendChild(
-      labeledText(chapter.title)
+    const strong = make("strong");
+    strong.appendChild(
+      bdi(chapter.title)
     );
 
-    currentTitle.appendChild(heading);
-    current.appendChild(currentTitle);
+    card.appendChild(strong);
+    current.appendChild(card);
 
-    /* Only lessons of current chapter */
     const links = make(
       "div",
       "",
       "sidebar-links"
     );
 
-    chapter.lessons.forEach((lesson) => {
-      if (lesson.available !== true) {
-        const locked = make(
-          "span",
+    chapter.lessons.forEach(
+      (lesson) => {
+        if (
+          lesson.available !== true
+        ) {
+          const locked = make(
+            "span",
+            "",
+            "locked"
+          );
+
+          locked.append(
+            bdi(lesson.title),
+            make("small", "قريبًا")
+          );
+
+          links.appendChild(locked);
+          return;
+        }
+
+        const link = make(
+          "a",
           "",
-          "locked"
+          "sidebar-lesson-link"
         );
 
-        locked.append(
-          labeledText(lesson.title),
-          make("small", "قريبًا")
-        );
-
-        links.appendChild(locked);
-        return;
-      }
-
-      const link = make(
-        "a",
-        "",
-        "sidebar-lesson-link"
-      );
-
-      link.href = lessonURL(
-        courseId,
-        lesson.id
-      );
-
-      link.appendChild(
-        labeledText(lesson.title)
-      );
-
-      if (
-        isCompleted(
+        link.href = lessonURL(
           courseId,
           lesson.id
-        )
-      ) {
-        link.classList.add(
-          "completed"
         );
 
-        const mark = make(
-          "span",
-          "✓",
-          "sidebar-check"
+        link.appendChild(
+          bdi(lesson.title)
         );
 
-        mark.setAttribute(
-          "aria-label",
-          "مكتمل"
-        );
+        if (
+          isCompleted(
+            courseId,
+            lesson.id
+          )
+        ) {
+          link.classList.add(
+            "completed"
+          );
 
-        link.appendChild(mark);
+          const mark = make(
+            "span",
+            "✓",
+            "sidebar-check"
+          );
+
+          mark.setAttribute(
+            "aria-label",
+            "مكتمل"
+          );
+
+          link.appendChild(mark);
+        }
+
+        if (
+          lesson.id === lessonId
+        ) {
+          link.classList.add(
+            "active"
+          );
+
+          link.setAttribute(
+            "aria-current",
+            "page"
+          );
+        }
+
+        links.appendChild(link);
       }
-
-      if (lesson.id === lessonId) {
-        link.classList.add("active");
-
-        link.setAttribute(
-          "aria-current",
-          "page"
-        );
-      }
-
-      links.appendChild(link);
-    });
+    );
 
     current.appendChild(links);
     sidebar.appendChild(current);
 
     /* Other chapters */
+
     const others =
       curriculum.chapters.filter(
         (item) =>
@@ -1004,8 +1496,8 @@
       others.forEach((other) => {
         const first =
           other.lessons.find(
-            (lesson) =>
-              lesson.available === true
+            (item) =>
+              item.available === true
           );
 
         if (first) {
@@ -1017,7 +1509,7 @@
           );
 
           link.appendChild(
-            labeledText(other.title)
+            bdi(other.title)
           );
 
           list.appendChild(link);
@@ -1029,7 +1521,7 @@
           );
 
           locked.append(
-            labeledText(other.title),
+            bdi(other.title),
             make("small", "قريبًا")
           );
 
@@ -1041,7 +1533,6 @@
       sidebar.appendChild(details);
     }
 
-    /* Back to curriculum */
     const back = make(
       "a",
       "← الرجوع لفهرس المنهج",
@@ -1049,12 +1540,11 @@
     );
 
     back.href = courseURL(courseId);
-
     sidebar.appendChild(back);
   }
 
   /* =========================================
-     9. Previous / Next lesson
+     11. Previous / Next Lesson
      ========================================= */
 
   function renderNavigation(curriculum) {
@@ -1107,7 +1597,7 @@
   }
 
   /* =========================================
-     10. Lesson page
+     12. Lesson Page
      ========================================= */
 
   async function renderLesson(
@@ -1149,18 +1639,42 @@
     byId("lesson-introduction").textContent =
       lesson.introduction || "";
 
-    /* Explanation */
-    const lessonBody =
-      byId("lesson-body");
+    /* Render lesson content */
 
-    lessonBody.replaceChildren();
+    const body = byId("lesson-body");
+    body.replaceChildren();
+
+    const showDiagrams =
+      courseId === "data-communication" &&
+      lessonId === "lec-1";
+
+    let lastHeading = "";
 
     (lesson.blocks || []).forEach(
       (block) => {
         const node = renderBlock(block);
 
-        if (node) {
-          lessonBody.appendChild(node);
+        if (!node) return;
+
+        body.appendChild(node);
+
+        if (
+          block.type === "heading"
+        ) {
+          lastHeading =
+            (block.text || "").trim();
+        } else if (
+          showDiagrams &&
+          block.type === "table" &&
+          diagramGroups[lastHeading]
+        ) {
+          body.appendChild(
+            renderDiagrams(
+              diagramGroups[lastHeading]
+            )
+          );
+
+          lastHeading = "";
         }
       }
     );
@@ -1169,12 +1683,13 @@
     renderNavigation(curriculum);
     renderQuiz(lesson.quiz || []);
 
-    /* Completion */
-    const completeButton = byId(
+    /* Completion button */
+
+    const complete = byId(
       "complete-lesson"
     );
 
-    const completionMessage = byId(
+    const message = byId(
       "completion-message"
     );
 
@@ -1184,29 +1699,33 @@
         lessonId
       );
 
-      completeButton.textContent =
-        done
-          ? "✓ الدرس مكتمل"
-          : "✓ خلصت الدرس";
+      complete.textContent = done
+        ? "✓ الدرس مكتمل"
+        : "✓ خلصت الدرس";
 
-      completeButton.disabled = done;
+      complete.disabled = done;
 
-      completionMessage.textContent =
-        done
-          ? "أحسنت! الدرس محفوظ ضمن الدروس المكتملة."
-          : "";
+      message.textContent = done
+        ? "أحسنت! الدرس محفوظ ضمن الدروس المكتملة."
+        : "";
     }
 
-    completeButton.addEventListener(
+    complete.addEventListener(
       "click",
       () => {
-        const saved = completeLesson(
-          courseId,
-          lessonId
+        const list = new Set(
+          completed(courseId)
         );
 
-        if (!saved) {
-          completionMessage.textContent =
+        list.add(lessonId);
+
+        if (
+          !app.write(
+            "progress-" + courseId,
+            [...list]
+          )
+        ) {
+          message.textContent =
             "تعذر حفظ التقدم على الجهاز.";
 
           return;
@@ -1228,7 +1747,7 @@
   }
 
   /* =========================================
-     11. Initialize
+     13. Initialize
      ========================================= */
 
   try {

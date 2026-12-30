@@ -5,7 +5,7 @@
   "lessons": {
     "lec-1": {
       "title": "LEC 1 — Introduction",
-      "introduction": "مراجعة سريعة لأساسيات Data Communication والشبكات. أهم المصطلحات والمقارنات والقوانين اللي محتاجة أفتكرها.",
+      "introduction": "ملخص سريع لأساسيات Data Communication والشبكات، بالمصطلحات والرسومات والقوانين والكلمات المفتاحية للـMCQ.",
       "blocks": [
         {
           "type": "heading",
@@ -13,7 +13,7 @@
         },
         {
           "type": "paragraph",
-          "text": "تبادل البيانات بين جهازين باستخدام Transmission Medium، زي الكابل أو الاتصال اللاسلكي."
+          "text": "هي تبادل البيانات بين جهازين عن طريق Transmission Medium، زي الكابل أو الموجات اللاسلكية."
         },
         {
           "type": "heading",
@@ -23,12 +23,17 @@
           "type": "table",
           "headers": ["Component", "Meaning", "بالمصري"],
           "rows": [
-            ["Sender", "Source Device", "الجهاز اللي بيبعت"],
+            ["Sender", "Source Device", "الجهاز اللي بيبعت البيانات"],
             ["Receiver", "Destination Device", "الجهاز اللي بيستقبل"],
-            ["Message", "The Data", "البيانات نفسها"],
-            ["Transmission Medium", "Communication Path", "وسيلة النقل"],
-            ["Protocol", "Communication Rules", "قواعد الاتصال"]
+            ["Message", "The Data", "المعلومات اللي بتتنقل"],
+            ["Transmission Medium", "Communication Path", "الوسيلة اللي بتنقل البيانات"],
+            ["Protocol", "Communication Rules", "القواعد اللي بتنظم الاتصال"]
           ]
+        },
+        {
+          "type": "note",
+          "title": "🎯 Exam Keywords",
+          "text": "Sends / Source → Sender\nReceives / Destination → Receiver\nInformation / Data → Message\nPath / Channel / Cable → Transmission Medium\nRules / Communication Agreement → Protocol"
         },
         {
           "type": "heading",
@@ -39,9 +44,14 @@
           "headers": ["Type", "Meaning", "Example"],
           "rows": [
             ["Simplex", "اتجاه واحد فقط", "Keyboard → Computer"],
-            ["Half-Duplex", "الاتجاهين بالتبادل", "Walkie-talkie"],
+            ["Half-Duplex", "الاتجاهين، لكن بالتبادل", "Walkie-talkie"],
             ["Full-Duplex", "الاتجاهين في نفس الوقت", "Telephone"]
           ]
+        },
+        {
+          "type": "note",
+          "title": "🎯 Exam Keywords",
+          "text": "One direction only → Simplex\nBoth directions, NOT simultaneously → Half-Duplex\nBoth directions simultaneously → Full-Duplex\nOne at a time → Half-Duplex\nSend and Receive at the same time → Full-Duplex"
         },
         {
           "type": "heading",
@@ -49,20 +59,39 @@
         },
         {
           "type": "table",
-          "headers": ["Criterion", "افتكريها بإيه؟"],
+          "headers": ["Criterion", "المقصود"],
           "rows": [
-            ["Performance", "سرعة وكفاءة الشبكة، Throughput وDelay"],
-            ["Reliability", "عدد الأعطال ووقت التعافي"],
-            ["Security", "الحماية من الوصول غير المصرح"]
+            ["Performance", "كفاءة وسرعة نقل البيانات في الشبكة"],
+            ["Reliability", "عدد الأعطال وسرعة التعافي منها"],
+            ["Security", "حماية الشبكة والبيانات من الوصول غير المصرح"]
           ]
+        },
+        {
+          "type": "note",
+          "title": "Throughput vs Delay",
+          "text": "Throughput = معدل البيانات اللي وصلت بنجاح فعلًا في الثانية، مثل Mbps.\nDelay = الوقت اللي بتستغرقه البيانات عشان توصل، مثل ms.\nالأداء الأفضل غالبًا = Throughput أعلى وDelay أقل."
+        },
+        {
+          "type": "note",
+          "title": "🎯 Exam Keywords",
+          "text": "Throughput / Delay / Response Time → Performance\nSpeed / Efficiency → Performance\nFrequency of Failure → Reliability\nRecovery Time → Reliability\nUnauthorized Access → Security\nProtection / Confidentiality → Security"
         },
         {
           "type": "heading",
           "text": "Types of Connections"
         },
         {
-          "type": "paragraph",
-          "text": "Point-to-Point = وصلة مخصصة بين جهازين. Multipoint = أكتر من جهاز بيشاركوا نفس الوصلة."
+          "type": "table",
+          "headers": ["Connection", "المعنى"],
+          "rows": [
+            ["Point-to-Point", "وصلة مخصصة بين جهازين فقط."],
+            ["Multipoint", "أكتر من جهاز بيشاركوا نفس الوصلة."]
+          ]
+        },
+        {
+          "type": "note",
+          "title": "🎯 Exam Keywords",
+          "text": "Dedicated Link / Two Devices → Point-to-Point\nShared Link / Multiple Devices → Multipoint"
         },
         {
           "type": "heading",
@@ -70,39 +99,70 @@
         },
         {
           "type": "table",
-          "headers": ["Topology", "الفكرة", "أهم نقطة"],
+          "headers": ["Topology", "الفكرة", "أهم ميزة أو عيب"],
           "rows": [
-            ["Mesh", "كل جهاز متصل مباشرة بالباقي", "Robust but Expensive"],
-            ["Star", "الأجهزة متصلة بجهاز مركزي", "تعطل المركز يؤثر على الشبكة"],
-            ["Bus", "الأجهزة متصلة بـBackbone", "تعطل الـBackbone يؤثر على الشبكة"],
+            ["Mesh", "كل جهاز متصل مباشرة بباقي الأجهزة", "اعتمادية عالية، لكن مكلفة"],
+            ["Star", "كل الأجهزة متصلة بمركز واحد", "سهلة الإدارة، لكن المركز نقطة فشل"],
+            ["Bus", "كل الأجهزة على Backbone مشتركة", "بسيطة، لكن تعطل الـBackbone يؤثر على الشبكة"],
             ["Ring", "الأجهزة متصلة في حلقة", "تعطل وصلة قد يؤثر على الحلقة"]
           ]
+        },
+        {
+          "type": "note",
+          "title": "🎯 Exam Keywords",
+          "text": "Every Device Connected to Every Other Device → Full Mesh\nRobust / Expensive / Many Links → Mesh\nCentral Hub / Central Switch → Star\nCentral Device Failure → Star\nBackbone / Main Cable → Bus\nClosed Loop / Two Neighbors → Ring"
         },
         {
           "type": "heading",
           "text": "Topology Formulas"
         },
         {
-          "type": "table",
-          "headers": ["Topology", "Formula", "Quick Hint"],
-          "rows": [
-            ["Mesh", "n(n−1) / 2", "كل جهاز متصل بالباقي"],
-            ["Star", "n", "كل جهاز له وصلة مع الجهاز المركزي"],
-            ["Ring", "n", "حلقة مغلقة"]
-          ]
+          "type": "formula",
+          "title": "Full Mesh — Number of Links",
+          "variable": "L",
+          "numerator": "n(n-1)",
+          "denominator": "2",
+          "description": "n = عدد الأجهزة.\nكل جهاز متصل بجميع الأجهزة الأخرى."
         },
         {
-          "type": "note",
-          "title": "Quick Example",
-          "text": "لو عندي 6 أجهزة في Mesh: 6×5 ÷ 2 = 15 Links."
+          "type": "formula",
+          "title": "Star — Number of Links",
+          "variable": "L",
+          "expression": "n",
+          "description": "n = عدد الأجهزة الطرفية، من غير الجهاز المركزي."
+        },
+        {
+          "type": "formula",
+          "title": "Ring — Number of Links",
+          "variable": "L",
+          "expression": "n",
+          "description": "n = عدد الأجهزة في الحلقة."
+        },
+        {
+          "type": "formula",
+          "title": "Solved Example — Mesh with 6 Devices",
+          "variable": "L",
+          "numerator": "6(6-1)",
+          "denominator": "2",
+          "result": "15"
         },
         {
           "type": "heading",
           "text": "Network Categories"
         },
         {
-          "type": "paragraph",
-          "text": "LAN = شبكة محلية صغيرة، زي المعمل. MAN = على مستوى مدينة. WAN = مناطق جغرافية واسعة."
+          "type": "table",
+          "headers": ["Type", "Meaning", "Example"],
+          "rows": [
+            ["LAN", "Local Area Network — نطاق محلي صغير", "معمل الكمبيوتر"],
+            ["MAN", "Metropolitan Area Network — نطاق مدينة", "شبكة على مستوى مدينة"],
+            ["WAN", "Wide Area Network — نطاق جغرافي واسع", "شبكة تربط مدنًا أو دولًا"]
+          ]
+        },
+        {
+          "type": "note",
+          "title": "🎯 Exam Keywords",
+          "text": "Building / School Lab / Office → LAN\nCity / Metropolitan Area → MAN\nCountry / Continent / Large Geographic Area → WAN"
         },
         {
           "type": "heading",
@@ -110,20 +170,38 @@
         },
         {
           "type": "paragraph",
-          "text": "Protocol هو مجموعة القواعد اللي بتحكم الاتصال. Syntax = Format، Semantics = Meaning، Timing = When and How Fast."
+          "text": "Protocol = مجموعة قواعد بتحدد الأجهزة تتواصل مع بعض إزاي."
+        },
+        {
+          "type": "table",
+          "headers": ["Element", "يعني إيه؟", "مثال سريع"],
+          "rows": [
+            ["Syntax", "شكل الرسالة وترتيب أجزائها", "مكان الـHeader والـData"],
+            ["Semantics", "معنى كل جزء والإجراء المطلوب", "ACK معناها تأكيد الاستلام"],
+            ["Timing", "موعد الإرسال وسرعته", "إمتى الجهاز يقدر يستقبل"]
+          ]
+        },
+        {
+          "type": "note",
+          "title": "🎯 Exam Keywords",
+          "text": "Format / Structure / Arrangement → Syntax\nMeaning / Interpretation → Semantics\nWhen / How Fast / Sending Rate → Timing"
         },
         {
           "type": "heading",
           "text": "Internet vs Intranet"
         },
         {
-          "type": "paragraph",
-          "text": "Internet = شبكة عالمية من شبكات مترابطة. Intranet = شبكة خاصة داخل مؤسسة."
+          "type": "table",
+          "headers": ["Network", "الفرق"],
+          "rows": [
+            ["Internet", "الشبكة العالمية اللي بتربط شبكات كثيرة ببعض."],
+            ["Intranet", "شبكة خاصة داخل مؤسسة، والوصول ليها مقيّد."]
+          ]
         },
         {
           "type": "note",
-          "title": "آخر مراجعة",
-          "text": "افتكري الفرق بين Simplex وHalf-Duplex وFull-Duplex، ومعايير Performance وReliability وSecurity، وأنواع الـTopology وقانون Mesh."
+          "title": "🎯 Exam Keywords",
+          "text": "Worldwide / Global Network → Internet\nPrivate / Internal Organization Network → Intranet"
         }
       ],
       "quiz": []
