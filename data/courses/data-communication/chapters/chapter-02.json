@@ -1,4 +1,3 @@
-
 {
   "id": "chapter-02",
   "title": "LEC 2 — Network Models",
@@ -17,12 +16,27 @@
         },
         {
           "type": "table",
-          "headers": ["Advantage", "الفكرة"],
+          "headers": [
+            "Advantage",
+            "الفكرة"
+          ],
           "rows": [
-            ["Reduced Complexity", "كل Layer ليها مهمة واضحة."],
-            ["Easy Troubleshooting", "نقدر نحدد مكان المشكلة بسهولة."],
-            ["Flexibility", "نغيّر في طبقة من غير ما نعيد تصميم النظام كله."],
-            ["Standardization", "يسهّل التوافق بين الأنظمة المختلفة."]
+            [
+              "Reduced Complexity",
+              "كل Layer ليها مهمة واضحة."
+            ],
+            [
+              "Easy Troubleshooting",
+              "نقدر نحدد مكان المشكلة بسهولة."
+            ],
+            [
+              "Flexibility",
+              "نغيّر في طبقة من غير ما نعيد تصميم النظام كله."
+            ],
+            [
+              "Standardization",
+              "يسهّل التوافق بين الأنظمة المختلفة."
+            ]
           ]
         },
         {
@@ -39,33 +53,52 @@
           "text": "OSI Model بيتكوّن من 7 Layers. كل طبقة بتقدم خدمات للطبقة اللي فوقها، وبتستخدم خدمات الطبقة اللي تحتها."
         },
         {
-          "type": "table",
-          "headers": ["No.", "Layer", "Main Function"],
-          "rows": [
-            ["7", "Application", "Network Services للتطبيقات."],
-            ["6", "Presentation", "Translation, Encryption, Compression."],
-            ["5", "Session", "Dialog Control, Synchronization."],
-            ["4", "Transport", "Process-to-Process Delivery."],
-            ["3", "Network", "Routing, Logical Addressing."],
-            ["2", "Data Link", "Framing, Physical Addressing."],
-            ["1", "Physical", "Transmission of Bits as Signals."]
-          ]
-        },
-        {
           "type": "heading",
           "text": "Understanding the OSI Layers"
         },
         {
           "type": "table",
-          "headers": ["Layer", "شرح مختصر", "افتكريها بإيه؟"],
+          "headers": [
+            "Layer",
+            "شرح مختصر",
+            "افتكريها بإيه؟"
+          ],
           "rows": [
-            ["Application", "بتوفر خدمات الشبكة للتطبيقات، زي البريد الإلكتروني ونقل الملفات.", "Network Services"],
-            ["Presentation", "بتجهز شكل البيانات وتقدر تترجمها أو تشفّرها أو تضغطها.", "Format / Encryption"],
-            ["Session", "بتنظّم جلسة الاتصال والحوار بين الطرفين، ونقاط المزامنة.", "Dialog / Synchronization"],
-            ["Transport", "بتوصل البيانات للبرنامج أو الـProcess الصح، باستخدام Ports.", "Process-to-Process"],
-            ["Network", "بتحدد مسار الـPackets بين الشبكات باستخدام IP Addresses.", "Routing / IP"],
-            ["Data Link", "بتحوّل البيانات إلى Frames وبتستخدم MAC للتوصيل على الوصلة الحالية.", "Frames / MAC"],
-            ["Physical", "بتحوّل الـBits لإشارات تنتقل عبر الوسط.", "Bits / Signals"]
+            [
+              "Application",
+              "بتوفر خدمات الشبكة للتطبيقات، زي البريد الإلكتروني ونقل الملفات.",
+              "Network Services"
+            ],
+            [
+              "Presentation",
+              "بتجهز شكل البيانات وتقدر تترجمها أو تشفّرها أو تضغطها.",
+              "Format / Encryption"
+            ],
+            [
+              "Session",
+              "بتنظّم جلسة الاتصال والحوار بين الطرفين، ونقاط المزامنة.",
+              "Dialog / Synchronization"
+            ],
+            [
+              "Transport",
+              "بتوصل البيانات للبرنامج أو الـProcess الصح، باستخدام Ports.",
+              "Process-to-Process"
+            ],
+            [
+              "Network",
+              "بتحدد مسار الـPackets بين الشبكات باستخدام IP Addresses.",
+              "Routing / IP"
+            ],
+            [
+              "Data Link",
+              "بتحوّل البيانات إلى Frames وبتستخدم MAC للتوصيل على الوصلة الحالية.",
+              "Frames / MAC"
+            ],
+            [
+              "Physical",
+              "بتحوّل الـBits لإشارات تنتقل عبر الوسط.",
+              "Bits / Signals"
+            ]
           ]
         },
         {
@@ -93,13 +126,37 @@
         },
         {
           "type": "table",
-          "headers": ["Layer", "PDU", "المقصود"],
+          "headers": [
+            "Layer",
+            "PDU",
+            "المقصود"
+          ],
           "rows": [
-            ["Application / Upper Layers", "Data", "البيانات الأصلية."],
-            ["Transport", "Segment", "بيانات مع معلومات النقل."],
-            ["Network", "Packet", "بيانات مع معلومات IP."],
-            ["Data Link", "Frame", "Packet مع معلومات الوصلة."],
-            ["Physical", "Bits", "البيانات في صورة Bits تنتقل كإشارات."]
+            [
+              "Application / Upper Layers",
+              "Data",
+              "البيانات الأصلية."
+            ],
+            [
+              "Transport",
+              "Segment",
+              "بيانات مع معلومات النقل."
+            ],
+            [
+              "Network",
+              "Packet",
+              "بيانات مع معلومات IP."
+            ],
+            [
+              "Data Link",
+              "Frame",
+              "Packet مع معلومات الوصلة."
+            ],
+            [
+              "Physical",
+              "Bits",
+              "البيانات في صورة Bits تنتقل كإشارات."
+            ]
           ]
         },
         {
@@ -113,31 +170,12 @@
         },
         {
           "type": "paragraph",
-          "text": "Encapsulation = عند الإرسال، البيانات بتنزل من الطبقات العليا للسفلى، وكل طبقة بتضيف معلومات التحكم الخاصة بيها، زي Header، وأحيانًا Trailer.\n\nDecapsulation = عند الاستقبال، البيانات بتطلع من الطبقات السفلى للعليا، وكل طبقة بتتعامل مع التغليف الخاص بيها وتزيله قبل تسليم البيانات للطبقة الأعلى."
-        },
-        {
-          "type": "table",
-          "headers": ["Sender — Downward", "Data Unit", "Receiver — Upward"],
-          "rows": [
-            ["Application", "Data", "Application"],
-            ["Transport", "Segment", "Transport"],
-            ["Network", "Packet", "Network"],
-            ["Data Link", "Frame", "Data Link"],
-            ["Physical", "Bits", "Physical"]
-          ]
-        },
-        {
-          "type": "table",
-          "headers": ["Process", "Direction", "Action"],
-          "rows": [
-            ["Encapsulation", "Upper → Lower", "Adding Headers / Trailer"],
-            ["Decapsulation", "Lower → Upper", "Removing Headers / Trailer"]
-          ]
+          "text": "Encapsulation = وقت الإرسال، كل طبقة بتضيف Header خاص بيها، وممكن Trailer عند Data Link.\nDecapsulation = وقت الاستقبال، كل طبقة بتشيل التغليف الخاص بيها."
         },
         {
           "type": "note",
-          "title": "مثال سريع",
-          "text": "لما تبعتي رسالة من جهازك:\nTransport تضيف معلومات النقل.\nNetwork تضيف معلومات IP.\nData Link تضيف معلومات الوصلة، ومنها MAC.\nPhysical تنقل الـBits كإشارات.\n\nالجهاز المستقبل يعكس الخطوات علشان يوصل للبيانات الأصلية."
+          "title": "Sender vs Receiver",
+          "text": "Sender ↓: Data → Segment → Packet → Frame → Bits.\nReceiver ↑: Bits → Frame → Packet → Segment → Data."
         },
         {
           "type": "note",
@@ -149,26 +187,34 @@
           "text": "OSI vs TCP/IP"
         },
         {
-          "type": "paragraph",
-          "text": "OSI نموذج مرجعي بيقسم وظائف الاتصال إلى 7 طبقات.\nTCP/IP مجموعة بروتوكولات مستخدمة في الإنترنت. ليها نموذج شائع من 4 طبقات، وأحيانًا بنعرضها في 5 طبقات علشان المقارنة مع OSI تكون أوضح."
-        },
-        {
           "type": "table",
-          "headers": ["OSI — 7 Layers", "TCP/IP — 5 Layers"],
+          "headers": [
+            "Model",
+            "Layers",
+            "الفرق"
+          ],
           "rows": [
-            ["Application", "Application"],
-            ["Presentation", "Application"],
-            ["Session", "Application"],
-            ["Transport", "Transport"],
-            ["Network", "Network"],
-            ["Data Link", "Data Link"],
-            ["Physical", "Physical"]
+            [
+              "OSI Reference Model",
+              "7",
+              "نموذج مرجعي بيقسّم وظائف الاتصال إلى سبع طبقات."
+            ],
+            [
+              "Traditional TCP/IP",
+              "4",
+              "Application وTransport وInternet وNetwork Access."
+            ],
+            [
+              "TCP/IP — Teaching Model",
+              "5",
+              "بنفصل Network Access إلى Data Link وPhysical لتسهيل المقارنة."
+            ]
           ]
         },
         {
           "type": "note",
           "title": "TCP/IP — Original 4-Layer Model",
-          "text": "Application\nTransport\nInternet\nNetwork Access / Link\n\nفي نموذج الـ5 Layers بنفصل Network Access إلى Data Link وPhysical، وبنسمي Internet غالبًا Network."
+          "text": "TCP/IP (4 Layers): Application → Transport → Internet → Network Access.\nفي نموذج الـ5 Layers بنفصل Network Access إلى Data Link وPhysical."
         },
         {
           "type": "note",
@@ -185,12 +231,37 @@
         },
         {
           "type": "table",
-          "headers": ["Address", "Layer", "Function", "Example"],
+          "headers": [
+            "Address",
+            "Layer",
+            "Function",
+            "Example"
+          ],
           "rows": [
-            ["Physical / MAC", "Data Link", "تحديد الواجهة على الوصلة المحلية.", "MAC Address"],
-            ["Logical / IP", "Network", "تحديد المصدر والوجهة عبر الشبكات.", "IP Address"],
-            ["Port", "Transport", "تحديد البرنامج أو الخدمة.", "Port 80 / 443"],
-            ["Specific", "Application", "تحديد مورد أو عنوان على مستوى التطبيق.", "URL / Email"]
+            [
+              "Physical / MAC",
+              "Data Link",
+              "تحديد الواجهة على الوصلة المحلية.",
+              "MAC Address"
+            ],
+            [
+              "Logical / IP",
+              "Network",
+              "تحديد المصدر والوجهة عبر الشبكات.",
+              "IP Address"
+            ],
+            [
+              "Port",
+              "Transport",
+              "تحديد البرنامج أو الخدمة.",
+              "Port 80 / 443"
+            ],
+            [
+              "Specific",
+              "Application",
+              "تحديد مورد أو عنوان على مستوى التطبيق.",
+              "URL / Email"
+            ]
           ]
         },
         {
@@ -205,46 +276,16 @@
         },
         {
           "type": "heading",
-          "text": "MAC vs IP Through a Router"
+          "text": "MAC vs IP Through a Router — Worked Example"
         },
         {
           "type": "paragraph",
-          "text": "دي من أهم أفكار الشابتر.\n\nالـIP بيحدد المصدر والوجهة النهائيين، وفي المثال العادي بيفضل ثابت أثناء مرور الـPacket بالـRouter.\n\nأما الـMAC فبيتغير من Hop للتانية؛ لأن الـRouter بيستقبل Frame على وصلة، وبعدها يكوّن Frame جديدة للوصلة التالية."
-        },
-        {
-          "type": "table",
-          "headers": ["Device / Interface", "Physical Address"],
-          "rows": [
-            ["Computer A", "40"],
-            ["Router — LAN 1 Interface", "42"],
-            ["Router — LAN 2 Interface", "82"],
-            ["Computer D", "80"]
-          ]
-        },
-        {
-          "type": "table",
-          "headers": ["Hop", "Source MAC", "Destination MAC"],
-          "rows": [
-            ["A → Router", "40", "42"],
-            ["Router → D", "82", "80"]
-          ]
-        },
-        {
-          "type": "table",
-          "headers": ["Across Both Hops", "Source IP", "Destination IP"],
-          "rows": [
-            ["Original Packet", "A", "D"]
-          ]
+          "text": "مثال توضيحي فقط: الأرقام 40 و42 و82 و80 رموز مختصرة افتراضية لعناوين MAC، مش عناوين حقيقية كاملة ولا قيم ثابتة.\nالـRouter بيكوّن Frame جديدة لكل وصلة، فـSource MAC وDestination MAC بيتغيروا. أمّا عنوانا الـIP النهائيين فيفضَلوا A → D في المثال ده (من غير NAT)."
         },
         {
           "type": "note",
-          "title": "ليه الـMAC بيتغير؟",
-          "text": "في أول وصلة، الـFrame بتتحرك من A إلى واجهة الـRouter الأولى.\n\nبعدها الـRouter بيكوّن Frame جديدة فيها MAC واجهته التانية وMAC الجهاز D.\n\nالـIP بيفضل A → D في المثال، لكن عناوين الـMAC اتغيرت.\n\nملحوظة: في حالات زي NAT ممكن عنوان IP نفسه يتغيّر، لكن ده مش المقصود في مثال الـRouting العادي."
-        },
-        {
-          "type": "note",
-          "title": "🎯 Exam Keywords — Router",
-          "text": "Changes at Every Hop → MAC Address\nRemains the Same in Normal Routing Example → Source / Destination IP\nNew Frame for Each Link → Data Link\nRouting Between Networks → Network Layer\nMAC Destination on First Hop → Router Interface\nMAC Destination on Final Hop → Destination Device"
+          "title": "🎯 Exam Keywords — MAC vs IP",
+          "text": "MAC Changes at Each Hop → Data Link / Frame\nIP Remains End-to-End (without NAT) → Network\nSource MAC / Destination MAC → Local Link\nNew Frame at Each Router Output → Data Link"
         },
         {
           "type": "heading",
@@ -252,18 +293,51 @@
         },
         {
           "type": "table",
-          "headers": ["لو السؤال بيقول", "افتكري"],
+          "headers": [
+            "لو السؤال بيقول",
+            "افتكري"
+          ],
           "rows": [
-            ["Process-to-Process", "Transport مش Network"],
-            ["Host-to-Host Routing", "Network"],
-            ["Framing", "Data Link مش Physical"],
-            ["Transmission of Bits", "Physical"],
-            ["Dialog Control", "Session"],
-            ["Encryption / Compression", "Presentation"],
-            ["Local Link Delivery", "MAC / Data Link"],
-            ["End-to-End IP Addressing", "IP / Network"],
-            ["Adding Headers", "Encapsulation"],
-            ["Removing Headers", "Decapsulation"]
+            [
+              "Process-to-Process",
+              "Transport مش Network"
+            ],
+            [
+              "Host-to-Host Routing",
+              "Network"
+            ],
+            [
+              "Framing",
+              "Data Link مش Physical"
+            ],
+            [
+              "Transmission of Bits",
+              "Physical"
+            ],
+            [
+              "Dialog Control",
+              "Session"
+            ],
+            [
+              "Encryption / Compression",
+              "Presentation"
+            ],
+            [
+              "Local Link Delivery",
+              "MAC / Data Link"
+            ],
+            [
+              "End-to-End IP Addressing",
+              "IP / Network"
+            ],
+            [
+              "Adding Headers",
+              "Encapsulation"
+            ],
+            [
+              "Removing Headers",
+              "Decapsulation"
+            ]
           ]
         }
       ],
