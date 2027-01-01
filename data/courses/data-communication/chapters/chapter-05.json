@@ -1,0 +1,278 @@
+{
+  "id": "chapter-05",
+  "title": "Chapter 5 — Analog Transmission",
+  "lessons": {
+    "lec-5": {
+      "title": "LEC 5 — Analog Transmission",
+      "introduction": "Digital-to-Analog وAnalog-to-Analog: إزاي نمثّل البيانات أو المعلومات بإشارة Analog، وأهم طرق Modulation وقوانين Bit Rate وBandwidth.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Chapter 5 — Analog Transmission"
+        },
+        {
+          "type": "paragraph",
+          "text": "الشابتر فيه نوعين: Digital-to-Analog بنحوّل فيه Digital Bits لإشارة Analog، وAnalog-to-Analog بنحوّل فيه Analog Information لإشارة Analog."
+        },
+        {
+          "type": "heading",
+          "text": "5.1 — Digital-to-Analog Conversion"
+        },
+        {
+          "type": "paragraph",
+          "text": "هي عملية تغيير خاصية من خصائص الـCarrier Signal حسب الـDigital Data اللي بنبعتها. الـCarrier موجة Analog بنعدّلها علشان تمثّل الـ0 والـ1."
+        },
+        {
+          "type": "note",
+          "title": "إيه اللي بيتغير في الـCarrier؟",
+          "text": "Amplitude → ارتفاع الموجة.\nFrequency → عدد الدورات في الثانية.\nPhase → موضع الموجة/زاويتها.\nASK يغيّر Amplitude؛ FSK يغيّر Frequency؛ PSK يغيّر Phase؛ QAM يجمع Amplitude وPhase."
+        },
+        {
+          "type": "heading",
+          "text": "Bit Rate vs Baud Rate"
+        },
+        {
+          "type": "paragraph",
+          "text": "Bit Rate (N) = عدد الـBits في الثانية (bps). Baud Rate / Signal Rate (S) = عدد Signal Elements في الثانية (baud). كل Signal Element ممكن يحمل أكتر من Bit، لذلك Baud Rate مش لازم يساوي Bit Rate، وفي المحاضرة S ≤ N."
+        },
+        {
+          "type": "formula",
+          "title": "Bit Rate",
+          "variable": "N",
+          "expression": "r × S",
+          "description": "N بالـbps؛ S بالـbaud؛ r عدد الـBits لكل Signal Element."
+        },
+        {
+          "type": "formula",
+          "title": "Bits per Signal Element",
+          "variable": "r",
+          "expression": "log₂(L)",
+          "description": "L هو عدد Signal Levels؛ والعكس L = 2ʳ."
+        },
+        {
+          "type": "formula",
+          "title": "Baud Rate",
+          "variable": "S",
+          "expression": "N / r",
+          "description": "استخدميها لما يكون Bit Rate وعدد Bits لكل Signal Element معلومين."
+        },
+        {
+          "type": "example",
+          "title": "Solved Example — Bit Rate",
+          "text": "Given: r = 4 bits/signal element, S = 1000 baud.\nN = r × S = 4 × 1000\nAnswer: 4000 bps."
+        },
+        {
+          "type": "example",
+          "title": "Solved Example — Levels",
+          "text": "Given: N = 8000 bps, S = 1000 baud.\nr = N / S = 8000 / 1000 = 8 bits/signal element.\nL = 2ʳ = 2⁸ = 256 signal levels."
+        },
+        {
+          "type": "heading",
+          "text": "ASK — Amplitude Shift Keying"
+        },
+        {
+          "type": "paragraph",
+          "text": "بنغيّر Amplitude بتاعة الـCarrier حسب الـBit، بينما Frequency وPhase ثابتين. في Binary ASK: الـ1 تظهر كـCarrier amplitude، والـ0 ممكن تتبعت من غير Carrier؛ وده اسمه OOK (On-Off Keying)."
+        },
+        {
+          "type": "formula",
+          "title": "ASK Bandwidth",
+          "variable": "B",
+          "expression": "(1 + d) × S",
+          "description": "d معامل الـExcess Bandwidth، وS هو Baud Rate. في Binary ASK: r = 1 وبالتالي N = S."
+        },
+        {
+          "type": "example",
+          "title": "Solved Example — ASK",
+          "text": "Available band: 200–300 kHz؛ bandwidth = 100 kHz؛ d = 1.\nfc = (200 + 300) / 2 = 250 kHz.\nB = (1 + d)S = 2S = 100 kHz → S = 50 kbaud.\nلأنها Binary ASK: r = 1 → N = 50 kbps."
+        },
+        {
+          "type": "note",
+          "title": "Full-Duplex Example",
+          "text": "لو قسمنا قناة 100 kHz بالتساوي لاتجاهين، كل اتجاه ياخد 50 kHz. مع ASK وd = 1 يكون S = 25 kbaud، وبالتالي 25 kbps لكل اتجاه."
+        },
+        {
+          "type": "heading",
+          "text": "FSK — Frequency Shift Keying"
+        },
+        {
+          "type": "paragraph",
+          "text": "بنغيّر Frequency بتاعة الـCarrier لتمثيل الـBits، بينما Amplitude بتفضل ثابتة. في Binary FSK كل Bit له تردد مختلف، والمسافة بين الترددين هي 2Δf."
+        },
+        {
+          "type": "formula",
+          "title": "FSK Bandwidth",
+          "variable": "B",
+          "expression": "(1 + d) × S + 2Δf",
+          "description": "2Δf هي المسافة بين ترددي الـBinary FSK؛ وd معامل الـExcess Bandwidth."
+        },
+        {
+          "type": "example",
+          "title": "Solved Example — FSK",
+          "text": "Available band: 200–300 kHz → B = 100 kHz، وfc = 250 kHz.\nGiven: d = 1، و2Δf = 50 kHz.\n100 = 2S + 50 → S = 25 kbaud.\nBinary FSK: r = 1 → N = 25 kbps."
+        },
+        {
+          "type": "heading",
+          "text": "MFSK — Multiple FSK"
+        },
+        {
+          "type": "paragraph",
+          "text": "بدل استخدام ترددين فقط، بنستخدم L ترددات مختلفة. لو كل Signal Element يحمل r Bits، يبقى L = 2ʳ."
+        },
+        {
+          "type": "formula",
+          "title": "MFSK Bandwidth",
+          "variable": "B",
+          "expression": "(1 + d) × S + (L − 1) × 2Δf",
+          "description": "تُستخدم مع L ترددات متباعدة بمقدار 2Δf بين كل ترددين متجاورين."
+        },
+        {
+          "type": "example",
+          "title": "Solved Example — MFSK",
+          "text": "Given: 3 bits at a time, N = 3 Mbps.\nL = 2³ = 8 frequencies.\nS = N / r = 3 / 3 = 1 Mbaud.\nGiven spacing 2Δf = 1 MHz and d = 0: B = 1 + 7 × 1 = 8 MHz.\nملحوظة: كتابة 1000 Mbaud في نص السلايد خطأ وحدات؛ الناتج الصحيح 1 Mbaud."
+        },
+        {
+          "type": "heading",
+          "text": "PSK — Phase Shift Keying"
+        },
+        {
+          "type": "paragraph",
+          "text": "بنغيّر Phase بتاعة الـCarrier لتمثيل الـBits، بينما Amplitude وFrequency ثابتين. في BPSK فيه Phase مختلفة لكل Bit، والفرق بين الحالتين 180°."
+        },
+        {
+          "type": "formula",
+          "title": "PSK Bandwidth",
+          "variable": "B",
+          "expression": "(1 + d) × S",
+          "description": "نفس صيغة Bandwidth المستخدمة في ASK في أمثلة المحاضرة."
+        },
+        {
+          "type": "heading",
+          "text": "QPSK — Quadrature PSK"
+        },
+        {
+          "type": "paragraph",
+          "text": "QPSK بيستخدم 4 Phases مختلفة؛ لذلك L = 4 وكل Signal Element يحمل r = log₂4 = 2 Bits. التنفيذ في الرسم بيقسّم الـBits إلى مسارين ويستخدم Carrierين بينهما فرق Phase قدره 90°."
+        },
+        {
+          "type": "note",
+          "title": "QPSK Mapping في رسم المحاضرة",
+          "text": "حسب الـMapping المرسوم في السلايد: 00 → −135°؛ 10 → −45°؛ 01 → 135°؛ 11 → 45°. الـMapping ممكن يختلف حسب الـConvention، لكن كل Symbol يظل ممثلًا بواحد من 4 Phases."
+        },
+        {
+          "type": "example",
+          "title": "Solved Example — QPSK Bandwidth",
+          "text": "Given: N = 12 Mbps، QPSK، وd = 0.\nr = 2 → S = N / r = 12 / 2 = 6 Mbaud.\nB = (1 + 0) × 6 = 6 MHz."
+        },
+        {
+          "type": "heading",
+          "text": "QAM — Quadrature Amplitude Modulation"
+        },
+        {
+          "type": "paragraph",
+          "text": "QAM بيجمع بين ASK وPSK؛ يعني بنغيّر Amplitude وPhase معًا لتمثيل Signal Elements مختلفة."
+        },
+        {
+          "type": "formula",
+          "title": "QAM Bits per Signal Element",
+          "variable": "r",
+          "expression": "log₂(L)",
+          "description": "كلما زاد عدد نقاط الـConstellation زاد عدد الـBits الممكن تمثيلها في كل Signal Element."
+        },
+        {
+          "type": "formula",
+          "title": "QAM Bandwidth",
+          "variable": "B",
+          "expression": "(1 + d) × S",
+          "description": "نفس صيغة Bandwidth المستخدمة في ASK وPSK في ملخص المحاضرة."
+        },
+        {
+          "type": "note",
+          "title": "أمثلة QAM",
+          "text": "4-QAM → L = 4 → 2 Bits لكل Signal Element.\n16-QAM → L = 16 → 4 Bits لكل Signal Element."
+        },
+        {
+          "type": "heading",
+          "text": "Constellation Diagram"
+        },
+        {
+          "type": "paragraph",
+          "text": "الرسم بيمثل كل Signal Element كنقطة على محورين: X = I (In-phase)، وY = Q (Quadrature)."
+        },
+        {
+          "type": "note",
+          "title": "إزاي نقرأ الـConstellation؟",
+          "text": "كل نقطة = Signal Element / Symbol.\nالمسافة من نقطة الأصل = Amplitude.\nالزاوية بالنسبة لمحور I = Phase.\nASK: الاختلاف الأساسي في المسافة؛ BPSK: نقطتان بفرق Phase 180°؛ QPSK: أربع نقاط بأربع Phases؛ QAM: اختلاف في Amplitude وPhase معًا."
+        },
+        {
+          "type": "heading",
+          "text": "5.2 — Analog-to-Analog Conversion"
+        },
+        {
+          "type": "paragraph",
+          "text": "هي تمثيل Analog Information باستخدام Analog Signal. بنحتاج Modulation لما يكون الـTransmission Medium أو القناة المتاحة Bandpass، فلا ينفع إرسال الإشارة الأصلية مباشرة بالشكل ده."
+        },
+        {
+          "type": "heading",
+          "text": "AM — Amplitude Modulation"
+        },
+        {
+          "type": "paragraph",
+          "text": "بنغيّر Amplitude بتاعة الـCarrier حسب الإشارة الأصلية (Audio / Modulating Signal)، بينما Carrier Frequency ثابتة. الـEnvelope بتاع الموجة المعدّلة بيتبع شكل الإشارة الأصلية."
+        },
+        {
+          "type": "formula",
+          "title": "AM Bandwidth",
+          "variable": "BAM",
+          "expression": "2 × B",
+          "description": "B هنا Bandwidth بتاعة الـAudio / Modulating Signal؛ لأن AM لها Upper وLower Sidebands."
+        },
+        {
+          "type": "heading",
+          "text": "FM — Frequency Modulation"
+        },
+        {
+          "type": "paragraph",
+          "text": "بنغيّر Frequency بتاعة الـCarrier حسب الإشارة الأصلية، بينما Amplitude بتفضل ثابتة."
+        },
+        {
+          "type": "formula",
+          "title": "FM Bandwidth",
+          "variable": "BFM",
+          "expression": "2 × (1 + β) × B",
+          "description": "B هي Bandwidth بتاعة الإشارة الصوتية، وβ معامل التضمين المستخدم في معادلة المحاضرة."
+        },
+        {
+          "type": "heading",
+          "text": "PM — Phase Modulation"
+        },
+        {
+          "type": "paragraph",
+          "text": "بنغيّر Phase بتاعة الـCarrier حسب الإشارة الأصلية، بينما Amplitude بتفضل ثابتة. حساب Bandwidth بيعتمد على Bandwidth والـMaximum Amplitude للإشارة المعدِّلة."
+        },
+        {
+          "type": "formula",
+          "title": "PM Bandwidth",
+          "variable": "BPM",
+          "expression": "2 × (1 + β) × B",
+          "description": "نفس الصيغة المكتوبة في السلايد؛ β مرتبط بخصائص الإشارة المعدِّلة."
+        },
+        {
+          "type": "heading",
+          "text": "أهم الفروق للامتحان"
+        },
+        {
+          "type": "note",
+          "title": "Digital-to-Analog vs Analog-to-Analog",
+          "text": "ASK / FSK / PSK / QAM → بنرسل Digital Bits باستخدام Carrier Analog.\nAM / FM / PM → بنمثل Analog Information بإشارة Analog."
+        },
+        {
+          "type": "note",
+          "title": "🎯 Exam Keywords",
+          "text": "Amplitude changes → ASK / AM حسب نوع الـInformation.\nFrequency changes → FSK / FM.\nPhase changes → PSK / PM.\nAmplitude + Phase → QAM.\nBits per signal element → r = log₂L.\nSignal elements per second → Baud Rate.\nBandpass channel → سبب استخدام Analog-to-Analog Modulation.\nConstellation point distance → Amplitude؛ angle → Phase."
+        }
+      ],
+      "quiz": []
+    }
+  }
+}
