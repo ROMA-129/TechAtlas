@@ -1,26 +1,26 @@
 {
   "id": "data-communication",
   "title": "Data Communication",
-  "description": "شرح مبسط وعملي لأساسيات نقل البيانات والشبكات والإشارات الرقمية والتماثلية ووسائط النقل، مع أمثلة ومسائل وتدريبات تدريجية.",
+  "description": "ملخصات مذاكرة سريعة: أهم الأفكار والفروق والقوانين وأمثلة المسائل وExam Keywords.",
   "level": "Beginner to Intermediate",
-  "language": "شرح بالمصري مع مصطلحات إنجليزية",
+  "language": "المصري + English Keywords",
   "objectives": [
-    "فهم مكونات نظم نقل البيانات وطرق تدفقها.",
-    "تمييز Topologies وأنواع الشبكات والمعايير الأساسية لجودتها.",
-    "فهم Network Models مثل OSI وTCP/IP.",
-    "التعامل مع Data and Signals وBandwidth وTransmission Impairment.",
-    "حل مسائل Nyquist وShannon وDelay وThroughput.",
-    "فهم Digital Transmission وتقنيات Line Coding وPCM.",
-    "التعرف على Analog Modulation وTransmission Media."
+    "مراجعة المفاهيم الأساسية للشبكات وNetwork Models.",
+    "تمييز الإشارات وأنواعها وفهم أهم القوانين.",
+    "حل مسائل Bandwidth وdB وSNR وNyquist وShannon.",
+    "مراجعة Transmission Performance والمسائل الأساسية."
   ],
-  
   "chapters": [
     {
       "id": "chapter-01",
       "file": "chapters/chapter-01.json",
       "title": "LEC 1 — Introduction",
       "lessons": [
-        {"id": "lec-1", "title": "ملخص المحاضرة الأولى", "available": true}
+        {
+          "id": "lec-1",
+          "title": "LEC 1 — Introduction",
+          "available": true
+        }
       ]
     },
     {
@@ -28,80 +28,106 @@
       "file": "chapters/chapter-02.json",
       "title": "LEC 2 — Network Models",
       "lessons": [
-        {"id": "lec-2", "title": "ملخص المحاضرة الثانية", "available": true}
+        {
+          "id": "lec-2",
+          "title": "LEC 2 — OSI & TCP/IP",
+          "available": true
+        }
       ]
     },
     {
-      "id": "chapter-03-1",
-      "file": "chapters/chapter-03-1.json",
-      "title": "LEC 3-1",
+      "id": "chapter-03",
+      "file": "chapters/chapter-03.json",
+      "title": "Chapter 3 — Data and Signals",
       "lessons": [
-        {"id": "lec-3-1", "title": "ملخص LEC 3-1", "available": false}
+        {
+          "id": "lec-3-1",
+          "title": "3.1 — Analog and Digital",
+          "available": true
+        },
+        {
+          "id": "lec-3-2",
+          "title": "3.2 — Periodic Analog Signals",
+          "available": true
+        },
+        {
+          "id": "lec-3-3",
+          "title": "3.3 — Digital Signals",
+          "available": true
+        },
+        {
+          "id": "lec-3-4",
+          "title": "3.4 — Transmission Impairment",
+          "available": true
+        },
+        {
+          "id": "lec-3-5",
+          "title": "3.5 — Data Rate Limits",
+          "available": true
+        },
+        {
+          "id": "lec-3-6",
+          "title": "3.6 — Performance",
+          "available": true
+        }
       ]
     },
     {
-      "id": "chapter-03-2",
-      "file": "chapters/chapter-03-2.json",
-      "title": "LEC 3-2",
+      "id": "chapter-04",
+      "file": "chapters/chapter-04.json",
+      "title": "Chapter 4 — Digital Transmission",
       "lessons": [
-        {"id": "lec-3-2", "title": "ملخص LEC 3-2", "available": false}
-      ]
-    },
-    {
-      "id": "chapter-03-3",
-      "file": "chapters/chapter-03-3.json",
-      "title": "LEC 3-3",
-      "lessons": [
-        {"id": "lec-3-3", "title": "ملخص LEC 3-3", "available": false}
-      ]
-    },
-    {
-      "id": "chapter-03-4",
-      "file": "chapters/chapter-03-4.json",
-      "title": "LEC 3-4",
-      "lessons": [
-        {"id": "lec-3-4", "title": "ملخص LEC 3-4", "available": false}
-      ]
-    },
-    {
-      "id": "chapter-03-5",
-      "file": "chapters/chapter-03-5.json",
-      "title": "LEC 3-5",
-      "lessons": [
-        {"id": "lec-3-5", "title": "ملخص LEC 3-5", "available": false}
-      ]
-    },
-    {
-      "id": "chapter-04-1",
-      "file": "chapters/chapter-04-1.json",
-      "title": "LEC 4-1",
-      "lessons": [
-        {"id": "lec-4-1", "title": "ملخص LEC 4-1", "available": false}
-      ]
-    },
-    {
-      "id": "chapter-04-2",
-      "file": "chapters/chapter-04-2.json",
-      "title": "LEC 4-2",
-      "lessons": [
-        {"id": "lec-4-2", "title": "ملخص LEC 4-2", "available": false}
+        {
+          "id": "lec-4-1",
+          "title": "4.1 — Digital-to-Digital Conversion",
+          "available": true
+        },
+        {
+          "id": "lec-4-2",
+          "title": "4.2 — Analog-to-Digital Conversion",
+          "available": true
+        },
+        {
+          "id": "lec-4-3",
+          "title": "4.3 — Transmission Modes",
+          "available": true
+        }
       ]
     },
     {
       "id": "chapter-05",
       "file": "chapters/chapter-05.json",
-      "title": "LEC 5",
+      "title": "LEC 5 — Analog Transmission",
       "lessons": [
-        {"id": "lec-5", "title": "ملخص LEC 5", "available": false}
+        {
+          "id": "lec-5",
+          "title": "LEC 5 — Analog Transmission",
+          "available": true
+        }
       ]
     },
     {
       "id": "chapter-07",
       "file": "chapters/chapter-07.json",
-      "title": "LEC 7",
+      "title": "Chapter 7 — Transmission Media",
       "lessons": [
-        {"id": "lec-7", "title": "ملخص LEC 7", "available": false}
+        {
+          "id": "lec-7-1",
+          "title": "7-1 — Transmission Media",
+          "available": true
+        },
+        {
+          "id": "lec-7-2",
+          "title": "7-2 — Guided Media",
+          "available": true
+        },
+        {
+          "id": "lec-7-3",
+          "title": "7-3 — Unguided Media",
+          "available": true
+        }
       ]
     }
+
   ]
 }

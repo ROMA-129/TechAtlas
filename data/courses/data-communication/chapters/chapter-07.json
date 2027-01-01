@@ -1,0 +1,469 @@
+
+{
+  "id": "chapter-07",
+  "title": "Chapter 7 — Transmission Media",
+  "lessons": {
+    "lec-7-1": {
+      "title": "LEC 7-1 — Transmission Media",
+      "introduction": "ملخص أنواع Transmission Media والفرق بين Guided وUnguided، مع الكلمات المهمة للمقالي والـMCQ.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "What Is Transmission Media?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Transmission Media هي الوسيلة اللي بتنقل الإشارة من الـSender للـReceiver، سواء كابل نحاس أو Fiber أو موجات كهرومغناطيسية عبر الهواء."
+        },
+        {
+          "type": "note",
+          "title": "Definition — English",
+          "text": "Transmission media are the physical paths or environments that carry information from a source to a destination."
+        },
+        {
+          "type": "note",
+          "title": "Important Concept",
+          "text": "Transmission Media بتقع أسفل الـPhysical Layer في نموذج المحاضرة، والـPhysical Layer مسؤولة عن التعامل مع طريقة إرسال الـSignals خلالها."
+        },
+        {
+          "type": "heading",
+          "text": "Two Main Classes"
+        },
+        {
+          "type": "code",
+          "code": "[DC7-DIAGRAM:media-classes]"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Guided Media",
+            "Unguided Media"
+          ],
+          "rows": [
+            [
+              "Uses a physical cable or guide",
+              "Uses electromagnetic waves through free space"
+            ],
+            [
+              "Examples: Twisted Pair, Coaxial, Fiber",
+              "Examples: Radio, Microwaves, Infrared"
+            ],
+            [
+              "Signal follows the medium",
+              "Signal propagates wirelessly"
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Exam Question — Guided vs Unguided"
+        },
+        {
+          "type": "note",
+          "title": "Q: Differentiate between Guided and Unguided Media",
+          "text": "Guided media carry signals through a physical medium such as copper cables or optical fibers.\nUnguided media carry electromagnetic waves through free space without a physical conductor."
+        },
+        {
+          "type": "note",
+          "title": "🎯 Exam Keywords",
+          "text": "Physical cable / Conductor / Fiber → Guided Media\nFree space / Wireless → Unguided Media\nBelow Physical Layer → Transmission Media\nCopper / Light / Electromagnetic Waves → Different transmission media"
+        }
+      ],
+      "quiz": []
+    },
+    "lec-7-2": {
+      "title": "LEC 7-2 — Guided Media",
+      "introduction": "Twisted Pair وCoaxial وOptical Fiber: التركيب، الاستخدامات، الـConnectors، والمقارنات المهمة.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Guided Transmission Media"
+        },
+        {
+          "type": "paragraph",
+          "text": "Guided Media بتنقل الإشارة من خلال وسط مادي بيحدد مسارها. الأنواع الأساسية: Twisted-Pair Cable وCoaxial Cable وOptical Fiber."
+        },
+        {
+          "type": "heading",
+          "text": "Twisted-Pair Cable"
+        },
+        {
+          "type": "paragraph",
+          "text": "بيتكوّن من سلكين نحاس معزولين وملفوفين حوالين بعض. المستقبل بيستفيد من فرق الإشارة بين السلكين، واللف بيقلل تأثير الـInterference."
+        },
+        {
+          "type": "code",
+          "code": "[DC7-DIAGRAM:twisted-pair]"
+        },
+        {
+          "type": "note",
+          "title": "Why Are the Wires Twisted?",
+          "text": "اللف بيخلي السلكين يتعرضوا لتأثيرات خارجية متشابهة بدل ما واحد يتأثر بالتشويش أكتر من التاني.\nالنتيجة: تقليل Electromagnetic Interference وCrosstalk."
+        },
+        {
+          "type": "note",
+          "title": "Exam Answer — English",
+          "text": "Twisting the wires reduces electromagnetic interference by making both conductors experience approximately equal external noise."
+        },
+        {
+          "type": "heading",
+          "text": "UTP vs STP"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "UTP",
+            "STP"
+          ],
+          "rows": [
+            [
+              "Unshielded Twisted Pair",
+              "Shielded Twisted Pair"
+            ],
+            [
+              "No extra metallic shield",
+              "Contains metallic shielding"
+            ],
+            [
+              "Generally cheaper and simpler",
+              "Better protection against external interference"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "title": "UTP Connector & Categories",
+          "text": "Connector: RJ-45 (الشائع في Ethernet).\nCategories: Cat 3, Cat 5, Cat 5e, Cat 6, Cat 6a.\nاختيار الـCategory بيحدد الأداء والترددات المدعومة حسب مواصفات الكابل."
+        },
+        {
+          "type": "note",
+          "title": "Twisted-Pair Performance",
+          "text": "As Frequency increases, Attenuation generally increases.\nيعني كل ما التردد يزيد، فقد الإشارة في الكابل بيزيد."
+        },
+        {
+          "type": "note",
+          "title": "🎯 Exam Keywords",
+          "text": "Two insulated copper wires → Twisted Pair\nReduced electromagnetic interference → Twisting\nNo metallic shield → UTP\nMetallic shielding → STP\nEthernet modular connector → RJ-45"
+        },
+        {
+          "type": "heading",
+          "text": "Coaxial Cable"
+        },
+        {
+          "type": "paragraph",
+          "text": "Coaxial Cable فيه Central Conductor محاط بعازل وOuter Metallic Conductor، وبعدهم غلاف حماية. التصميم ده بيوفر Shielding ويدعم نطاقات تردد أعلى من بعض أنواع Twisted Pair التقليدية."
+        },
+        {
+          "type": "code",
+          "code": "[DC7-DIAGRAM:coaxial]"
+        },
+        {
+          "type": "note",
+          "title": "Coaxial Structure — Inside to Outside",
+          "text": "1. Central Conductor → السلك الداخلي اللي بينقل الإشارة.\n2. Insulating Layer → المادة العازلة.\n3. Outer Metallic Conductor → طبقة التوصيل/الحماية المحيطة.\n4. Outer Jacket → الغلاف الخارجي."
+        },
+        {
+          "type": "note",
+          "title": "Coaxial Categories",
+          "text": "RG-59 → من الأنواع المستخدمة في Cable TV.\nRG-58 → من الأنواع المستخدمة في Thin Ethernet القديمة.\nRG-11 → نوع Coaxial أكثر سماكة يُستخدم أيضًا في تطبيقات التوزيع.\nالممانعة Impedance بتختلف حسب نوع الكابل."
+        },
+        {
+          "type": "note",
+          "title": "Coaxial Connectors",
+          "text": "BNC Connector → توصيل الكابل.\nBNC T Connector → توصيلات على شكل T.\nBNC Terminator → إنهاء خط Coaxial تقليدي لتقليل Signal Reflection."
+        },
+        {
+          "type": "note",
+          "title": "Coaxial Performance",
+          "text": "Attenuation generally increases with Frequency.\nمقدار الفقد بيتأثر أيضًا بتصميم الكابل وطوله."
+        },
+        {
+          "type": "note",
+          "title": "🎯 Exam Keywords",
+          "text": "Central conductor + Outer Metallic Conductor → Coaxial\nBNC → Coaxial Connector\nPrevent Reflection at Cable End → Terminator\nMetallic Shielding → Better interference protection"
+        },
+        {
+          "type": "heading",
+          "text": "Optical Fiber"
+        },
+        {
+          "type": "paragraph",
+          "text": "Optical Fiber بتنقل البيانات على هيئة Light Signals داخل Core من الزجاج أو البلاستيك، بدل الإشارات الكهربائية في النحاس."
+        },
+        {
+          "type": "note",
+          "title": "Fiber Construction",
+          "text": "Core → ينقل الضوء.\nCladding → يساعد على بقاء الضوء داخل الـCore.\nBuffer → حماية للـFiber.\nStrength Member → قوة وتحمل ميكانيكي.\nOuter Jacket → حماية خارجية."
+        },
+        {
+          "type": "heading",
+          "text": "Total Internal Reflection"
+        },
+        {
+          "type": "paragraph",
+          "text": "الضوء يفضل محصور داخل الـCore بسبب Total Internal Reflection عند الحد الفاصل مع الـCladding، لما تتحقق شروط الانعكاس الكلي. معامل الانكسار في الـCore بيكون أعلى من الـCladding."
+        },
+        {
+          "type": "heading",
+          "text": "Optical Fiber Propagation Modes"
+        },
+        {
+          "type": "code",
+          "code": "[DC7-DIAGRAM:fiber-modes]"
+        },
+        {
+          "type": "note",
+          "title": "Multimode Step Index",
+          "text": "الضوء بيتحرك في Multiple Paths، والمسارات المختلفة ممكن تسبب Modal Dispersion نتيجة اختلاف أوقات الوصول."
+        },
+        {
+          "type": "note",
+          "title": "Multimode Graded Index",
+          "text": "Refractive Index بيتغير تدريجيًا داخل الـCore، فالمسارات بتكون منحنية، وده بيقلل Modal Dispersion مقارنة بـStep Index."
+        },
+        {
+          "type": "note",
+          "title": "Single Mode",
+          "text": "بينقل نمط انتشار واحد، وبالتالي Modal Dispersion أقل جدًا.\nعادةً مناسب للمسافات الأطول ومعدلات النقل العالية."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Multimode",
+            "Single Mode"
+          ],
+          "rows": [
+            [
+              "Multiple propagation modes",
+              "One propagation mode"
+            ],
+            [
+              "Typically larger core",
+              "Typically smaller core"
+            ],
+            [
+              "More modal dispersion",
+              "Minimal modal dispersion"
+            ],
+            [
+              "Common in shorter links",
+              "Common in longer links"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "title": "Fiber Connectors & Performance",
+          "text": "Connectors shown in the slides: SC, ST, MT-RJ.\nAttenuation depends on Wavelength.\nفيه Wavelengths بيكون عندها فقد أقل، وده مهم لاختيار نوع نظام الـFiber."
+        },
+        {
+          "type": "heading",
+          "text": "Optical Fiber — Pros & Cons"
+        },
+        {
+          "type": "note",
+          "title": "Advantages",
+          "text": "High Bandwidth.\nLow Signal Attenuation.\nExcellent resistance to Electromagnetic Interference."
+        },
+        {
+          "type": "note",
+          "title": "Disadvantages",
+          "text": "Installation and equipment can be costly.\nRequires specialized handling and maintenance.\nBidirectional communication needs an appropriate fiber/optical arrangement."
+        },
+        {
+          "type": "note",
+          "title": "Exam Question — Optical Fiber",
+          "text": "Q: State three advantages of Optical Fiber.\nA: High bandwidth, low attenuation, and high resistance to electromagnetic interference."
+        },
+        {
+          "type": "note",
+          "title": "🎯 Exam Keywords",
+          "text": "Light Signals → Optical Fiber\nCore / Cladding → Fiber Structure\nTotal Internal Reflection → Light confinement\nMultiple Paths → Multimode\nCurved paths / Reduced Dispersion → Graded Index\nOne Propagation Mode → Single Mode\nEMI Immunity → Optical Fiber"
+        }
+      ],
+      "quiz": []
+    },
+    "lec-7-3": {
+      "title": "LEC 7-3 — Unguided Media",
+      "introduction": "Wireless Transmission: Ground/Sky/Line-of-Sight Propagation والفرق بين Radio Waves وMicrowaves وInfrared.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Unguided Transmission Media"
+        },
+        {
+          "type": "paragraph",
+          "text": "Unguided Media بتنقل Electromagnetic Waves عبر Free Space من غير كابل بين المرسل والمستقبل، وده الأساس في Wireless Communication."
+        },
+        {
+          "type": "heading",
+          "text": "Earth Atmosphere"
+        },
+        {
+          "type": "note",
+          "title": "Troposphere vs Ionosphere",
+          "text": "Troposphere → طبقة الغلاف الجوي القريبة من الأرض؛ مرتبطة بالطقس والسحب والرياح.\nIonosphere → منطقة فيها جسيمات مشحونة كهربائيًا، وبتأثر على انتشار بعض موجات الراديو."
+        },
+        {
+          "type": "heading",
+          "text": "Wireless Propagation Methods"
+        },
+        {
+          "type": "code",
+          "code": "[DC7-DIAGRAM:propagation]"
+        },
+        {
+          "type": "note",
+          "title": "Ground Propagation",
+          "text": "Radio Waves بتتحرك بالقرب من سطح الأرض وقد تتبع انحناءه.\nتُستخدم في بعض تطبيقات Long-Range Navigation.\nفي السلايدات: VLF = 3–10 kHz؛ وLF = 30–300 kHz.\nالتوهين في LF أعلى في المقارنة المذكورة بالمحاضرة."
+        },
+        {
+          "type": "note",
+          "title": "Sky Propagation",
+          "text": "Radio Waves بتتحرك لأعلى ناحية الـIonosphere وترجع ناحية سطح الأرض بسبب ظروف انتشارها فيها.\nتساعد على الاتصال لمسافات طويلة."
+        },
+        {
+          "type": "note",
+          "title": "Line-of-Sight Propagation",
+          "text": "Signal بتتحرك في مسار مباشر تقريبًا بين Antennas.\nمهمة في الترددات العالية.\nObstacles وEarth Curvature ممكن يحدوا من الاتصال."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Propagation",
+            "Main Idea",
+            "Exam Clue"
+          ],
+          "rows": [
+            [
+              "Ground",
+              "Follows Earth's surface",
+              "Surface waves"
+            ],
+            [
+              "Sky",
+              "Returns via Ionosphere",
+              "Long-distance HF radio"
+            ],
+            [
+              "Line of Sight",
+              "Approximately direct path",
+              "Antenna alignment"
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Wireless Transmission Waves"
+        },
+        {
+          "type": "code",
+          "code": "[DC7-DIAGRAM:wireless-waves]"
+        },
+        {
+          "type": "heading",
+          "text": "Radio Waves"
+        },
+        {
+          "type": "paragraph",
+          "text": "في تصنيف السلايدات، Radio Waves تقريبًا من 3 kHz إلى 1 GHz. غالبًا تُستخدم مع Omnidirectional Antennas، ومش لازم الـSender والـReceiver يكونوا متواجهين مباشرة."
+        },
+        {
+          "type": "note",
+          "title": "Radio Characteristics",
+          "text": "Omnidirectional → انتشار في اتجاهات متعددة.\nLower frequencies can penetrate walls.\nSuitable for Broadcast / Multicast.\nFrequency use is regulated."
+        },
+        {
+          "type": "note",
+          "title": "Radio Applications",
+          "text": "Radio Broadcasting.\nTelevision Broadcasting.\nPaging Systems."
+        },
+        {
+          "type": "heading",
+          "text": "Microwaves"
+        },
+        {
+          "type": "paragraph",
+          "text": "في تصنيف السلايدات، Microwaves من 1 إلى 300 GHz. غالبًا Directional وبتستخدم Line-of-Sight Communication، وبتسمح بنطاقات واسعة ومعدلات بيانات عالية."
+        },
+        {
+          "type": "note",
+          "title": "Microwave Characteristics",
+          "text": "Directional Antennas.\nLine-of-Sight.\nAntenna Alignment often required.\nObstacles affect the signal.\nRepeaters may be needed for long links.\nHigher frequencies often have limited wall penetration."
+        },
+        {
+          "type": "note",
+          "title": "Microwave Applications",
+          "text": "Point-to-Point Links.\nWireless Backhaul.\nSatellite Communication."
+        },
+        {
+          "type": "note",
+          "title": "Exam Question — Repeaters",
+          "text": "Q: Why are repeaters needed in long-distance microwave links?\nA: Because line-of-sight links are limited by distance, obstacles, and Earth's curvature."
+        },
+        {
+          "type": "heading",
+          "text": "Infrared"
+        },
+        {
+          "type": "paragraph",
+          "text": "Infrared تُستخدم في اتصالات قصيرة المدى، ومش بتخترق الحوائط العادية. مثال مشهور: Infrared Remote Controls."
+        },
+        {
+          "type": "note",
+          "title": "⚠️ Frequency Range — Slide Correction",
+          "text": "السلايد كتبت 300–400 GHz، لكن ده مش نطاق الـInfrared الكامل.\nالنطاق العام التقريبي للـInfrared يمتد من نحو 300 GHz إلى 400 THz.\nخدي بالك من اختلاف الوحدة بين الجزئين."
+        },
+        {
+          "type": "heading",
+          "text": "Radio vs Microwave vs Infrared"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Radio",
+            "Microwave",
+            "Infrared"
+          ],
+          "rows": [
+            [
+              "Usually omnidirectional",
+              "Usually directional",
+              "Short-range optical-style links"
+            ],
+            [
+              "Some frequencies penetrate walls",
+              "Line-of-sight often important",
+              "Does not penetrate ordinary walls"
+            ],
+            [
+              "Broadcasting",
+              "Point-to-point / Satellite",
+              "Remote controls"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "title": "🎯 Exam Keywords",
+          "text": "No physical conductor → Unguided Media\nTroposphere → Weather\nIonosphere → Charged particles / Sky Propagation\nFollows Earth's surface → Ground Propagation\nReturns through Ionosphere → Sky Propagation\nDirect Antenna Path → Line of Sight\nOmnidirectional / Broadcasting → Radio Waves\nDirectional / High Frequency / LOS → Microwaves\nShort Range / Cannot Penetrate Walls → Infrared"
+        },
+        {
+          "type": "heading",
+          "text": "Quick Essay Review"
+        },
+        {
+          "type": "note",
+          "title": "Q1: Compare Ground, Sky and Line-of-Sight",
+          "text": "Ground propagation follows Earth's surface.\nSky propagation uses the ionosphere to return waves toward Earth.\nLine-of-sight propagation follows an approximately direct path between antennas."
+        },
+        {
+          "type": "note",
+          "title": "Q2: Compare Radio Waves and Microwaves",
+          "text": "Radio waves are commonly omnidirectional and some can penetrate walls.\nMicrowaves are commonly directional and often require line-of-sight communication."
+        }
+      ],
+      "quiz": []
+    }
+  }
+}
